@@ -64,7 +64,9 @@ class ParentCredentialStoreTest {
         assertTrue(store.isLockedOut(nowMs = t0 + 10_000L))
         assertFalse(store.verifyPin("2468", nowMs = t0 + 10_000L))
         // بعد از پایان مهلت قفل، پین درست پذیرفته می‌شود
-        val afterLock = t0 + ParentCredentialStore.LOCKOUT_DURATION_MS + 1L
+        // (قفل از لحظه آخرین تلاش ناموفق یعنی t0 + 4 شمرده می‌شود)
+        val lastFailAt = t0 + ParentCredentialStore.MAX_FAILED_ATTEMPTS - 1L
+        val afterLock = lastFailAt + ParentCredentialStore.LOCKOUT_DURATION_MS + 1L
         assertFalse(store.isLockedOut(nowMs = afterLock))
         assertTrue(store.verifyPin("2468", nowMs = afterLock))
     }
