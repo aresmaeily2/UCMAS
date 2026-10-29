@@ -32,12 +32,45 @@ class ParentCredentialStore(context: Context) {
             .apply()
     }
 
-    fun verifyPin(pin: String): Boolean {
+    fun verifyPin(pin: String, nowMs: Long = System.currentTimeMillis()): Boolean {
+        // محدودیت تلاش ناموفق (SEC-02): پس از ۵ پین اشتباه، قفل موقت ۳۰ ثانیه‌ای
+        // برای جلوگیری از جستجوی فرسایشی پین ۴ رقمی (حداکثر ۱۰٫۰۰۰ ترکیب)
+        if (isLockedOut(nowMs)) return false
         val saltHex = prefs.getString(KEY_PIN_SALT, null) ?: return false
         val storedHash = prefs.getString(KEY_PIN_HASH, null) ?: return false
         val salt = saltHex.hexToBytes()
         // مقایسه با زمان ثابت برای جلوگیری از حملات timing
-        return MessageDigest.isEqual(hash(pin, salt).toByteArray(StandardCharsets.UTF_8), storedHash.toByteArray(StandardCharsets.UTF_8))
+        val ok = MessageDigest.isEqual(
+            hash(pin, salt).toByteArray(StandardCharsets.UTF_8),
+            storedHash.toByteArray(StandardCharsets.UTF_8),
+        )
+        recordAttemptOutcome(ok, nowMs)
+        return ok
+    }
+
+    /** آیا قفل موقت تلاش‌های ناموفق فعال است؟ */
+    fun isLockedOut(nowMs: Long = System.currentTimeMillis()): Boolean {
+        if (prefs.getInt(KEY_FAIL_COUNT, 0) < MAX_FAILED_ATTEMPTS) return false
+        return nowMs < prefs.getLong(KEY_LOCKED_UNTIL, 0L)
+    }
+
+    /** ثانیه باقیمانده قفل (حداقل صفر) */
+    fun remainingLockoutSeconds(nowMs: Long = System.currentTimeMillis()): Int {
+        val remainingMs = prefs.getLong(KEY_LOCKED_UNTIL, 0L) - nowMs
+        return ((remainingMs + 999) / 1000).toInt().coerceAtLeast(0)
+    }
+
+    private fun recordAttemptOutcome(ok: Boolean, nowMs: Long) {
+        if (ok) {
+            prefs.edit().remove(KEY_FAIL_COUNT).remove(KEY_LOCKED_UNTIL).apply()
+            return
+        }
+        val fails = prefs.getInt(KEY_FAIL_COUNT, 0) + 1
+        val editor = prefs.edit().putInt(KEY_FAIL_COUNT, fails)
+        if (fails >= MAX_FAILED_ATTEMPTS) {
+            editor.putLong(KEY_LOCKED_UNTIL, nowMs + LOCKOUT_DURATION_MS)
+        }
+        editor.apply()
     }
 
     fun clearPin() {
@@ -62,6 +95,12 @@ class ParentCredentialStore(context: Context) {
         const val MIN_PIN_LENGTH = 4
         const val MAX_PIN_LENGTH = 8
         private const val SALT_BYTES = 16
+
+        // پارامترهای محدودیت تلاش (قابل بازنگری پس از پایلوت)
+        const val MAX_FAILED_ATTEMPTS = 5
+        const val LOCKOUT_DURATION_MS = 30_000L
+        private const val KEY_FAIL_COUNT = "pin_fail_count"
+        private const val KEY_LOCKED_UNTIL = "pin_locked_until"
     }
 }
 

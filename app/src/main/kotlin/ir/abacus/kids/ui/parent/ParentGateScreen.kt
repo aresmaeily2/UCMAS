@@ -141,8 +141,18 @@ fun ParentGateScreen(
                             return@Button
                         }
                         credentialStore.savePin(pin)
+                    } else if (credentialStore.isLockedOut()) {
+                        // محدودیت تلاش ناموفق (SEC-02): پیام شفاف بدون افشای جزئیات
+                        errorFa =
+                            "تلاش‌های ناموفق زیاد است؛ ${credentialStore.remainingLockoutSeconds()} ثانیه دیگر دوباره تلاش کنید."
+                        pin = ""
+                        return@Button
                     } else if (!credentialStore.verifyPin(pin)) {
-                        errorFa = "پین نادرست است."
+                        errorFa = if (credentialStore.isLockedOut()) {
+                            "پین نادرست بود؛ بخش والد موقتاً قفل شد."
+                        } else {
+                            "پین نادرست است."
+                        }
                         pin = ""
                         return@Button
                     }

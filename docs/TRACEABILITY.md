@@ -1,0 +1,75 @@
+# ماتریس ردیابی نیازمندی‌ها (Requirements Traceability Matrix)
+
+تاریخ ممیزی: 2026-10-29 | شاخه: `feat/ucmas-abacus-mvp` | مبنای مقایسه: 01-PRD، 02-TSD، 03-Learning-Specification (نسخه 0.1)
+
+علامت‌ها: ✅ پیاده‌سازی‌شده و آزمون واقعی | 🟡 نیمه‌کاره/ناقص با توضیح | ❌ پیاده‌نشده (خارج از MVP یا مسدود)
+
+## ۱. نیازمندی‌های کارکردی PRD (FR-01 تا FR-15)
+
+| شناسه | نیازمندی PRD | محل پیاده‌سازی | آزمون واقعی | وضعیت | شکاف باقی‌مانده |
+|---|---|---|---|---|---|
+| FR-01 | پروفایل کودک با گروه سنی و دسترس‌پذیری توسط والد | OnboardingScreen، ChildProfileEntity، LearningRepository | AppDatabaseTest، AppDatabaseMigrationTest | ✅ | — |
+| FR-02 | آزمون تشخیصی و نقطه شروع با دلیل | diagnosticItems در curriculum JSON + LessonViewModel | CurriculumValidatorTest، AdaptiveEngineTest | ✅ | پیشنهاد سطح با ReasonCode در UI درس نمایش داده می‌شود |
+| FR-03 | چرتکه تعاملی؛ هم‌خوانی همیشگی عدد با مهره‌ها | AbacusEngine + InteractiveAbacusComposable | AbacusEngineTest + AbacusBoundaryTest (۲۱ تست) | ✅ | تست لمس واقعی روی دستگاه لازم است (بخش ۶ گزارش انتشار) |
+| FR-04 | درس نسخه‌بندی‌شده با هدف/مثال/تمرین/بازخورد/معیار تسلط | mvp_curriculum_v1.json + CurriculumProvider + LessonScreen | CurriculumValidatorTest (۵ تست) | ✅ | — |
+| FR-05 | ثبت کامل تلاش با داده کمینه | AttemptRecord/Entity + DAO (insertAttemptIdempotent) | AppDatabaseTest (idempotency) | ✅ | — |
+| FR-06 | بازخورد مشخص، محترمانه، خطامحور | ErrorClassifier + ErrorType (۷ کد) + پیام‌های فارسی | ErrorClassifierTest (۹ تست) | ✅ | — |
+| FR-07 | موتور تطبیقی قاعده‌محور نسخه‌بندی‌شده | AdaptiveEngine (۸ قاعده) + AdaptiveReasonCode | AdaptiveEngineTest (۸ شاخه) | ✅ | آستانه‌ها فرضیه اولیه‌اند تا پایلوت (PILOT-01) |
+| FR-08 | مرور فاصله‌دار قابل تنظیم | reviewIntervalsDays [1,3,7,14] در AdaptiveConfig | AdaptiveEngineTest، SyncConflictResolverTest | ✅ | تنظیم نهایی با داده پایلوت |
+| FR-09 | آفلاین کامل | Room + assets محلی + مانیفست بدون مجوز شبکه | AppDatabaseTest، CurriculumAssetPresenceTest | ✅ | — |
+| FR-10 | همگام‌سازی بدون حذف بی‌صدا، قابل تکرار | SyncOutbox + idempotencyKey + SyncConflictResolver + DEAD_LETTER | AppDatabaseTest، SyncConflictResolverTest (۵ تست) | 🟡 | کلاینت شبکه/سرور وجود ندارد (نیازمند بک‌اند)؛ قرارداد REST در DECISIONS.md |
+| FR-11 | گزارش والد با تعریف شفاف شاخص‌ها | ParentReportBuilder + ParentDashboardScreen | ParentReportBuilderTest (۵ تست) | ✅ | — |
+| FR-12 | رضایت، خروجی داده، حذف پروفایل | ConsentRecordEntity + exportChildData + deleteEntireChildProfileData | AppDatabaseTest + AppDatabaseMigrationTest + ParentCredentialStoreTest | ✅ | فایل خروجی فقط در حافظه خصوصی اپ؛ اشتراک‌گذاری سیستمی در گام بعد |
+| FR-13 | صوت فارسی قابل کنترل (P1) | کلید audioEnabled در مدل داده و تنظیمات | — | 🟡 | پخش صوتی واقعی (TTS/فایل) پیاده‌نشده — بخش ۷ گزارش انتشار |
+| FR-14 | یادآور محلی (P1) | — | — | ❌ | خارج از محدوده MVP طبق PRD بخش ۵ (P0 قبل از P1) |
+| FR-15 | مدیریت محتوا با شناسه/نسخه (P1) | schemaVersion + curriculumVersion + authorApproval | CurriculumValidatorTest | ✅ | گردش کار بازگشت نسخه دستی است (فایل‌محور) |
+
+## ۲. نیازمندی‌های غیرکارکردی PRD (بخش ۷)
+
+| نیازمندی | شواهد پیاده‌سازی/آزمون | وضعیت |
+|---|---|---|
+| کارایی (پاسخ ≤100ms روی دستگاه مرجع) | منطق خالص قطعی بدون I/O در مسیر لمس (AbacusEngine)؛ اندازه‌گیری واقعی روی دستگاه مرجع هنوز انجام نشده | 🟡 نیازمند اندازه‌گیری دستگاه |
+| پایداری (خروج ناگهانی پیشرفت را نبرد) | Room تراکنشی؛ ثبت تلاش بلافاصله پس از هر پاسخ؛ حالت UI از DB بازسازی می‌شود | ✅ (طرح) — تست crash-recovery خودکار نداریم، صادقانه ثبت می‌شود |
+| دسترس‌پذیری | اهداف لمسی ≥۴۸dp، fontScale در مدل، reduceMotion (ستون مهاجرت ۱→۲)، برچسب TalkBack فارسی، RTL سراسری | ✅ کد + 🟡 تست TalkBack روی دستگاه باقی است |
+| امنیت | PIN هش‌شده با salt + مقایسه زمان‌ثابت + قفل تلاش (SEC-02)؛ بدون مجوز شبکه؛ allowBackup=false | ✅ + بازبینی کامل در SECURITY-REVIEW.md |
+| حریم خصوصی | داده کمینه (نام مستعار، گروه سنی)، رضایت نسخه‌بندی‌شده، حذف/خروجی کامل | ✅ |
+| نگهداری | دو ماژول (core-domain خالص JVM + app)، ۶۶ تست، CI | ✅ |
+| محلی‌سازی | رشته‌های فارسی در کد/محتوا، تبدیل ارقام فارسی، RTL | ✅ استخراج رشته‌ها به strings.xml کامل نیست (بخشی) 🟡 |
+
+## ۳. قراردادهای TSD
+
+| بند TSD | الزام | شواهد | وضعیت |
+|---|---|---|---|
+| §۱ معماری لایه‌ای، وابستگی به Domain | core-domain بدون وابستگی اندروید؛ app → core-domain | build.gradle.kts هر دو ماژول | ✅ |
+| §۳ پشته | Compose/M3، ViewModel+StateFlow، Room، WorkManager، CI | کد app | ✅ — DI ساده (AppContainer دستی) به‌جای Hilt/Koin (تصمیم ADR-06؛ TSD «تصمیم تیم» را مجاز می‌داند) ✅ |
+| §۴ ماژول‌ها | تفکیک app/core-domain | ساختار مخزن | ✅ (تجمیع چند feature در app به‌جای ماژول‌های جدا — مقیاس MVP) |
+| §۵ مدل داده | ۷ موجودیت TSD | ۵ موجودیت Room: ChildProfile، ConsentRecord، Attempt، SkillMastery، SyncOperation | ✅ (Skill و Lesson در فایل JSON نسخه‌بندی‌شده — مطابق §۶) |
+| §۶ قرارداد محتوا | id/version/locale/objective/.../authorApproval | mvp_curriculum_v1.json + CurriculumValidatorTest | ✅ — feedbackMap و accessibilityNotes به‌صورت پیام‌های ErrorType/متن درس؛ فیلد صریح JSON ندارند 🟡 |
+| §۷ قرارداد چرتکه | pure/deterministic، invariant، تست مرزی | AbacusEngine + ۲۱ تست (مرزی جدید شامل انتقال/قرض زنجیره‌ای، صفر، بیشینه، reset) | ✅ |
+| §۸ همگام‌سازی | Outbox، retry+backoff، dead-letter، ادغام تعارض | SyncManager + SyncConflictResolver + تست‌ها | 🟡 کلاینت شبکه نیازمند سرور |
+| §۹ امنیت | بدون اسرار در مخزن، حداقل داده، MASVS | SECURITY-REVIEW.md؛ بازبینی کامل MASVS مستقل هنوز انجام نشده 🟡 | 🟡 |
+| §۱۰ آزمون و CI | Unit (چرتکه/قواعد/**migration**)، Property-based، lint، build | CI: تست دامنه + تست Android + **lintDebug (این نسخه اضافه شد)** + build + مهاجرت ۱→۲ واقعی | ✅ (تست UI خودکار در مسیر بحرانی ❌ — نیازمند device/instrumentation) |
+| §۱۱ انتشار | محیط‌های جدا، feature flags، rollback | اعمال‌نشده — مرحله انتشار پس از پایلوت | ❌ (طبق برنامه مرحله‌ای، مسدود به تصمیم کارفرما) |
+
+## ۴. مشخصات آموزشی Learning-Specification
+
+| بند | الزام | شواهد | وضعیت |
+|---|---|---|---|
+| §۲ اصول | مثال حل‌شده → تمرین هدایت‌شده → بازیابی مستقل؛ بازخورد خطامحور | workedExample + exercises(guided) + ErrorType | ✅ |
+| §۳ گروه‌های سنی | ۴–۶، ۷–۹، ۱۰–۱۲؛ سن فقط برای UX | AgeBand (defaultSessionMinutes، fontScale) | ✅ |
+| §۴ نقشه مهارت | L0..L7 با پیش‌نیاز | SkillId (L0..L7 + prerequisites) | ✅ — محتوای JSON فعلاً درس L0 و L3 را کامل دارد؛ L1/L2/L4..L7 ساختار آماده و محتوا نیازمند تکمیل 🟡 |
+| §۵ ساختار درس | هدف کودک‌فهم، بازیابی پیش‌نیاز، مثال، تمرین، جمع‌بندی | curriculum JSON + LessonScreen | ✅ (بازیابی کوتاه پیش‌نیاز به‌صورت آیتم تشخیصی درس) |
+| §۶ طبقه‌بندی خطا | ۷ کد با پاسخ آموزشی | ErrorType + ErrorClassifierTest | ✅ |
+| §۷ موتور تطبیقی | ۷ قاعده + reasonCode | AdaptiveEngine ۸ قاعده + AdaptiveReasonCode (۹ کد) | ✅ |
+| §۸ تسلط و مرور | وضعیت کیفی ۴گانه؛ مرور ۱/۳/۷/۱۴ | MasteryStatus + reviewIntervalsDays | ✅ |
+| §۹ عدالت | بدون برچسب ضعیف/باهوش؛ بازگشت بدون حس شکست | پیام‌های بازخورد محترمانه؛ DELAYED_REVIEW_WEAK بدون پاک‌کردن سابقه | ✅ |
+| §۱۱ تأیید محتوا | پاسخ مرجع مستقل، بدون دوپهلو، ثبت نسخه/بازبین | CurriculumValidator + authorApproval | ✅ فنی — **امضای انسانی متخصص چرتکه (CUR-01) هنوز انجام نشده؛ مسدود به کارفرما** |
+
+## ۵. جمع‌بندی شکاف‌های ناقص (خلاصه صادقانه)
+
+1. **همگام‌سازی سرور (FR-10):** منطق سمت دستگاه کامل؛ بدون سرور واقعی قابل پایان نیست.
+2. **محتوای کامل L1..L7:** اسکلت و اعتبارسنج آماده؛ متن درس‌ها نیازمند تألیف و امضای متخصص (CUR-01/CUR-02).
+3. **صوت (FR-13) و یادآور (FR-14):** صوت فقط کلید تنظیمات؛ یادآور پیاده‌نشده.
+4. **تست UI خودکار و اجرای دستگاه واقعی:** در این محیط build بدون شبیه‌ساز/KVM ممکن نشد؛ به بازبینی کارفرما/تستر موکول می‌شود (بخش ۶ گزارش انتشار).
+5. **بازبینی مستقل OWASP MASVS و dependency scanning:** ساختار امنیتی رعایت شده؛ بازبینی امنیتی مستقل بیرونی در صف.
+6. **استخراج کامل رشته‌های فارسی به resources:** بخشی از رشته‌ها هنوز در کد Compose هستند.
