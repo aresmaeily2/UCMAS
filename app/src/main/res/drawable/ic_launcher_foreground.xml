@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- آیکون ساده چرتکه: قاب، میله‌ها و مهره‌ها -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#3E2723"
+        android:pathData="M24,28 L84,28 A4,4 0 0 1 88,32 L88,76 A4,4 0 0 1 84,80 L24,80 A4,4 0 0 1 20,76 L20,32 A4,4 0 0 1 24,28 Z" />
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M20,54 L88,54 L88,58 L20,58 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M30,38 a5,4 0 1 0 10,0 a5,4 0 1 0 -10,0 M46,38 a5,4 0 1 0 10,0 a5,4 0 1 0 -10,0" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M30,64 a5,4 0 1 0 10,0 a5,4 0 1 0 -10,0 M46,64 a5,4 0 1 0 10,0 a5,4 0 1 0 -10,0 M62,64 a5,4 0 1 0 10,0 a5,4 0 1 0 -10,0" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M34,30 L36,30 L36,78 L34,78 Z M50,30 L52,30 L52,78 L50,78 Z M66,30 L68,30 L68,78 L66,78 Z" />
+</vector>

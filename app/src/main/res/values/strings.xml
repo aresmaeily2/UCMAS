@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">چرتکه من</string>
+    <string name="parent_gate_title">بخش والدین</string>
+    <string name="privacy_note">داده‌های کودک فقط روی همین دستگاه ذخیره می‌شود.</string>
+</resources>

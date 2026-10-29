@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Secrets and environment (never commit real values)
+.env
+
+# Database schemas are committed, but generated intermediates are not
+app/schemas/**/*.tmp
+
+# OS files
+.DS_Store

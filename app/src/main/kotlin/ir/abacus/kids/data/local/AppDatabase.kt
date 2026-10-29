@@ -1,0 +1,222 @@
+package ir.abacus.kids.data.local
+
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.RoomDatabase
+import androidx.room.Transaction
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+/**
+ * موجودیت‌های Room با کمینه‌سازی داده کودک (PRIV-01 / FR-12):
+ * بدون نام واقعی، بدون تاریخ تولد دقیق، بدون متن آزاد کودک.
+ */
+
+@Entity(tableName = "child_profiles")
+data class ChildProfileEntity(
+    @PrimaryKey val id: String,
+    val guardianId: String,
+    val nickname: String, // نام مستعار اختیاری، بدون نیاز به نام خانوادگی یا کد ملی
+    val ageBand: String,
+    val locale: String = "fa",
+    val reduceMotion: Boolean = false,
+    val audioEnabled: Boolean = true,
+    val fontScale: Float = 1.1f,
+    val currentLessonId: String = "lesson_l0_v1",
+    val currentSkillId: String = "L0",
+    val createdAtEpochMs: Long,
+    val updatedAtEpochMs: Long,
+    val version: Int = 1,
+)
+
+@Entity(tableName = "consent_records")
+data class ConsentRecordEntity(
+    @PrimaryKey val id: String,
+    val guardianId: String,
+    val profileId: String,
+    val policyVersion: String,
+    val status: String, // "GRANTED" | "REVOKED"
+    val timestampEpochMs: Long,
+)
+
+@Entity(
+    tableName = "attempts",
+    indices = [Index("profileId"), Index("skillId")],
+)
+data class AttemptEntity(
+    @PrimaryKey val id: String,
+    val profileId: String,
+    val skillId: String,
+    val itemId: String,
+    val sessionId: String,
+    val promptType: String,
+    val expectedNumber: Long,
+    val submittedNumber: Long,
+    val isCorrect: Boolean,
+    val errorTypeCode: String,
+    val hintsUsedCount: Int,
+    val responseTimeMs: Long,
+    val isDelayedReview: Boolean,
+    val occurredAtEpochMs: Long,
+)
+
+@Entity(
+    tableName = "skill_mastery",
+    primaryKeys = ["profileId", "skillId"],
+)
+data class SkillMasteryEntity(
+    val profileId: String,
+    val skillId: String,
+    val status: String,
+    val independentSuccessCount: Int,
+    val totalAttemptCount: Int,
+    val distinctSessionsCount: Int,
+    val reviewStageIndex: Int,
+    val lastEvidenceAtEpochMs: Long?,
+    val nextReviewDueAtEpochMs: Long?,
+    val version: Int = 1,
+)
+
+@Entity(
+    tableName = "sync_outbox",
+    indices = [Index(value = ["idempotencyKey"], unique = true), Index("status")],
+)
+data class SyncOperationEntity(
+    @PrimaryKey val id: String,
+    val idempotencyKey: String,
+    val profileId: String,
+    val entityType: String, // "ATTEMPT", "MASTERY", "CONSENT", "PROFILE_DELETE"
+    val entityId: String,
+    val operation: String, // "UPSERT", "DELETE"
+    val payloadJson: String,
+    val version: Int,
+    val status: String, // "PENDING", "SYNCED", "DEAD_LETTER"
+    val retryCount: Int = 0,
+    val createdAtEpochMs: Long,
+)
+
+@Dao
+interface AbacusDao {
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertProfile(profile: ChildProfileEntity)
+
+    @Query("SELECT * FROM child_profiles WHERE guardianId = :guardianId ORDER BY createdAtEpochMs ASC LIMIT 1")
+    suspend fun getFirstProfile(guardianId: String): ChildProfileEntity?
+
+    @Query("SELECT * FROM child_profiles WHERE id = :profileId LIMIT 1")
+    suspend fun getProfileById(profileId: String): ChildProfileEntity?
+
+    @Query("SELECT * FROM child_profiles WHERE guardianId = :guardianId")
+    fun observeProfilesForGuardian(guardianId: String): kotlinx.coroutines.flow.Flow<List<ChildProfileEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertConsent(consent: ConsentRecordEntity)
+
+    @Query("SELECT * FROM consent_records WHERE profileId = :profileId ORDER BY timestampEpochMs DESC LIMIT 1")
+    suspend fun getLatestConsent(profileId: String): ConsentRecordEntity?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAttemptIdempotent(attempt: AttemptEntity): Long
+
+    @Query("SELECT * FROM attempts WHERE profileId = :profileId AND skillId = :skillId ORDER BY occurredAtEpochMs ASC")
+    suspend fun getAttemptsForSkill(profileId: String, skillId: String): List<AttemptEntity>
+
+    @Query("SELECT * FROM attempts WHERE profileId = :profileId ORDER BY occurredAtEpochMs DESC")
+    suspend fun getAllAttemptsForProfile(profileId: String): List<AttemptEntity>
+
+    @Query("SELECT COUNT(*) FROM attempts WHERE profileId = :profileId")
+    suspend fun countAttemptsForProfile(profileId: String): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSkillMastery(mastery: SkillMasteryEntity)
+
+    @Query("SELECT * FROM skill_mastery WHERE profileId = :profileId")
+    suspend fun getMasteriesForProfile(profileId: String): List<SkillMasteryEntity>
+
+    @Query("SELECT * FROM skill_mastery WHERE profileId = :profileId")
+    fun observeMasteriesForProfile(profileId: String): kotlinx.coroutines.flow.Flow<List<SkillMasteryEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun enqueueSyncOperation(op: SyncOperationEntity): Long
+
+    @Query("SELECT * FROM sync_outbox WHERE status = 'PENDING' ORDER BY createdAtEpochMs ASC LIMIT :limit")
+    suspend fun getPendingSyncOperations(limit: Int = 50): List<SyncOperationEntity>
+
+    @Query("UPDATE sync_outbox SET status = :newStatus, retryCount = :retryCount WHERE id = :id")
+    suspend fun updateSyncOperationStatus(id: String, newStatus: String, retryCount: Int)
+
+    @Query("SELECT COUNT(*) FROM sync_outbox WHERE idempotencyKey = :key")
+    suspend fun countOutboxByKey(key: String): Int
+
+    // حذف کامل داده‌های کودک طبق درخواست والد (FR-12)
+    @Query("DELETE FROM attempts WHERE profileId = :profileId")
+    suspend fun deleteAttemptsForProfile(profileId: String)
+
+    @Query("DELETE FROM skill_mastery WHERE profileId = :profileId")
+    suspend fun deleteMasteryForProfile(profileId: String)
+
+    @Query("DELETE FROM consent_records WHERE profileId = :profileId")
+    suspend fun deleteConsentsForProfile(profileId: String)
+
+    @Query("DELETE FROM sync_outbox WHERE profileId = :profileId")
+    suspend fun deleteOutboxForProfile(profileId: String)
+
+    @Query("DELETE FROM child_profiles WHERE id = :profileId")
+    suspend fun deleteProfileRecord(profileId: String)
+
+    @Transaction
+    suspend fun deleteEntireChildProfileData(profileId: String) {
+        deleteAttemptsForProfile(profileId)
+        deleteMasteryForProfile(profileId)
+        deleteConsentsForProfile(profileId)
+        deleteOutboxForProfile(profileId)
+        deleteProfileRecord(profileId)
+    }
+}
+
+/**
+ * بسته خروجی کامل داده کودک برای والد (FR-12) — JSON نسخه‌بندی‌شده.
+ */
+data class ChildDataExportBundle(
+    val exportedAtEpochMs: Long,
+    val profile: ChildProfileEntity,
+    val latestConsent: ConsentRecordEntity?,
+    val masteries: List<SkillMasteryEntity>,
+    val attempts: List<AttemptEntity>,
+)
+
+@Database(
+    entities = [
+        ChildProfileEntity::class,
+        ConsentRecordEntity::class,
+        AttemptEntity::class,
+        SkillMasteryEntity::class,
+        SyncOperationEntity::class,
+    ],
+    version = 2,
+    exportSchema = true,
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun abacusDao(): AbacusDao
+
+    companion object {
+        /**
+         * مهاجرت ۱ به ۲: افزودن ستون‌های تنظیمات دسترس‌پذیری و مهارت جاری.
+         * نسخه ۱ هرگز به‌صورت عمومی منتشر نشده است؛ این مهاجرت برای ایمنی
+         * نصب‌های داخلی اولیه نگه داشته می‌شود.
+         */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE child_profiles ADD COLUMN reduceMotion INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE child_profiles ADD COLUMN currentSkillId TEXT NOT NULL DEFAULT 'L0'")
+            }
+        }
+    }
+}
