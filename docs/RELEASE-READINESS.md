@@ -14,21 +14,23 @@
 | CI روی `5d9b3d8` | run #2 و #3 — سبز |
 | CI روی `6c6065d` | run #4 و #5 — **قرمز (صادقانه):** یک آزمون PIN با محاسبه نادرست زمان در خود آزمون؛ کد صحیح بود |
 | CI روی `efc4cab` | run #6 (push) و run #7 (pull_request) — **سبز کامل** |
-| لینک CI سبز نهایی | https://github.com/aresmaeily2/UCMAS/actions/runs/40832544252 |
+| CI روی `44681b3` | run #8 (push، id 40833763567) و run #9 (pull_request، id 40833770757) — **سبز کامل**؛ آرتیفکت‌ها تا 2027-01-27 معتبر |
+| لینک CI سبز نهایی | https://github.com/aresmaeily2/UCMAS/actions/runs/40833763567 |
+| SHA-256 APK همین run | `1b9de243fb42757c830509cbe85970ab833aeafb3d7f29b071ee3b8152c0057d` (۸٬۴۵۰٬۹۴۹ بایت) |
 
-## ۲. نتیجه واقعی اجرا — CI run #7 (تمام مراحل سبز)
+## ۲. نتیجه واقعی اجرا — CI run #7 و #8 (تمام مراحل سبز)
 
 | مرحله CI | نتیجه |
 |---|---|
 | Domain unit tests (JVM) — `./gradlew :core-domain:test` | ✅ ۵۳ تست |
 | Android unit tests — `./gradlew testDebugUnitTest` (Robolectric) | ✅ ۱۴ تست |
 | **Android Lint (lintDebug)** — این نسخه به CI اضافه شد | ✅ ۰ خطا، ۱۶ هشدار، ۱ اطلاع (گزارش HTML/XML به‌عنوان آرتیفکت `lint-report`) |
-| Build debug APK — `./gradlew assembleDebug` | ✅ `app-debug.apk` (۸٫۴۵ مگابایت، SHA-256: `3bdf96ad…aaffd`) |
+| Build debug APK — `./gradlew assembleDebug` | ✅ `app-debug.apk` — run #7: `3bdf96ad…aaffd`؛ run #8: `1b9de243…0057d` (۸٬۴۵۰٬۹۴۹ بایت، hash کامل در TESTING.md) |
 | آرتیفکت‌ها | `test-results`، `lint-report`، `app-debug-apk` |
 
 **مجموع ۶۷ تست، ۰ شکست، ۰ خطا** (تفکیک در جدول بخش ۳).
 
-اجرای محلی تأییدی: کامپایل و اجرای مستقل core-domain با kotlinc 1.9.24 + JUnit روی JVM → `OK (53 tests)` پیش از push.
+اجرای محلی تأییدی: کامپایل و اجرای مستقل core-domain با kotlinc 1.9.24 + JUnit روی JVM → `OK (53 tests)` پیش از push؛ و پس از reset محیط، `./gradlew :core-domain:test` در 2026-10-29 ساعت 08:30 → **۵۳ تست، ۰ شکست** (جزئیات در TESTING.md).
 
 ## ۳. تفکیک کامل ۶۷ آزمون (از XML آرتیفکت test-results)
 
@@ -77,7 +79,7 @@
 | همگام‌سازی سرور (FR-10) | منطق Outbox/تعارض/Dead-letter کامل و تست‌شده؛ **کلاینت شبکه و سرور وجود ندارد** — بدون بک‌اند قابل اتمام نیست |
 | صوت فارسی (FR-13) | فقط کلید `audioEnabled` در مدل/تنظیمات؛ پخش صوتی واقعی (TTS یا فایل) پیاده‌نشده |
 | یادآور محلی (FR-14) | پیاده‌نشده (خارج از محدوده P0 طبق PRD) |
-| محتوای L1، L2، L4..L7 | اسکلت مهارت‌ها و اعتبارسنج آماده؛ متن درس‌ها فقط برای L0 و L3 تکمیل شده — نیازمند امضای متخصص (CUR-01/CUR-02) |
+| محتوای درس‌های L0..L5 | ✅ کامل با کلید پاسخ و اعتبارسنجی خودکار (CurriculumValidatorTest)؛ L6/L7 صریحاً خارج از محدوده MVP — امضای متخصص چرتکه (CUR-01) باقی است (CURRICULUM_REVIEW.md) |
 | تست UI خودکار (instrumentation) | انجام نشده — نیازمند شبیه‌ساز/دستگاه در CI (macOS runner یا self-hosted) |
 | اجرای اپ روی دستگاه + اسکرین‌شات | انجام نشده (بخش ۶) — مسیر اجرا مستند شد |
 
