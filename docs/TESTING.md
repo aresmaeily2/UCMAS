@@ -66,4 +66,4 @@ cd UCMAS && git checkout feat/ucmas-abacus-mvp
 ./gradlew assembleDebug          # ساخت APK (نیازمند Android SDK)
 ```
 
-نتایج خام هر اجرا در آرتیفکت‌های run مربوطه (`test-results`، `lint-report`، `app-debug-apk`) تا 2027-01-27 نگه‌داری می‌شود.
+نتایج خام هر اجرا در آرتیفکت‌های run مربوطه (`test-results`، `lint-report`، `app-debug-apk`) پیش‌فرض ۹۰ روز نگه‌داری می‌شود (مطابق expires_at واقعی آرتیفکت‌های run #8 که از API خوانده شد).

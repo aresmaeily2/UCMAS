@@ -2,7 +2,7 @@
 
 اپلیکیشن اندرویدی فارسی و راست‌چین برای آموزش مرحله‌ای چرتکه سوروبان (۱:۴) با موتور تطبیقی توضیح‌پذیر، ذخیره‌سازی آفلاین و گزارش والد. این مخزن پیاده‌سازی MVP واقعی و قابل ساخت بر اساس مستندات PRD/TSD/Learning-Specification است.
 
-> **وضعیت:** MVP قابل build — همه دکمه‌ها عملکرد واقعی دارند و هیچ داده ساختگی در منطق اصلی استفاده نشده است. جزئیات کامل در [`docs/STATUS.md`](docs/STATUS.md) و گزارش ممیزی در [`docs/AUDIT.md`](docs/AUDIT.md).
+> **وضعیت:** MVP قابل build با ۶۷ آزمون سبز در CI و lint بدون خطا؛ مسیرهای داده/قفل والد/حذف با آزمون واقعی پوشش داده شده‌اند؛ آزمون لمسی روی دستگاه، تأیید متخصص آموزشی و پایلوت هنوز انجام نشده‌اند (فهرست دقیق در [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)). جزئیات وضعیت در [`docs/STATUS.md`](docs/STATUS.md).
 
 ## قابلیت‌های اصلی
 
@@ -32,8 +32,8 @@
 ./gradlew test
 
 # یا جداگانه:
-./gradlew :core-domain:test        # ۳۹ تست موتور چرتکه/تطبیقی/محتوا/گزارش/تعارض
-./gradlew testDebugUnitTest        # ۷ تست DAO با Robolectric
+./gradlew :core-domain:test        # ۵۳ تست موتور چرتکه/تطبیقی/محتوا/گزارش/تعارض
+./gradlew testDebugUnitTest        # ۱۴ تست Room/PIN/مهاجرت با Robolectric
 
 # ۲) ساخت APK قابل نصب Debug
 ./gradlew assembleDebug
@@ -95,5 +95,13 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ## مستندات تکمیلی
 
 - [`docs/AUDIT.md`](docs/AUDIT.md) — گزارش ممیزی مستندات و ترمیم کد
+- [`docs/CODE_REVIEW_FINDINGS.md`](docs/CODE_REVIEW_FINDINGS.md) — یافته‌های بازبینی کد با شناسه/شدت/وضعیت
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — تصمیمات فنی (ADR)
 - [`docs/STATUS.md`](docs/STATUS.md) — وضعیت قابلیت‌ها و کارهای باقی‌مانده
+- [`docs/TESTING.md`](docs/TESTING.md) — فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده
+- [`docs/SECURITY-REVIEW.md`](docs/SECURITY-REVIEW.md) — بازبینی امنیت و حریم خصوصی
+- [`docs/CURRICULUM_REVIEW.md`](docs/CURRICULUM_REVIEW.md) — وضعیت محتوای آموزشی و تأیید انسانی
+- [`docs/RELEASE-READINESS.md`](docs/RELEASE-READINESS.md) — معیارهای پذیرش و آمادگی انتشار
+- [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) — محدودیت‌های تأییدشده
+- [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) — ماتریس ردیابی FR-01..FR-15
+- [`docs/WORKLOG.md`](docs/WORKLOG.md) — دفتر کار مرحله‌به‌مرحله
