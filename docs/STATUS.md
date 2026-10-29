@@ -24,14 +24,14 @@
 
 ## ۲. نتیجه اجرای واقعی آزمون‌ها و build (به‌روز — پس از ممیزی نهایی)
 
-کامیت مرجع: `44681b3` — CI run #8 (push، id 40833763567) و run #9 (pull_request)، هر دو سبز.
+کامیت مرجع برای آخرین CI: `1089bab67f2d20bbc7e18dbae8923eb568cc439d` — run #11 (pull_request، id 40844781776) سبز است. شواهد قدیمی run #8/#9 فقط برای نسخه `44681b3` هستند و نباید به‌عنوان CI کامیت نهایی معرفی شوند.
 
 | دستور | محیط | نتیجه واقعی |
 |---|---|---|
-| `./gradlew :core-domain:test` | CI + محلی | ✅ **۵۳ تست، ۰ شکست** (محلی: 2026-10-29 08:30) |
-| `./gradlew testDebugUnitTest` | CI | ✅ **۱۴ تست (Robolectric)، ۰ شکست** |
-| `./gradlew lintDebug` | CI (از کامیت `6c6065d` فعال) | ✅ **۰ خطا، ۱۶ هشدار، ۱ اطلاع** |
-| `./gradlew assembleDebug` | CI | ✅ `app-debug.apk` — ۸٬۴۵۰٬۹۴۹ بایت (آرتیفکت `app-debug-apk`) |
+| `./gradlew :core-domain:test` | CI run #11 | ✅ **۵۳ تست، ۰ شکست** |
+| `./gradlew testDebugUnitTest` | CI run #11 | ✅ **۱۴ تست (Robolectric)، ۰ شکست** |
+| `./gradlew lintDebug` | CI run #11 (کامیت `1089bab`) | ✅ **۰ خطا، ۱۶ هشدار، ۱ اطلاع** |
+| `./gradlew assembleDebug` | CI run #11 | ✅ `app-debug.apk` — ۸٬۴۵۰٬۹۴۹ بایت (آرتیفکت `app-debug-apk`) |
 | اجرای اپ روی شبیه‌ساز/دستگاه | — | ❌ در این محیط build امکان‌پذیر نبود (بدون KVM/adb/SDK؛ بررسی مجدد 2026-10-29) — صادقانه ثبت می‌شود |
 
 **مجموع ۶۷ تست، ۰ شکست، ۰ خطا** — تفکیک کامل، فرمان‌ها و مدرک آرتیفکت‌ها در `docs/TESTING.md`.
