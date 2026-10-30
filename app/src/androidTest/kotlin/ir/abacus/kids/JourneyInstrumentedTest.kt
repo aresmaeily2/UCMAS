@@ -186,11 +186,17 @@ class JourneyInstrumentedTest {
         if (which == "به چرتکه من خوش آمدی!") {
             screenshot("01-onboarding")
             typeAndCloseKeyboard("نام مستعار کودک (اختیاری)", "آرش")
+            // فاز ۷ (شواهد run #95 — failure-context): اگر ESCAPE پیش از بازشدن کامل IME
+            // برسد گم می‌شود، IME باز می‌ماند و viewport تا ~1523 کوتاه می‌شود؛ دکمه ساخت
+            // (y≈1712) بیرون از دید کلیک می‌شد و رویداد گم می‌گشت. اسکرول کامپوزیتی قطعی
+            // است (همان الگوی fix 21) — با IME باز یا بسته کار می‌کند.
+            rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("۷ تا ۹ سال"))
             rule.onNodeWithText("۷ تا ۹ سال").performClick()
             // قطعیت: انتخاب سنی باید در semantics ثبت شود وگرنه دکمه ساخت disabled می‌ماند
             rule.onNodeWithText("۷ تا ۹ سال")
                 .assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
             screenshot("02-onboarding-filled")
+            rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("ساخت پروفایل و شروع"))
             rule.onNodeWithText("ساخت پروفایل و شروع").performClick()
         }
         // fix 19: انتقال آنبوردینگ→خانه (insert + ناوبری) روی شبیه‌ساز ۲هسته‌ای گاهی >۲۵ ثانیه طول می‌کشد (run #72) — سرمه ۴۵ ثانیه
