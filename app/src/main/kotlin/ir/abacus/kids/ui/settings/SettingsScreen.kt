@@ -24,9 +24,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ir.abacus.kids.R
 import ir.abacus.kids.data.local.ChildProfileEntity
 import ir.abacus.kids.data.repository.LearningRepository
 import kotlinx.coroutines.launch
@@ -46,6 +49,7 @@ fun SettingsScreen(
     var fontScale by remember { mutableStateOf(profile.fontScale) }
     var savedNote by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -53,30 +57,34 @@ fun SettingsScreen(
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
     ) {
-        Text("تنظیمات", style = MaterialTheme.typography.headlineMedium, fontSize = 24.sp)
+        Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium, fontSize = 24.sp)
         Text(
-            "این تنظیمات روی تجربه کودک بلافاصله اعمال و ذخیره می‌شود.",
+            stringResource(R.string.settings_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 4.dp),
         )
         Spacer(modifier = Modifier.height(16.dp))
 
         SettingsSwitchRow(
-            title = "کاهش حرکت",
-            subtitle = "انیمیشن مهره‌ها بدون حرکت نرم نمایش داده می‌شود (مناسب حساسیت به حرکت).",
+            title = stringResource(R.string.settings_reduce_motion),
+            subtitle = stringResource(R.string.settings_reduce_motion_desc),
             checked = reduceMotion,
             onCheckedChange = { reduceMotion = it },
         )
         SettingsSwitchRow(
-            title = "راهنمای صوتی",
-            subtitle = "فعال بودن صدا برای توضیح درس‌ها (پخش خودکار صوت پس از MVP فعال می‌شود).",
+            title = stringResource(R.string.settings_audio),
+            subtitle = stringResource(R.string.settings_audio_desc),
             checked = audioEnabled,
             onCheckedChange = { audioEnabled = it },
         )
 
         Spacer(modifier = Modifier.height(14.dp))
-        Text("اندازه متن", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-        listOf(1.0f to "عادی", 1.1f to "بزرگ", 1.25f to "بزرگ‌تر").forEach { (scale, label) ->
+        Text(stringResource(R.string.settings_font_size), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        listOf(
+            1.0f to stringResource(R.string.settings_font_normal),
+            1.1f to stringResource(R.string.settings_font_large),
+            1.25f to stringResource(R.string.settings_font_xlarge),
+        ).forEach { (scale, label) ->
             Card(
                 colors = CardDefaults.cardColors(
                     containerColor = if (fontScale == scale) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
@@ -101,18 +109,18 @@ fun SettingsScreen(
                     audioEnabled = audioEnabled,
                     fontScale = fontScale,
                 )
-                savedNote = "در حال ذخیره…"
+                savedNote = context.getString(R.string.settings_saving)
                 scope.launch {
                     try {
                         repository.updateProfileSettings(updated, System.currentTimeMillis())
-                        savedNote = "تنظیمات ذخیره شد."
+                        savedNote = context.getString(R.string.settings_saved)
                     } catch (e: Exception) {
-                        savedNote = "ذخیره ناموفق بود: ${e.message}"
+                        savedNote = context.getString(R.string.settings_save_failed, e.message ?: "")
                     }
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("ذخیره تنظیمات") }
+        ) { Text(stringResource(R.string.settings_save_button)) }
 
         savedNote?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
@@ -121,10 +129,9 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(18.dp))
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(modifier = Modifier.padding(14.dp)) {
-                Text("حریم خصوصی", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.settings_privacy_title), fontWeight = FontWeight.Bold)
                 Text(
-                    "داده‌های کودک (تمرین‌ها، پیشرفت و تنظیمات) فقط در پایگاه داده محلی همین دستگاه ذخیره می‌شود. " +
-                        "هیچ داده‌ای به سرور ارسال نمی‌شود و از بخش والدین قابل خروجی‌گیری یا حذف کامل است.",
+                    stringResource(R.string.privacy_note),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 6.dp),
                 )
@@ -132,7 +139,7 @@ fun SettingsScreen(
         }
 
         Spacer(modifier = Modifier.height(14.dp))
-        Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("بازگشت") }
+        Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.common_back)) }
     }
 }
 

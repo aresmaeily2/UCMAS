@@ -24,13 +24,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ir.abacus.kids.R
 import ir.abacus.kids.data.repository.AdultChallengeGenerator
 import ir.abacus.kids.data.repository.ParentCredentialStore
+import ir.abacus.kids.ui.abacus.toPersianDigits
 
 /**
  * دروازه بخش والد (PARENT-01 / PRIV-01): پین ۴ تا ۸ رقمی + چالش ریاضی بزرگسال.
@@ -49,6 +53,14 @@ fun ParentGateScreen(
     var errorFa by remember { mutableStateOf<String?>(null) }
 
     val isSetup = !credentialStore.isPinConfigured()
+    val context = LocalContext.current
+    val challengeErrorFa = stringResource(R.string.parent_gate_error_challenge)
+    val pinLengthErrorFa = stringResource(R.string.parent_gate_error_pin_length)
+    val pinMismatchErrorFa = stringResource(R.string.parent_gate_error_pin_mismatch)
+    val pinLockedErrorFa = stringResource(R.string.parent_gate_error_pin_locked)
+    val pinWrongErrorFa = stringResource(R.string.parent_gate_error_pin_wrong)
+    val setupButtonFa = stringResource(R.string.parent_gate_setup_button)
+    val enterButtonFa = stringResource(R.string.parent_gate_enter_button)
 
     Column(
         modifier = Modifier
@@ -58,14 +70,14 @@ fun ParentGateScreen(
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = "بخش والدین",
+            text = stringResource(R.string.parent_gate_title),
             style = MaterialTheme.typography.headlineMedium,
         )
         Text(
             text = if (isSetup) {
-                "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
+                stringResource(R.string.parent_gate_setup_subtitle)
             } else {
-                "برای ورود، پین را وارد کنید."
+                stringResource(R.string.parent_gate_enter_subtitle)
             },
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(top = 8.dp),
@@ -75,7 +87,7 @@ fun ParentGateScreen(
         OutlinedTextField(
             value = pin,
             onValueChange = { pin = it.filter { ch -> ch.isDigit() }.take(ParentCredentialStore.MAX_PIN_LENGTH) },
-            label = { Text("پین") },
+            label = { Text(stringResource(R.string.parent_gate_pin_label)) },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
             modifier = Modifier.fillMaxWidth(),
@@ -85,7 +97,7 @@ fun ParentGateScreen(
             OutlinedTextField(
                 value = confirmPin,
                 onValueChange = { confirmPin = it.filter { ch -> ch.isDigit() }.take(ParentCredentialStore.MAX_PIN_LENGTH) },
-                label = { Text("تکرار پین") },
+                label = { Text(stringResource(R.string.parent_gate_pin_confirm_label)) },
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                 modifier = Modifier
@@ -98,12 +110,12 @@ fun ParentGateScreen(
         Spacer(modifier = Modifier.height(18.dp))
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(modifier = Modifier.padding(14.dp)) {
-                Text("چالش تأیید بزرگسال:", fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.parent_gate_challenge_label), fontWeight = FontWeight.SemiBold)
                 Text(challenge.value.questionFa, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
                 OutlinedTextField(
                     value = challengeAnswer,
                     onValueChange = { challengeAnswer = it.filter { ch -> ch.isDigit() }.take(4) },
-                    label = { Text("پاسخ") },
+                    label = { Text(stringResource(R.string.parent_gate_answer_label)) },
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -120,39 +132,37 @@ fun ParentGateScreen(
         Spacer(modifier = Modifier.height(18.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = onCancel, modifier = Modifier.weight(1f)) {
-                Text("انصراف")
+                Text(stringResource(R.string.common_cancel))
             }
             Button(
                 onClick = {
                     val answer = challengeAnswer.toIntOrNull()
                     if (answer == null || answer != challenge.value.answer) {
-                        errorFa = "پاسخ چالش ریاضی درست نیست."
+                        errorFa = challengeErrorFa
                         challenge.value = AdultChallengeGenerator.generate()
                         challengeAnswer = ""
                         return@Button
                     }
                     if (isSetup) {
                         if (pin.length < ParentCredentialStore.MIN_PIN_LENGTH) {
-                            errorFa = "پین باید حداقل ۴ رقم باشد."
+                            errorFa = pinLengthErrorFa
                             return@Button
                         }
                         if (pin != confirmPin) {
-                            errorFa = "پین و تکرار آن یکسان نیست."
+                            errorFa = pinMismatchErrorFa
                             return@Button
                         }
                         credentialStore.savePin(pin)
                     } else if (credentialStore.isLockedOut()) {
                         // محدودیت تلاش ناموفق (SEC-02): پیام شفاف بدون افشای جزئیات
-                        errorFa =
-                            "تلاش‌های ناموفق زیاد است؛ ${credentialStore.remainingLockoutSeconds()} ثانیه دیگر دوباره تلاش کنید."
+                        errorFa = context.getString(
+                            R.string.parent_gate_error_locked,
+                            credentialStore.remainingLockoutSeconds().toPersianDigits(),
+                        )
                         pin = ""
                         return@Button
                     } else if (!credentialStore.verifyPin(pin)) {
-                        errorFa = if (credentialStore.isLockedOut()) {
-                            "پین نادرست بود؛ بخش والد موقتاً قفل شد."
-                        } else {
-                            "پین نادرست است."
-                        }
+                        errorFa = if (credentialStore.isLockedOut()) pinLockedErrorFa else pinWrongErrorFa
                         pin = ""
                         return@Button
                     }
@@ -160,7 +170,7 @@ fun ParentGateScreen(
                 },
                 modifier = Modifier.weight(1f),
             ) {
-                Text(if (isSetup) "تعیین و ورود" else "ورود")
+                Text(if (isSetup) setupButtonFa else enterButtonFa)
             }
         }
     }

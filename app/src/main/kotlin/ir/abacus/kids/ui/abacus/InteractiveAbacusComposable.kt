@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -39,6 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ir.abacus.kids.R
 import ir.abacus.kids.domain.abacus.AbacusEngine
 import ir.abacus.kids.domain.abacus.AbacusState
 import ir.abacus.kids.domain.abacus.RodState
@@ -81,6 +83,8 @@ fun InteractiveAbacusComposable(
     onSetEarthBeads: (rodIndex: Int, activeCount: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val abacusValue = state.toNumber().toPersianDigits()
+    val valueCd = stringResource(R.string.abacus_value_cd, abacusValue)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Column(
             modifier = modifier
@@ -95,11 +99,11 @@ fun InteractiveAbacusComposable(
                 modifier = Modifier
                     .padding(bottom = 12.dp)
                     .semantics {
-                        contentDescription = "مقدار فعلی چرتکه ${state.toNumber().toPersianDigits()} است"
+                        contentDescription = valueCd
                     },
             ) {
                 Text(
-                    text = "عدد چرتکه: ${state.toNumber().toPersianDigits()}",
+                    text = stringResource(R.string.abacus_value_label, abacusValue),
                     color = Color(0xFFF8FAFC),
                     fontSize = (24 * fontScale).toInt().coerceAtLeast(24).sp,
                     fontWeight = FontWeight.Bold,
@@ -145,6 +149,9 @@ private fun AbacusRodColumn(
     onSelectEarthCount: (Int) -> Unit,
 ) {
     val placeName = AbacusEngine.placeValueNameFa(rodIndex)
+    val activeFa = stringResource(R.string.abacus_state_active)
+    val inactiveFa = stringResource(R.string.abacus_state_inactive)
+    val heavenBeadCd = stringResource(R.string.abacus_heaven_bead_cd, placeName, if (rodState.heavenActive) activeFa else inactiveFa)
     val animSpec = if (reduceMotion) snap<Dp>() else tween(durationMillis = 140)
     val heavenTopOffset by animateDpAsState(
         targetValue = if (rodState.heavenActive) 28.dp else 2.dp,
@@ -194,8 +201,7 @@ private fun AbacusRodColumn(
                     .background(if (rodState.heavenActive) Color(0xFFF59E0B) else Color(0xFFD97706))
                     .clickable { onToggleHeaven(!rodState.heavenActive) }
                     .semantics {
-                        contentDescription =
-                            "ستون $placeName، مهره ۵، وضعیت: ${if (rodState.heavenActive) "فعال" else "غیرفعال"}"
+                        contentDescription = heavenBeadCd
                     },
             )
         }
@@ -234,6 +240,12 @@ private fun AbacusRodColumn(
                         animationSpec = animSpec,
                         label = "earthOffset$beadPos",
                     )
+                    val earthBeadCd = stringResource(
+                        R.string.abacus_earth_bead_cd,
+                        placeName,
+                        beadPos.toPersianDigits(),
+                        if (isBeadActive) activeFa else inactiveFa,
+                    )
                     Box(
                         modifier = Modifier
                             .offset(y = gapOffset)
@@ -250,8 +262,7 @@ private fun AbacusRodColumn(
                                 onSelectEarthCount(nextCount)
                             }
                             .semantics {
-                                contentDescription =
-                                    "ستون $placeName، مهره زمینی شماره ${beadPos.toPersianDigits()}، ${if (isBeadActive) "فعال" else "غیرفعال"}"
+                                contentDescription = earthBeadCd
                             },
                     )
                 }

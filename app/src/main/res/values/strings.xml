@@ -1,6 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">چرتکه من</string>
+
+    <!-- ===== عمومی ===== -->
+    <string name="common_back">بازگشت</string>
+    <string name="common_cancel">انصراف</string>
+
+    <!-- ===== خانه ===== -->
+    <string name="home_greeting">سلام %1$s!</string>
+    <string name="home_current_skill">تمرین فعلی تو: %1$s</string>
+    <string name="home_fallback_subtitle">امروز با مهره‌های چرتکه تمرین می‌کنیم!</string>
+    <string name="home_start_lesson">شروع تمرین</string>
+    <string name="home_version_footer">نسخه %1$s — داده‌ها فقط روی همین دستگاه ذخیره می‌شود.</string>
+
+    <!-- ===== آنبوردینگ (FR-01) ===== -->
+    <string name="onboarding_title">به چرتکه من خوش آمدی!</string>
+    <string name="onboarding_subtitle">برای شروع، پروفایل کودک را بسازید. همه داده‌ها فقط روی همین دستگاه ذخیره می‌شود.</string>
+    <string name="onboarding_nickname_label">نام مستعار کودک (اختیاری)</string>
+    <string name="onboarding_nickname_support">نام واقعی یا نام خانوادگی لازم نیست</string>
+    <string name="onboarding_ageband_label">گروه سنی تقریبی:</string>
+    <string name="onboarding_band_details">جلسه %1$s دقیقه‌ای — اندازه متن ×%2$s</string>
+    <string name="onboarding_create_button">ساخت پروفایل و شروع</string>
+    <string name="onboarding_consent_note">با ساخت پروفایل، رضایت والد برای پردازش محلی داده کودک ثبت می‌شود و هر زمان قابل حذف کامل است.</string>
+
+    <!-- ===== درس (FR-02 تا FR-08) ===== -->
+    <string name="lesson_loading">در حال آماده‌سازی درس…</string>
+    <string name="lesson_end_session">پایان جلسه</string>
+    <string name="lesson_question_cd">سؤال: %1$s</string>
+    <string name="lesson_progress_exercise">تمرین %1$s از %2$s</string>
+    <string name="lesson_progress_diagnostic">آزمون تشخیصی: %1$s از %2$s</string>
+    <string name="lesson_steps_title">راهنمای گام‌به‌گام:</string>
+    <string name="lesson_step_item">گام %1$s: %2$s</string>
+    <string name="lesson_hint_button">راهنما</string>
+    <string name="lesson_check_answer">بررسی پاسخ</string>
+    <string name="lesson_retry">تلاش دوباره</string>
+    <string name="lesson_continue">ادامه</string>
+    <string name="lesson_next_exercise">تمرین بعدی</string>
+    <string name="lesson_next_step_reason">گام بعدی: %1$s</string>
+    <string name="lesson_error_dismiss">باشه</string>
+    <string name="lesson_summary_title">جمع‌بندی این جلسه</string>
+    <string name="lesson_summary_stats">تعداد تمرین‌ها: %1$s — پاسخ‌های درست: %2$s</string>
+    <string name="lesson_summary_continue">ادامه تمرین</string>
+
+    <!-- ===== تنظیمات (AND-02) ===== -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_subtitle">این تنظیمات روی تجربه کودک بلافاصله اعمال و ذخیره می‌شود.</string>
+    <string name="settings_reduce_motion">کاهش حرکت</string>
+    <string name="settings_reduce_motion_desc">انیمیشن مهره‌ها بدون حرکت نرم نمایش داده می‌شود (مناسب حساسیت به حرکت).</string>
+    <string name="settings_audio">راهنمای صوتی</string>
+    <string name="settings_audio_desc">فعال بودن صدا برای پخش خودکار سؤال و بازخورد درس‌ها با گوینده سیستم (TTS فارسی).</string>
+    <string name="settings_font_size">اندازه متن</string>
+    <string name="settings_font_normal">عادی</string>
+    <string name="settings_font_large">بزرگ</string>
+    <string name="settings_font_xlarge">بزرگ‌تر</string>
+    <string name="settings_saving">در حال ذخیره…</string>
+    <string name="settings_saved">تنظیمات ذخیره شد.</string>
+    <string name="settings_save_failed">ذخیره ناموفق بود: %1$s</string>
+    <string name="settings_save_button">ذخیره تنظیمات</string>
+    <string name="settings_privacy_title">حریم خصوصی</string>
+    <string name="privacy_note">داده‌های کودک (تمرین‌ها، پیشرفت و تنظیمات) فقط در پایگاه داده محلی همین دستگاه ذخیره می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود و از بخش والدین قابل خروجی‌گیری یا حذف کامل است.</string>
+
+    <!-- ===== دروازه والد (PARENT-01 / SEC-02) ===== -->
     <string name="parent_gate_title">بخش والدین</string>
-    <string name="privacy_note">داده‌های کودک فقط روی همین دستگاه ذخیره می‌شود.</string>
+    <string name="parent_gate_setup_subtitle">برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.</string>
+    <string name="parent_gate_enter_subtitle">برای ورود، پین را وارد کنید.</string>
+    <string name="parent_gate_pin_label">پین</string>
+    <string name="parent_gate_pin_confirm_label">تکرار پین</string>
+    <string name="parent_gate_challenge_label">چالش تأیید بزرگسال:</string>
+    <string name="parent_gate_answer_label">پاسخ</string>
+    <string name="parent_gate_error_challenge">پاسخ چالش ریاضی درست نیست.</string>
+    <string name="parent_gate_error_pin_length">پین باید حداقل ۴ رقم باشد.</string>
+    <string name="parent_gate_error_pin_mismatch">پین و تکرار آن یکسان نیست.</string>
+    <string name="parent_gate_error_locked">تلاش‌های ناموفق زیاد است؛ %1$s ثانیه دیگر دوباره تلاش کنید.</string>
+    <string name="parent_gate_error_pin_locked">پین نادرست بود؛ بخش والد موقتاً قفل شد.</string>
+    <string name="parent_gate_error_pin_wrong">پین نادرست است.</string>
+    <string name="parent_gate_setup_button">تعیین و ورود</string>
+    <string name="parent_gate_enter_button">ورود</string>
+
+    <!-- ===== داشبورد والد (FR-11 / FR-12) ===== -->
+    <string name="dashboard_title">گزارش پیشرفت کودک</string>
+    <string name="dashboard_subtitle">نمایش داده واقعی ثبت‌شده روی این دستگاه؛ هیچ داده نمونه نمایش داده نمی‌شود.</string>
+    <string name="dashboard_insufficient">داده کافی نیست</string>
+    <string name="dashboard_active_days">روزهای فعال در ۷ روز گذشته</string>
+    <string name="dashboard_accuracy">دقت کلی</string>
+    <string name="dashboard_independent_rate">نرخ حل مستقل (بدون راهنما)</string>
+    <string name="dashboard_percent_value">٪%1$s</string>
+    <string name="dashboard_mastered">احتمالاً مسلط</string>
+    <string name="dashboard_learning">در حال یادگیری</string>
+    <string name="dashboard_review">نیازمند مرور</string>
+    <string name="dashboard_top_error">خطای پرتکرار</string>
+    <string name="dashboard_empty_list">— فعلاً موردی ثبت نشده —</string>
+    <string name="dashboard_data_management">مدیریت داده</string>
+    <string name="dashboard_export_button">خروجی کامل داده (JSON)</string>
+    <string name="dashboard_export_success">خروجی کامل JSON ذخیره شد در:\n%1$s</string>
+    <string name="dashboard_export_failed">خروجی ناموفق بود: %1$s</string>
+    <string name="dashboard_delete_button">حذف کامل پروفایل و داده کودک</string>
+    <string name="dashboard_delete_note">طبق FR-12، حذف شامل همه تمرین‌ها، وضعیت تسلط و رضایت‌های این پروفایل است و بازگشت‌پذیر نیست. درخواست حذف در صف محلی نگه داشته می‌شود تا هنگام اتصال سرور (در حال حاضر سرور متصل نیست)، حذف آنجا هم اعمال شود.</string>
+    <string name="dashboard_delete_dialog_title">تأیید حذف کامل</string>
+    <string name="dashboard_delete_dialog_text">برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.</string>
+    <string name="dashboard_delete_dialog_label">تایپ کنید: حذف</string>
+    <string name="dashboard_delete_keyword">حذف</string>
+    <string name="dashboard_delete_confirm">حذف کامل</string>
+
+    <!-- ===== چرتکه تعاملی (FR-03) ===== -->
+    <string name="abacus_value_cd">مقدار فعلی چرتکه %1$s است</string>
+    <string name="abacus_value_label">عدد چرتکه: %1$s</string>
+    <string name="abacus_heaven_bead_cd">ستون %1$s، مهره ۵، وضعیت: %2$s</string>
+    <string name="abacus_earth_bead_cd">ستون %1$s، مهره زمینی شماره %2$s، %3$s</string>
+    <string name="abacus_state_active">فعال</string>
+    <string name="abacus_state_inactive">غیرفعال</string>
 </resources>

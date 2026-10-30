@@ -29,9 +29,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ir.abacus.kids.R
 import ir.abacus.kids.data.local.ChildProfileEntity
 import ir.abacus.kids.data.repository.LearningRepository
 import ir.abacus.kids.domain.report.ParentProgressReportUiModel
@@ -60,6 +62,7 @@ fun ParentDashboardScreen(
     var exportMessage by remember { mutableStateOf<String?>(null) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var deleteConfirmText by remember { mutableStateOf("") }
+    val deleteKeyword = stringResource(R.string.dashboard_delete_keyword)
 
     LaunchedEffect(profile.id) {
         val attempts = repository.getAllAttempts(profile.id)
@@ -73,9 +76,9 @@ fun ParentDashboardScreen(
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
     ) {
-        Text("گزارش پیشرفت کودک", style = MaterialTheme.typography.headlineMedium, fontSize = 24.sp)
+        Text(stringResource(R.string.dashboard_title), style = MaterialTheme.typography.headlineMedium, fontSize = 24.sp)
         Text(
-            "نمایش داده واقعی ثبت‌شده روی این دستگاه؛ هیچ داده نمونه نمایش داده نمی‌شود.",
+            stringResource(R.string.dashboard_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 4.dp),
         )
@@ -85,21 +88,21 @@ fun ParentDashboardScreen(
             if (!r.hasSufficientData) {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Text("داده کافی نیست", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.dashboard_insufficient), fontWeight = FontWeight.Bold)
                         Text(r.insufficientDataNoteFa ?: "", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
                     }
                 }
             } else {
-                ReportRow(label = "روزهای فعال در ۷ روز گذشته", value = r.activePracticeDaysLast7Days.toPersianDigits())
-                ReportRow(label = "دقت کلی", value = "${r.overallAccuracyPercent.toPersianDigits()}٪")
-                ReportRow(label = "نرخ حل مستقل (بدون راهنما)", value = "${r.independentSolveRatePercent.toPersianDigits()}٪")
-                SkillListCard("احتمالاً مسلط", r.skillsLikelyMastered)
-                SkillListCard("در حال یادگیری", r.skillsInProgress)
-                SkillListCard("نیازمند مرور", r.skillsDueForReview)
+                ReportRow(label = stringResource(R.string.dashboard_active_days), value = r.activePracticeDaysLast7Days.toPersianDigits())
+                ReportRow(label = stringResource(R.string.dashboard_accuracy), value = stringResource(R.string.dashboard_percent_value, r.overallAccuracyPercent.toPersianDigits()))
+                ReportRow(label = stringResource(R.string.dashboard_independent_rate), value = stringResource(R.string.dashboard_percent_value, r.independentSolveRatePercent.toPersianDigits()))
+                SkillListCard(stringResource(R.string.dashboard_mastered), r.skillsLikelyMastered)
+                SkillListCard(stringResource(R.string.dashboard_learning), r.skillsInProgress)
+                SkillListCard(stringResource(R.string.dashboard_review), r.skillsDueForReview)
                 r.topRecurringErrorExplanationFa?.let {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), modifier = Modifier.padding(top = 10.dp)) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            Text("خطای پرتکرار", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.dashboard_top_error), fontWeight = FontWeight.Bold)
                             Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
                         }
                     }
@@ -114,7 +117,7 @@ fun ParentDashboardScreen(
         }
 
         Spacer(modifier = Modifier.height(20.dp))
-        Text("مدیریت داده", style = MaterialTheme.typography.titleMedium, fontSize = 18.sp)
+        Text(stringResource(R.string.dashboard_data_management), style = MaterialTheme.typography.titleMedium, fontSize = 18.sp)
         Spacer(modifier = Modifier.height(8.dp))
 
         Button(
@@ -125,14 +128,14 @@ fun ParentDashboardScreen(
                         val dir = File(context.filesDir, "exports").apply { mkdirs() }
                         val file = File(dir, "ucmas_export_${profile.id.take(8)}.json")
                         withContext(Dispatchers.IO) { file.writeText(json) }
-                        exportMessage = "خروجی کامل JSON ذخیره شد در:\n${file.absolutePath}"
+                        exportMessage = context.getString(R.string.dashboard_export_success, file.absolutePath)
                     } catch (e: Exception) {
-                        exportMessage = "خروجی ناموفق بود: ${e.message}"
+                        exportMessage = context.getString(R.string.dashboard_export_failed, e.message ?: "")
                     }
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("خروجی کامل داده (JSON)") }
+        ) { Text(stringResource(R.string.dashboard_export_button)) }
 
         exportMessage?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
@@ -143,29 +146,29 @@ fun ParentDashboardScreen(
             onClick = { showDeleteDialog = true },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-        ) { Text("حذف کامل پروفایل و داده کودک") }
+        ) { Text(stringResource(R.string.dashboard_delete_button)) }
 
         Text(
-            "طبق FR-12، حذف شامل همه تمرین‌ها، وضعیت تسلط و رضایت‌های این پروفایل است و بازگشت‌پذیر نیست. درخواست حذف در صف محلی نگه داشته می‌شود تا هنگام اتصال سرور (در حال حاضر سرور متصل نیست)، حذف آنجا هم اعمال شود.",
+            stringResource(R.string.dashboard_delete_note),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 6.dp),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("بازگشت") }
+        Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.common_back)) }
     }
 
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("تأیید حذف کامل") },
+            title = { Text(stringResource(R.string.dashboard_delete_dialog_title)) },
             text = {
                 Column {
-                    Text("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
+                    Text(stringResource(R.string.dashboard_delete_dialog_text))
                     androidx.compose.material3.OutlinedTextField(
                         value = deleteConfirmText,
                         onValueChange = { deleteConfirmText = it },
-                        label = { Text("تایپ کنید: حذف") },
+                        label = { Text(stringResource(R.string.dashboard_delete_dialog_label)) },
                         modifier = Modifier.padding(top = 8.dp),
                         singleLine = true,
                     )
@@ -173,7 +176,7 @@ fun ParentDashboardScreen(
             },
             confirmButton = {
                 TextButton(
-                    enabled = deleteConfirmText.trim() == "حذف",
+                    enabled = deleteConfirmText.trim() == deleteKeyword,
                     onClick = {
                         scope.launch {
                             repository.deleteEntireProfile(profile.id)
@@ -181,10 +184,10 @@ fun ParentDashboardScreen(
                             onProfileDeleted()
                         }
                     },
-                ) { Text("حذف کامل", color = MaterialTheme.colorScheme.error) }
+                ) { Text(stringResource(R.string.dashboard_delete_confirm), color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) { Text("انصراف") }
+                TextButton(onClick = { showDeleteDialog = false }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -212,7 +215,7 @@ private fun SkillListCard(title: String, skills: List<String>) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(title, fontWeight = FontWeight.SemiBold)
             if (skills.isEmpty()) {
-                Text("— فعلاً موردی ثبت نشده —", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.dashboard_empty_list), style = MaterialTheme.typography.bodyMedium)
             } else {
                 skills.forEach {
                     Text("• $it", style = MaterialTheme.typography.bodyMedium)

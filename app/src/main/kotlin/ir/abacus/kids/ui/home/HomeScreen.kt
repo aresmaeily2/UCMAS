@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import ir.abacus.kids.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,16 +43,16 @@ fun HomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "سلام ${profile.nickname}!",
+            text = stringResource(R.string.home_greeting, profile.nickname),
             style = MaterialTheme.typography.headlineMedium,
             fontSize = (28 * profile.fontScale).toInt().coerceAtLeast(28).sp,
         )
         val skillTitle = SkillId.entries.firstOrNull { it.code == profile.currentSkillId }?.titleFa
         Text(
             text = if (skillTitle != null) {
-                "تمرین فعلی تو: $skillTitle"
+                stringResource(R.string.home_current_skill, skillTitle)
             } else {
-                "امروز با مهره‌های چرتکه تمرین می‌کنیم!"
+                stringResource(R.string.home_fallback_subtitle)
             },
             style = MaterialTheme.typography.bodyLarge,
             fontSize = (17 * profile.fontScale).toInt().coerceAtLeast(17).sp,
@@ -65,7 +67,7 @@ fun HomeScreen(
                 .height(64.dp),
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
         ) {
-            Text("شروع تمرین", fontSize = (20 * profile.fontScale).toInt().coerceAtLeast(20).sp)
+            Text(stringResource(R.string.home_start_lesson), fontSize = (20 * profile.fontScale).toInt().coerceAtLeast(20).sp)
         }
         Spacer(modifier = Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
@@ -75,7 +77,7 @@ fun HomeScreen(
                     .weight(1f)
                     .height(52.dp),
             ) {
-                Text("تنظیمات", fontSize = (16 * profile.fontScale).toInt().coerceAtLeast(16).sp)
+                Text(stringResource(R.string.settings_title), fontSize = (16 * profile.fontScale).toInt().coerceAtLeast(16).sp)
             }
             OutlinedButton(
                 onClick = onOpenParentSection,
@@ -83,12 +85,12 @@ fun HomeScreen(
                     .weight(1f)
                     .height(52.dp),
             ) {
-                Text("بخش والدین", fontSize = (16 * profile.fontScale).toInt().coerceAtLeast(16).sp)
+                Text(stringResource(R.string.parent_gate_title), fontSize = (16 * profile.fontScale).toInt().coerceAtLeast(16).sp)
             }
         }
         Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = "نسخه ${"0.1.0-mvp".toPersianDigits()} — داده‌ها فقط روی همین دستگاه ذخیره می‌شود.",
+            text = stringResource(R.string.home_version_footer, "0.1.0-mvp".toPersianDigits()),
             style = MaterialTheme.typography.bodyMedium,
             fontSize = 13.sp,
         )

@@ -28,11 +28,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ir.abacus.kids.R
 import ir.abacus.kids.ui.abacus.InteractiveAbacusComposable
 import ir.abacus.kids.ui.abacus.toPersianDigits
 
@@ -59,7 +61,7 @@ fun LessonScreen(
             ) {
                 CircularProgressIndicator()
                 Spacer(modifier = Modifier.height(12.dp))
-                Text("در حال آماده‌سازی درس…", fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
+                Text(stringResource(R.string.lesson_loading), fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
             }
 
             else -> Column(
@@ -80,7 +82,7 @@ fun LessonScreen(
                         modifier = Modifier.weight(1f),
                     )
                     OutlinedButton(onClick = onExit) {
-                        Text("پایان جلسه", fontSize = (14 * fontScale).toInt().coerceAtLeast(14).sp)
+                        Text(stringResource(R.string.lesson_end_session), fontSize = (14 * fontScale).toInt().coerceAtLeast(14).sp)
                     }
                 }
 
@@ -114,6 +116,7 @@ fun LessonScreen(
                     }
                 }
 
+                val questionCd = stringResource(R.string.lesson_question_cd, state.promptFa)
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -127,7 +130,7 @@ fun LessonScreen(
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier
                             .padding(16.dp)
-                            .semantics { contentDescription = "سؤال: ${state.promptFa}" },
+                            .semantics { contentDescription = questionCd },
                     )
                 }
 
@@ -135,14 +138,22 @@ fun LessonScreen(
                 val phase = state.phase
                 if (phase is LessonPhase.Exercising) {
                     Text(
-                        text = "تمرین ${(phase.index + 1).toPersianDigits()} از ${phase.total.toPersianDigits()}",
+                        text = stringResource(
+                            R.string.lesson_progress_exercise,
+                            (phase.index + 1).toPersianDigits(),
+                            phase.total.toPersianDigits(),
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         fontSize = (14 * fontScale).toInt().coerceAtLeast(14).sp,
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 } else if (phase is LessonPhase.Diagnostic) {
                     Text(
-                        text = "آزمون تشخیصی: ${(phase.index + 1).toPersianDigits()} از ${phase.total.toPersianDigits()}",
+                        text = stringResource(
+                            R.string.lesson_progress_diagnostic,
+                            (phase.index + 1).toPersianDigits(),
+                            phase.total.toPersianDigits(),
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         fontSize = (14 * fontScale).toInt().coerceAtLeast(14).sp,
                         modifier = Modifier.padding(top = 8.dp),
@@ -179,13 +190,13 @@ fun LessonScreen(
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
-                                "راهنمای گام‌به‌گام:",
+                                stringResource(R.string.lesson_steps_title),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp,
                             )
                             state.guidedSteps.forEachIndexed { i, step ->
                                 Text(
-                                    text = "گام ${(i + 1).toPersianDigits()}: $step",
+                                    text = stringResource(R.string.lesson_step_item, (i + 1).toPersianDigits(), step),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontSize = (15 * fontScale).toInt().coerceAtLeast(15).sp,
                                     modifier = Modifier.padding(top = 4.dp),
@@ -207,14 +218,14 @@ fun LessonScreen(
                             onClick = viewModel::requestHint,
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("راهنما", fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
+                            Text(stringResource(R.string.lesson_hint_button), fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
                         }
                         Button(
                             onClick = viewModel::submitAnswer,
                             modifier = Modifier.weight(2f),
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                         ) {
-                            Text("بررسی پاسخ", fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
+                            Text(stringResource(R.string.lesson_check_answer), fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
                         }
                     }
                 } else {
@@ -226,7 +237,7 @@ fun LessonScreen(
                             onClick = viewModel::onRetry,
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("تلاش دوباره", fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
+                            Text(stringResource(R.string.lesson_retry), fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp)
                         }
                         Button(
                             onClick = viewModel::onNext,
@@ -234,14 +245,14 @@ fun LessonScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                         ) {
                             Text(
-                                if (state.feedback?.isCorrect == true) "ادامه" else "تمرین بعدی",
+                                if (state.feedback?.isCorrect == true) stringResource(R.string.lesson_continue) else stringResource(R.string.lesson_next_exercise),
                                 fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp,
                             )
                         }
                     }
                     state.lastDecision?.let { decision ->
                         Text(
-                            text = "گام بعدی: ${decision.reasonCode.explanationFa}",
+                            text = stringResource(R.string.lesson_next_step_reason, decision.reasonCode.explanationFa),
                             style = MaterialTheme.typography.bodyMedium,
                             fontSize = (14 * fontScale).toInt().coerceAtLeast(14).sp,
                             modifier = Modifier.padding(top = 8.dp),
@@ -318,7 +329,7 @@ private fun ErrorBanner(messageFa: String, onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
-            OutlinedButton(onClick = onDismiss) { Text("باشه") }
+            OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.lesson_error_dismiss)) }
         }
     }
 }
@@ -346,13 +357,17 @@ private fun SessionSummaryOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    "جمع‌بندی این جلسه",
+                    stringResource(R.string.lesson_summary_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontSize = (22 * fontScale).toInt().coerceAtLeast(22).sp,
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "تعداد تمرین‌ها: ${state.sessionAttempts.toPersianDigits()} — پاسخ‌های درست: ${state.sessionCorrect.toPersianDigits()}",
+                    text = stringResource(
+                        R.string.lesson_summary_stats,
+                        state.sessionAttempts.toPersianDigits(),
+                        state.sessionCorrect.toPersianDigits(),
+                    ),
                     style = MaterialTheme.typography.bodyLarge,
                     fontSize = (16 * fontScale).toInt().coerceAtLeast(16).sp,
                 )
@@ -367,10 +382,10 @@ private fun SessionSummaryOverlay(
                 Spacer(modifier = Modifier.height(16.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(onClick = onExit, modifier = Modifier.weight(1f)) {
-                        Text("پایان جلسه", fontSize = (15 * fontScale).toInt().coerceAtLeast(15).sp)
+                        Text(stringResource(R.string.lesson_end_session), fontSize = (15 * fontScale).toInt().coerceAtLeast(15).sp)
                     }
                     Button(onClick = onContinue, modifier = Modifier.weight(1f)) {
-                        Text("ادامه تمرین", fontSize = (15 * fontScale).toInt().coerceAtLeast(15).sp)
+                        Text(stringResource(R.string.lesson_summary_continue), fontSize = (15 * fontScale).toInt().coerceAtLeast(15).sp)
                     }
                 }
             }
