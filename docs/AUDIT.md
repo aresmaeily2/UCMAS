@@ -56,3 +56,65 @@
 - **تست مهاجرت ۱→۲ روی دستگاه:** نیازمند Instrumentation است؛ مهاجرت پیاده‌سازی شده و schema v2 در مخزن ثبت است، ولی اجرای واقعی migration-test به اجرای شبیه‌ساز موکول شد (در STATUS ثبت است).
   - **به‌روزرسانی 2026-10-29:** این محدودیت بخشی رفع شد — آزمون واقعی `AppDatabaseMigrationTest` (Robolectric، بازسازی DDL نسخه ۱ + بازکردن با `MIGRATION_1_2` واقعی و اعتبارسنجی سخت‌گیرانه اسکیما) در CI سبز است. نسخه MigrationTestHelper روی instrumentation همچنان نیازمند شبیه‌ساز است.
 - **داده ناکافی و بی‌پایان بودن پایلوت:** گزارش والد در کمتر از ۵ تمرین عمداً شاخص ساختگی نشان نمی‌دهد و کمبود را اعلام می‌کند (تست‌شده).
+
+---
+
+## ۶. بسته شواهد ممیزی مستقل (فاز ۱۰ — 2026-10-30، کامیت `ee9fdcf`)
+
+این بخش، شاخص واحد و بازتولیدپذیر همه شواهد است؛ ممیز مستقل بدون اعتماد به این سند می‌تواند هر مورد را بازتولید کند.
+
+### ۶.۱ هویت کد و PR
+
+| مورد | مقدار |
+|---|---|
+| مخزن | `aresmaeily2/UCMAS` (خصوصی) |
+| شاخه | `feat/ucmas-abacus-mvp` |
+| head فعلی | `ee9fdcf` (کامیت اسناد؛ کد: `58275a3`/`42dec26`/`9083095`) |
+| PR | **#2** — باز، بدون merge تا تأیید صریح کارفرما؛ متن PR با مجموعه شواهد run #97 هماهنگ است |
+| تگ ممیزی قبلی | `v0.1.0-mvp-audit` (`44681b3`) |
+
+### ۶.۲ زنجیره CI پذیرفته‌شده برای شواهد (push runs)
+
+| run | کامیت | نتیجه | نکته شواهد |
+|---|---|---|---|
+| [#97](https://github.com/aresmaeily2/UCMAS/actions/runs/41095855929) | `58275a3` | هر دو جاب سبز | **شواهد اصلی کد:** ۹۷ تست واحد (XML) + ۷/۷ instrumentation + probe صوتی + ۱۳ اسکرین‌شات یکتا + APK SHA-256 `1e6cb9971d8a62c878382e0796a9c82965cb0d63bfc6ab71bf1111697b74464f` (۸٬۴۸۵٬۰۶۱ بایت) + lint ۱۵ هشدار/۱ اطلاع (پس از فاز ۸: ۱۵) |
+| [#99](https://github.com/aresmaeily2/UCMAS/actions/runs/41098209652) | `e97baf8` | سبز | تأیید docs فاز ۷ |
+| [#101](https://github.com/aresmaeily2/UCMAS/actions/runs/41100220402) | `42dec26` | سبز | فاز ۸ (hardening بکاپ؛ lint ۱۶→۱۵ هشدار) |
+| [#103](https://github.com/aresmaeily2/UCMAS/actions/runs/41103959241) | `9083095` | سبز | submission گراف وابستگی (۴ snapshot پذیرفته شد — «not default branch» مستند شده) |
+| [#105](https://github.com/aresmaeily2/UCMAS/actions/runs/41106587546) | `ee9fdcf` | سبز | تأیید docs فاز ۸ |
+
+اجراهای تاریخی (#8/#11/#28/#78/#82/#84/#86/#87/#89/#91/#93/#95 و…) فقط برای کامیت‌های خودشان معتبرند و در WORKLOG با ریشه‌یابی ثبت شده‌اند.
+
+### ۶.۳ آرتیفکت‌های ممیزی (هر run: test-results / lint-report / app-debug-apk / device-capture / instrumentation-results)
+
+- XML نتایج آزمون (منبع اعداد) — تجزیه مستقل با پارسر XML؛ اعداد سند TESTING.md عیناً از همین XMLها است
+- گزارش lint (XML + HTML)
+- APK دیباگ + SHA-256 (hash روی فایل دانلودشده از آرتیفکت محاسبه شده)
+- device-capture: ۱۳ اسکرین‌شات (md5 یکتا — گارد CI) + متادیتای دستگاه + گزارش کارایی + `tts_availability.txt` (probe صوتی صادقانه)
+- لاگ‌های جاب (verdictهای سخت: `INSTRUMENTATION_TESTS_OK`، `SCREENSHOTS_OK`، `NO_DUPLICATE_SCREENSHOTS`، `PERF_REPORT_OK`، `AUDIO_PROBE_REPORT_OK`)
+
+### ۶.۴ دستور بازتولید از clone تمیز
+
+```bash
+git clone https://github.com/aresmaeily2/UCMAS.git && cd UCMAS
+git checkout feat/ucmas-abacus-mvp   # سپس کامیت هدف (مثلاً 58275a3)
+./gradlew :core-domain:test          # ۵۷ تست، ۰ شکست
+./gradlew testDebugUnitTest          # ۴۰ تست، ۰ شکست
+./gradlew lintDebug                  # ۰ خطا، ۱۵ هشدار، ۱ اطلاع
+./gradlew assembleDebug              # APK — SHA-256 را با artifact run #97 مقایسه کنید
+# instrumentation روی شبیه‌ساز (KVM): طبق .github/workflows/android-ci.yml (API 30، pixel_5)
+```
+
+هیچ مرحله‌ای به cache محلی، فایل خارج از مخزن یا تعامل دستی وابسته نیست (build از clone تمیز — الگوی ثابت CI).
+
+### ۶.۵ وضعیت بندهای دستور ۱۲مرحله‌ای در لحظه بسته شواهد
+
+| مرحله | وضعیت | محل شواهد |
+|---|---|---|
+| ۰–۶ | ✅ تکمیل (با چرخه‌های CI صادقانه) | WORKLOG فازهای ۰–۶ |
+| ۷ (رشته‌ها + FR-13) | ✅ تکمیل؛ FR-14/L6-L7 نیازمند تأیید کارفرما | WORKLOG فاز ۷، ADR-14/15 |
+| ۸ (زنجیره تأمین) | ✅ تکمیل؛ R8 به گیت فاز ۱۲؛ اسکن مخزن‌سطحی پس از merge به main فعال می‌شود | SECURITY-REVIEW §۴.۲ |
+| ۹ (پایلوت + متخصص) | 🔴 **مسدود — انسانی**: امضای متخصص چرتکه (CUR-01) و پایلوت با کودکان واقعی ممکن نیست تا کارفرما متخصص/دستگاه تأمین کند؛ **بدون این مرحله انتشار عمومی ممنوع است** | KNOWN_LIMITATIONS L-5/L-8 |
+| ۱۰ (بسته شواهد) | ✅ همین سند (§۶) | — |
+| ۱۱ (ممیزی مستقل) | 🟡 در انتظار ممیز انسانی/بیرونی — همه مدارک آماده بازبینی مستقل است (§۶.۴) | این سند |
+| ۱۲ (Release) | 🔴 **مسدود — نیازمند تأیید صریح کارفرما** + تکمیل ۹ و ۱۱؛ R8/امضا/آزمون ارتقا در همین گیت انجام می‌شود | RELEASE-READINESS §۳ |
