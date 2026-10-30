@@ -121,8 +121,9 @@ jobs:
           script: |
             ./gradlew installDebug installDebugAndroidTest --stacktrace
             adb shell am instrument -w ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
-            grep -E "OK \(|Failures:|Errors:|INSTRUMENTATION_FAILED" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
-            grep -q "Failures: 0" ./device-capture-instrument-stdout.txt && grep -q "Errors: 0" ./device-capture-instrument-stdout.txt && grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — tail of output:"; tail -40 ./device-capture-instrument-stdout.txt; exit 1; }
+            grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+            # fix 15: در خروجی am instrument -wِ کاملاً موفق فقط «OK (n tests)» می‌آید؛ خط‌های Failures:/Errors: فقط هنگام شکست چاپ می‌شوند (درس run #64 — ۷/۷ پاس ولی verdict سبز نشد)
+            grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — tail of output:"; tail -40 ./device-capture-instrument-stdout.txt; exit 1; }
             mkdir -p ./device-capture
             adb root
             adb wait-for-device

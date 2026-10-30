@@ -50,3 +50,21 @@
 - نتیجه واقعی (XML آرتیفکت run #28): **۸۵ تست، ۰ شکست** (AppDatabaseTest 7، LearningRepositoryPrivacyTest 4، SyncManagerOutboxTest 6، ParentCredentialStoreTest 13).
 
 **گام بعد:** فاز ۵ — crash-recovery و شرایط خطا؛ سپس فاز ۶ — شبیه‌ساز CI و instrumentation.
+
+## فاز ۵ — آزمون‌های property-based با seed ثبت‌شده، لبه‌های AdaptiveEngine و crash-recovery (2026-10-30)
+
+**وضعیت: تکمیل‌شده (با یک چرخه CI صادقانه)**
+
+- کامیت‌ها: `ad9a16e` (تست‌های فاز ۵) → CI قرمز (run #35): خطای کامپایل — import ناموجود در آزمون رگرسیون CR-12 → `a4ad55f` جایگزینی probe موقت با آزمون رگرسیون واقعی → `56fbd7e` (import entityهای ناموجود؛ تشخیص صادقانه از CI) → سبز در runهای بعدی تا `797cdb9`.
+- **Property round-trip چرتکه (بند ۳ دستور):** سه seed مستقل ثبت‌شده — `1L`, `123456789L`, `987654321L` — هر یک ۲۰۰۰ عدد در بازه 0..99999 (AbacusEngineTest، `property round trip holds across multiple seeds - expanded phase 5 coverage`) = ۶۰۰۰ تبدیل دوطرفه بازتولیدپذیر؛ seedها در کد تست ثابت‌اند.
+- **چرخه‌های reset/صفر/ظرفیت (بند ۴):** `state survives full reset and rebuild cycle repeatedly` — ۵۰ چرخه reset/rebuild + آزمون‌های مرزی انتقال/قرض زنجیره‌ای در AbacusBoundaryTest (۱۴ آزمون).
+- **AdaptiveEngine با داده کم/پاسخ متناقض (بند ۶):** `alternating correct and incorrect answers hold at learning without promotion (contradictory evidence)` — شواهد متضاد متناوب، ارتقا را مسدود و در LEARNING نگه می‌دارد؛ `missing prerequisite mastery routes back to prerequisite check` برای داده ناکافی.
+- **اعتبارسنجی کلید پاسخ همه درس‌ها (بند ۷):** گسترش CurriculumValidatorTest (۵→۶) — ساختار و کلید پاسخ هر ۶ درس × ۵ تمرین L0..L5 بررسی می‌شود.
+- **آزمون crash-recovery (بند ۸):** `ProcessDeathRecoveryTest` روی فایل واقعی Room (Robolectric + tmpdir): بستن اجباری (close بدون unregister) → بازگشایی → ادامه درس؛ `dataSurvivesForcedCloseAndLessonContinuesAfterRelaunch` (پروفایل/رضایت/تلاش‌ها/تسلط/outbox و idempotencyKey پس از restart دست‌نخورده) و `relaunchWithEmptyDatabaseIsCleanState_notCorruption`.
+- **رگرسیون CR-12:** `EntitySerializationRegressionTest` — همه ۵ موجودیت Room + ChildDataExportBundle چرخه کامل kotlinx-serialization.
+
+**نتیجه واقعی (XML آرتیفکت test-results از run #60، کامیت `797cdb9`):** **۹۲ تست واحد، ۰ شکست، ۰ خطا** — core-domain: AbacusBoundaryTest 14، AbacusEngineTest 9، AdaptiveEngineTest 9، ErrorClassifierTest 9، CurriculumValidatorTest 6، ParentReportBuilderTest 5، SyncConflictResolverTest 5 (جمع ۵۷)؛ app/Robolectric: ParentCredentialStoreTest 13، AppDatabaseTest 7، SyncManagerOutboxTest 6، LearningRepositoryPrivacyTest 4، ProcessDeathRecoveryTest 2، AppDatabaseMigrationTest 1، CurriculumAssetPresenceTest 1، EntitySerializationRegressionTest 1 (جمع ۳۵).
+
+**فرمان‌ها:** کدنویسی + `git push` + API آرتیفکت‌ها و تجزیه XML.
+
+**گام بعد:** فاز ۶ — شبیه‌ساز CI (KVM در GitHub-hosted)، instrumentation و اسکرین‌شات واقعی.
