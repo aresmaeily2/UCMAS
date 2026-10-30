@@ -332,6 +332,10 @@ class JourneyInstrumentedTest {
         screenshot("14-delete-confirm-dialog")
         rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
         closeKeyboard()
+        // فاز ۷ (درس run #87): دکمه تأیید دیالوگ پس از تایپ یک‌بار غایب بود؛
+        // حالا وجود گره صریحاً منتظر می‌شود و در شکست، درخت کامل UI ثبت می‌شود تا
+        // ریشه (بسته‌شدن دیالوگ؟ تطبیق متن؟) قطعی شود — بدون حدس.
+        if (!waitUntilNode("حذف کامل")) failWithTreeDump("دکمه تأیید «حذف کامل» پس از تایپ در دیالوگ یافت نشد (درخت UI در failure-context)")
         rule.onNodeWithText("حذف کامل").performClick()
         // پس از حذف، اپ باید به آنبوردینگ برگردد (حالت خالی معتبر)
         waitText("به چرتکه من خوش آمدی!", timeoutMs = 30_000)
