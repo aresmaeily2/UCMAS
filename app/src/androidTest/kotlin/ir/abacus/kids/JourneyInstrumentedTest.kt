@@ -330,9 +330,17 @@ class JourneyInstrumentedTest {
         screenshot("14-delete-confirm-dialog")
         rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
         closeKeyboard()
-        // فاز ۷ (درس run #87): دکمه تأیید دیالوگ پس از تایپ یک‌بار غایب بود؛
-        // حالا وجود گره صریحاً منتظر می‌شود و در شکست، درخت کامل UI ثبت می‌شود تا
-        // ریشه (بسته‌شدن دیالوگ؟ تطبیق متن؟) قطعی شود — بدون حدس.
+        // فاز ۷ (شواهد run #91 — درخت UI): اگر IME هنگام ESCAPE بسته باشد، keyevent 111
+        // به خود اپ می‌رسد و دیالوگ را می‌بندد (در run #82 با IME باز، ESCAPE فقط IME را
+        // می‌بست). تلاش مجدد قطعی: بازکردن دوباره دیالوگ، تایپ (فیلد تازه خالی است چون اپ
+        // متن تأیید را هنگام بستن دیالوگ پاک می‌کند) و بستن IME (این بار IME قطعاً باز است
+        // پس ESCAPE فقط IME را می‌بندد، نه دیالوگ را).
+        if (!waitUntilNode("حذف کامل", timeoutMs = 3_000)) {
+            rule.onNodeWithText("حذف کامل پروفایل و داده کودک").performClick()
+            waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
+            rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
+            closeKeyboard()
+        }
         if (!waitUntilNode("حذف کامل")) failWithTreeDump("دکمه تأیید «حذف کامل» پس از تایپ در دیالوگ یافت نشد (درخت UI در failure-context)")
         rule.onNodeWithText("حذف کامل").performClick()
         // پس از حذف، اپ باید به آنبوردینگ برگردد (حالت خالی معتبر)

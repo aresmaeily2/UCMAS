@@ -160,7 +160,11 @@ fun ParentDashboardScreen(
 
     if (showDeleteDialog) {
         AlertDialog(
-            onDismissRequest = { showDeleteDialog = false },
+            onDismissRequest = {
+                showDeleteDialog = false
+                // بستن دیالوگ (بک/لمس بیرون/ESC) باید متن تأیید نیمه‌تمام را پاک کند
+                deleteConfirmText = ""
+            },
             title = { Text(stringResource(R.string.dashboard_delete_dialog_title)) },
             text = {
                 Column {
@@ -187,7 +191,10 @@ fun ParentDashboardScreen(
                 ) { Text(stringResource(R.string.dashboard_delete_confirm), color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) { Text(stringResource(R.string.common_cancel)) }
+                TextButton(onClick = {
+                    showDeleteDialog = false
+                    deleteConfirmText = ""
+                }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
