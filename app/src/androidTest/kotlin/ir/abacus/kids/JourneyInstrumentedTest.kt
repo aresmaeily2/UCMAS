@@ -198,7 +198,8 @@ class JourneyInstrumentedTest {
             screenshot("02-onboarding-filled")
             rule.onNodeWithText("ساخت پروفایل و شروع").performClick()
         }
-        waitText("شروع تمرین")
+        // fix 19: انتقال آنبوردینگ→خانه (insert + ناوبری) روی شبیه‌ساز ۲هسته‌ای گاهی >۲۵ ثانیه طول می‌کشد (run #72) — سرمه ۴۵ ثانیه
+        waitText("شروع تمرین", timeoutMs = 45_000)
         screenshot("03-home")
         assertTrue("دکمه بخش والدین در خانه نیست", nodeExists("بخش والدین"))
     }
