@@ -3,6 +3,8 @@ package ir.abacus.kids
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -10,6 +12,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -201,9 +204,9 @@ class JourneyInstrumentedTest {
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
         screenshot("08-settings")
-        // دکمه «بازگشت» در پایین صفحه اسکرول‌شدنی است — ابتدا اسکرول، بعد کلیک
-        scrollToBottom()
-        waitText("بازگشت")
+        // دکمه «بازگشت» در پایین صفحه اسکرول‌شدنی است؛ swipe ممکن است روی اسلایدر
+        // fontScale فرود بیاید و مصرف شود — پس با اسکرول کامپوزیتی به گره می‌رسیم
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بازگشت"))
         rule.onNodeWithText("بازگشت").performClick()
         waitText("شروع تمرین")
     }
