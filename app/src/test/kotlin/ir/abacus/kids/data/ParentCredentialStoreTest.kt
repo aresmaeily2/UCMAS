@@ -179,7 +179,7 @@ class ParentCredentialStoreTest {
     @Test
     fun `corrupted v2 record fails verification without crash`() {
         store.savePin("1357")
-        prefs().edit().putString("pin_hash_v2", "garbage$not-a-number$xx$yy").commit()
+        prefs().edit().putString("pin_hash_v2", "garbage\$not-a-number\$xx\$yy").commit()
         assertFalse(store.verifyPin("1357", nowMs = 1_000L))
         // پین درست روی رکورد خراب هم پذیرفته نمی‌شود (بدون کرش)
         assertFalse(store.verifyPin("1357", nowMs = 2_000L))
