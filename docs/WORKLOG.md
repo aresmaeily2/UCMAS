@@ -148,3 +148,18 @@
 - **run #95 (کامیت docs `5a47e43` — کد همان `8f5adee` سبز #93 — شکست صادقانه):** t01 شکست خورد؛ failure-context نشان داد فیلد نام هنوز فوکوس‌دار و viewport تا b=1523 (IME باز) است در حالی که دکمه ساخت در y≈1712 است — **ESCAPE قبل از بازشدن کامل IME گم شده بود** (روی دیگر سکه race #91) و کلیک بیرون از viewport گم می‌شد؛ t02..t06 آبشارانه (DB خالی → آنبوردینگ همه‌جا).fix5: اسکرول کامپوزیتی به کارت گروه سنی و دکمه ساخت پیش از کلیک (الگوی fix 21) — کامیت `58275a3`.
 - **run #97 (push، id 41095855929، کامیت `58275a3`) — سبز کامل:** ۹۷ تست واحد (XML، ۰ شکست) + ۷/۷ instrumentation + probe اطلاعاتی (ثبت همان شواهد: status=-1، engines=[]) + ۱۳ اسکرین‌شات یکتا + lint ۱۶ هشدار/۱ اطلاع + APK ۸٬۴۸۵٬۰۶۱ بایت SHA-256 `1e6cb9971d8a62c878382e0796a9c82965cb0d63bfc6ab71bf1111697b74464f` + کارایی p50=12µs، p95=21µs، avg=76.4µs، **max=77.8ms — حتی حداکثر زیر هدف ۱۰۰ms**.
 - اسناد و متن PR #2 با مجموعه شواهد واحد run #97 هماهنگ شدند (این کامیت).
+
+
+## فاز ۸ — امنیت زنجیره تأمین، permissions، secret scan و hardening بکاپ (2026-10-30)
+
+**وضعیت: تکمیل‌شده (بندهای قابل اجرای بدون وابستگی بیرونی؛ R8 به گیت فاز ۱۲ موکول شد — عمداً)**
+
+- **secret scan واقعی:** ۹ الگوی توکن/کلید/رمز (GitHub PAT/fine-grained، AWS، private key، JWT، Slack، کلید/رمز hardcode و…) روی ۷۸ فایل متنی مخزن → **صفر یافته** (`scripts/secret_scan.py`). هیچ jks/keystore/p12 در مخزن نیست؛ `.env.example` فقط placeholder است.
+- **Dependabot vulnerability alerts + automated security fixes فعال شدند** (قبلاً غیرفعال بودند — API `PUT` → 204): نتیجه اسکن واقعی GitHub Advisory DB روی گراف وابستگی: **۰ هشدار باز**. dependency graph هم فعال شد (SBOM کامل پس از ثبت گراف در push).
+- **بازبینی workflow:** `permissions: contents: read` (حداقلی، بدون secret) + pin همه اکشن‌ها با SHA — از فازهای قبل درست بود و تأیید مجدد شد.
+- **بازبینی مجوزهای Android:** هیچ مجوزی در manifest اعلان نشده است (ادعای آفلاین/بدون شبکه معتبر می‌ماند).
+- **سخت‌سازی بکاپ:** `allowBackup=false` قبلاً بود؛ اکنون `dataExtractionRules` (API 31+) و `fullBackupContent` (API ≤30) با exclude کامل اضافه شدند — هیچ داده کودکی به سرویس بکاپ سیستم نمی‌رود (FR-12/PRIV-01)؛ هشدار lint `DataExtractionRules` هم رفع شد (انتظار: ۱۶→۱۵ هشدار).
+- **R8/minify (بند بررسی):** `isMinifyEnabled=false` در release فعلی است؛ فعال‌سازی کورکورانه انجام نشد چون نیازمند قواعد keep برای kotlinx-serialization/Room و **آزمون واقعی نصب/اجرای release امضاشده** است — به‌عنوان گیت فاز ۱۲ (Release) ثبت شد.
+- **build از clone تمیز:** هر اجرای CI از checkout تازه build می‌کند — همین الگو ادامه دارد (شواهد run #97/#99).
+
+**فرمان‌ها:** secret scan محلی، API (vulnerability-alerts/automated-security-fixes/dependency-graph/SBOM)، بازبینی manifest و gradle.

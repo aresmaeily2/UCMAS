@@ -55,6 +55,22 @@
 - گوینده سیستم کاملاً روی خود دستگاه اجرا می‌شود؛ **هیچ مسیر شبکه‌ای جدیدی باز نمی‌شود** (ادعای «بدون مجوز شبکه» برقرار می‌ماند).
 - init گوینده خارج از رشته UI است و در نبود گوینده/زبان فارسی، صادقانه غیرفعال می‌شود (بدون صدا، بدون کرش) — آزمون‌شده با probe اطلاعاتی run #93.
 
+## ۴.۲ امنیت زنجیره تأمین و build (فاز ۸، 2026-10-30)
+
+| بررسی | نتیجه واقعی | مدرک |
+|---|---|---|
+| secret scan کل مخزن (۹ الگوی توکن/کلید/رمز) | ✅ پاک — ۷۸ فایل، صفر یافته | `scripts/secret_scan.py` (اجرای واقعی محلی 2026-10-30) |
+| کلید امضا/keystore در مخزن | ✅ هیچ فایل jks/keystore/p12 وجود ندارد؛ release signing خارج از مخزن خواهد بود (فاز ۱۲) | جستجوی `git ls-files` + فایل‌سیستم |
+| `.env.example` | ✅ فقط placeholder؛ بدون مقدار واقعی | بازبینی دستی |
+| Dependabot vulnerability alerts | ✅ **فعال شد** (فاز ۸ — قبلاً غیرفعال بود) + automated security fixes؛ **۰ هشدار باز** | API `PUT /vulnerability-alerts` → 204؛ `GET /dependabot/alerts` → 200، ۰ رکورد |
+| dependency graph / SBOM | ✅ فعال شد؛ SBOM کامل پس از نخستین push (ثبت گراف async) | API `dependency-graph/sbom` |
+| مجوزهای workflow | ✅ `permissions: contents: read` (حداقلی؛ هیچ secret استفاده نمی‌شود) | android-ci.yml |
+| pin اکشن‌ها | ✅ همه `uses:` با SHA + برچسب نسخه | android-ci.yml (کامنت ثبت SHAها) |
+| مجوزهای Android | ✅ **هیچ** مجوزی در manifest اعلان نشده (بدون شبکه — ادعای آفلاین معتبر) | AndroidManifest.xml |
+| بکاپ/استخراج داده | ✅ `allowBackup=false` + `dataExtractionRules`/`fullBackupContent` با exclude کامل (فاز ۸ — سخت‌سازی جدید؛ هشدار lint DataExtractionRules هم رفع شد) | AndroidManifest.xml + res/xml/* |
+| R8/minify در release | 🟡 `isMinifyEnabled=false` فعلاً — فعال‌سازی R8 نیازمند قواعد keep برای kotlinx-serialization/Room و **آزمون نصب/اجرای release امضاشده** است؛ گیت فاز ۱۲ (release) ثبت شد — کورکورانه flip نمی‌شود | app/build.gradle.kts §buildTypes |
+| build از clone تمیز | ✅ هر اجرای CI از checkout تازه روی runner تازه build می‌کند (بدون وابستگی به cache محلی) — run #97/#99 | android-ci.yml + WORKLOG فاز ۶ |
+
 ## ۵. جمع‌بندی ریسک
 
 | # | ریسک | شدت | اقدام |

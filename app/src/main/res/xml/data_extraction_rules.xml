@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    فاز ۸ (امنیت): هیچ داده‌ای از این اپ بکاپ/منتقل نشود — داده کودک (تمرین‌ها،
+    پروفایل، رضایت‌ها) فقط محلی است (FR-12 / PRIV-01) و انتقال آن به سرویس
+    بکاپ سیستم حریم خصوصی را نقض می‌کند. allowBackup=false در manifest برای
+    همه نسخه‌ها ست شده؛ این قوانین صراحت API 31+ را هم ثبت می‌کنند.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>
