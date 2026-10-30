@@ -175,8 +175,8 @@ class JourneyInstrumentedTest {
     fun t04_parentGateSetup_unlocksDashboardWithExport() {
         waitText("بخش والدین")
         rule.onNodeWithText("بخش والدین").performClick()
-        val isSetup = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
-            == "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
+        val setupMarker = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
+        val isSetup = setupMarker == "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
         screenshot("09-parent-gate")
         rule.onNodeWithText("پین").performTextInput("1234")
         if (isSetup) {
