@@ -23,6 +23,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
+import ir.abacus.kids.audio.LessonAudio
 import ir.abacus.kids.ui.abacus.InteractiveAbacusComposable
 import ir.abacus.kids.ui.abacus.toPersianDigits
 
@@ -47,8 +49,18 @@ fun LessonScreen(
     viewModel: LessonViewModel,
     onExit: () -> Unit,
     fontScale: Float = 1.0f,
+    audio: LessonAudio? = null,
 ) {
     val state by viewModel.state.collectAsState()
+
+    // FR-13: پخش خودکار سؤال تازه و بازخورد با گوینده سیستم؛ فقط وقتی audio فعال باشد
+    // (گیت واقعی داخل LessonAudio با audioEnabled والد است) و TTS آماده باشد.
+    LaunchedEffect(state.promptFa) {
+        audio?.speakQuestion(state.promptFa)
+    }
+    LaunchedEffect(state.feedback) {
+        state.feedback?.let { audio?.speakFeedback(it.isCorrect, it.headlineFa, it.detailFa) }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         when {

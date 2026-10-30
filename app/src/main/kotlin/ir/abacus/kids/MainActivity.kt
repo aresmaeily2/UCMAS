@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,6 +13,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
+import ir.abacus.kids.audio.LessonAudio
 import ir.abacus.kids.data.local.ChildProfileEntity
 import ir.abacus.kids.data.repository.LearningRepository
 import ir.abacus.kids.ui.home.HomeScreen
@@ -99,10 +101,16 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                     key = child.id,
                     factory = LessonViewModel.Factory(child, repository, container.curriculumProvider),
                 )
+                // FR-13: راهنمای صوتی واقعی روی گوینده سیستم؛ فقط با رضایت audioEnabled
+                val lessonAudio = remember { LessonAudio(context) { child.audioEnabled } }
+                DisposableEffect(Unit) {
+                    onDispose { lessonAudio.release() }
+                }
                 LessonScreen(
                     viewModel = vm,
                     onExit = { screen = Screen.Home },
                     fontScale = child.fontScale,
+                    audio = lessonAudio,
                 )
             }
 
