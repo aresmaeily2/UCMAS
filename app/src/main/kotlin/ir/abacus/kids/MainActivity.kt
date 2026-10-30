@@ -61,9 +61,14 @@ private fun UcmasAppRoot(repository: LearningRepository) {
     var profileLoaded by remember { mutableStateOf(false) }
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
 
-    // بارگذاری پروفایل فعال (تک‌پروفایلی MVP)
+    // بارگذاری پروفایل فعال (تک‌پروفایلی MVP) — فاز ۶: هر خطای لود DB نباید اپ را در
+    // صفحه خالی همیشگی نگه دارد (رفع crash-mode: خطا → آنبوردینگ، نه انجماد UI)
     LaunchedEffect(Unit) {
-        profile = withContext(Dispatchers.IO) { repository.getFirstProfile() }
+        profile = withContext(Dispatchers.IO) {
+            runCatching { repository.getFirstProfile() }.onFailure { e ->
+                android.util.Log.e("UcmasMain", "getFirstProfile failed", e)
+            }.getOrNull()
+        }
         profileLoaded = true
     }
 

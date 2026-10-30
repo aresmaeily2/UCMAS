@@ -164,6 +164,7 @@ class JourneyInstrumentedTest {
     // ---------- ۳) تنظیمات ----------
     @Test
     fun t03_settingsScreenOpensAndReturns() {
+        screenshot("t03-00-start")
         waitText("تنظیمات")
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
@@ -175,6 +176,7 @@ class JourneyInstrumentedTest {
     // ---------- ۴) قفل والد: تعیین پین + چالش بزرگسال + داشبورد + خروجی JSON ----------
     @Test
     fun t04_parentGateSetup_unlocksDashboardWithExport() {
+        screenshot("t04-00-start")
         waitText("بخش والدین")
         rule.onNodeWithText("بخش والدین").performClick()
         val setupMarker = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
@@ -205,6 +207,7 @@ class JourneyInstrumentedTest {
     // ---------- ۵) پین نادرست: یک تلاش ناموفق (قفل پس از ۵ تلاش است — ریسک قفل صفر) ----------
     @Test
     fun t05_parentGateRejectsWrongPin() {
+        screenshot("t05-00-start")
         waitText("بخش والدین")
         rule.onNodeWithText("بخش والدین").performClick()
         waitText("ورود")
@@ -220,6 +223,7 @@ class JourneyInstrumentedTest {
     // ---------- ۶) حذف کامل پروفایل (FR-12) — عمداً آخرین آزمون چون مخرب است ----------
     @Test
     fun t06_parentDashboard_fullDeleteReturnsToOnboarding() {
+        screenshot("t06-00-start")
         waitText("بخش والدین")
         rule.onNodeWithText("بخش والدین").performClick()
         waitText("ورود")

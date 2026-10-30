@@ -119,8 +119,10 @@ jobs:
             ./gradlew connectedDebugAndroidTest --stacktrace
             TEST_EXIT=$?
             mkdir -p ./device-capture
-            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture/ || echo "pull files failed"
+            adb shell "run-as ir.abacus.kids tar -cf - -C /sdcard/Android/data/ir.abacus.kids files" | tar -xf - -C ./device-capture/ 2>/dev/null || true
+            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture/ 2>/dev/null || true
             adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+            ls -R ./device-capture | head -40 || true
             exit $TEST_EXIT
 
       - name: Upload instrumentation results
