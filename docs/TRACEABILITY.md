@@ -20,7 +20,7 @@
 | FR-10 | همگام‌سازی بدون حذف بی‌صدا، قابل تکرار | SyncOutbox + idempotencyKey + SyncConflictResolver + DEAD_LETTER | AppDatabaseTest، SyncConflictResolverTest (۵ تست) | 🟡 | کلاینت شبکه/سرور وجود ندارد (نیازمند بک‌اند)؛ قرارداد REST در DECISIONS.md |
 | FR-11 | گزارش والد با تعریف شفاف شاخص‌ها | ParentReportBuilder + ParentDashboardScreen | ParentReportBuilderTest (۵ تست) | ✅ | — |
 | FR-12 | رضایت، خروجی داده، حذف پروفایل | ConsentRecordEntity + exportChildData + deleteEntireChildProfileData | AppDatabaseTest + AppDatabaseMigrationTest + ParentCredentialStoreTest | ✅ | فایل خروجی فقط در حافظه خصوصی اپ؛ اشتراک‌گذاری سیستمی در گام بعد |
-| FR-13 | صوت فارسی قابل کنترل (P1) | کلید audioEnabled در مدل داده و تنظیمات | — | 🟡 | پخش صوتی واقعی (TTS/فایل) پیاده‌نشده — بخش ۷ گزارش انتشار |
+| FR-13 | صوت فارسی قابل کنترل (P1) | TTS سیستم فارسی (audio/AndroidSpeechEngine) + گیت audioEnabled والد + کاهش شایسته | LessonAudioTest (۵) + AudioAvailabilityInstrumentedTest (۱، اطلاعاتی) | ✅ پیاده‌سازی | پخش خودکار سؤال/بازخورد واقعی است (ADR-15)؛ سنجش کیفیت گوینده روی دستگاه فیزیکی باقی است (L-2) |
 | FR-14 | یادآور محلی (P1) | — | — | ❌ | خارج از محدوده MVP طبق PRD بخش ۵ (P0 قبل از P1) |
 | FR-15 | مدیریت محتوا با شناسه/نسخه (P1) | schemaVersion + curriculumVersion + authorApproval | CurriculumValidatorTest | ✅ | گردش کار بازگشت نسخه دستی است (فایل‌محور) |
 
@@ -69,7 +69,7 @@
 
 1. **همگام‌سازی سرور (FR-10):** منطق سمت دستگاه کامل؛ بدون سرور واقعی قابل پایان نیست.
 2. **محتوای درس‌ها:** مسیر پایه L0..L5 کامل با کلید پاسخ و اعتبارسنجی خودکار است؛ L6/L7 صریحاً خارج از محدوده محتوای MVP است؛ **امضای متخصص چرتکه (CUR-01/CUR-02) باقی است.**
-3. **صوت (FR-13) و یادآور (FR-14):** صوت فقط کلید تنظیمات؛ یادآور پیاده‌نشده.
+3. **صوت (FR-13) و یادآور (FR-14):** صوت با TTS سیستم پیاده شد (فاز ۷، ADR-15) — سنجش کیفیت گوینده روی دستگاه فیزیکی باقی است (L-2)؛ یادآور پیاده‌نشده و نیازمند تأیید کارفرما (L-3).
 4. **تست UI خودکار و اجرای دستگاه واقعی:** در این محیط build بدون شبیه‌ساز/KVM ممکن نشد؛ به بازبینی کارفرما/تستر موکول می‌شود (بخش ۶ گزارش انتشار).
 5. **بازبینی مستقل OWASP MASVS و dependency scanning:** ساختار امنیتی رعایت شده؛ بازبینی امنیتی مستقل بیرونی در صف.
 6. **استخراج کامل رشته‌های فارسی به resources:** بخشی از رشته‌ها هنوز در کد Compose هستند.
