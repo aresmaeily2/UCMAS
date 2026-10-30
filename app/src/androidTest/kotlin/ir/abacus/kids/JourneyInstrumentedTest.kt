@@ -231,7 +231,9 @@ class JourneyInstrumentedTest {
         )
         // پاسخ اشتباه ثبت می‌شود تا بازخورد آموزشی واقعی (FR-06) دیده شود
         rule.onNodeWithText("بررسی پاسخ").performClick()
-        waitAnyOf("تلاش دوباره", "ادامه تمرین", "راهنما", "بررسی پاسخ")
+        // fix 20: «راهنما»/«بررسی پاسخ» دکمه‌های پیش از بازخوردند و wait را فوراً راضی می‌کردند
+        // (run #74: 05==04 — اسکرین‌شات پیش از تغییر حالت). «تلاش دوباره» فقط پس از بازخورد ظاهر می‌شود.
+        waitText("تلاش دوباره")
         screenshot("05-lesson-error-feedback")
         rule.onNodeWithText("پایان جلسه").performClick()
         waitText("شروع تمرین")
