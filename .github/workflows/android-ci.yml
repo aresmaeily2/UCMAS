@@ -17,6 +17,10 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    # فاز ۸: فقط این جاب برای submit گراف وابستگی (Dependabot/SBOM واقعی) contents:write نیاز دارد؛
+    # جاب instrumentation محدود به read می‌ماند (حداقل‌مجوزی، سند در SECURITY-REVIEW §۴.۲)
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -32,6 +36,9 @@ jobs:
         with:
           gradle-version: wrapper
           cache-read-only: false
+          # فاز ۸: ثبت گراف وابستگی در هر push — مبنای Dependabot alerts و SBOM واقعی
+          dependency-graph: generate-and-submit
+          dependency-graph-continue-on-failure: true
 
       - name: Validate wrapper
         run: ./gradlew --version

@@ -62,8 +62,8 @@
 | secret scan کل مخزن (۹ الگوی توکن/کلید/رمز) | ✅ پاک — ۷۸ فایل، صفر یافته | `scripts/secret_scan.py` (اجرای واقعی محلی 2026-10-30) |
 | کلید امضا/keystore در مخزن | ✅ هیچ فایل jks/keystore/p12 وجود ندارد؛ release signing خارج از مخزن خواهد بود (فاز ۱۲) | جستجوی `git ls-files` + فایل‌سیستم |
 | `.env.example` | ✅ فقط placeholder؛ بدون مقدار واقعی | بازبینی دستی |
-| Dependabot vulnerability alerts | ✅ **فعال شد** (فاز ۸ — قبلاً غیرفعال بود) + automated security fixes؛ **۰ هشدار باز** | API `PUT /vulnerability-alerts` → 204؛ `GET /dependabot/alerts` → 200، ۰ رکورد |
-| dependency graph / SBOM | ✅ فعال شد؛ SBOM کامل پس از نخستین push (ثبت گراف async) | API `dependency-graph/sbom` |
+| Dependabot vulnerability alerts | ✅ **فعال شد** (فاز ۸ — قبلاً غیرفعال بود) + automated security fixes؛ اسکن روی گراف ثبت‌شده اجرا می‌شود | API `PUT /vulnerability-alerts` → 204؛ `GET /dependabot/alerts` → 200 |
+| dependency graph / SBOM | ✅ فعال شد + submission واقعی در هر push (`dependency-graph: generate-and-submit` در جاب build؛ این جاب `contents: write` دارد — تنها استثنا با توضیح، جاب instrumentation محدود به read) | android-ci.yml + API `dependency-graph/sbom` |
 | مجوزهای workflow | ✅ `permissions: contents: read` (حداقلی؛ هیچ secret استفاده نمی‌شود) | android-ci.yml |
 | pin اکشن‌ها | ✅ همه `uses:` با SHA + برچسب نسخه | android-ci.yml (کامنت ثبت SHAها) |
 | مجوزهای Android | ✅ **هیچ** مجوزی در manifest اعلان نشده (بدون شبکه — ادعای آفلاین معتبر) | AndroidManifest.xml |
