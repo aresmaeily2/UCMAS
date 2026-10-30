@@ -106,13 +106,8 @@ class JourneyInstrumentedTest {
         return texts.firstOrNull { nodeExists(it) }
     }
 
-    /** اسکرول به پایین محتوا (دکمه‌های «بازگشت»/«حذف» در پایین صفحه‌های اسکرول‌شدنی‌اند). */
-    private fun scrollToBottom() {
-        val w = device.displayWidth
-        val h = device.displayHeight
-        device.swipe(w / 2, (h * 4) / 5, w / 2, h / 5, 16)
-        device.waitForIdle(1_000)
-    }
+    // فاز ۷: scrollToBottom (swipe کور) حذف شد — روی صفحه‌های کوتاه حرکتی تولید نمی‌کرد
+    // و دو اسکرین‌شات یکسان می‌ساخت (run #89)؛ همه‌جا اسکرول کامپوزیتی قطعی استفاده می‌شود.
 
     private fun waitUntilNode(text: String, timeoutMs: Long = 15_000): Boolean {
         val deadline = System.currentTimeMillis() + timeoutMs
@@ -276,8 +271,9 @@ class JourneyInstrumentedTest {
     }
 
     private fun backToHomeFromDashboard() {
-        scrollToBottom()
-        waitText("بازگشت")
+        // فاز ۷ (درس run #89): swipe کور روی صفحه کوتاه حرکتی تولید نمی‌کند — اسکرول کامپوزیتی قطعی
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بازگشت"))
+        device.waitForIdle(1_000)
         rule.onNodeWithText("بازگشت").performClick()
         waitText("شروع تمرین")
     }
@@ -288,8 +284,10 @@ class JourneyInstrumentedTest {
         openParentDashboard("1234")
         screenshot("10-parent-dashboard-report")
         // بخش مدیریت داده (خروجی/حذف) در پایین صفحه است
-        scrollToBottom()
-        if (!waitUntilNode("خروجی کامل داده (JSON)")) failWithTreeDump("بخش مدیریت داده پس از اسکرول یافت نشد")
+        // فاز ۷ (درس run #89): داشبورد با داده ناکافی کوتاه است؛ swipe کور حرکتی نمی‌دهد و
+        // اسکرین‌شات ۱۰ و ۱۱ یکسان می‌شوند (false positive گارد md5). اسکرول کامپوزیتی قطعی است.
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("خروجی کامل داده (JSON)"))
+        device.waitForIdle(1_000)
         screenshot("11-parent-dashboard-data")
         rule.onNodeWithText("خروجی کامل داده (JSON)").performClick()
         // نتیجه خروجی به‌صورت Text زیر دکمه نمایش داده می‌شود (دیالوگ نیست)
@@ -325,8 +323,8 @@ class JourneyInstrumentedTest {
     @Test
     fun t06_parentDashboard_fullDeleteReturnsToOnboarding() {
         openParentDashboard("1234")
-        scrollToBottom()
-        if (!waitUntilNode("حذف کامل پروفایل و داده کودک")) failWithTreeDump("دکمه حذف کامل پس از اسکرول یافت نشد")
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("حذف کامل پروفایل و داده کودک"))
+        device.waitForIdle(1_000)
         rule.onNodeWithText("حذف کامل پروفایل و داده کودک").performClick()
         waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
         screenshot("14-delete-confirm-dialog")
