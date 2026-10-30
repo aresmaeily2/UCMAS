@@ -7,21 +7,28 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# حداقل مجوز (فاز ۸ بند ۳): فقط خواندن کد؛ هیچ secret ای استفاده نمی‌شود
+permissions:
+  contents: read
+
+# SHA های اکشن‌ها pin شده‌اند (فاز ۸ بند ۴) — SHA ها از API خود مخزن هر اکشن استخراج و ثبت شده‌اند:
+# actions/checkout@v4.2.2, actions/setup-java@v4.7.0, gradle/actions/setup-gradle@v3.5.0,
+# actions/upload-artifact@v4.6.1, ReactiveCircus/android-emulator-runner@v2.38.0
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
         with:
           distribution: temurin
           java-version: 21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70 # v3.5.0
         with:
           gradle-version: wrapper
           cache-read-only: false
@@ -45,7 +52,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: test-results
           path: |
@@ -53,7 +60,7 @@ jobs:
 
       - name: Upload lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: lint-report
           path: |
@@ -61,7 +68,68 @@ jobs:
             app/build/reports/lint-results-debug.xml
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+  # فاز ۶ — اجرای واقعی instrumentation روی شبیه‌ساز با KVM در GitHub-hosted runner.
+  # این job روی push (نه pull_request) اجرا می‌شود تا هر کامیت شاخه شواهد دستگاه داشته باشد؛
+  # وضعیت PR با همان کامیت head یکسان است و شواهد push معتبر است.
+  instrumentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70 # v3.5.0
+        with:
+          gradle-version: wrapper
+          cache-read-only: false
+
+      - name: Enable KVM
+        run: |
+          sudo chmod 666 /dev/kvm || true
+          ls -la /dev/kvm
+
+      - name: Build app and androidTest APK (clone تمیز — بدون وابستگی به cache محلی)
+        run: ./gradlew assembleDebug assembleDebugAndroidTest --stacktrace
+
+      - name: Run instrumentation tests on emulator + collect real screenshots
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          script: |
+            ./gradlew connectedDebugAndroidTest --stacktrace
+            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture || echo "device-capture pull failed"
+
+      - name: Upload instrumentation results
+        if: always()
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: instrumentation-results
+          path: |
+            app/build/outputs/androidTest-results/**/*.xml
+
+      - name: Upload real device screenshots + perf report
+        if: always()
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: device-capture
+          path: |
+            device-capture/**/*

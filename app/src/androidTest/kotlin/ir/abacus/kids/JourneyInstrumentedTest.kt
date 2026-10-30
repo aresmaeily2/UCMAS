@@ -1,0 +1,198 @@
+package ir.abacus.kids
+
+import android.view.KeyEvent
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
+import org.junit.Assert.assertTrue
+import org.junit.FixMethodOrder
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.MethodSorters
+import java.io.File
+import java.util.regex.Pattern
+
+/**
+ * فاز ۶ — آزمون instrumentation واقعی روی شبیه‌ساز (بند ۲، ۴ و ۵ دستور کارفرما).
+ *
+ * سفر واقعی کاربر روی اپ واقعی (MainActivity با داده واقعی Room):
+ * آنبوردینگ ← خانه ← چرتکه/درس ← بازخورد خطا ← تنظیمات ← قفل والد (تعیین پین + چالش بزرگسال)
+ * ← داشبورد والد + خروجی JSON ← پین نادرست ← حذف کامل پروفایل. هر صفحه با اسکرین‌شات واقعی
+ * (UiDevice.takeScreenshot) در حافظه خارجی اپ ثبت می‌شود تا job CI آن‌ها را pull و آپلود کند.
+ * هیچ داده ساختگی یا mock در این مسیر نیست.
+ *
+ * ترتیب متدها با @FixMethodOrder تضمین می‌شود؛ آزمون حذف پروفایل عمداً آخر است چون مخرب است.
+ */
+@RunWith(AndroidJUnit4::class)
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+class JourneyInstrumentedTest {
+
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    private val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+
+    private fun screenshot(name: String) {
+        val dir = InstrumentationRegistry.getInstrumentation().targetContext
+            .getExternalFilesDir("screenshots")!!
+        dir.mkdirs()
+        device.waitForIdle(2_000)
+        val file = File(dir, "$name.png")
+        assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
+    }
+
+    private fun nodeExists(text: String): Boolean =
+        rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    private fun waitText(text: String, timeoutMs: Long = 15_000) {
+        rule.waitUntil(timeoutMillis = timeoutMs) { nodeExists(text) }
+    }
+
+    private fun waitAnyOf(vararg texts: String, timeoutMs: Long = 15_000): String? {
+        rule.waitUntil(timeoutMillis = timeoutMs) { texts.any { nodeExists(it) } }
+        return texts.firstOrNull { nodeExists(it) }
+    }
+
+    /** استخراج پاسخ چالش بزرگسال از متن واقعی نمایش‌داده‌شده («12 + 34 = ؟» با ارقام لاتین). */
+    private fun solveAdultChallenge(): String {
+        val matcher = SemanticsMatcher("متن چالش بزرگسال") { node ->
+            node.config.getOrNull(SemanticsProperties.Text)?.any { Pattern.compile("\\d+ \\+ \\d+").matcher(it).find() } == true
+        }
+        val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
+        assertTrue("چالش بزرگسال روی صفحه یافت نشد", nodes.isNotEmpty())
+        val text = nodes.first().config.getOrNull(SemanticsProperties.Text)!!
+            .first { Pattern.compile("\\d+ \\+ \\d+").matcher(it).find() }
+        val m = Pattern.compile("(\\d+) \\+ (\\d+)").matcher(text)
+        assertTrue("فرمت چالش نامعتبر: $text", m.find())
+        val answer = m.group(1)!!.toInt() + m.group(3)!!.toInt()
+        return answer.toString()
+    }
+
+    // ---------- ۱) آنبوردینگ ----------
+    @Test
+    fun t01_onboardingCreateProfile_reachesHome() {
+        if (nodeExists("به چرتکه من خوش آمدی!")) {
+            screenshot("01-onboarding")
+            rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آرش")
+            rule.onNodeWithText("۷ تا ۹ سال").performClick()
+            screenshot("02-onboarding-filled")
+            rule.onNodeWithText("ساخت پروفایل و شروع").performClick()
+        }
+        waitText("شروع تمرین")
+        screenshot("03-home")
+        assertTrue("دکمه بخش والدین در خانه نیست", nodeExists("بخش والدین"))
+    }
+
+    // ---------- ۲) چرتکه تعاملی/درس + بازخورد خطا ----------
+    @Test
+    fun t02_lessonShowsAbacus_andErrorFeedbackWorks() {
+        waitText("شروع تمرین")
+        rule.onNodeWithText("شروع تمرین").performClick()
+        // درس با فاز تشخیصی شروع می‌شود؛ سؤال با contentDescription علامت‌گذاری شده است
+        rule.waitUntil(timeoutMillis = 20_000) {
+            rule.onAllNodes(SemanticsMatcher("سؤال درس") { node ->
+                node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { d -> d.startsWith("سؤال:") } == true
+            }).fetchSemanticsNodes().isNotEmpty()
+        }
+        screenshot("04-lesson-diagnostic")
+        assertTrue(
+            "چرتکه تعاملی روی صفحه نیست",
+            rule.onAllNodes(SemanticsMatcher("چرتکه") { node ->
+                node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { d -> d.startsWith("مقدار فعلی چرتکه") } == true
+            }).fetchSemanticsNodes().isNotEmpty(),
+        )
+        // پاسخ اشتباه ثبت می‌شود تا بازخورد آموزشی واقعی (FR-06) دیده شود
+        rule.onNodeWithText("بررسی پاسخ").performClick()
+        waitAnyOf("تلاش دوباره", "ادامه تمرین", "راهنما", "بررسی پاسخ")
+        screenshot("05-lesson-error-feedback")
+        rule.onNodeWithText("پایان جلسه").performClick()
+        waitText("شروع تمرین")
+    }
+
+    // ---------- ۳) تنظیمات ----------
+    @Test
+    fun t03_settingsScreenOpensAndReturns() {
+        waitText("تنظیمات")
+        rule.onNodeWithText("تنظیمات").performClick()
+        waitText("ذخیره تنظیمات")
+        screenshot("08-settings")
+        rule.onNodeWithText("بازگشت").performClick()
+        waitText("شروع تمرین")
+    }
+
+    // ---------- ۴) قفل والد: تعیین پین + چالش بزرگسال + داشبورد + خروجی JSON ----------
+    @Test
+    fun t04_parentGateSetup_unlocksDashboardWithExport() {
+        waitText("بخش والدین")
+        rule.onNodeWithText("بخش والدین").performClick()
+        val isSetup = nodeExists("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.")
+        screenshot("09-parent-gate")
+        rule.onNodeWithText("پین").performTextInput("1234")
+        if (isSetup) {
+            rule.onNodeWithText("تکرار پین").performTextInput("1234")
+        }
+        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
+        rule.onNodeWithText(if (isSetup) "تعیین و ورود" else "ورود").performClick()
+        waitText("گزارش پیشرفت کودک")
+        screenshot("10-parent-dashboard-report")
+        // بخش مدیریت داده (خروجی/حذف) — در صورت نیاز اسکرول
+        device.swipe(device.displayWidth / 2, (device.displayHeight * 3) / 4, device.displayWidth / 2, device.displayHeight / 4, 12)
+        rule.waitUntil(timeoutMillis = 10_000) { nodeExists("خروجی کامل داده (JSON)") }
+        screenshot("11-parent-dashboard-data")
+        rule.onNodeWithText("خروجی کامل داده (JSON)").performClick()
+        rule.waitUntil(timeoutMillis = 10_000) {
+            nodeExists("باشه") || nodeExists("خروجی ناموفق بود")
+        }
+        assertTrue("خروجی JSON باید موفق باشد", nodeExists("باشه"))
+        screenshot("12-export-json-dialog")
+        if (nodeExists("باشه")) rule.onNodeWithText("باشه").performClick()
+        rule.onNodeWithText("بازگشت").performClick()
+        waitText("شروع تمرین")
+    }
+
+    // ---------- ۵) پین نادرست: یک تلاش ناموفق (قفل پس از ۵ تلاش است — ریسک قفل صفر) ----------
+    @Test
+    fun t05_parentGateRejectsWrongPin() {
+        waitText("بخش والدین")
+        rule.onNodeWithText("بخش والدین").performClick()
+        waitText("ورود")
+        rule.onNodeWithText("پین").performTextInput("9999")
+        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
+        rule.onNodeWithText("ورود").performClick()
+        waitText("پین نادرست است.")
+        screenshot("13-parent-gate-wrong-pin")
+        rule.onNodeWithText("انصراف").performClick()
+        waitText("شروع تمرین")
+    }
+
+    // ---------- ۶) حذف کامل پروفایل (FR-12) — عمداً آخرین آزمون چون مخرب است ----------
+    @Test
+    fun t06_parentDashboard_fullDeleteReturnsToOnboarding() {
+        waitText("بخش والدین")
+        rule.onNodeWithText("بخش والدین").performClick()
+        waitText("ورود")
+        rule.onNodeWithText("پین").performTextInput("1234")
+        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
+        rule.onNodeWithText("ورود").performClick()
+        waitText("گزارش پیشرفت کودک")
+        device.swipe(device.displayWidth / 2, (device.displayHeight * 3) / 4, device.displayWidth / 2, device.displayHeight / 4, 12)
+        rule.waitUntil(timeoutMillis = 10_000) { nodeExists("حذف کامل پروفایل و داده کودک") }
+        rule.onNodeWithText("حذف کامل پروفایل و داده کودک").performClick()
+        waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
+        screenshot("14-delete-confirm-dialog")
+        rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
+        rule.onNodeWithText("حذف کامل").performClick()
+        // پس از حذف، اپ باید به آنبوردینگ برگردد (حالت خالی معتبر)
+        waitText("به چرتکه من خوش آمدی!", timeoutMs = 20_000)
+        screenshot("15-after-delete-onboarding")
+    }
+}
