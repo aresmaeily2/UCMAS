@@ -12,12 +12,19 @@ import androidx.room.RoomDatabase
 import androidx.room.Transaction
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import kotlinx.serialization.Serializable
 
 /**
  * موجودیت‌های Room با کمینه‌سازی داده کودک (PRIV-01 / FR-12):
  * بدون نام واقعی، بدون تاریخ تولد دقیق، بدون متن آزاد کودک.
+ *
+ * CR-12 (بحرانی، کشف‌شده در فاز ۳): همه موجودیت‌ها و بسته خروجی باید @Serializable باشند؛
+ * بدون این انوتیشن کد کامپایل می‌شد ولی json.encodeToString در runtime خطای
+ * SerializationException می‌داد → ثبت تلاش/ساخت پروفایل/خروجی روی دستگاه کرش می‌کرد.
+ * آزمون‌های LearningRepositoryPrivacyTest این باگ را کشف کردند.
  */
 
+@Serializable
 @Entity(tableName = "child_profiles")
 data class ChildProfileEntity(
     @PrimaryKey val id: String,
@@ -35,6 +42,7 @@ data class ChildProfileEntity(
     val version: Int = 1,
 )
 
+@Serializable
 @Entity(tableName = "consent_records")
 data class ConsentRecordEntity(
     @PrimaryKey val id: String,
@@ -45,6 +53,7 @@ data class ConsentRecordEntity(
     val timestampEpochMs: Long,
 )
 
+@Serializable
 @Entity(
     tableName = "attempts",
     indices = [Index("profileId"), Index("skillId")],
@@ -66,6 +75,7 @@ data class AttemptEntity(
     val occurredAtEpochMs: Long,
 )
 
+@Serializable
 @Entity(
     tableName = "skill_mastery",
     primaryKeys = ["profileId", "skillId"],
@@ -83,6 +93,7 @@ data class SkillMasteryEntity(
     val version: Int = 1,
 )
 
+@Serializable
 @Entity(
     tableName = "sync_outbox",
     indices = [Index(value = ["idempotencyKey"], unique = true), Index("status")],
@@ -193,6 +204,7 @@ interface AbacusDao {
 /**
  * بسته خروجی کامل داده کودک برای والد (FR-12) — JSON نسخه‌بندی‌شده.
  */
+@Serializable
 data class ChildDataExportBundle(
     val exportedAtEpochMs: Long,
     val profile: ChildProfileEntity,
