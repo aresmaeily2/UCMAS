@@ -69,6 +69,14 @@ class JourneyInstrumentedTest {
         return texts.firstOrNull { nodeExists(it) }
     }
 
+    /** اسکرول به پایین محتوا (دکمه‌های «بازگشت»/«حذف» در پایین صفحه‌های اسکرول‌شدنی‌اند). */
+    private fun scrollToBottom() {
+        val w = device.displayWidth
+        val h = device.displayHeight
+        device.swipe(w / 2, (h * 4) / 5, w / 2, h / 5, 16)
+        device.waitForIdle(1_000)
+    }
+
     private fun waitUntilNode(text: String, timeoutMs: Long = 15_000): Boolean {
         val deadline = System.currentTimeMillis() + timeoutMs
         while (System.currentTimeMillis() < deadline) {
@@ -119,7 +127,7 @@ class JourneyInstrumentedTest {
             .first { Pattern.compile("\\d+ \\+ \\d+").matcher(it).find() }
         val m = Pattern.compile("(\\d+) \\+ (\\d+)").matcher(text)
         assertTrue("فرمت چالش نامعتبر: $text", m.find())
-        val answer = m.group(1)!!.toInt() + m.group(3)!!.toInt()
+        val answer = m.group(1)!!.toInt() + m.group(2)!!.toInt()
         return answer.toString()
     }
 
@@ -177,11 +185,39 @@ class JourneyInstrumentedTest {
     // ---------- ۳) تنظیمات ----------
     @Test
     fun t03_settingsScreenOpensAndReturns() {
-        screenshot("t03-00-start")
         waitText("تنظیمات")
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
         screenshot("08-settings")
+        // دکمه «بازگشت» در پایین صفحه اسکرول‌شدنی است — ابتدا اسکرول، بعد کلیک
+        scrollToBottom()
+        waitText("بازگشت")
+        rule.onNodeWithText("بازگشت").performClick()
+        waitText("شروع تمرین")
+    }
+
+    /**
+     * از خانه به داشبورد والد می‌رسد: در صورت نیاز پین را تعیین می‌کند (حالت setup)
+     * و در حالت ورود، پین را وارد می‌کند. پاسخ چالش بزرگسال همیشه از متن واقعی حل می‌شود.
+     */
+    private fun openParentDashboard(loginPin: String) {
+        waitText("بخش والدین")
+        rule.onNodeWithText("بخش والدین").performClick()
+        val setupMarker = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
+        val isSetup = setupMarker == "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
+        screenshot("09-parent-gate")
+        rule.onNodeWithText("پین").performTextInput(loginPin)
+        if (isSetup) {
+            rule.onNodeWithText("تکرار پین").performTextInput(loginPin)
+        }
+        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
+        rule.onNodeWithText(if (isSetup) "تعیین و ورود" else "ورود").performClick()
+        waitText("گزارش پیشرفت کودک")
+    }
+
+    private fun backToHomeFromDashboard() {
+        scrollToBottom()
+        waitText("بازگشت")
         rule.onNodeWithText("بازگشت").performClick()
         waitText("شروع تمرین")
     }
@@ -189,22 +225,10 @@ class JourneyInstrumentedTest {
     // ---------- ۴) قفل والد: تعیین پین + چالش بزرگسال + داشبورد + خروجی JSON ----------
     @Test
     fun t04_parentGateSetup_unlocksDashboardWithExport() {
-        screenshot("t04-00-start")
-        waitText("بخش والدین")
-        rule.onNodeWithText("بخش والدین").performClick()
-        val setupMarker = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
-        val isSetup = setupMarker == "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
-        screenshot("09-parent-gate")
-        rule.onNodeWithText("پین").performTextInput("1234")
-        if (isSetup) {
-            rule.onNodeWithText("تکرار پین").performTextInput("1234")
-        }
-        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
-        rule.onNodeWithText(if (isSetup) "تعیین و ورود" else "ورود").performClick()
-        waitText("گزارش پیشرفت کودک")
+        openParentDashboard("1234")
         screenshot("10-parent-dashboard-report")
-        // بخش مدیریت داده (خروجی/حذف) — در صورت نیاز اسکرول
-        device.swipe(device.displayWidth / 2, (device.displayHeight * 3) / 4, device.displayWidth / 2, device.displayHeight / 4, 12)
+        // بخش مدیریت داده (خروجی/حذف) در پایین صفحه است
+        scrollToBottom()
         if (!waitUntilNode("خروجی کامل داده (JSON)")) failWithTreeDump("بخش مدیریت داده پس از اسکرول یافت نشد")
         screenshot("11-parent-dashboard-data")
         rule.onNodeWithText("خروجی کامل داده (JSON)").performClick()
@@ -213,17 +237,18 @@ class JourneyInstrumentedTest {
         assertTrue("خروجی JSON باید موفق باشد", exportResult == "باشه")
         screenshot("12-export-json-dialog")
         if (nodeExists("باشه")) rule.onNodeWithText("باشه").performClick()
-        rule.onNodeWithText("بازگشت").performClick()
-        waitText("شروع تمرین")
+        backToHomeFromDashboard()
     }
 
     // ---------- ۵) پین نادرست: یک تلاش ناموفق (قفل پس از ۵ تلاش است — ریسک قفل صفر) ----------
     @Test
     fun t05_parentGateRejectsWrongPin() {
-        screenshot("t05-00-start")
+        // خوداتکا: اگر پین هنوز تعیین نشده، ابتدا درست تعیین می‌شود تا حالت «ورود» تضمین شود
+        openParentDashboard("1234")
+        backToHomeFromDashboard()
         waitText("بخش والدین")
         rule.onNodeWithText("بخش والدین").performClick()
-        waitText("ورود")
+        waitText("برای ورود، پین را وارد کنید.")
         rule.onNodeWithText("پین").performTextInput("9999")
         rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
         rule.onNodeWithText("ورود").performClick()
@@ -236,15 +261,8 @@ class JourneyInstrumentedTest {
     // ---------- ۶) حذف کامل پروفایل (FR-12) — عمداً آخرین آزمون چون مخرب است ----------
     @Test
     fun t06_parentDashboard_fullDeleteReturnsToOnboarding() {
-        screenshot("t06-00-start")
-        waitText("بخش والدین")
-        rule.onNodeWithText("بخش والدین").performClick()
-        waitText("ورود")
-        rule.onNodeWithText("پین").performTextInput("1234")
-        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
-        rule.onNodeWithText("ورود").performClick()
-        waitText("گزارش پیشرفت کودک")
-        device.swipe(device.displayWidth / 2, (device.displayHeight * 3) / 4, device.displayWidth / 2, device.displayHeight / 4, 12)
+        openParentDashboard("1234")
+        scrollToBottom()
         if (!waitUntilNode("حذف کامل پروفایل و داده کودک")) failWithTreeDump("دکمه حذف کامل پس از اسکرول یافت نشد")
         rule.onNodeWithText("حذف کامل پروفایل و داده کودک").performClick()
         waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
