@@ -120,8 +120,16 @@ jobs:
           # اجرای مستقیم am instrument انجام می‌شود تا اپ هنگام pull هنوز نصب باشد.
           script: |
             ./gradlew installDebug installDebugAndroidTest --stacktrace
-            adb shell am instrument -w ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+            # فاز ۷ (درس run #84/#86): دو فراخوانی مجزا — اول آزمون‌های مسیر اصلی
+            # (سفر + کارایی) تا شواهد حیاتی تولید و pull شود؛ آخرِ کار probe صوتی
+            # (اطلاعاتی، با timeout شل ۱۸۰ ثانیه) — AudioAvailabilityInstrumentedTest
+            # فقط اندازه‌گیری است و گیت کیفیت نیست؛ شکست/گیر آن نباید شواهد مسیر
+            # اصلی یا CI را خراب کند (گوینده سیستم روی شبیه‌ساز -noaudio ممکن است
+            # init ندهد یا کند باشد — ثبت صادقانه L-2).
+            adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
             grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+            timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+            grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
             # fix 19: pull شواهد «قبل از» verdict انجام می‌شود تا در شکستِ آزمون هم شواهد کامل
             # (فایل failure-context با درخت کامل + logcat + اسکرین‌شات‌های ثبت‌شده) آپلود شود (run #72: شواهد از دست رفت)
             mkdir -p ./device-capture
@@ -130,6 +138,7 @@ jobs:
             adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
             adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
             adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+            cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
             adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
             adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
             adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
@@ -140,12 +149,14 @@ jobs:
             adb shell wm density >> ./device-capture/device-metadata.txt
             find ./device-capture -name '*.png' | wc -l
             # fix 15: در خروجی am instrument -wِ کاملاً موفق فقط «OK (n tests)» می‌آید؛ خط‌های Failures:/Errors: فقط هنگام شکست چاپ می‌شوند (درس run #64 — ۷/۷ پاس ولی verdict سبز نشد)
+            # verdict فقط روی آزمون‌های مسیر اصلی است (probe صوتی جداگانه و اطلاعاتی است)
             grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — tail of output:"; tail -40 ./device-capture-instrument-stdout.txt; exit 1; }
             find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
             # fix 16: اسکرین‌شات تکراری (فریم کهنه takeScreenshot) شواهد را بی‌اعتبار می‌کند (run #66: دو جفت یکسان)
             # fix 17: هر خط در شل جدا اجرا می‌شود (fix 9) — متغیر بین خط‌ها باقی نمی‌ماند؛ verdict باید تک‌خطی و خودبسنده باشد (باطل‌شدن verdict در run #68)
             md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | grep -q . && { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest"; exit 1; } || echo "NO_DUPLICATE_SCREENSHOTS"
             test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+            test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
 
       - name: Upload instrumentation results
         if: always()
@@ -155,6 +166,7 @@ jobs:
           path: |
             app/build/outputs/androidTest-results/**/*.xml
             device-capture-instrument-stdout.txt
+            device-capture-audio-probe-stdout.txt
           if-no-files-found: warn
 
       - name: Upload real device screenshots + perf report
