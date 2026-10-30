@@ -87,13 +87,19 @@ class AppDatabaseTest {
     }
 
     @Test
-    fun outboxProcessingEventuallyDeadLettersAfterMaxRetries() = runBlocking {
+    fun outboxStaysPendingForeverWithoutRealServer_coversOldBug_CR02() = runBlocking {
+        // رگرسیون CR-02: رفتار قدیمی پس از ۵ دور پردازش محلی، عملیات سالم را DEAD_LETTER می‌کرد.
+        // قرارداد جدید: بدون transport واقعی هیچ وضعیتی تغییر نمی‌کند.
         syncManager.enqueue(profileId = "child1", entityType = "MASTERY", entityId = "m1", operation = "UPSERT", payloadJson = "{}", version = 1)
-        repeat(SyncManager.MAX_RETRY_BEFORE_DEAD_LETTER) {
-            syncManager.processPendingOutbox()
+        repeat(SyncManager.MAX_RETRY_BEFORE_DEAD_LETTER + 2) {
+            val report = syncManager.processPendingOutbox()
+            assertEquals(false, report.serverAvailable)
+            assertEquals(0, report.deadLettered)
         }
-        val remaining = dao.getPendingSyncOperations(50)
-        assertEquals(0, remaining.size)
+        val pending = dao.getPendingSyncOperations(50)
+        assertEquals(1, pending.size)
+        assertEquals(SyncManager.STATUS_PENDING, pending[0].status)
+        assertEquals(0, pending[0].retryCount)
     }
 
     @Test

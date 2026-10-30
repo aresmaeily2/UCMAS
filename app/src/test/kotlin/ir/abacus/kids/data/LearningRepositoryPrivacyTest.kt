@@ -109,15 +109,16 @@ class LearningRepositoryPrivacyTest {
     @Test
     fun `pendingCount uses SQL count and counts only PENDING rows`() = runBlocking {
         val profile = repository.createProfile("آرش", "AGE_7_9", nowEpochMs = 1_000L)
+        // createProfile خودش ۱ عملیات PROFILE در صف می‌گذارد + ۲ تلاش = ۳
         repository.recordAttempt(attempt("a1", profile.id))
         repository.recordAttempt(attempt("a2", profile.id).copy(id = "a2"))
-        assertEquals(2, syncManager.pendingCount())
+        assertEquals(3, syncManager.pendingCount())
 
         // یکی را SYNCED کنیم → شمارش باید فقط PENDING را ببیند
         val pending = dao.getPendingSyncOperations(50)
         dao.updateSyncOperationStatus(pending[0].id, SyncManager.STATUS_SYNCED, 0)
-        assertEquals(1, syncManager.pendingCount())
-        assertEquals(1, dao.countPendingSyncOperations())
+        assertEquals(2, syncManager.pendingCount())
+        assertEquals(2, dao.countPendingSyncOperations())
     }
 
     @Test
