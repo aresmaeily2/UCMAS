@@ -53,13 +53,44 @@ class JourneyInstrumentedTest {
     private fun nodeExists(text: String): Boolean =
         rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
-    private fun waitText(text: String, timeoutMs: Long = 15_000) {
-        rule.waitUntil(timeoutMillis = timeoutMs) { nodeExists(text) }
+    private fun waitText(text: String, timeoutMs: Long = 25_000) {
+        waitAnyOf(text, timeoutMs = timeoutMs)
+            ?: failWithTreeDump("متن یافت نشد: $text")
     }
 
-    private fun waitAnyOf(vararg texts: String, timeoutMs: Long = 15_000): String? {
-        rule.waitUntil(timeoutMillis = timeoutMs) { texts.any { nodeExists(it) } }
+    private fun waitAnyOf(vararg texts: String, timeoutMs: Long = 25_000): String? {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            texts.firstOrNull { nodeExists(it) }?.let { return it }
+            Thread.sleep(300)
+        }
         return texts.firstOrNull { nodeExists(it) }
+    }
+
+    private fun waitUntilNode(text: String, timeoutMs: Long = 15_000): Boolean {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            if (nodeExists(text)) return true
+            Thread.sleep(300)
+        }
+        return nodeExists(text)
+    }
+
+    /** در شکست، درخت semantics واقعی ثبت می‌شود تا ریشه مشکل از XML آرتیفکت خوانا باشد. */
+    private fun failWithTreeDump(reason: String): Nothing {
+        val tree = try {
+            rule.onRoot(useUnmergedTree = true).printToString()
+        } catch (e: Exception) {
+            "tree dump failed: ${e.message}"
+        }
+        val dir = InstrumentationRegistry.getInstrumentation().targetContext
+            .getExternalFilesDir("screenshots")!!
+        dir.mkdirs()
+        try {
+            File(dir, "ui-tree-dump-${System.currentTimeMillis()}.txt").writeText(tree)
+        } catch (_: Exception) {
+        }
+        throw AssertionError("$reason\n--- درخت UI (۲۰۰۰ نویسه اول) ---\n${tree.take(2000)}")
     }
 
     /** استخراج پاسخ چالش بزرگسال از متن واقعی نمایش‌داده‌شده («12 + 34 = ؟» با ارقام لاتین). */
@@ -80,7 +111,10 @@ class JourneyInstrumentedTest {
     // ---------- ۱) آنبوردینگ ----------
     @Test
     fun t01_onboardingCreateProfile_reachesHome() {
-        if (nodeExists("به چرتکه من خوش آمدی!")) {
+        // انتظار قطعی: یا آنبوردینگ (بدون پروفایل) یا خانه (پروفایل موجود) — بدون race فریم اول
+        val which = waitAnyOf("به چرتکه من خوش آمدی!", "شروع تمرین")
+            ?: failWithTreeDump("نه آنبوردینگ و نه خانه پس از ۲۵ ثانیه نمایش داده نشد")
+        if (which == "به چرتکه من خوش آمدی!") {
             screenshot("01-onboarding")
             rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آرش")
             rule.onNodeWithText("۷ تا ۹ سال").performClick()
@@ -98,11 +132,18 @@ class JourneyInstrumentedTest {
         waitText("شروع تمرین")
         rule.onNodeWithText("شروع تمرین").performClick()
         // درس با فاز تشخیصی شروع می‌شود؛ سؤال با contentDescription علامت‌گذاری شده است
-        rule.waitUntil(timeoutMillis = 20_000) {
-            rule.onAllNodes(SemanticsMatcher("سؤال درس") { node ->
+        val deadline = System.currentTimeMillis() + 30_000
+        while (System.currentTimeMillis() < deadline) {
+            val found = rule.onAllNodes(SemanticsMatcher("سؤال درس") { node ->
                 node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { d -> d.startsWith("سؤال:") } == true
             }).fetchSemanticsNodes().isNotEmpty()
+            if (found) break
+            Thread.sleep(300)
         }
+        val questionVisible = rule.onAllNodes(SemanticsMatcher("سؤال درس") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { d -> d.startsWith("سؤال:") } == true
+        }).fetchSemanticsNodes().isNotEmpty()
+        if (!questionVisible) failWithTreeDump("درس و سؤال تشخیصی پس از ۳۰ ثانیه نمایش داده نشد")
         screenshot("04-lesson-diagnostic")
         assertTrue(
             "چرتکه تعاملی روی صفحه نیست",
@@ -134,7 +175,8 @@ class JourneyInstrumentedTest {
     fun t04_parentGateSetup_unlocksDashboardWithExport() {
         waitText("بخش والدین")
         rule.onNodeWithText("بخش والدین").performClick()
-        val isSetup = nodeExists("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.")
+        val isSetup = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
+            == "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
         screenshot("09-parent-gate")
         rule.onNodeWithText("پین").performTextInput("1234")
         if (isSetup) {
@@ -146,13 +188,12 @@ class JourneyInstrumentedTest {
         screenshot("10-parent-dashboard-report")
         // بخش مدیریت داده (خروجی/حذف) — در صورت نیاز اسکرول
         device.swipe(device.displayWidth / 2, (device.displayHeight * 3) / 4, device.displayWidth / 2, device.displayHeight / 4, 12)
-        rule.waitUntil(timeoutMillis = 10_000) { nodeExists("خروجی کامل داده (JSON)") }
+        if (!waitUntilNode("خروجی کامل داده (JSON)")) failWithTreeDump("بخش مدیریت داده پس از اسکرول یافت نشد")
         screenshot("11-parent-dashboard-data")
         rule.onNodeWithText("خروجی کامل داده (JSON)").performClick()
-        rule.waitUntil(timeoutMillis = 10_000) {
-            nodeExists("باشه") || nodeExists("خروجی ناموفق بود")
-        }
-        assertTrue("خروجی JSON باید موفق باشد", nodeExists("باشه"))
+        val exportResult = waitAnyOf("باشه", "خروجی ناموفق بود")
+            ?: failWithTreeDump("دیالوگ نتیجه خروجی JSON ظاهر نشد")
+        assertTrue("خروجی JSON باید موفق باشد", exportResult == "باشه")
         screenshot("12-export-json-dialog")
         if (nodeExists("باشه")) rule.onNodeWithText("باشه").performClick()
         rule.onNodeWithText("بازگشت").performClick()
@@ -185,14 +226,14 @@ class JourneyInstrumentedTest {
         rule.onNodeWithText("ورود").performClick()
         waitText("گزارش پیشرفت کودک")
         device.swipe(device.displayWidth / 2, (device.displayHeight * 3) / 4, device.displayWidth / 2, device.displayHeight / 4, 12)
-        rule.waitUntil(timeoutMillis = 10_000) { nodeExists("حذف کامل پروفایل و داده کودک") }
+        if (!waitUntilNode("حذف کامل پروفایل و داده کودک")) failWithTreeDump("دکمه حذف کامل پس از اسکرول یافت نشد")
         rule.onNodeWithText("حذف کامل پروفایل و داده کودک").performClick()
         waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
         screenshot("14-delete-confirm-dialog")
         rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
         rule.onNodeWithText("حذف کامل").performClick()
         // پس از حذف، اپ باید به آنبوردینگ برگردد (حالت خالی معتبر)
-        waitText("به چرتکه من خوش آمدی!", timeoutMs = 20_000)
+        waitText("به چرتکه من خوش آمدی!", timeoutMs = 30_000)
         screenshot("15-after-delete-onboarding")
     }
 }

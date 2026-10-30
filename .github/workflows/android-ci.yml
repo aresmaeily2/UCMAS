@@ -115,8 +115,13 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
           script: |
+            set +e
             ./gradlew connectedDebugAndroidTest --stacktrace
-            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture || echo "device-capture pull failed"
+            TEST_EXIT=$?
+            mkdir -p ./device-capture
+            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture/ || echo "pull files failed"
+            adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+            exit $TEST_EXIT
 
       - name: Upload instrumentation results
         if: always()
