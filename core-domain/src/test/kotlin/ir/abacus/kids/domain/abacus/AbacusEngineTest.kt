@@ -117,4 +117,36 @@ class AbacusEngineTest {
         assertEquals(8L, earthResult.newState.toNumber())
         assertEquals("ستون اندیس ۲ صدگان است", "صدگان", AbacusEngine.placeValueNameFa(2))
     }
+
+    @Test
+    fun `property round trip holds across multiple seeds - expanded phase 5 coverage`() {
+        // سه seed مستقل × ۲۰۰۰ عدد = ۶۰۰۰ تبدیل دوطرفه بازتولیدپذیر (بند ۳ فاز ۵)
+        for (baseSeed in listOf(1L, 123456789L, 987654321L)) {
+            var seed = baseSeed
+            var min = Long.MAX_VALUE
+            var max = Long.MIN_VALUE
+            repeat(2000) {
+                seed = (seed * 6364136223846793005L + 1442695040888963407L) and Long.MAX_VALUE
+                val n = seed % 100000L
+                val state = AbacusState.fromNumber(n, rodCount = 5)
+                assertEquals("seed=$baseSeed عدد $n", n, state.toNumber())
+                min = minOf(min, n); max = maxOf(max, n)
+            }
+            assertTrue("بازه نمونه باید معنادار باشد", min < max)
+        }
+    }
+
+    @Test
+    fun `state survives full reset and rebuild cycle repeatedly`() {
+        var state = AbacusEngine.reset(5)
+        // ۵۰ چرخه ساخت/ریست با اعداد مرزی (بند ۲ فاز ۵: صفر، ظرفیت، reset)
+        val edges = listOf(0L, 5L, 9L, 10L, 95L, 4L, 99999L)
+        repeat(50) { i ->
+            val n = edges[i % edges.size]
+            state = AbacusState.fromNumber(n, rodCount = 5)
+            assertEquals(n, state.toNumber())
+            state = AbacusEngine.reset(5)
+            assertEquals(0L, state.toNumber())
+        }
+    }
 }

@@ -251,4 +251,30 @@ class AdaptiveEngineTest {
         isDelayedReview = false,
         occurredAtEpochMs = at,
     )
+
+    @Test
+    fun `alternating correct and incorrect answers hold at learning without promotion (contradictory evidence)`() {
+        // بند ۴ فاز ۵: شواهد متضاد — یک در میان درست/غلط نباید ارتقا بدهد
+        val attempts = listOf(
+            AttemptRecord("1", "child1", "L3", "i1", "s1", "A", 6, 6, isCorrect = true, errorType = ErrorType.NONE, hintsUsedCount = 0, responseTimeMs = 2500, isDelayedReview = false, occurredAtEpochMs = now - 5000),
+            AttemptRecord("2", "child1", "L3", "i2", "s1", "A", 7, 3, isCorrect = false, errorType = ErrorType.E_OP, hintsUsedCount = 0, responseTimeMs = 3000, isDelayedReview = false, occurredAtEpochMs = now - 4000),
+            AttemptRecord("3", "child1", "L3", "i3", "s2", "B", 6, 6, isCorrect = true, errorType = ErrorType.NONE, hintsUsedCount = 0, responseTimeMs = 2500, isDelayedReview = false, occurredAtEpochMs = now - 3000),
+            AttemptRecord("4", "child1", "L3", "i4", "s2", "B", 5, 8, isCorrect = false, errorType = ErrorType.E_OP, hintsUsedCount = 0, responseTimeMs = 3000, isDelayedReview = false, occurredAtEpochMs = now - 2000),
+            AttemptRecord("5", "child1", "L3", "i5", "s3", "A", 6, 6, isCorrect = true, errorType = ErrorType.NONE, hintsUsedCount = 0, responseTimeMs = 2500, isDelayedReview = false, occurredAtEpochMs = now - 1000),
+        )
+
+        val decision = engine.evaluateNextStep(
+            currentSkill = SkillId.L3_FIVE_COMPLEMENTS,
+            currentMastery = baseMastery(),
+            recentAttemptsForSkill = attempts,
+            prerequisiteMasteries = masterPrereqs(),
+            allSkillsDueForReview = emptyList(),
+            nowEpochMs = now,
+        )
+
+        assertNotEquals(NextActionType.ADVANCE_NEXT_SKILL, decision.actionType)
+        assertEquals(MasteryStatus.LEARNING, decision.updatedMastery.status)
+        // سابقه پاک نمی‌شود: شمارنده تلاش‌ها جمع زده شده است
+        assertEquals(5, decision.updatedMastery.totalAttemptCount)
+    }
 }

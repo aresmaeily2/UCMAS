@@ -90,4 +90,59 @@ class CurriculumValidatorTest {
         assertTrue(result.errors.any { it.contains("مهارت ناشناخته") })
         assertTrue(result.errors.any { it.contains("درس تکراری") })
     }
+
+    @Test
+    fun `phase 5 - every lesson and exercise passes structural review individually`() {
+        // بند ۵ فاز ۵: بازبینی «هر درس و هر تمرین» به‌صورت شماره‌گذاری‌شده با پیام مشخص
+        val curriculum = loadCurriculum()
+        val itemIds = mutableSetOf<String>()
+        // نمادهای عملیات معتبر مطابق قرارداد اعتبارسنج (CurriculumValidator.KNOWN_OPERATION_SYMBOLS)
+        val knownOperationSymbols = setOf("+", "-", "BUILD", "READ")
+        assertEquals("۶ درس پایه L0..L5", 6, curriculum.lessons.size)
+        for (lesson in curriculum.lessons) {
+            assertTrue("«${lesson.id}»: هدف درس فارسی خالی است", lesson.objectiveFa.isNotBlank())
+            assertTrue("«${lesson.id}»: مثال حل‌شده باید حداقل یک گام داشته باشد", lesson.workedExample.stepsFa.isNotEmpty())
+            assertEquals("«${lesson.id}»: MVP دقیقاً ۵ تمرین تعریف کرده", 5, lesson.exercises.size)
+            assertTrue(
+                "«${lesson.id}»: حداقل یک تمرین هدایت‌شده لازم است",
+                lesson.exercises.any { it.guided },
+            )
+            assertTrue(
+                "«${lesson.id}»: حداقل یک تمرین مستقل لازم است",
+                lesson.exercises.any { !it.guided },
+            )
+            for (exercise in lesson.exercises) {
+                assertTrue(
+                    "شناسه تمرین تکراری: ${exercise.itemId}",
+                    itemIds.add(exercise.itemId),
+                )
+                assertTrue(
+                    "${exercise.itemId}: promptType (برچسب آموزشی) خالی است",
+                    exercise.promptType.isNotBlank(),
+                )
+                assertTrue(
+                    "${exercise.itemId}: operationSymbol ناشناخته (${exercise.operationSymbol})",
+                    exercise.operationSymbol in knownOperationSymbols,
+                )
+                assertTrue(
+                    "${exercise.itemId}: prompt فارسی خالی است",
+                    exercise.promptFa.isNotBlank(),
+                )
+                assertTrue(
+                    "${exercise.itemId}: expectedNumber=${exercise.expectedNumber} خارج از ظرفیت سوروبان ۵ستونه (۰ تا ۹۹٬۹۹۹)",
+                    exercise.expectedNumber in 0L..99_999L,
+                )
+                assertTrue(
+                    "${exercise.itemId}: startNumber خارج از ظرفیت",
+                    exercise.startNumber in 0L..99_999L,
+                )
+            }
+        }
+        // کلید پاسخِ هر تمرینِ هر درس هم یک‌بار دیگر از مسیر اعتبارسنج رسمی چک می‌شود
+        val result = CurriculumValidator.validate(curriculum)
+        assertTrue(
+            "کلید پاسخ نامعتبر:\n" + result.errors.joinToString("\n") { "- $it" },
+            result.isValid,
+        )
+    }
 }
