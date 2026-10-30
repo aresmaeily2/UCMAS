@@ -97,6 +97,17 @@ class AppDatabaseTest {
     }
 
     @Test
+    fun outboxDeletionKeepsProfileDeleteTombstoneForFutureServer() = runBlocking {
+        syncManager.enqueue(profileId = "child1", entityType = "PROFILE_DELETE", entityId = "child1", operation = "DELETE", payloadJson = "{}", version = 1)
+        syncManager.enqueue(profileId = "child1", entityType = "ATTEMPT", entityId = "a1", operation = "UPSERT", payloadJson = "{}", version = 1)
+        dao.deleteOutboxForProfile("child1")
+        val pending = dao.getPendingSyncOperations(50)
+        assertEquals("فقط سنگ‌قبر حذف باید بماند (CR-04)", 1, pending.size)
+        assertEquals("PROFILE_DELETE", pending[0].entityType)
+        assertEquals("شمارش SQL باید با صف بخواند (CR-03)", 1, dao.countPendingSyncOperations())
+    }
+
+    @Test
     fun deleteEntireChildProfileDataRemovesEveryTraceIncludingConsent() = runBlocking {
         dao.upsertProfile(profile())
         dao.insertConsent(

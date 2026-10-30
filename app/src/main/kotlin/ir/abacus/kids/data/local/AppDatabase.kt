@@ -149,6 +149,10 @@ interface AbacusDao {
     @Query("SELECT * FROM sync_outbox WHERE status = 'PENDING' ORDER BY createdAtEpochMs ASC LIMIT :limit")
     suspend fun getPendingSyncOperations(limit: Int = 50): List<SyncOperationEntity>
 
+    /** شمارش مستقیم در SQL (CR-03): صف نباید برای شمارش در حافظه بارگذاری شود */
+    @Query("SELECT COUNT(*) FROM sync_outbox WHERE status = 'PENDING'")
+    suspend fun countPendingSyncOperations(): Int
+
     @Query("UPDATE sync_outbox SET status = :newStatus, retryCount = :retryCount WHERE id = :id")
     suspend fun updateSyncOperationStatus(id: String, newStatus: String, retryCount: Int)
 
@@ -165,7 +169,12 @@ interface AbacusDao {
     @Query("DELETE FROM consent_records WHERE profileId = :profileId")
     suspend fun deleteConsentsForProfile(profileId: String)
 
-    @Query("DELETE FROM sync_outbox WHERE profileId = :profileId")
+    /**
+     * حذف صف این پروفایل به‌جز سنگ‌قبر حذف (CR-04):
+     * عملیات PROFILE_DELETE باید برای رسیدن به سرور آینده (حق فراموشی) حفظ شود؛
+     * حذف هرگز نباید «بی‌صدا» از صف خارج شود (FR-10).
+     */
+    @Query("DELETE FROM sync_outbox WHERE profileId = :profileId AND entityType != 'PROFILE_DELETE'")
     suspend fun deleteOutboxForProfile(profileId: String)
 
     @Query("DELETE FROM child_profiles WHERE id = :profileId")

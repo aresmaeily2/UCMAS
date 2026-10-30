@@ -60,7 +60,10 @@ class LearningRepository(
     suspend fun updateProfileSettings(profile: ChildProfileEntity, nowEpochMs: Long) {
         val updated = profile.copy(updatedAtEpochMs = nowEpochMs, version = profile.version + 1)
         dao.upsertProfile(updated)
-        syncManager.enqueueProfileUpsert(updated)
+        if (isConsentGranted(profile.id)) {
+            syncManager.enqueueProfileUpsert(updated)
+        }
+        // رضایت لغوشده (CR-05): ذخیره محلی ادامه دارد؛ ارسال سروری متوقف می‌شود
     }
 
     suspend fun recordAttempt(record: AttemptRecord) {
@@ -82,7 +85,11 @@ class LearningRepository(
         )
         // درج یکتا: اگر همان تلاش قبلاً ثبت شده باشد، IGNORE می‌شود (idempotency)
         dao.insertAttemptIdempotent(entity)
-        syncManager.enqueueAttempt(entity, json)
+        if (isConsentGranted(record.profileId)) {
+            syncManager.enqueueAttempt(entity, json)
+        }
+        // رضایت لغوشده (CR-05): ثبت محلی برای ادامه یادگیری آفلاین حفظ می‌شود ولی
+        // هیچ داده جدیدی به صف ارسال سروری افزوده نمی‌شود
     }
 
     suspend fun getAttemptsForSkill(profileId: String, skillId: String): List<AttemptRecord> =
@@ -108,7 +115,9 @@ class LearningRepository(
             version = (local?.version ?: 0) + 1,
         )
         dao.upsertSkillMastery(entity)
-        syncManager.enqueueMastery(entity, json)
+        if (isConsentGranted(state.profileId)) {
+            syncManager.enqueueMastery(entity, json)
+        }
     }
 
     suspend fun getMasteries(profileId: String): List<SkillMasteryState> =
@@ -137,10 +146,34 @@ class LearningRepository(
         return json.encodeToString(bundle)
     }
 
-    /** حذف کامل و تراکنشی داده کودک (FR-12) */
+    /** حذف کامل و تراکنشی داده کودک (FR-12) — با حفظ سنگ‌قبر PROFILE_DELETE برای سرور آینده (CR-04) */
     suspend fun deleteEntireProfile(profileId: String) {
         dao.deleteEntireChildProfileData(profileId)
+        // تنها رکورد مجاز باقی‌مانده در صف: درخواست حذف برای سرور آینده.
+        // idempotencyKey یکتا مانع دوباره‌نویسی می‌شود (حذف دوباره هم دقیقاً یک عملیات می‌گذارد).
+        syncManager.enqueueProfileDeletion(profileId)
     }
+
+    /** لغو رضایت (CR-05): رکورد REVOKED ثبت و خودِ اعلان لغو به صف ارسال افزوده می‌شود */
+    suspend fun revokeConsent(profileId: String, nowEpochMs: Long): Boolean {
+        val profile = dao.getProfileById(profileId) ?: return false
+        val record = ConsentRecordEntity(
+            id = UUID.randomUUID().toString(),
+            guardianId = profile.guardianId,
+            profileId = profileId,
+            policyVersion = POLICY_VERSION,
+            status = "REVOKED",
+            timestampEpochMs = nowEpochMs,
+        )
+        dao.insertConsent(record)
+        // خودِ اعلان لغو باید به سرور برسد؛ مستقل از وضعیت رضایت فعلی صف می‌شود
+        syncManager.enqueueConsent(record, json)
+        return true
+    }
+
+    /** آیا آخرین رکورد رضایت این پروفایل GRANTED است؟ (نگهبان همه صف‌های ارسال) */
+    suspend fun isConsentGranted(profileId: String): Boolean =
+        dao.getLatestConsent(profileId)?.status == "GRANTED"
 
     private fun AttemptEntity.toDomain(): AttemptRecord = AttemptRecord(
         id = id,
