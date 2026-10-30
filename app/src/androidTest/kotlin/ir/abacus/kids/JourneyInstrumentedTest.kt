@@ -56,6 +56,13 @@ class JourneyInstrumentedTest {
         )
         dir.mkdirs()
         device.waitForIdle(2_000)
+        // fix 16: framebuffer شبیه‌ساز (swiftshader) یک فریم عقب است — شواهد run #66:
+        // 02==03 (03 باید خانه باشد ولی آنبوردینگ ثبت شده)، 10==11 و 04 حالت بارگذاری.
+        // فریم اول دورریز می‌شود و پس از ۵۰۰ms فریم واقعی گرفته می‌شود.
+        val warmup = File(dir, "warmup-$name.tmp.png")
+        device.takeScreenshot(warmup)
+        warmup.delete()
+        Thread.sleep(500)
         val file = File(dir, "$name.png")
         assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
     }
