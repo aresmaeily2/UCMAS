@@ -55,6 +55,18 @@ class JourneyInstrumentedTest {
     private fun nodeExists(text: String): Boolean =
         rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
+    private fun nodeExistsContaining(part: String): Boolean =
+        rule.onAllNodesWithText(part, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    private fun waitUntilNodeContaining(part: String, timeoutMs: Long = 15_000): Boolean {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            if (nodeExistsContaining(part)) return true
+            Thread.sleep(300)
+        }
+        return nodeExistsContaining(part)
+    }
+
     private fun waitText(text: String, timeoutMs: Long = 25_000) {
         waitAnyOf(text, timeoutMs = timeoutMs)
             ?: failWithTreeDump("متن یافت نشد: $text")
@@ -232,11 +244,12 @@ class JourneyInstrumentedTest {
         if (!waitUntilNode("خروجی کامل داده (JSON)")) failWithTreeDump("بخش مدیریت داده پس از اسکرول یافت نشد")
         screenshot("11-parent-dashboard-data")
         rule.onNodeWithText("خروجی کامل داده (JSON)").performClick()
-        val exportResult = waitAnyOf("باشه", "خروجی ناموفق بود")
-            ?: failWithTreeDump("دیالوگ نتیجه خروجی JSON ظاهر نشد")
-        assertTrue("خروجی JSON باید موفق باشد", exportResult == "باشه")
-        screenshot("12-export-json-dialog")
-        if (nodeExists("باشه")) rule.onNodeWithText("باشه").performClick()
+        // نتیجه خروجی به‌صورت Text زیر دکمه نمایش داده می‌شود (دیالوگ نیست)
+        if (!waitUntilNodeContaining("خروجی کامل JSON ذخیره شد در:", timeoutMs = 20_000)) {
+            val failed = nodeExistsContaining("خروجی ناموفق بود")
+            failWithTreeDump(if (failed) "خروجی JSON در UI ناموفق بود" else "پیام نتیجه خروجی JSON ظاهر نشد")
+        }
+        screenshot("12-export-json-result")
         backToHomeFromDashboard()
     }
 
