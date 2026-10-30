@@ -1,5 +1,11 @@
 package ir.abacus.kids.data
 
+import ir.abacus.kids.data.local.AttemptEntity
+import ir.abacus.kids.data.local.ChildDataExportBundle
+import ir.abacus.kids.data.local.ChildProfileEntity
+import ir.abacus.kids.data.local.ConsentRecordEntity
+import ir.abacus.kids.data.local.SkillMasteryEntity
+import ir.abacus.kids.data.local.SyncOperationEntity
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
