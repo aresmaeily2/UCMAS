@@ -47,6 +47,9 @@ class JourneyInstrumentedTest {
 
     private val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
 
+    /** آخرین اسکرین‌شات ثبت‌شده — مرجع تشخیص «تغییر واقعی صفحه» برای ثبت بعدی. */
+    private var lastScreenshot: File? = null
+
     private fun screenshot(name: String) {
         // حافظه داخلی اپ (filesDir): همیشه قابل‌نوشتن و با run-as در CI قابل pull است؛
         // حافظه خارجی روی API 30+ از دید شل adb بسته است (FUSE) و pull شکست می‌خورد
@@ -56,19 +59,22 @@ class JourneyInstrumentedTest {
         )
         dir.mkdirs()
         device.waitForIdle(2_000)
-        // fix 16: framebuffer شبیه‌ساز (swiftshader) می‌تواند چند فریم عقب باشد — شواهد run #66/#68:
-        // 04==05 و 10==11 (صفحه‌های سنگین دیر رندر می‌شوند). تا دو برداشت متوالی یکسان
-        // (ثبات framebuffer) تکرار می‌شود؛ فایل همیشه آخرین فریم را دارد.
+        // fix 18: framebuffer شبیه‌ساز (swiftshader) می‌تواند چند ثانیه فریم قدیم را برگرداند.
+        // «دو فریم متوالی یکسان» به‌تنهایی کافی نیست (فریم قدیم هم یکسان است — run #70: 04==05 و 10==11).
+        // معیار درست: فریم ثبت‌شده باید (۱) با اسکرین‌شات مرجع قبلی متفاوت باشد (حالت جدید واقعاً رندر شده)
+        // و (۲) دو برداشت متوالی یکسان باشد (ثبات). حداکثر ۱۲ تلاش × 600ms؛ در صورت پویا بودن صفحه آخرین فریم می‌ماند.
         val file = File(dir, "$name.png")
+        val reference = lastScreenshot
         var prev: ByteArray? = null
-        for (attempt in 1..8) {
+        for (attempt in 1..12) {
             assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
             val bytes = file.readBytes()
-            if (prev != null && bytes.contentEquals(prev)) return // فریم ثابت ثبت شد
+            val differsFromReference = reference?.let { !bytes.contentEquals(it.readBytes()) } ?: true
+            if (differsFromReference && prev != null && bytes.contentEquals(prev)) break
             prev = bytes
             Thread.sleep(600)
         }
-        // پس از ۸ فریم متفاوت (محتوای پویا)، آخرین فریم معتبر باقی می‌ماند
+        lastScreenshot = file
     }
 
     private fun nodeExists(text: String): Boolean =
