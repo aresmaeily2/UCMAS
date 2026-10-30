@@ -65,8 +65,11 @@ class AbacusTouchPathPerfTest {
         }
 
         // گزارش برای pull در CI
-        val dir = InstrumentationRegistry.getInstrumentation().targetContext
-            .getExternalFilesDir("reports")!!
+        // حافظه داخلی اپ: قابل pull با run-as در CI (حافظه خارجی روی API 30+ از دید adb بسته است)
+        val dir = File(
+            InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
+            "reports",
+        )
         dir.mkdirs()
         File(dir, "abacus_touch_path_emulator.txt").writeText(report)
         println(report) // هم در لاگ instrumentation

@@ -47,8 +47,12 @@ class JourneyInstrumentedTest {
     private val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
 
     private fun screenshot(name: String) {
-        val dir = InstrumentationRegistry.getInstrumentation().targetContext
-            .getExternalFilesDir("screenshots")!!
+        // حافظه داخلی اپ (filesDir): همیشه قابل‌نوشتن و با run-as در CI قابل pull است؛
+        // حافظه خارجی روی API 30+ از دید شل adb بسته است (FUSE) و pull شکست می‌خورد
+        val dir = File(
+            InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
+            "screenshots",
+        )
         dir.mkdirs()
         device.waitForIdle(2_000)
         val file = File(dir, "$name.png")
@@ -117,8 +121,10 @@ class JourneyInstrumentedTest {
             "tree dump failed: ${e.message}"
         }
         val logcat = recentLogcat()
-        val dir = InstrumentationRegistry.getInstrumentation().targetContext
-            .getExternalFilesDir("screenshots")!!
+        val dir = File(
+            InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
+            "screenshots",
+        )
         dir.mkdirs()
         try {
             File(dir, "failure-context-${System.currentTimeMillis()}.txt")

@@ -114,13 +114,24 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
+          # توجه: runner هر خط را شل جدا اجرا می‌کند (fix 9) — هر خط باید خودبسنده باشد
           script: |
             ./gradlew connectedDebugAndroidTest --stacktrace || touch INSTRUMENTATION_FAILED
-            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture/ || echo "adb pull blocked by scoped storage — falling back to run-as"
-            adb exec-out run-as ir.abacus.kids tar -cf - -C /sdcard/Android/data/ir.abacus.kids files | tar -xf - -C ./device-capture/ || echo "run-as tar capture failed"
+            mkdir -p ./device-capture
+            adb exec-out run-as ir.abacus.kids tar -cf - files/screenshots 2>/dev/null | tar -xf - -C ./device-capture/ --strip-components=1 || echo "WARN: screenshots capture failed"
+            adb exec-out run-as ir.abacus.kids tar -cf - files/reports 2>/dev/null | tar -xf - -C ./device-capture/ --strip-components=1 || echo "WARN: reports capture failed"
             adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
-            ls -R ./device-capture | head -60
+            adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
+            adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
+            adb shell getprop ro.build.version.release >> ./device-capture/device-metadata.txt
+            adb shell getprop ro.build.version.sdk >> ./device-capture/device-metadata.txt
+            adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
+            adb shell wm size >> ./device-capture/device-metadata.txt
+            adb shell wm density >> ./device-capture/device-metadata.txt
+            find ./device-capture/screenshots -name '*.png' | wc -l
             [ -f INSTRUMENTATION_FAILED ] && echo "INSTRUMENTATION_TESTS_FAILED" && exit 1 || echo "instrumentation tests OK"
+            find ./device-capture/screenshots -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+            test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
 
       - name: Upload instrumentation results
         if: always()
@@ -137,3 +148,4 @@ jobs:
           name: device-capture
           path: |
             device-capture/**/*
+          if-no-files-found: error
