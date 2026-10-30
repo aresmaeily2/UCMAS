@@ -14,22 +14,22 @@
 
 ## ۲. فرمان‌ها و نتیجه واقعی آخرین اجرا
 
-کامیت مرجع (فعلی): `8f5adee` — **run #93 (push، id 41090175173)**، هر دو جاب `success`.
-لینک: https://github.com/aresmaeily2/UCMAS/actions/runs/41090175173
+کامیت مرجع (فعلی): `58275a3` — **run #97 (push، id 41095855929)**، هر دو جاب `success`.
+لینک: https://github.com/aresmaeily2/UCMAS/actions/runs/41095855929
 اجراهای قبلی (run #78 روی `58945c5`، #82 روی `bae4e11`، #11 روی `1089bab` و…) شواهد تاریخی همان کامیت‌های خودند.
 
 | فرمان | محیط | نتیجه واقعی | مدرک |
 |---|---|---|---|
-| `./gradlew :core-domain:test` | CI run #93 | ✅ **۵۷ تست، ۰ شکست، ۰ خطا** | آرتیفکت `test-results` (XML تجزیه‌شده: ۷ کلاس) |
-| `./gradlew testDebugUnitTest` | CI run #93 | ✅ **۴۰ تست (۳۵ Robolectric + ۵ JVM صوتی)، ۰ شکست** | همان آرتیفکت، پوشه `app/...` |
-| `./gradlew lintDebug` | CI run #93 | ✅ **۰ خطا، ۱۶ هشدار، ۱ اطلاع** (فاز ۷-a: ۲ UnusedResources حذف شد) | آرتیفکت `lint-report` (`lint-results-debug.xml` تجزیه‌شده) |
-| `./gradlew assembleDebug` | CI run #93 | ✅ `app-debug.apk` — **۸٬۴۸۵٬۱۸۵ بایت**، SHA-256: `61ad48bdff83f5a99ee170d6587eef057803cfa7a283e70c4e5463ee7984fcdf` | آرتیفکت `app-debug-apk` (hash روی فایل دانلودشده) |
-| `am instrument` (۶ سفر + ۱ کارایی) | CI run #93 — شبیه‌ساز API 30 | ✅ **۷/۷ پاس** — `OK (7 tests)` | آرتیفکت `device-capture` + verdict `INSTRUMENTATION_TESTS_OK` در لاگ جاب |
-| `am instrument` (probe صوتی اطلاعاتی) | CI run #93 — فراخوانی مجزا پس از مسیر اصلی | ✅ **۱/۱** — `OK (1 test)`؛ ثبت صادقانه: شبیه‌ساز CI سرویس TTS ندارد (status=-1، engines=[]، AppsFilter BLOCKED) — L-2 | `device-capture/reports/tts_availability.txt` + verdict `AUDIO_PROBE_REPORT_OK` |
-| اسکرین‌شات واقعی | CI run #93 | ✅ **۱۳ تصویر 1080×2340، md5 همه یکتا** (verdict `NO_DUPLICATE_SCREENSHOTS`) | آرتیفکت `device-capture/screenshots` |
-| گزارش کارایی | CI run #93 | ✅ `reports/abacus_touch_path_emulator.txt` — **p50=10µs، p95=16µs، avg=49.3µs، max=23.0ms** (هدف PRD: 100ms) | همان آرتیفکت + verdict `PERF_REPORT_OK` |
+| `./gradlew :core-domain:test` | CI run #97 | ✅ **۵۷ تست، ۰ شکست، ۰ خطا** | آرتیفکت `test-results` (XML تجزیه‌شده: ۷ کلاس) |
+| `./gradlew testDebugUnitTest` | CI run #97 | ✅ **۴۰ تست (۳۵ Robolectric + ۵ JVM صوتی)، ۰ شکست** | همان آرتیفکت، پوشه `app/...` |
+| `./gradlew lintDebug` | CI run #97 | ✅ **۰ خطا، ۱۶ هشدار، ۱ اطلاع** (فاز ۷-a: ۲ UnusedResources حذف شد) | آرتیفکت `lint-report` (`lint-results-debug.xml` تجزیه‌شده) |
+| `./gradlew assembleDebug` | CI run #97 | ✅ `app-debug.apk` — **۸٬۴۸۵٬۰۶۱ بایت**، SHA-256: `1e6cb9971d8a62c878382e0796a9c82965cb0d63bfc6ab71bf1111697b74464f` | آرتیفکت `app-debug-apk` (hash روی فایل دانلودشده) |
+| `am instrument` (۶ سفر + ۱ کارایی) | CI run #97 — شبیه‌ساز API 30 | ✅ **۷/۷ پاس** — `OK (7 tests)` | آرتیفکت `device-capture` + verdict `INSTRUMENTATION_TESTS_OK` در لاگ جاب |
+| `am instrument` (probe صوتی اطلاعاتی) | CI run #97 — فراخوانی مجزا پس از مسیر اصلی | ✅ **۱/۱** — `OK (1 test)`؛ ثبت صادقانه: شبیه‌ساز CI سرویس TTS ندارد (status=-1، engines=[]، AppsFilter BLOCKED) — L-2 | `device-capture/reports/tts_availability.txt` + verdict `AUDIO_PROBE_REPORT_OK` |
+| اسکرین‌شات واقعی | CI run #97 | ✅ **۱۳ تصویر 1080×2340، md5 همه یکتا** (verdict `NO_DUPLICATE_SCREENSHOTS`) | آرتیفکت `device-capture/screenshots` |
+| گزارش کارایی | CI run #97 | ✅ `reports/abacus_touch_path_emulator.txt` — **p50=12µs، p95=21µs، avg=76.4µs، max=77.8ms** (هدف PRD: 100ms) | همان آرتیفکت + verdict `PERF_REPORT_OK` |
 
-## ۳. تفکیک کامل ۹۷ آزمون واحد + ۸ آزمون دستگاه (از XML آرتیفکت test-results، run #93)
+## ۳. تفکیک کامل ۹۷ آزمون واحد + ۸ آزمون دستگاه (از XML آرتیفکت test-results، run #97)
 
 | کلاس آزمون | تعداد | نتیجه | حوزه |
 |---|---|---|---|
@@ -51,7 +51,7 @@
 | LessonAudioTest | 5 | ۰ شکست | **FR-13 (فاز ۷)**: صوت خاموش → هیچ گوینده‌ای ساخته/صدا‌یی پخش نمی‌شود؛ صوت روشن → سؤال + بازخورد («تیتر. توضیح») گفته می‌شود؛ سؤال خالی نادیده؛ release گوینده را می‌بندد؛ پس از release موتور تازه ساخته می‌شود |
 | **جمع واحد** | **97** | **۰ شکست، ۰ خطا** | |
 | JourneyInstrumentedTest (شبیه‌ساز) | 6 | ۰ شکست | سفر کامل واقعی: آنبوردینگ←خانه←درس+بازخورد←تنظیمات←قفل والد(پین+چالش بزرگسال)←داشبورد+خروجی JSON←پین نادرست←حذف کامل←آنبوردینگ (فاز ۷: اسکرول کامپوزیتی قطعی در داشبورد + تلاش مجدد قطعی دیالوگ حذف) |
-| AbacusTouchPathPerfTest (شبیه‌ساز) | 1 | ۰ شکست | بنچمارک مسیر لمس: ۲۰۰۰ تکرار — p95=16µs (هدف 100ms) |
+| AbacusTouchPathPerfTest (شبیه‌ساز) | 1 | ۰ شکست | بنچمارک مسیر لمس: ۲۰۰۰ تکرار — p95=21µs (هدف 100ms) |
 | AudioAvailabilityInstrumentedTest (شبیه‌ساز، اطلاعاتی) | 1 | ۰ شکست | **FR-13**: اندازه‌گیری صادقانه دسترس‌پذیری گوینده — روی این شبیه‌ساز هیچ سرویس TTS نیست (status=-1، engines=[])؛ نتیجه در `reports/tts_availability.txt`؛ گیت کیفیت نیست (L-2) |
 | **جمع دستگاه** | **8** | **۰ شکست** | |
 | **مجموع کل** | **105** | **۰ شکست، ۰ خطا** | |
@@ -62,10 +62,10 @@
 |---|---|---|---|
 | تست instrumentation/UI (Compose UI Test) | ✅ در CI روی شبیه‌ساز سبز (run #93، ۷/۷ + probe) | — | — |
 | اجرای APK + اسکرین‌شات واقعی | ✅ در CI (۱۳ تصویر بدون تکرار + متادیتای دستگاه) | — | بازبینی بصری انسانی اسکرین‌شات‌ها (کارفرما/طراح) |
-| اندازه‌گیری کارایی ≤100ms | ✅ روی شبیه‌ساز (p95=16µs؛ **دستگاه مرجع فیزیکی نیست** — در گزارش صادقانه ثبت شده) | — | تکرار بنچمارک روی دستگاه مرجع پس از آلفا |
+| اندازه‌گیری کارایی ≤100ms | ✅ روی شبیه‌ساز (p95=21µs؛ **دستگاه مرجع فیزیکی نیست** — در گزارش صادقانه ثبت شده) | — | تکرار بنچمارک روی دستگاه مرجع پس از آلفا |
 | crash-recovery | ✅ ProcessDeathRecoveryTest (Robolectric، فایل واقعی Room) + سفر instrumentation شامل حذف کامل | — | — |
 | property-based با seed | ✅ ۶۰۰۰ تبدیل با ۳ seed ثبت‌شده + ۵۰ چرخه reset/ظرفیت | — | توسعه fuzz بیشتر در صورت صلاحدید |
-| پخش واقعی صوت TTS فارسی | ✅ پیاده‌سازی + کاهش شایسته (فاز ۷، ADR-15)؛ 🟡 سنجش کیفیت گوینده روی دستگاه فیزیکی | شبیه‌ساز CI هیچ سرویس TTS ندارد (probe اطلاعاتی run #93: status=-1، engines=[]) | سنجش گوینده فارسی روی دستگاه فیزیکی (L-2) |
+| پخش واقعی صوت TTS فارسی | ✅ پیاده‌سازی + کاهش شایسته (فاز ۷، ADR-15)؛ 🟡 سنجش کیفیت گوینده روی دستگاه فیزیکی | شبیه‌ساز CI هیچ سرویس TTS ندارد (probe اطلاعاتی run #97: status=-1، engines=[]) | سنجش گوینده فارسی روی دستگاه فیزیکی (L-2) |
 | آزمون TalkBack فارسی و لمس واقعی روی دستگاه | ❌ انجام نشده | نیازمند دستگاه فیزیکی | بازبینی دستی با TalkBack روی دستگاه (L-8) |
 | مهاجرت ۱→۲ با MigrationTestHelper روی instrumentation | 🟡 جایگزین Robolectric سبز است | فایل اسکیمای v1 export نشده بود (نسخه ۱ منتشر نشده) | Helper برای مهاجرت‌های آینده (schema export از نسخه فعلی فعال است) |
 | بازبینی امنیتی مستقل (MASVS) و dependency scanning | ❌ انجام نشده | نیازمند بودجه/دسترسی بیرونی | در KNOWN_LIMITATIONS.md (L-11) ثبت شده |
