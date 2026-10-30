@@ -117,9 +117,13 @@ jobs:
           # توجه: runner هر خط را شل جدا اجرا می‌کند (fix 9) — هر خط باید خودبسنده باشد
           script: |
             ./gradlew connectedDebugAndroidTest --stacktrace || touch INSTRUMENTATION_FAILED
+            adb root
+            adb wait-for-device
             mkdir -p ./device-capture
-            adb exec-out run-as ir.abacus.kids tar -cf - files/screenshots 2>/dev/null | tar -xf - -C ./device-capture/ --strip-components=1 || echo "WARN: screenshots capture failed"
-            adb exec-out run-as ir.abacus.kids tar -cf - files/reports 2>/dev/null | tar -xf - -C ./device-capture/ --strip-components=1 || echo "WARN: reports capture failed"
+            adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
+            adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+            adb exec-out run-as ir.abacus.kids tar -cf - files/screenshots | tar -xf - -C ./device-capture/ --strip-components=1 || echo "WARN: run-as fallback failed"
+            adb shell run-as ir.abacus.kids ls files/screenshots || echo "DIAGNOSTIC: run-as ls failed"
             adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
             adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
             adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
