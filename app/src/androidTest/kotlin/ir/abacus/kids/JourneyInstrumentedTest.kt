@@ -152,6 +152,18 @@ class JourneyInstrumentedTest {
         return answer.toString()
     }
 
+    /** بستن IME با KEYCODE_ESCAPE (۱۱۱) — در نبود IME بی‌اثر است (برخلاف BACK) و ریسک ناوبری ندارد. */
+    private fun closeKeyboard() {
+        device.executeShellCommand("input keyevent 111")
+        device.waitForIdle(1_000)
+    }
+
+    /** تایپ در فیلد + بستن قطعی IME — کیبورد باز، مختصات کلیک‌های بعدی را جابه‌جا می‌کند (شکست run #60). */
+    private fun typeAndCloseKeyboard(text: String, value: String) {
+        rule.onNodeWithText(text).performTextInput(value)
+        closeKeyboard()
+    }
+
     // ---------- ۱) آنبوردینگ ----------
     @Test
     fun t01_onboardingCreateProfile_reachesHome() {
@@ -160,8 +172,11 @@ class JourneyInstrumentedTest {
             ?: failWithTreeDump("نه آنبوردینگ و نه خانه پس از ۲۵ ثانیه نمایش داده نشد")
         if (which == "به چرتکه من خوش آمدی!") {
             screenshot("01-onboarding")
-            rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آرش")
+            typeAndCloseKeyboard("نام مستعار کودک (اختیاری)", "آرش")
             rule.onNodeWithText("۷ تا ۹ سال").performClick()
+            // قطعیت: انتخاب سنی باید در semantics ثبت شود وگرنه دکمه ساخت disabled می‌ماند
+            rule.onNodeWithText("۷ تا ۹ سال")
+                .assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
             screenshot("02-onboarding-filled")
             rule.onNodeWithText("ساخت پروفایل و شروع").performClick()
         }
@@ -227,11 +242,11 @@ class JourneyInstrumentedTest {
         val setupMarker = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
         val isSetup = setupMarker == "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
         screenshot("09-parent-gate")
-        rule.onNodeWithText("پین").performTextInput(loginPin)
+        typeAndCloseKeyboard("پین", loginPin)
         if (isSetup) {
-            rule.onNodeWithText("تکرار پین").performTextInput(loginPin)
+            typeAndCloseKeyboard("تکرار پین", loginPin)
         }
-        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
+        typeAndCloseKeyboard("پاسخ", solveAdultChallenge())
         rule.onNodeWithText(if (isSetup) "تعیین و ورود" else "ورود").performClick()
         waitText("گزارش پیشرفت کودک")
     }
@@ -272,7 +287,9 @@ class JourneyInstrumentedTest {
         rule.onNodeWithText("بخش والدین").performClick()
         waitText("برای ورود، پین را وارد کنید.")
         rule.onNodeWithText("پین").performTextInput("9999")
+        closeKeyboard()
         rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
+        closeKeyboard()
         rule.onNodeWithText("ورود").performClick()
         waitText("پین نادرست است.")
         screenshot("13-parent-gate-wrong-pin")
@@ -290,6 +307,7 @@ class JourneyInstrumentedTest {
         waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
         screenshot("14-delete-confirm-dialog")
         rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
+        closeKeyboard()
         rule.onNodeWithText("حذف کامل").performClick()
         // پس از حذف، اپ باید به آنبوردینگ برگردد (حالت خالی معتبر)
         waitText("به چرتکه من خوش آمدی!", timeoutMs = 30_000)

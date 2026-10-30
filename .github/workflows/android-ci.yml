@@ -114,16 +114,21 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
-          # توجه: runner هر خط را شل جدا اجرا می‌کند (fix 9) — هر خط باید خودبسنده باشد
+          # توجه: runner هر خط را شل جدا اجرا می‌کند (fix 9) — هر خط باید خودبسنده باشد.
+          # fix 12: gradle connectedDebugAndroidTest پس از تست، اپ را UNINSTALL می‌کند و همه
+          # داده‌ها (اسکرین‌شات/گزارش) پاک می‌شوند (دلیل شکست run #58 و #60)؛ پس نصب صریح +
+          # اجرای مستقیم am instrument انجام می‌شود تا اپ هنگام pull هنوز نصب باشد.
           script: |
-            ./gradlew connectedDebugAndroidTest --stacktrace || touch INSTRUMENTATION_FAILED
+            ./gradlew installDebug installDebugAndroidTest --stacktrace
+            adb shell am instrument -w ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+            grep -E "OK \(|Failures:|Errors:|INSTRUMENTATION_FAILED" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+            grep -q "Failures: 0" ./device-capture-instrument-stdout.txt && grep -q "Errors: 0" ./device-capture-instrument-stdout.txt && grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — tail of output:"; tail -40 ./device-capture-instrument-stdout.txt; exit 1; }
+            mkdir -p ./device-capture
             adb root
             adb wait-for-device
-            mkdir -p ./device-capture
+            adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
             adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
             adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
-            adb exec-out run-as ir.abacus.kids tar -cf - files/screenshots | tar -xf - -C ./device-capture/ --strip-components=1 || echo "WARN: run-as fallback failed"
-            adb shell run-as ir.abacus.kids ls files/screenshots || echo "DIAGNOSTIC: run-as ls failed"
             adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
             adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
             adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
@@ -132,9 +137,8 @@ jobs:
             adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
             adb shell wm size >> ./device-capture/device-metadata.txt
             adb shell wm density >> ./device-capture/device-metadata.txt
-            find ./device-capture/screenshots -name '*.png' | wc -l
-            [ -f INSTRUMENTATION_FAILED ] && echo "INSTRUMENTATION_TESTS_FAILED" && exit 1 || echo "instrumentation tests OK"
-            find ./device-capture/screenshots -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+            find ./device-capture -name '*.png' | wc -l
+            find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
             test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
 
       - name: Upload instrumentation results
@@ -144,6 +148,8 @@ jobs:
           name: instrumentation-results
           path: |
             app/build/outputs/androidTest-results/**/*.xml
+            device-capture-instrument-stdout.txt
+          if-no-files-found: warn
 
       - name: Upload real device screenshots + perf report
         if: always()

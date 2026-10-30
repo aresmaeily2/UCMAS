@@ -23,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -81,7 +83,9 @@ fun OnboardingScreen(
                 onClick = { selectedAgeBand = band },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = 4.dp)
+                    // حالت انتخاب برای TalkBack (اعلان «انتخاب‌شده») و قطعیت آزمون instrumentation
+                    .semantics { selected = isSelected },
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
