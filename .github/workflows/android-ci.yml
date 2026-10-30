@@ -141,9 +141,8 @@ jobs:
             find ./device-capture -name '*.png' | wc -l
             find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
             # fix 16: اسکرین‌شات تکراری (فریم کهنه takeScreenshot) شواهد را بی‌اعتبار می‌کند (run #66: دو جفت یکسان)
-            DUPES=$(md5sum ./device-capture/screenshots/*.png | sort | uniq -d -w32 || true)
-            if [ -n "$DUPES" ]; then echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest: $DUPES"; exit 1; fi
-            echo "NO_DUPLICATE_SCREENSHOTS"
+            # fix 17: هر خط در شل جدا اجرا می‌شود (fix 9) — متغیر بین خط‌ها باقی نمی‌ماند؛ verdict باید تک‌خطی و خودبسنده باشد (باطل‌شدن verdict در run #68)
+            md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | grep -q . && { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest"; exit 1; } || echo "NO_DUPLICATE_SCREENSHOTS"
             test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
 
       - name: Upload instrumentation results

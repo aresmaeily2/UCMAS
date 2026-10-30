@@ -56,15 +56,19 @@ class JourneyInstrumentedTest {
         )
         dir.mkdirs()
         device.waitForIdle(2_000)
-        // fix 16: framebuffer شبیه‌ساز (swiftshader) یک فریم عقب است — شواهد run #66:
-        // 02==03 (03 باید خانه باشد ولی آنبوردینگ ثبت شده)، 10==11 و 04 حالت بارگذاری.
-        // فریم اول دورریز می‌شود و پس از ۵۰۰ms فریم واقعی گرفته می‌شود.
-        val warmup = File(dir, "warmup-$name.tmp.png")
-        device.takeScreenshot(warmup)
-        warmup.delete()
-        Thread.sleep(500)
+        // fix 16: framebuffer شبیه‌ساز (swiftshader) می‌تواند چند فریم عقب باشد — شواهد run #66/#68:
+        // 04==05 و 10==11 (صفحه‌های سنگین دیر رندر می‌شوند). تا دو برداشت متوالی یکسان
+        // (ثبات framebuffer) تکرار می‌شود؛ فایل همیشه آخرین فریم را دارد.
         val file = File(dir, "$name.png")
-        assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
+        var prev: ByteArray? = null
+        for (attempt in 1..8) {
+            assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
+            val bytes = file.readBytes()
+            if (prev != null && bytes.contentEquals(prev)) return // فریم ثابت ثبت شد
+            prev = bytes
+            Thread.sleep(600)
+        }
+        // پس از ۸ فریم متفاوت (محتوای پویا)، آخرین فریم معتبر باقی می‌ماند
     }
 
     private fun nodeExists(text: String): Boolean =
