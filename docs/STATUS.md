@@ -15,10 +15,11 @@
 | FR-07 | موتور تطبیقی | ✅ پیاده‌سازی‌شده | AdaptiveEngine | AdaptiveEngineTest (۸ شاخه) |
 | FR-08 | مرور فاصله‌دار | ✅ پیاده‌سازی‌شده | reviewIntervalsDays ۱/۳/۷/۱۴ | AdaptiveEngineTest |
 | FR-09 | آفلاین | ✅ پیاده‌سازی‌شده | Room + assets | AppDatabaseTest |
-| FR-10 | همگام‌سازی | ⚠️ نیمه‌کاره (صادقانه) | Outbox + SyncConflictResolver کامل؛ کلاینت شبکه/سرور وجود ندارد | AppDatabaseTest + SyncConflictResolverTest |
+| FR-10 | همگام‌سازی | ⚠️ نیمه‌کاره (صادقانه) | ماشین وضعیت کامل با قرارداد Transport؛ بدون سرور، صف PENDING می‌ماند و dead-letter کاذب حذف شد (CR-02) | SyncManagerOutboxTest (۶) + SyncConflictResolverTest (۵) |
 | FR-11 | گزارش والد | ✅ پیاده‌سازی‌شده | ParentReportBuilder + داشبورد | ParentReportBuilderTest |
 | FR-12 | حریم خصوصی | ✅ پیاده‌سازی‌شده | رضایت نسخه‌بندی‌شده، خروجی JSON، حذف تراکنشی | AppDatabaseTest.deleteEntireChildProfileData… |
 | (امنیت پین) | قفل والد | ✅ PBKDF2 ۱۲۰k + مهاجرت شفاف (CR-01، 2026-10-30) | ParentCredentialStore | ParentCredentialStoreTest (۱۳ آزمون) |
+| (CR-12) | چرخه داده | ✅ باگ بحرانی serialization کشف و رفع شد (کامپایل می‌شد، runtime کرش می‌کرد) | AppDatabase.kt | LearningRepositoryPrivacyTest (۴) |
 | FR-13 | صوت فارسی (P1) | ⚠️ کلید تنظیمات فقط | ChildProfileEntity.audioEnabled | — (پخش واقعی خارج از MVP) |
 | FR-14 | یادآور محلی (P1) | ❌ پیاده‌نشده | — | خارج از محدوده MVP |
 | FR-15 | مدیریت محتوا (P1) | ✅ فایل‌محور نسخه‌بندی‌شده | schemaVersion + authorApproval | CurriculumValidatorTest |
@@ -35,7 +36,7 @@
 | `./gradlew assembleDebug` | CI run #11 | ✅ `app-debug.apk` — ۸٬۴۵۰٬۹۴۹ بایت (آرتیفکت `app-debug-apk`) |
 | اجرای اپ روی شبیه‌ساز/دستگاه | — | ❌ در این محیط build امکان‌پذیر نبود (بدون KVM/adb/SDK؛ بررسی مجدد 2026-10-29) — صادقانه ثبت می‌شود |
 
-**مجموع ۷۴ تست، ۰ شکست، ۰ خطا** (پس از ارتقای CR-01) — تفکیک کامل در `docs/TESTING.md`.
+**مجموع ۸۵ تست، ۰ شکست، ۰ خطا** (پس از فازهای ۲-۴ و کشف/اصلاح CR-12 بحرانی) — تفکیک در `docs/TESTING.md`.
 
 ## ۳. وضعیت بک‌لاگ (۲۷ تسک)
 

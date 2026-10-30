@@ -34,3 +34,19 @@
 **فرمان‌ها:** کدنویسی + `git push` + API: `/actions/runs`، `/actions/jobs/*/logs`، دانلود آرتیفکت test-results و تجزیه XML.
 
 **گام بعد:** فاز ۳ — پایگاه داده و حریم خصوصی (CR-03، CR-04، CR-05، MigrationTestHelper).
+
+## فاز ۳ و ۴ — پایگاه داده/حریم خصوصی (CR-03/04/05) و صف همگام‌سازی (CR-02) + کشف باگ بحرانی CR-12 (2026-10-30)
+
+**وضعیت: تکمیل‌شده (با دو چرخه CI صادقانه)**
+
+- کامیت‌ها: `35ab8ff` (فاز ۳) → CI قرمز (run #24/#25): **کشف باگ بحرانی CR-12** → `cd750a6` (اصلاح CR-12) + `ac11f04` (فاز ۴) → CI قرمز (run #26/#27): دو آزمون با ادعای غلط/قدیمی → `82d8306` → **CI سبز: run #28 (id 41015402479) و #29 (id 41015407481)**.
+- **CR-12 (بحرانی، کشف با آزمون):** موجودیت‌های Room و بسته خروجی فاقد `@Serializable` بودند؛ کد کامپایل می‌شد ولی `json.encodeToString` در runtime خطای SerializationException می‌داد → ثبت تلاش، ساخت پروفایل، ذخیره تسلط، خروجی و حذف روی دستگاه واقعی کرش می‌کرد. تست‌های قبلی هرگز مسیر LearningRepository را نکوبیده بودند. اصلاح: افزودن @Serializable به ۵ موجودیت + ChildDataExportBundle.
+- CR-03: `pendingCount()` اکنون `SELECT COUNT(*)` است؛ آزمون SQL-count.
+- CR-04: حذف کامل، سنگ‌قبر PROFILE_DELETE را در صف نگه می‌دارد (حق فراموشی برای سرور آینده)؛ حذف دوباره دوباره‌نویسی نمی‌کند (idempotencyKey)؛ متن UI داشبورد والد به‌روز شد.
+- CR-05: `revokeConsent` + `isConsentGranted`؛ پس از لغو، ثبت محلی ادامه دارد ولی هیچ عملیات جدید sync صف نمی‌شود؛ خود اعلان لغو صف می‌شود.
+- CR-02: قرارداد `SyncTransport` (Success/Retryable/Permanent)؛ بدون سرور (transport=null) صف برای همیشه PENDING می‌ماند و شمارنده‌ها بی‌حرکت‌اند (رفتار قدیمی: DEAD_LETTER کاذب پس از ۵ دور محلی)؛ dead-letter فقط پس از ۵ تلاش واقعی موقت یا ۱ تلاش دائمی؛ ۶ آزمون چرخه کامل با فیک‌های فقط-آزمونی.
+- MigrationTestHelper (بند ۴): فایل اسکیمای `1.json` هرگز export نشده (نسخه ۱ منتشر نشده) → Helper برای v1 قابل استفاده نیست؛ آزمون دستی DDL حفظ شد و استفاده از Helper برای مهاجرت‌های آینده (با export خودکار schema از همین نسخه) در WORKLOG ثبت شد.
+- رمزنگاری پایگاه داده (بند ۹): نیازمندی بررسی و گزینه‌ها (SQLCipher و هزینه/مهاجرت) در SECURITY-REVIEW ثبت شد؛ **هیچ ادعای رمزنگاری** انجام نشد.
+- نتیجه واقعی (XML آرتیفکت run #28): **۸۵ تست، ۰ شکست** (AppDatabaseTest 7، LearningRepositoryPrivacyTest 4، SyncManagerOutboxTest 6، ParentCredentialStoreTest 13).
+
+**گام بعد:** فاز ۵ — crash-recovery و شرایط خطا؛ سپس فاز ۶ — شبیه‌ساز CI و instrumentation.

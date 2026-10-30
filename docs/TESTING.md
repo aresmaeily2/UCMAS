@@ -13,7 +13,7 @@
 
 ## ۲. فرمان‌ها و نتیجه واقعی آخرین اجرا
 
-کامیت مرجع (فعلی): `36a9ab8` (CI run #20 push — id 41011597477 و run #21 pull_request — id 41011606325، هر دو `success`). اجراهای قبلی (run #8/#9 روی `44681b3`، #12/#13 روی `e623aa0`، #16/#17 روی `873ad79`) شواهد تاریخی همان کامیت‌های خودند.
+کامیت مرجع (فعلی): `82d8306` (CI run #28 push — id 41015402479 و run #29 pull_request — id 41015407481، هر دو `success`). اجراهای #20/#21 (`36a9ab8`) و #8/#9 (`44681b3`) شواهد تاریخی همان کامیت‌های خودند. اجراهای قبلی (run #8/#9 روی `44681b3`، #12/#13 روی `e623aa0`، #16/#17 روی `873ad79`) شواهد تاریخی همان کامیت‌های خودند.
 
 | فرمان | محیط | نتیجه واقعی | مدرک |
 |---|---|---|---|
@@ -23,9 +23,9 @@
 | `./gradlew assembleDebug` | CI | ✅ `app-debug.apk` — **۸٬۴۵۰٬۹۴۹ بایت**، SHA-256: `1b9de243fb42757c830509cbe85970ab833aeafb3d7f29b071ee3b8152c0057d` | آرتیفکت `app-debug-apk` (hash محاسبه‌شده روی فایل دانلودشده) |
 | `./gradlew :core-domain:test` | محلی (2026-10-29 ساعت 08:30 به‌وقت محیط) | ✅ **۵۳ تست، ۰ شکست** | XMLهای `core-domain/build/test-results/test/` با mtime همان زمان |
 
-لینک اجرای سبز: https://github.com/aresmaeily2/UCMAS/actions/runs/41011597477
+لینک اجرای سبز: https://github.com/aresmaeily2/UCMAS/actions/runs/41015402479
 
-## ۳. تفکیک کامل ۷۴ آزمون (از XML آرتیفکت test-results، run #20)
+## ۳. تفکیک کامل ۸۵ آزمون (از XML آرتیفکت test-results، run #28)
 
 | کلاس آزمون | تعداد | نتیجه | حوزه |
 |---|---|---|---|
@@ -36,11 +36,13 @@
 | CurriculumValidatorTest | 5 | ۰ شکست | اسکیمای محتوا، کلید پاسخ، پوشش L0..L5 |
 | ParentReportBuilderTest | 5 | ۰ شکست | گزارش والد با داده کم/کامل |
 | SyncConflictResolverTest | 5 | ۰ شکست | حل تعارض بدون کاهش شواهد |
-| AppDatabaseTest | 6 | ۰ شکست | Room، idempotency، حذف کامل (Robolectric) |
+| AppDatabaseTest | 7 | ۰ شکست | Room، idempotency، حذف کامل، سنگ‌قبر PROFILE_DELETE (Robolectric) |
 | AppDatabaseMigrationTest | 1 | ۰ شکست | مهاجرت واقعی Room ۱→۲ (Robolectric) |
 | ParentCredentialStoreTest | 13 | ۰ شکست | PBKDF2 + مهاجرت legacy + قفل ۵ تلاش/۳۰ ثانیه (CR-01/SEC-02) |
 | CurriculumAssetPresenceTest | 1 | ۰ شکست | وجود محتوا در assets |
-| **جمع** | **74** | **۰ شکست، ۰ خطا** | |
+| LearningRepositoryPrivacyTest | 4 | ۰ شکست | حذف کامل+سنگ‌قبر، شمارش SQL، لغو رضایت، کامل‌بودن خروجی |
+| SyncManagerOutboxTest | 6 | ۰ شکست | صف بدون سرور/موفق/موقت/دائمی/مختلط/تکرار (فاز ۴) |
+| **جمع** | **85** | **۰ شکست، ۰ خطا** | |
 
 ## ۴. تست‌های اجرا‌نشده / پوشش‌نداده (فهرست صادقانه)
 

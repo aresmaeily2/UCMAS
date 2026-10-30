@@ -34,6 +34,8 @@
 | خروجی کامل JSON شامل همه جداول کودک | ✅ | exportChildData: پروفایل + آخرین رضایت + تسلط‌ها + تمام تلاش‌ها |
 | محل ذخیره ایمن | ✅ | `context.filesDir/exports/` — حافظه خصوصی اپ؛ بدون مجوز ذخیره‌سازی خارجی |
 | بدون عبور از gate والد | ❌→✅ | مسیر دکمه خروجی فقط در ParentDashboardScreen (پشت ParentGate) قابل دسترسی است |
+| رمزنگاری پایگاه داده | 🟡 بررسی‌شده، بدون ادعا | گزینه‌ها (SQLCipher و اثر بر مهاجرت/بازیابی) در DECISIONS ثبت شد؛ فعال‌سازی نیازمند تصمیم محصول + آزمون — تا آن زمان ادعای رمزنگاری نداریم |
+| باگ CR-12 (کرش runtime در مسیر داده) | ✅ رفع شد (2026-10-30) | افزودن @Serializable؛ کشف توسط آزمون‌های فاز ۳ (run #24 قرمز → run #28 سبز) |
 | رضایت نسخه‌بندی‌شده پیش از پردازش | ✅ | ConsentRecord با policyVersion="1.0.0-mvp" هنگام ساخت پروفایل ثبت می‌شود |
 
 نکته بهبود بعدی: فایل خروجی پس از تولید در حافظه خصوصی باقی می‌ماند؛ افزودن «حذف فایل‌های خروجی» یا اشتراک سیستمی با انتخاب مقصد در گام بعد.
@@ -42,7 +44,7 @@
 
 | کنترل | وضعیت | شواهد |
 |---|---|---|
-| حذف تراکنشی از همه جداول | ✅ | DAO.deleteEntireChildProfileData با @Transaction: attempts، skill_mastery، consent_records، sync_outbox، child_profiles |
+| حذف تراکنشی از همه جداول | ✅ | DAO.deleteEntireChildProfileData با @Transaction: attempts، skill_mastery، consent_records، sync_outbox (به‌جز سنگ‌قبر PROFILE_DELETE — CR-04)، child_profiles |
 | آزمون واقعی حذف | ✅ | AppDatabaseTest: `deleteEntireChildProfileData removes all child data` |
 | همگام‌سازی با صف خروجی | ✅ | enqueueProfileDeletion (عملیات DELETE در Outbox) برای سرور آینده |
 | بازگردانی پس از حذف | ✅ | آزمون مهاجرت/بازگشایی DB پس از حذف، پایگاه داده خالی معتبر می‌ماند |
