@@ -230,6 +230,9 @@ class JourneyInstrumentedTest {
             }).fetchSemanticsNodes().isNotEmpty(),
         )
         // پاسخ اشتباه ثبت می‌شود تا بازخورد آموزشی واقعی (FR-06) دیده شود
+        // fix 21: با متن بلند سؤال تشخیصی، نوار اقدام زیر لبه دید می‌افتد (شواهد run #76: دکمه در t=2236
+        // ولی viewport تا b=2208 — کلیک به بیرون صفحه می‌رفت)؛ پس ابتدا scroll کامپوزیتی به دکمه
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بررسی پاسخ"))
         rule.onNodeWithText("بررسی پاسخ").performClick()
         // fix 20: «راهنما»/«بررسی پاسخ» دکمه‌های پیش از بازخوردند و wait را فوراً راضی می‌کردند
         // (run #74: 05==04 — اسکرین‌شات پیش از تغییر حالت). «تلاش دوباره» فقط پس از بازخورد ظاهر می‌شود.
