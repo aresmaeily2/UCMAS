@@ -7,14 +7,14 @@
 
 | کنترل | وضعیت | شواهد کد/آزمون |
 |---|---|---|
-| پین هرگز خام ذخیره نمی‌شود | ✅ | ParentCredentialStore: SHA-256 با salt تصادفی ۱۶ بایتی؛ آزمون `pin is never stored in plaintext` |
+| پین هرگز خام ذخیره نمی‌شود | ✅ | ParentCredentialStore: **PBKDF2WithHmacSHA256 با ۱۲۰٬۰۰۰ تکرار + salt تصادفی ۱۶ بایتی** (ارتقای CR-01، فرمت نسخه‌دار `pbkdf2-hmac-sha256$…`)؛ آزمون `pin is never stored in plaintext` + `saved pin uses versioned pbkdf2 format` |
 | مقایسه زمان‌ثابت (ضد timing attack) | ✅ | `MessageDigest.isEqual` در verifyPin |
 | اعتبارسنجی ورودی پین | ✅ | طول ۴..۸ رقم، فقط رقم؛ آزمون `pin length and character validation` |
-| **محدودیت تلاش ناموفق (brute-force)** | ✅ **در این نسخه اصلاح شد** | یافته بازبینی: پیش‌تر هیچ قفلی وجود نداشت و پین ۴ رقمی (۱۰٫۰۰۰ ترکیب) در معرض جستجوی فرسایشی بود. اصلاح (SEC-02): پس از ۵ تلاش ناموفق، قفل موقت ۳۰ ثانیه‌ای؛ موفقیت شمارنده را صفر می‌کند. آزمون‌های واقعی: `five wrong attempts lock the gate even for the correct pin`، `successful verification resets the failure counter`، `remaining lockout seconds...` |
+| **محدودیت تلاش ناموفق (brute-force)** | ✅ **اصلاح‌شده + پایدار پس از بسته‌شدن اپ** (state در SharedPreferences؛ آزمون بازسازی store) | یافته بازبینی: پیش‌تر هیچ قفلی وجود نداشت و پین ۴ رقمی (۱۰٫۰۰۰ ترکیب) در معرض جستجوی فرسایشی بود. اصلاح (SEC-02): پس از ۵ تلاش ناموفق، قفل موقت ۳۰ ثانیه‌ای؛ موفقیت شمارنده را صفر می‌کند. آزمون‌های واقعی: `five wrong attempts lock the gate even for the correct pin`، `successful verification resets the failure counter`، `remaining lockout seconds...` |
 | چالش ریاضی بزرگسال | ✅ | AdultChallengeGenerator (جمع دو عدد دو رقمی، تولید مجدد پس از خطا) |
 | مسیر ورود به بخش والد | ✅ | MainActivity: تمام عملیات حساس (خروجی/حذف/تنظیمات) از داشبورد والدِ پشت ParentGate می‌گذرد |
 
-محدودیت مستند (ADR-09): SHA-256 تک‌گذره است؛ ارتقا به PBKDF2/Argon2 + Android Keystore پس از MVP ثبت شده. ریسک باقی‌مانده پذیرفتنی برای داده ذخیره‌شده محلی کم‌ارزش است ولی پیش از همگام‌سازی سروری باید ارتقا یابد.
+**به‌روزرسانی 2026-10-30 (CR-01):** SHA-256 تک‌گذره با PBKDF2WithHmacSHA256 (۱۲۰k تکرار، salt تصادفی، خروجی ۲۵۶ بیتی، فرمت نسخه‌دار) جایگزین شد و رکوردهای قدیمی در نخستین ورود موفق به‌صورت شفاف مهاجرت می‌کنند (آزمون واقعی). **Android Keystore:** ارزیابی شد — برای اطمینان از رفتار KeyStore در همه API levelها آزمون instrumentation روی دستگاه لازم است؛ پس از دسترسی به شبیه‌ساز/دستگاه انجام می‌شود. پیش از هر sync سروری، بازبینی مجدد الزامی است.
 
 ## ۲. ذخیره‌سازی اطلاعات کودک
 

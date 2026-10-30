@@ -13,7 +13,7 @@
 
 ## ۲. فرمان‌ها و نتیجه واقعی آخرین اجرا
 
-کامیت مرجع: `44681b3` (CI run #8 push — id 40833763567 و run #9 pull_request — id 40833770757، هر دو `success`)
+کامیت مرجع (فعلی): `36a9ab8` (CI run #20 push — id 41011597477 و run #21 pull_request — id 41011606325، هر دو `success`). اجراهای قبلی (run #8/#9 روی `44681b3`، #12/#13 روی `e623aa0`، #16/#17 روی `873ad79`) شواهد تاریخی همان کامیت‌های خودند.
 
 | فرمان | محیط | نتیجه واقعی | مدرک |
 |---|---|---|---|
@@ -23,9 +23,9 @@
 | `./gradlew assembleDebug` | CI | ✅ `app-debug.apk` — **۸٬۴۵۰٬۹۴۹ بایت**، SHA-256: `1b9de243fb42757c830509cbe85970ab833aeafb3d7f29b071ee3b8152c0057d` | آرتیفکت `app-debug-apk` (hash محاسبه‌شده روی فایل دانلودشده) |
 | `./gradlew :core-domain:test` | محلی (2026-10-29 ساعت 08:30 به‌وقت محیط) | ✅ **۵۳ تست، ۰ شکست** | XMLهای `core-domain/build/test-results/test/` با mtime همان زمان |
 
-لینک اجرای سبز: https://github.com/aresmaeily2/UCMAS/actions/runs/40833763567
+لینک اجرای سبز: https://github.com/aresmaeily2/UCMAS/actions/runs/41011597477
 
-## ۳. تفکیک کامل ۶۷ آزمون (از XML آرتیفکت test-results، run #8)
+## ۳. تفکیک کامل ۷۴ آزمون (از XML آرتیفکت test-results، run #20)
 
 | کلاس آزمون | تعداد | نتیجه | حوزه |
 |---|---|---|---|
@@ -38,9 +38,9 @@
 | SyncConflictResolverTest | 5 | ۰ شکست | حل تعارض بدون کاهش شواهد |
 | AppDatabaseTest | 6 | ۰ شکست | Room، idempotency، حذف کامل (Robolectric) |
 | AppDatabaseMigrationTest | 1 | ۰ شکست | مهاجرت واقعی Room ۱→۲ (Robolectric) |
-| ParentCredentialStoreTest | 6 | ۰ شکست | هش پین، قفل ۵ تلاش/۳۰ ثانیه (SEC-02) |
+| ParentCredentialStoreTest | 13 | ۰ شکست | PBKDF2 + مهاجرت legacy + قفل ۵ تلاش/۳۰ ثانیه (CR-01/SEC-02) |
 | CurriculumAssetPresenceTest | 1 | ۰ شکست | وجود محتوا در assets |
-| **جمع** | **67** | **۰ شکست، ۰ خطا** | |
+| **جمع** | **74** | **۰ شکست، ۰ خطا** | |
 
 ## ۴. تست‌های اجرا‌نشده / پوشش‌نداده (فهرست صادقانه)
 

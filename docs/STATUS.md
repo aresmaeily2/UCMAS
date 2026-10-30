@@ -18,6 +18,7 @@
 | FR-10 | همگام‌سازی | ⚠️ نیمه‌کاره (صادقانه) | Outbox + SyncConflictResolver کامل؛ کلاینت شبکه/سرور وجود ندارد | AppDatabaseTest + SyncConflictResolverTest |
 | FR-11 | گزارش والد | ✅ پیاده‌سازی‌شده | ParentReportBuilder + داشبورد | ParentReportBuilderTest |
 | FR-12 | حریم خصوصی | ✅ پیاده‌سازی‌شده | رضایت نسخه‌بندی‌شده، خروجی JSON، حذف تراکنشی | AppDatabaseTest.deleteEntireChildProfileData… |
+| (امنیت پین) | قفل والد | ✅ PBKDF2 ۱۲۰k + مهاجرت شفاف (CR-01، 2026-10-30) | ParentCredentialStore | ParentCredentialStoreTest (۱۳ آزمون) |
 | FR-13 | صوت فارسی (P1) | ⚠️ کلید تنظیمات فقط | ChildProfileEntity.audioEnabled | — (پخش واقعی خارج از MVP) |
 | FR-14 | یادآور محلی (P1) | ❌ پیاده‌نشده | — | خارج از محدوده MVP |
 | FR-15 | مدیریت محتوا (P1) | ✅ فایل‌محور نسخه‌بندی‌شده | schemaVersion + authorApproval | CurriculumValidatorTest |
@@ -34,7 +35,7 @@
 | `./gradlew assembleDebug` | CI run #11 | ✅ `app-debug.apk` — ۸٬۴۵۰٬۹۴۹ بایت (آرتیفکت `app-debug-apk`) |
 | اجرای اپ روی شبیه‌ساز/دستگاه | — | ❌ در این محیط build امکان‌پذیر نبود (بدون KVM/adb/SDK؛ بررسی مجدد 2026-10-29) — صادقانه ثبت می‌شود |
 
-**مجموع ۶۷ تست، ۰ شکست، ۰ خطا** — تفکیک کامل، فرمان‌ها و مدرک آرتیفکت‌ها در `docs/TESTING.md`.
+**مجموع ۷۴ تست، ۰ شکست، ۰ خطا** (پس از ارتقای CR-01) — تفکیک کامل در `docs/TESTING.md`.
 
 ## ۳. وضعیت بک‌لاگ (۲۷ تسک)
 
