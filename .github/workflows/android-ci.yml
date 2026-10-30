@@ -115,15 +115,23 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
           script: |
-            set +e
-            ./gradlew connectedDebugAndroidTest --stacktrace
-            TEST_EXIT=$?
+            TEST_FAILED=0
+            ./gradlew connectedDebugAndroidTest --stacktrace || TEST_FAILED=1
             mkdir -p ./device-capture
-            adb shell "run-as ir.abacus.kids tar -cf - -C /sdcard/Android/data/ir.abacus.kids files" | tar -xf - -C ./device-capture/ 2>/dev/null || true
-            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture/ 2>/dev/null || true
+            adb pull /sdcard/Android/data/ir.abacus.kids/files/ ./device-capture/ || echo "adb pull failed (falling back to cat)"
+            for f in $(adb shell ls /sdcard/Android/data/ir.abacus.kids/files/screenshots/ 2>/dev/null | tr -d '\r'); do
+              adb shell "cat /sdcard/Android/data/ir.abacus.kids/files/screenshots/$f" > "./device-capture/$f" 2>/dev/null || true
+            done
+            adb shell screencap -p /sdcard/final_screen.png || true
+            adb shell cat /sdcard/final_screen.png > ./device-capture/final_screen.png 2>/dev/null || true
+            adb shell uiautomator dump /sdcard/final_ui.xml || true
+            adb shell cat /sdcard/final_ui.xml > ./device-capture/final_ui.xml 2>/dev/null || true
             adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
-            ls -R ./device-capture | head -40 || true
-            exit $TEST_EXIT
+            ls -R ./device-capture | head -60
+            if [ "$TEST_FAILED" = "1" ]; then
+              echo "INSTRUMENTATION TESTS FAILED — details in instrumentation-results and device-capture artifacts"
+              exit 1
+            fi
 
       - name: Upload instrumentation results
         if: always()

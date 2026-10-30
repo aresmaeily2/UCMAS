@@ -78,21 +78,34 @@ class JourneyInstrumentedTest {
         return nodeExists(text)
     }
 
-    /** در شکست، درخت semantics واقعی ثبت می‌شود تا ریشه مشکل از XML آرتیفکت خوانا باشد. */
+    /** آخرین لاگ‌کت دستگاه (برای ریشه‌یابی کرش/خطای اپ مستقیم در XML نتیجه آزمون). */
+    private fun recentLogcat(tagLines: Int = 400): String = try {
+        val proc = Runtime.getRuntime().exec(arrayOf("logcat", "-d", "-t", "$tagLines", "*:E"))
+        proc.inputStream.bufferedReader().readText()
+    } catch (e: Exception) {
+        "logcat unavailable: ${e.message}"
+    }
+
+    /** در شکست، درخت semantics + logcat خطاها ثبت می‌شود تا ریشه مشکل از XML آرتیفکت خوانا باشد. */
     private fun failWithTreeDump(reason: String): Nothing {
         val tree = try {
             rule.onRoot(useUnmergedTree = true).printToString()
         } catch (e: Exception) {
             "tree dump failed: ${e.message}"
         }
+        val logcat = recentLogcat()
         val dir = InstrumentationRegistry.getInstrumentation().targetContext
             .getExternalFilesDir("screenshots")!!
         dir.mkdirs()
         try {
-            File(dir, "ui-tree-dump-${System.currentTimeMillis()}.txt").writeText(tree)
+            File(dir, "failure-context-${System.currentTimeMillis()}.txt")
+                .writeText("REASON: $reason\n\nTREE:\n$tree\n\nERROR-LOGCAT:\n$logcat")
         } catch (_: Exception) {
         }
-        throw AssertionError("$reason\n--- درخت UI (۲۰۰۰ نویسه اول) ---\n${tree.take(2000)}")
+        throw AssertionError(
+            "$reason\n--- درخت UI (۱۵۰۰ نویسه اول) ---\n${tree.take(1500)}" +
+                "\n--- logcat خطاها (۱۵۰۰ نویسه اول) ---\n${logcat.take(1500)}",
+        )
     }
 
     /** استخراج پاسخ چالش بزرگسال از متن واقعی نمایش‌داده‌شده («12 + 34 = ؟» با ارقام لاتین). */
