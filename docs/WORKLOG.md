@@ -163,3 +163,9 @@
 - **build از clone تمیز:** هر اجرای CI از checkout تازه build می‌کند — همین الگو ادامه دارد (شواهد run #97/#99).
 
 **فرمان‌ها:** secret scan محلی، API (vulnerability-alerts/automated-security-fixes/dependency-graph/SBOM)، بازبینی manifest و gradle.
+
+### فاز ۸ — ادامه: submission واقعی گراف و یافته مهم شاخه پیش‌فرض (2026-10-30)
+
+- `dependency-graph: generate-and-submit` به setup-gradle جاب build اضافه شد؛ `contents: write` **فقط** به همان جاب داده شد (instrumentation همچنان read).
+- **یافته با شواهد لاگ #103:** هر ۴ snapshot گراف «accepted» شد ولی GitHub اعلام کرد «not for the default branch — it will not update dependency results for the repository». یعنی اسکن مخزن‌سطحی Dependabot/SBOM **پس از Merge به main** فعال می‌شود (که عمداً در گیت تأیید کارفرماست).
+- پاسخ صادقانه: فهرست دستی وابستگی‌های مستقیم (۱۱ مورد با نسخه، همه از Maven Central/Google Maven) در SECURITY-REVIEW §۴.۲.۱ ثبت شد؛ وضعیت گراف در همان جدول به‌روز شد.

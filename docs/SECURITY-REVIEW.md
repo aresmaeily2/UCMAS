@@ -62,14 +62,32 @@
 | secret scan کل مخزن (۹ الگوی توکن/کلید/رمز) | ✅ پاک — ۷۸ فایل، صفر یافته | `scripts/secret_scan.py` (اجرای واقعی محلی 2026-10-30) |
 | کلید امضا/keystore در مخزن | ✅ هیچ فایل jks/keystore/p12 وجود ندارد؛ release signing خارج از مخزن خواهد بود (فاز ۱۲) | جستجوی `git ls-files` + فایل‌سیستم |
 | `.env.example` | ✅ فقط placeholder؛ بدون مقدار واقعی | بازبینی دستی |
-| Dependabot vulnerability alerts | ✅ **فعال شد** (فاز ۸ — قبلاً غیرفعال بود) + automated security fixes؛ اسکن روی گراف ثبت‌شده اجرا می‌شود | API `PUT /vulnerability-alerts` → 204؛ `GET /dependabot/alerts` → 200 |
-| dependency graph / SBOM | ✅ فعال شد + submission واقعی در هر push (`dependency-graph: generate-and-submit` در جاب build؛ این جاب `contents: write` دارد — تنها استثنا با توضیح، جاب instrumentation محدود به read) | android-ci.yml + API `dependency-graph/sbom` |
+| Dependabot vulnerability alerts | ✅ فعال شد (فاز ۸ — قبلاً غیرفعال بود) + automated security fixes؛ **اسکن مخزن‌سطحی پس از Merge به main** فعال می‌شود — GitHub نتایج وابستگی را فقط از شاخه پیش‌فرض می‌سازد (لاگ #103: «snapshot was accepted, but it is not for the default branch») | لاگ جاب build-and-test #103 + API `GET /dependabot/alerts` |
+| dependency graph / SBOM | ✅ submission واقعی در هر push (`dependency-graph: generate-and-submit`؛ جاب build `contents: write` دارد — تنها استثنا؛ instrumentation فقط read). ۴ snapshot در #103 پذیرفته شد؛ SBOM مخزن‌سطحی پس از merge به main پر می‌شود. **فهرست دستی وابستگی‌ها (میان‌یار):** پایین این جدول | android-ci.yml + لاگ #103 |
 | مجوزهای workflow | ✅ `permissions: contents: read` (حداقلی؛ هیچ secret استفاده نمی‌شود) | android-ci.yml |
 | pin اکشن‌ها | ✅ همه `uses:` با SHA + برچسب نسخه | android-ci.yml (کامنت ثبت SHAها) |
 | مجوزهای Android | ✅ **هیچ** مجوزی در manifest اعلان نشده (بدون شبکه — ادعای آفلاین معتبر) | AndroidManifest.xml |
 | بکاپ/استخراج داده | ✅ `allowBackup=false` + `dataExtractionRules`/`fullBackupContent` با exclude کامل (فاز ۸ — سخت‌سازی جدید؛ هشدار lint DataExtractionRules هم رفع شد) | AndroidManifest.xml + res/xml/* |
 | R8/minify در release | 🟡 `isMinifyEnabled=false` فعلاً — فعال‌سازی R8 نیازمند قواعد keep برای kotlinx-serialization/Room و **آزمون نصب/اجرای release امضاشده** است؛ گیت فاز ۱۲ (release) ثبت شد — کورکورانه flip نمی‌شود | app/build.gradle.kts §buildTypes |
 | build از clone تمیز | ✅ هر اجرای CI از checkout تازه روی runner تازه build می‌کند (بدون وابستگی به cache محلی) — run #97/#99 | android-ci.yml + WORKLOG فاز ۶ |
+
+### ۴.۲.۱ فهرست وابستگی‌های مستقیم (میان‌یار تا فعال‌شدن SBOM مخزن‌سطحی)
+
+| وابستگی | نسخه | حوزه |
+|---|---|---|
+| androidx.compose:compose-bom | 2024.06.00 | UI (ui، material3 از BOM) |
+| androidx.core:core-ktx | 1.13.1 | پایه اندروید |
+| androidx.lifecycle:lifecycle-runtime-ktx / viewmodel-compose | 2.8.2 | چرخه حیات |
+| androidx.activity:activity-compose | 1.9.0 | Activity/Compose |
+| androidx.room:runtime/ktx/compiler (KSP) | 2.6.1 | پایگاه داده |
+| androidx.work:work-runtime-ktx | 2.9.0 | کار پس‌زمینه (صف sync محلی) |
+| org.jetbrains.kotlinx:kotlinx-serialization-json | 1.6.3 | serialization (موتور و محتوا) |
+| org.jetbrains.kotlinx:kotlinx-coroutines-test | 1.8.1 | تست |
+| junit:junit | 4.13.2 | تست |
+| org.robolectric:robolectric | 4.12.2 | تست Robolectric |
+| androidx.test:core-ktx | 1.5.0 | تست |
+
+همه از مخازن رسمی Maven Central / Google Maven هستند؛ هیچ وابستگی از مخازن شخصی/رام‌شده وجود ندارد.
 
 ## ۵. جمع‌بندی ریسک
 
