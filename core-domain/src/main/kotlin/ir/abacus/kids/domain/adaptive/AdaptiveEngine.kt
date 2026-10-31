@@ -208,10 +208,23 @@ class AdaptiveEngine(
         val hasVarietyEvidence = (distinctPromptTypes >= config.minDistinctSessionsOrFormats) ||
             (distinctSessions >= config.minDistinctSessionsOrFormats)
 
+        // قاعده ۸ (P0-R2 بخش E): گیت نرم روانی سرعت — میانه زمان پاسخ پنجره نسبت به
+        // زمان انتظار مهارت. سرعت هرگز تنزل نمی‌دهد؛ فقط اعطای تسلط را نگه می‌دارد
+        // تا عبور خودکار با دقتِ بدون روانی رخ ندهد (اتمام تمرین ≠ تسلط).
+        val fluency = FluencyEvaluator.evaluate(latestWindow, currentSkill.code)
+
         if (latestWindow.size >= config.minAttemptsForMastery &&
             independentRecentInWindow >= config.minIndependentSuccessForMastery &&
             hasVarietyEvidence
         ) {
+            if (!fluency.isFluent) {
+                return AdaptiveDecision(
+                    targetSkillId = currentSkill.code,
+                    actionType = NextActionType.INDEPENDENT_PRACTICE,
+                    reasonCode = AdaptiveReasonCode.FLUENCY_BUILDING_HOLD,
+                    updatedMastery = updatedMasteryBase.copy(status = MasteryStatus.LEARNING),
+                )
+            }
             val nextStage = (currentMastery.reviewStageIndex + 1).coerceAtMost(config.reviewIntervalsDays.lastIndex)
             val intervalDays = config.reviewIntervalsDays[currentMastery.reviewStageIndex.coerceIn(config.reviewIntervalsDays.indices)]
             val masteredState = updatedMasteryBase.copy(
