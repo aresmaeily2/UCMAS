@@ -100,10 +100,10 @@ class AppDatabaseMigrationTest {
         v1.version = 1
         v1.close()
 
-        // ۲) بازکردن با Room + مهاجرت‌های واقعی MIGRATION_1_2 و MIGRATION_2_3 —
-        //    Room پس از اجرای مهاجرت‌ها، اسکیمای نهایی را با نسخه ۳ اعتبارسنجی می‌کند.
+        // ۲) بازکردن با Room + مهاجرت‌های واقعی ۱→۲، ۲→۳ و ۳→۴ —
+        //    Room پس از اجرای مهاجرت‌ها، اسکیمای نهایی را با نسخه ۴ اعتبارسنجی می‌کند.
         db = Room.databaseBuilder(context, AppDatabase::class.java, "migration-1-2-test.db")
-            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
+            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4)
             .allowMainThreadQueries()
             .build()
         val dao = db.abacusDao()
@@ -163,9 +163,9 @@ class AppDatabaseMigrationTest {
         v2.version = 2
         v2.close()
 
-        // ۲) بازکردن با Room + مهاجرت واقعی MIGRATION_2_3 (نسخه فعلی اپ = ۳)
+        // ۲) بازکردن با Room + مهاجرت واقعی MIGRATION_2_3 و ۳→۴ (نسخه فعلی اپ = ۴)
         db = Room.databaseBuilder(context, AppDatabase::class.java, "migration-2-3-test.db")
-            .addMigrations(AppDatabase.MIGRATION_2_3)
+            .addMigrations(AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4)
             .allowMainThreadQueries()
             .build()
         val dao = db.abacusDao()
@@ -181,6 +181,68 @@ class AppDatabaseMigrationTest {
         // ۴) به‌روزرسانی تنظیمات با تم جدید باید کار کند (انتخاب تم کاربر)
         dao.upsertProfile(migrated.copy(themeId = "magical_universe", updatedAtEpochMs = 5000))
         assertEquals("magical_universe", dao.getProfileById("child2")?.themeId)
+    }
+
+    @Test
+    fun migration3To4CreatesPhysicalPracticeSessionsPreservingData() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val dbFile = context.getDatabasePath("migration-3-4-test.db")
+        dbFile.parentFile?.mkdirs()
+        dbFile.delete()
+
+        // ۱) ساخت پایگاه داده نسخه ۳ (مانند نسخه ۲ به‌علاوه ستون themeId، بدون جدول تمرین فیزیکی)
+        val v3 = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+        v3.execSQL(
+            "CREATE TABLE IF NOT EXISTS `child_profiles` (`id` TEXT NOT NULL, `guardianId` TEXT NOT NULL, " +
+                "`nickname` TEXT NOT NULL, `ageBand` TEXT NOT NULL, `locale` TEXT NOT NULL, " +
+                "`reduceMotion` INTEGER NOT NULL, `audioEnabled` INTEGER NOT NULL, `fontScale` REAL NOT NULL, " +
+                "`currentLessonId` TEXT NOT NULL, `currentSkillId` TEXT NOT NULL, `themeId` TEXT NOT NULL, " +
+                "`createdAtEpochMs` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, `version` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))"
+        )
+        v3.execSQL(v1ConsentRecords)
+        v3.execSQL(v1Attempts)
+        v3.execSQL("CREATE INDEX IF NOT EXISTS `index_attempts_profileId` ON `attempts` (`profileId`)")
+        v3.execSQL("CREATE INDEX IF NOT EXISTS `index_attempts_skillId` ON `attempts` (`skillId`)")
+        v3.execSQL(v1SkillMastery)
+        v3.execSQL(v1SyncOutbox)
+        v3.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_sync_outbox_idempotencyKey` ON `sync_outbox` (`idempotencyKey`)")
+        v3.execSQL("CREATE INDEX IF NOT EXISTS `index_sync_outbox_status` ON `sync_outbox` (`status`)")
+        v3.execSQL(
+            "INSERT INTO child_profiles (id, guardianId, nickname, ageBand, locale, reduceMotion, audioEnabled, " +
+                "fontScale, currentLessonId, currentSkillId, themeId, createdAtEpochMs, updatedAtEpochMs, version) VALUES " +
+                "('child3', 'guardian1', 'سهیل', 'AGE_7_9', 'fa', 0, 1, 1.1, 'lesson_l2_v1', 'L2', 'dreamy_sky', 6000, 7000, 3)"
+        )
+        v3.version = 3
+        v3.close()
+
+        // ۲) بازکردن با Room + مهاجرت واقعی ۳→۴ (نسخه فعلی اپ = ۴)
+        db = Room.databaseBuilder(context, AppDatabase::class.java, "migration-3-4-test.db")
+            .addMigrations(AppDatabase.MIGRATION_3_4)
+            .allowMainThreadQueries()
+            .build()
+        val dao = db.abacusDao()
+
+        // ۳) داده پیش از مهاجرت سالم مانده و جدول تمرین فیزیکی خالی ولی کارکردی است
+        val migrated = dao.getProfileById("child3")
+        assertNotNull("پروفایل پس از مهاجرت ۳→۴ باید موجود باشد", migrated)
+        assertEquals("سهیل", migrated!!.nickname)
+        assertEquals("dreamy_sky", migrated.themeId)
+        assertEquals(0, dao.getRecentPhysicalSessions("child3").size)
+
+        // ۴) ثبت جلسه تمرین فیزیکی روی اسکیمای مهاجرت‌شده باید کار کند
+        dao.upsertPhysicalPracticeSession(
+            ir.abacus.kids.data.local.PhysicalPracticeSessionEntity(
+                id = "ps1", profileId = "child3", mode = "GUIDED", skillId = "L2",
+                plannedQuestions = 10, answeredCount = 10, correctCount = 8,
+                totalDurationMs = 240_000, timedBudgetMs = null,
+                startedAtEpochMs = 8000, finishedAtEpochMs = 8040,
+            )
+        )
+        val sessions = dao.getRecentPhysicalSessions("child3")
+        assertEquals(1, sessions.size)
+        assertEquals("GUIDED", sessions.first().mode)
+        assertEquals(8, sessions.first().correctCount)
     }
 
     @After

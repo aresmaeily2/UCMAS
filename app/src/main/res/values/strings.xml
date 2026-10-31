@@ -134,4 +134,57 @@
     <string name="dashboard_kpi_accuracy">دقت کل</string>
     <string name="dashboard_kpi_independent">حل مستقل</string>
     <string name="parent_gate_security_note">این بخش مخصوص بزرگسال‌هاست تا داده کودک محفوظ بماند.</string>
+
+    <!-- ===== P0-R2 بخش B: تمرین با چرتکه فیزیکی (Physical Abacus Practice) ===== -->
+    <string name="physical_entry_title">تمرین با چرتکه واقعی</string>
+    <string name="physical_entry_subtitle">چرتکه خودت را بردار و همراه «مهره» حساب کن!</string>
+    <string name="physical_setup_title">آماده‌سازی تمرین فیزیکی</string>
+    <string name="physical_mode_label">۱) شیوه تمرین را انتخاب کن</string>
+    <string name="physical_skill_label">۲) موضوع تمرین</string>
+    <string name="physical_length_label">۳) تعداد سؤال‌ها</string>
+    <string name="physical_budget_label">۳) زمان تمرین</string>
+    <string name="physical_start_button">شروع تمرین فیزیکی</string>
+    <string name="physical_workbench_hint">چرتکه‌ات را اینجا بگذار و روی آن حساب کن؛ بعد پاسخ را در اپ بنویس.</string>
+    <string name="physical_workbench_title">میز کار چرتکه</string>
+    <string name="physical_answer_label">پاسخ تو</string>
+    <string name="physical_answer_placeholder">پاسخت را اینجا بنویس…</string>
+    <string name="physical_check_button">بررسی پاسخ</string>
+    <string name="physical_next_button">سؤال بعدی</string>
+    <string name="physical_finish_button">پایان تمرین</string>
+    <string name="physical_listen_button">بشنو</string>
+    <string name="physical_listen_again">بشنو دوباره</string>
+    <string name="physical_voice_unavailable">گوینده در دسترس نیست؛ صورت نوشتاری سؤال را استفاده کن.</string>
+    <string name="physical_true_button">درست است ✓</string>
+    <string name="physical_false_button">نادراست ✗</string>
+    <string name="physical_correct_value_prompt">عدد درست را بنویس:</string>
+    <string name="physical_show_visualize">چرتکه را نشان بده</string>
+    <string name="physical_hide_visualize">پنهان شد! از حافظه بنویس</string>
+    <string name="physical_chain_progress">گام %1$s از %2$s</string>
+    <string name="physical_progress">سؤال %1$s از %2$s</string>
+    <string name="physical_time_left">زمان باقی‌مانده: %1$s ثانیه</string>
+    <string name="physical_hint_button">راهنما</string>
+    <string name="physical_saved_note">نتیجه این جلسه در دستگاه ذخیره شد و به گزارش والد اضافه می‌شود.</string>
+    <string name="physical_summary_title">جمع‌بندی تمرین فیزیکی</string>
+    <string name="physical_summary_stats">%1$s سؤال — %2$s پاسخ درست — دقت %3$s٪</string>
+    <string name="physical_summary_time">زمان تمرین: %1$s ثانیه</string>
+    <string name="physical_summary_top_error">خطای پرتکرار: %1$s</string>
+    <string name="physical_summary_no_error">در این جلسه خطای تکرارشونده نداشتی؛ آفرین!</string>
+    <string name="physical_back_home">بازگشت به خانه</string>
+    <string name="physical_exit_confirm">خروج از تمرین؟ نتیجه تا همین‌جا ذخیره می‌شود.</string>
+    <string name="physical_exit_yes">بله، خروج</string>
+    <string name="physical_exit_no">ادامه تمرین</string>
+    <string name="physical_cd_question">سؤال تمرین فیزیکی: %1$s</string>
+    <string name="physical_cd_answer_input">ورودی پاسخ تمرین فیزیکی</string>
+    <string name="physical_clear_button">پاک‌کردن</string>
+    <string name="physical_exit_button">خروج</string>
+
+    <!-- ===== P0-R2 بخش A: مسیر ماجراجویی ===== -->
+    <string name="journey_title">مسیر ماجراجویی تو</string>
+    <string name="journey_subtitle">هر مرحله یک ایستگاه تازه در دنیای چرتکه است</string>
+    <string name="journey_open_button">مسیر ماجراجویی</string>
+    <string name="journey_node_current">ایستگاه فعلی تو</string>
+    <string name="journey_node_locked">هنوز قفل است — اول مرحله‌های قبل را کامل کن</string>
+    <string name="journey_node_mastered">مسلط شدی! با مرور فاصله‌دار تازه می‌ماند</string>
+    <string name="journey_node_review_due">زمان مرور این ایستگاه رسیده</string>
+    <string name="journey_start_here">از همین‌جا شروع کن</string>
 </resources>

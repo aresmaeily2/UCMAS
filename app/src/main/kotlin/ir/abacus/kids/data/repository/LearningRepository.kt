@@ -5,6 +5,7 @@ import ir.abacus.kids.data.local.AttemptEntity
 import ir.abacus.kids.data.local.ChildDataExportBundle
 import ir.abacus.kids.data.local.ChildProfileEntity
 import ir.abacus.kids.data.local.ConsentRecordEntity
+import ir.abacus.kids.data.local.PhysicalPracticeSessionEntity
 import ir.abacus.kids.data.local.SkillMasteryEntity
 import ir.abacus.kids.data.sync.SyncManager
 import ir.abacus.kids.domain.model.AttemptRecord
@@ -100,6 +101,21 @@ class LearningRepository(
 
     suspend fun countAttempts(profileId: String): Int = dao.countAttemptsForProfile(profileId)
 
+    // ── تمرین با چرتکه فیزیکی (P0-R2 بخش B) ──
+
+    suspend fun upsertPhysicalSession(session: PhysicalPracticeSessionEntity) {
+        dao.upsertPhysicalPracticeSession(session)
+    }
+
+    suspend fun getPhysicalSession(sessionId: String): PhysicalPracticeSessionEntity? =
+        dao.getPhysicalPracticeSession(sessionId)
+
+    suspend fun getRecentPhysicalSessions(profileId: String, limit: Int = 20): List<PhysicalPracticeSessionEntity> =
+        dao.getRecentPhysicalSessions(profileId, limit)
+
+    suspend fun getAttemptsForSession(profileId: String, sessionId: String): List<AttemptRecord> =
+        dao.getAttemptsForSession(profileId, sessionId).map { it.toDomain() }
+
     suspend fun saveMastery(state: SkillMasteryState) {
         val local = dao.getMasteriesForProfile(state.profileId).firstOrNull { it.skillId == state.skillId }
         val entity = SkillMasteryEntity(
@@ -142,6 +158,7 @@ class LearningRepository(
             latestConsent = dao.getLatestConsent(profileId),
             masteries = dao.getMasteriesForProfile(profileId),
             attempts = dao.getAllAttemptsForProfile(profileId),
+            physicalPracticeSessions = dao.getRecentPhysicalSessions(profileId, limit = 200),
         )
         return json.encodeToString(bundle)
     }

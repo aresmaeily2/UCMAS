@@ -62,6 +62,8 @@ fun HomeScreen(
     profile: ChildProfileEntity,
     repository: LearningRepository,
     onStartLesson: () -> Unit,
+    onStartPhysicalPractice: () -> Unit,
+    onOpenJourney: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenParentSection: () -> Unit,
 ) {
@@ -154,6 +156,36 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
+        // ── تمرین با چرتکه واقعی (P0-R2 بخش B): حالت مستقل با میز کار فیزیکی ──
+        UcmasCard(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(18.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    MohrehMascot(mood = MascotMood.CHEER, size = 44.dp)
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Column {
+                        Text(
+                            text = stringResource(R.string.physical_entry_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = spec.textPrimary,
+                        )
+                        Text(
+                            text = stringResource(R.string.physical_entry_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = spec.textSecondary,
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                UcmasGradientButton(
+                    text = stringResource(R.string.physical_start_button),
+                    onClick = onStartPhysicalPractice,
+                    fontSizeSp = 17,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
         // ── آمار واقعی جلسات ──
         if (summary != null && summary!!.totalAttempts > 0) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -213,6 +245,14 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(14.dp))
 
         // ── ناوبری ثانویه ──
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            UcmasGhostButton(
+                text = stringResource(R.string.journey_open_button),
+                onClick = onOpenJourney,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             UcmasGhostButton(
                 text = stringResource(R.string.settings_title),

@@ -96,6 +96,26 @@ data class SkillMasteryEntity(
 
 @Serializable
 @Entity(
+    tableName = "physical_practice_sessions",
+    indices = [Index("profileId")],
+)
+data class PhysicalPracticeSessionEntity(
+    @PrimaryKey val id: String,
+    val profileId: String,
+    val mode: String, // GUIDED | FREE | CHAINED | TIMED
+    val skillId: String,
+    val plannedQuestions: Int,
+    val answeredCount: Int,
+    val correctCount: Int,
+    val totalDurationMs: Long,
+    val timedBudgetMs: Long?, // فقط شیوه زمان‌دار؛ در سایر شیوه‌ها null
+    val startedAtEpochMs: Long,
+    val finishedAtEpochMs: Long?,
+    val version: Int = 1,
+)
+
+@Serializable
+@Entity(
     tableName = "sync_outbox",
     indices = [Index(value = ["idempotencyKey"], unique = true), Index("status")],
 )
@@ -140,6 +160,18 @@ interface AbacusDao {
     @Query("SELECT * FROM attempts WHERE profileId = :profileId AND skillId = :skillId ORDER BY occurredAtEpochMs ASC")
     suspend fun getAttemptsForSkill(profileId: String, skillId: String): List<AttemptEntity>
 
+    @Query("SELECT * FROM attempts WHERE profileId = :profileId AND sessionId = :sessionId ORDER BY occurredAtEpochMs ASC")
+    suspend fun getAttemptsForSession(profileId: String, sessionId: String): List<AttemptEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPhysicalPracticeSession(session: PhysicalPracticeSessionEntity)
+
+    @Query("SELECT * FROM physical_practice_sessions WHERE profileId = :profileId ORDER BY startedAtEpochMs DESC LIMIT :limit")
+    suspend fun getRecentPhysicalSessions(profileId: String, limit: Int = 20): List<PhysicalPracticeSessionEntity>
+
+    @Query("SELECT * FROM physical_practice_sessions WHERE id = :sessionId LIMIT 1")
+    suspend fun getPhysicalPracticeSession(sessionId: String): PhysicalPracticeSessionEntity?
+
     @Query("SELECT * FROM attempts WHERE profileId = :profileId ORDER BY occurredAtEpochMs DESC")
     suspend fun getAllAttemptsForProfile(profileId: String): List<AttemptEntity>
 
@@ -175,6 +207,9 @@ interface AbacusDao {
     @Query("DELETE FROM attempts WHERE profileId = :profileId")
     suspend fun deleteAttemptsForProfile(profileId: String)
 
+    @Query("DELETE FROM physical_practice_sessions WHERE profileId = :profileId")
+    suspend fun deletePhysicalSessionsForProfile(profileId: String)
+
     @Query("DELETE FROM skill_mastery WHERE profileId = :profileId")
     suspend fun deleteMasteryForProfile(profileId: String)
 
@@ -197,6 +232,7 @@ interface AbacusDao {
         deleteAttemptsForProfile(profileId)
         deleteMasteryForProfile(profileId)
         deleteConsentsForProfile(profileId)
+        deletePhysicalSessionsForProfile(profileId)
         deleteOutboxForProfile(profileId)
         deleteProfileRecord(profileId)
     }
@@ -204,6 +240,7 @@ interface AbacusDao {
 
 /**
  * بسته خروجی کامل داده کودک برای والد (FR-12) — JSON نسخه‌بندی‌شده.
+ * P0-R2: جلسات تمرین فیزیکی هم خروجی گرفته می‌شوند (پیش‌فرض خالی برای سازگاری بک‌سازده).
  */
 @Serializable
 data class ChildDataExportBundle(
@@ -212,6 +249,7 @@ data class ChildDataExportBundle(
     val latestConsent: ConsentRecordEntity?,
     val masteries: List<SkillMasteryEntity>,
     val attempts: List<AttemptEntity>,
+    val physicalPracticeSessions: List<PhysicalPracticeSessionEntity> = emptyList(),
 )
 
 @Database(
@@ -221,8 +259,9 @@ data class ChildDataExportBundle(
         AttemptEntity::class,
         SkillMasteryEntity::class,
         SyncOperationEntity::class,
+        PhysicalPracticeSessionEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -248,6 +287,34 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_2_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE child_profiles ADD COLUMN themeId TEXT NOT NULL DEFAULT 'wonder_garden'")
+            }
+        }
+
+        /**
+         * مهاجرت ۳ به ۴ (P0-R2): جدول جلسات تمرین با چرتکه فیزیکی.
+         * سابقه پاسخ‌ها/خطاهای کودک در تمرین فیزیکی با همان جدول attempts ثبت می‌شود
+         * (promptType = PHYS_) و این جدول فقط متادیتای جلسه را نگه می‌دارد.
+         */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `physical_practice_sessions` (
+                        `id` TEXT NOT NULL,
+                        `profileId` TEXT NOT NULL,
+                        `mode` TEXT NOT NULL,
+                        `skillId` TEXT NOT NULL,
+                        `plannedQuestions` INTEGER NOT NULL,
+                        `answeredCount` INTEGER NOT NULL,
+                        `correctCount` INTEGER NOT NULL,
+                        `totalDurationMs` INTEGER NOT NULL,
+                        `timedBudgetMs` INTEGER,
+                        `startedAtEpochMs` INTEGER NOT NULL,
+                        `finishedAtEpochMs` INTEGER,
+                        `version` INTEGER NOT NULL DEFAULT 1,
+                        PRIMARY KEY(`id`)
+                    )""",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_physical_practice_sessions_profileId` ON `physical_practice_sessions` (`profileId`)")
             }
         }
     }

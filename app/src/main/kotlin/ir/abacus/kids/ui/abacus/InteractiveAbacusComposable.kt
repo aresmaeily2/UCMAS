@@ -64,9 +64,13 @@ fun String.toPersianDigits(): String {
 }
 
 /**
- * چرتکه تعاملی کودک (بازطراحی P0): مهره‌های بیضی واقعی سوروبان با گرادیان و
+ * چرتکه تعاملی کودک (بازطراحی P0 + P0-R2 بخش C): مهره‌های بیضی واقعی سوروبان با گرادیان و
  * هایلایت نور، قاب چوبی گرم هم‌رنگ تم، نمایشگر عدد نمایشی با فونت Lalezar و
  * اهداف لمسی استاندارد (>= 48dp)، برچسب TalkBack فارسی و پشتیبانی کامل از کاهش حرکت.
+ *
+ * P0-R2: پارامتر [scale] برای جای‌گیری هم‌زمان سؤال و چرتکه در هر اندازه نمایشگر —
+ * چرتکه در فضای موجود جمع می‌شود (min 0.55) تا کودک هرگز مجبور به جابه‌جایی بین
+ * صفحه سؤال و صفحه چرتکه نشود. scale=1 (پیش‌فرض) دقیقاً همان ظاهر پیشین است.
  *
  * قرارداد مدل/semantics دقیقاً حفظ شده است: onToggleHeavenBead / onSetEarthBeads
  * و contentDescription «مقدار فعلی چرتکه…» که آزمون instrumentation به آن وابسته است.
@@ -77,18 +81,20 @@ fun InteractiveAbacusComposable(
     highlightedRodIndex: Int? = null,
     reduceMotion: Boolean = false,
     fontScale: Float = 1.0f,
+    scale: Float = 1.0f,
     onToggleHeavenBead: (rodIndex: Int, activate: Boolean) -> Unit,
     onSetEarthBeads: (rodIndex: Int, activeCount: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val spec = LocalUcmasSpec.current
+    val s = scale.coerceIn(0.55f, 1.0f)
     val abacusValue = state.toNumber().toPersianDigits()
     val valueCd = stringResource(R.string.abacus_value_cd, abacusValue)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding((12 * s).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // نمایشگر عدد معادل وضعیت فعلی مهره‌ها — عدد قهرمان صفحه (فونت نمایشی Lalezar)
@@ -98,7 +104,7 @@ fun InteractiveAbacusComposable(
                 shadowElevation = 3.dp,
                 border = androidx.compose.foundation.BorderStroke(1.5.dp, spec.primary.copy(alpha = 0.35f)),
                 modifier = Modifier
-                    .padding(bottom = 12.dp)
+                    .padding(bottom = (12 * s).dp)
                     .semantics {
                         contentDescription = valueCd
                     },
@@ -108,8 +114,8 @@ fun InteractiveAbacusComposable(
                         text = stringResource(R.string.abacus_value_label, abacusValue),
                         color = spec.primary,
                         fontFamily = Lalezar,
-                        fontSize = (26 * fontScale).toInt().coerceAtLeast(26).sp,
-                        modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp),
+                        fontSize = (26 * fontScale * s).toInt().coerceAtLeast(18).sp,
+                        modifier = Modifier.padding(horizontal = (22 * s).dp, vertical = (8 * s).dp),
                     )
                 }
             }
@@ -118,12 +124,12 @@ fun InteractiveAbacusComposable(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(6.dp, RoundedCornerShape(22.dp))
+                    .shadow((6 * s).dp, RoundedCornerShape(22.dp))
                     .background(
                         Brush.verticalGradient(listOf(spec.abacusFrameTop, spec.abacusFrame)),
                         RoundedCornerShape(22.dp),
                     )
-                    .padding(12.dp),
+                    .padding((12 * s).dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 for (rodIndex in 0 until state.rodCount) {
@@ -135,6 +141,7 @@ fun InteractiveAbacusComposable(
                         isHighlighted = isHighlighted,
                         reduceMotion = reduceMotion,
                         fontScale = fontScale,
+                        scale = s,
                         onToggleHeaven = { activate -> onToggleHeavenBead(rodIndex, activate) },
                         onSelectEarthCount = { count -> onSetEarthBeads(rodIndex, count) },
                     )
@@ -151,6 +158,7 @@ private fun AbacusRodColumn(
     isHighlighted: Boolean,
     reduceMotion: Boolean,
     fontScale: Float,
+    scale: Float,
     onToggleHeaven: (Boolean) -> Unit,
     onSelectEarthCount: (Int) -> Unit,
 ) {
@@ -162,7 +170,7 @@ private fun AbacusRodColumn(
     val animSpec: androidx.compose.animation.core.FiniteAnimationSpec<Dp> =
         if (reduceMotion) snap() else tween(durationMillis = 160, easing = UcmasMotion.EasingStandard)
     val heavenTopOffset by animateDpAsState(
-        targetValue = if (rodState.heavenActive) 30.dp else 2.dp,
+        targetValue = if (rodState.heavenActive) (30 * scale).dp else (2 * scale).dp,
         animationSpec = animSpec,
         label = "heavenOffset",
     )
@@ -170,34 +178,34 @@ private fun AbacusRodColumn(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .width(64.dp)
+            .width((64 * scale).dp)
             .background(
                 if (isHighlighted) spec.secondary.copy(alpha = 0.22f) else Color.Transparent,
                 RoundedCornerShape(12.dp),
             )
-            .padding(vertical = 6.dp),
+            .padding(vertical = (6 * scale).dp),
     ) {
         Text(
             text = placeName,
             color = spec.abacusLabel,
-            fontSize = (13 * fontScale).toInt().coerceAtLeast(13).sp,
+            fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(9).sp,
             fontWeight = FontWeight.Medium,
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height((6 * scale).dp))
 
         // بخش مهره بهشتی (ارزش ۵)
         Box(
             modifier = Modifier
-                .height(76.dp)
-                .width(56.dp),
+                .height((76 * scale).dp)
+                .width((56 * scale).dp),
             contentAlignment = Alignment.TopCenter,
         ) {
             // میله عمودی
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .width(6.dp)
+                    .width((6 * scale).dp)
                     .background(spec.abacusRod, RoundedCornerShape(3.dp)),
             )
             // مهره ۵ — بیضی سوروبان با گرادیان نور
@@ -206,6 +214,7 @@ private fun AbacusRodColumn(
                 activeColor = spec.heavenBeadActive,
                 idleColor = spec.heavenBead,
                 offsetY = heavenTopOffset,
+                scale = scale,
                 onClick = { onToggleHeaven(!rodState.heavenActive) },
                 contentDescription = heavenBeadCd,
             )
@@ -215,21 +224,21 @@ private fun AbacusRodColumn(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(10.dp)
+                .height((10 * scale).dp)
                 .background(spec.abacusBeam, RoundedCornerShape(3.dp)),
         )
 
         // بخش ۴ مهره زمینی (هرکدام ارزش ۱)
         Box(
             modifier = Modifier
-                .height(216.dp)
-                .width(56.dp),
+                .height((216 * scale).dp)
+                .width((56 * scale).dp),
             contentAlignment = Alignment.TopCenter,
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .width(6.dp)
+                    .width((6 * scale).dp)
                     .background(spec.abacusRod, RoundedCornerShape(3.dp)),
             )
 
@@ -241,7 +250,7 @@ private fun AbacusRodColumn(
                 for (beadPos in 1..4) {
                     val isBeadActive = beadPos <= rodState.activeEarthCount
                     val gapOffset by animateDpAsState(
-                        targetValue = if (isBeadActive) 0.dp else 22.dp,
+                        targetValue = if (isBeadActive) 0.dp else (22 * scale).dp,
                         animationSpec = animSpec,
                         label = "earthOffset$beadPos",
                     )
@@ -256,6 +265,7 @@ private fun AbacusRodColumn(
                         activeColor = spec.earthBeadActive,
                         idleColor = spec.earthBead,
                         offsetY = gapOffset,
+                        scale = scale,
                         onClick = {
                             val nextCount = if (isBeadActive && rodState.activeEarthCount == beadPos) {
                                 beadPos - 1
@@ -270,7 +280,7 @@ private fun AbacusRodColumn(
             }
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height((6 * scale).dp))
 
         // نمایش رقم همین ستون در پایین ستون
         Surface(
@@ -281,8 +291,8 @@ private fun AbacusRodColumn(
                 text = rodState.digitValue.toPersianDigits(),
                 color = if (rodState.digitValue > 0) spec.textPrimary else spec.abacusLabel,
                 fontFamily = Lalezar,
-                fontSize = (18 * fontScale).toInt().coerceAtLeast(18).sp,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
+                fontSize = (18 * fontScale * scale).toInt().coerceAtLeast(12).sp,
+                modifier = Modifier.padding(horizontal = (10 * scale).dp, vertical = 1.dp),
             )
         }
     }
@@ -295,6 +305,7 @@ private fun SorobanBead(
     activeColor: Color,
     idleColor: Color,
     offsetY: Dp,
+    scale: Float = 1.0f,
     onClick: () -> Unit,
     contentDescription: String,
 ) {
@@ -302,8 +313,8 @@ private fun SorobanBead(
     Box(
         modifier = Modifier
             .offset(y = offsetY)
-            .padding(vertical = 2.dp)
-            .size(width = 54.dp, height = 44.dp)
+            .padding(vertical = (2 * scale).dp)
+            .size(width = (54 * scale).dp, height = (44 * scale).dp)
             .shadow(3.dp, CircleShape, clip = false)
             .clip(CircleShape)
             .background(
@@ -320,8 +331,8 @@ private fun SorobanBead(
         // هایلایت براق بالا (حس مهره‌ی چوبی/صیقلی)
         Box(
             modifier = Modifier
-                .padding(top = 5.dp, start = 8.dp, end = 22.dp)
-                .size(width = 24.dp, height = 10.dp)
+                .padding(top = (5 * scale).dp, start = (8 * scale).dp, end = (22 * scale).dp)
+                .size(width = (24 * scale).dp, height = (10 * scale).dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.4f)),
         )

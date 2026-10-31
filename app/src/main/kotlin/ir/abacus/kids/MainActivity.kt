@@ -30,14 +30,18 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import ir.abacus.kids.audio.LessonAudio
 import ir.abacus.kids.data.local.ChildProfileEntity
 import ir.abacus.kids.data.repository.LearningRepository
+import ir.abacus.kids.domain.model.SkillMasteryState
 import ir.abacus.kids.ui.design.MohrehMascot
 import ir.abacus.kids.ui.design.MascotMood
 import ir.abacus.kids.ui.home.HomeScreen
+import ir.abacus.kids.ui.journey.AdventurePathScreen
 import ir.abacus.kids.ui.lesson.LessonScreen
 import ir.abacus.kids.ui.lesson.LessonViewModel
 import ir.abacus.kids.ui.onboarding.OnboardingScreen
 import ir.abacus.kids.ui.parent.ParentDashboardScreen
 import ir.abacus.kids.ui.parent.ParentGateScreen
+import ir.abacus.kids.ui.physical.PhysicalPracticeRoute
+import ir.abacus.kids.ui.physical.PhysicalPracticeViewModel
 import ir.abacus.kids.ui.settings.SettingsScreen
 import ir.abacus.kids.ui.theme.LocalUcmasSpec
 import ir.abacus.kids.ui.theme.UcmasTheme
@@ -70,6 +74,8 @@ class MainActivity : ComponentActivity() {
 private sealed interface Screen {
     data object Home : Screen
     data object Lesson : Screen
+    data object PhysicalPractice : Screen
+    data object Journey : Screen
     data object Settings : Screen
     data object ParentGate : Screen
     data object ParentDashboard : Screen
@@ -119,6 +125,8 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                             profile = it,
                             repository = repository,
                             onStartLesson = { screen = Screen.Lesson },
+                            onStartPhysicalPractice = { screen = Screen.PhysicalPractice },
+                            onOpenJourney = { screen = Screen.Journey },
                             onOpenSettings = { screen = Screen.Settings },
                             onOpenParentSection = { screen = Screen.ParentGate },
                         )
@@ -139,6 +147,56 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                             onExit = { screen = Screen.Home },
                             fontScale = child.fontScale,
                             audio = lessonAudio,
+                            reduceMotion = child.reduceMotion,
+                        )
+                    }
+
+                    // P0-R2 بخش B: تمرین با چرتکه فیزیکی — حالت مستقل با سؤال بزرگ،
+                    // میز کار چرتکه واقعی و ورودی عددی؛ سابقه در Room ثبت می‌شود.
+                    Screen.PhysicalPractice -> profile?.let { child ->
+                        val vm: PhysicalPracticeViewModel = viewModel(
+                            key = child.id,
+                            factory = PhysicalPracticeViewModel.Factory(child, repository),
+                        )
+                        val practiceAudio = remember { LessonAudio(context) { child.audioEnabled } }
+                        DisposableEffect(Unit) {
+                            onDispose { practiceAudio.release() }
+                        }
+                        PhysicalPracticeRoute(
+                            viewModel = vm,
+                            onExit = { screen = Screen.Home },
+                            audio = practiceAudio,
+                            reduceMotion = child.reduceMotion,
+                        )
+                    }
+
+                    // P0-R2 بخش A: مسیر ماجراجویی — نقشه ایستگاه‌ها با داده واقعی تسلط؛
+                    // انتخاب ایستگاه، درس همان مهارت را باز می‌کند (skill جاری به‌روزرسانی می‌شود).
+                    Screen.Journey -> profile?.let { child ->
+                        var masteries by remember { mutableStateOf<List<SkillMasteryState>>(emptyList()) }
+                        LaunchedEffect(child.id) {
+                            masteries = withContext(Dispatchers.IO) {
+                                runCatching { repository.getMasteries(child.id) }.getOrDefault(emptyList())
+                            }
+                        }
+                        AdventurePathScreen(
+                            profile = child,
+                            masteries = masteries,
+                            onBack = { screen = Screen.Home },
+                            onStartSkill = { skillId ->
+                                scope.launch {
+                                    withContext(Dispatchers.IO) {
+                                        repository.updateProfileSettings(
+                                            child.copy(currentSkillId = skillId),
+                                            System.currentTimeMillis(),
+                                        )
+                                    }
+                                    profile = withContext(Dispatchers.IO) {
+                                        repository.getProfile(child.id)
+                                    }
+                                    screen = Screen.Lesson
+                                }
+                            },
                             reduceMotion = child.reduceMotion,
                         )
                     }

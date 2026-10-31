@@ -3,6 +3,7 @@ package ir.abacus.kids.ui.lesson
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,8 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -26,10 +27,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
@@ -49,8 +52,16 @@ import ir.abacus.kids.ui.theme.Lalezar
 import ir.abacus.kids.ui.theme.LocalUcmasSpec
 
 /**
- * صفحه درس کودک (بازطراحی P0): سؤال با حباب ماسکات «مهره»، چرتکه تعاملی،
- * جشن موفقیت با بارش ستاره و بازخورد خطای آرام‌بخش و تشویق‌کننده.
+ * صفحه درس کودک (بازطراحی P0 + P0-R2 بخش C).
+ *
+ * چیدمان پین‌شده: سؤال و چرتکه همیشه هم‌زمان قابل مشاهده‌اند — کودک در هیچ
+ * اندازه نمایشگری مجبور به جابه‌جایی بین «صفحه سؤال» و «صفحه چرتکه» نیست:
+ *  ۱) سربرگ ثابت: عنوان مهارت + نوار پیشرفت + «پایان جلسه» (همیشه در دسترس)
+ *  ۲) سؤال پین‌شده با حباب ماسکات «مهره»
+ *  ۳) چرتکه در فضای باقی‌مانده؛ در نمایشگر کوچک جمع می‌شود (scale ≥ 0.55)
+ *  ۴) ناحیه جزئیات پایین (قابل اسکرول): مثال حل‌شده/بازخورد/گام‌های راهنما +
+ *     نوار اقدام (راهنما/بررسی پاسخ و تلاش دوباره/بعدی)
+ *
  * همه دکمه‌ها عملکرد واقعی دارند؛ هیچ دکمه ساختگی وجود ندارد؛
  * قراردادهای semantics آزمون‌ها (سؤال/بررسی پاسخ/تلاش دوباره/پایان جلسه) حفظ شده است.
  */
@@ -82,7 +93,7 @@ fun LessonScreen(
             else -> Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
                 // ── سربرگ ثابت (خارج از اسکرول): «پایان جلسه» همیشه در دسترس است ──
                 Row(
@@ -98,7 +109,11 @@ fun LessonScreen(
                             text = state.skillTitleFa,
                             style = MaterialTheme.typography.labelLarge,
                             color = spec.textPrimary,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .widthIn(max = 210.dp)
+                                .padding(horizontal = 12.dp, vertical = 7.dp),
                         )
                     }
                     Surface(
@@ -127,23 +142,7 @@ fun LessonScreen(
                     }
                 }
 
-                // ── محتوای اسکرول‌شونده درس ──
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState()),
-                ) {
-                if (state.objectiveFa.isNotBlank()) {
-                    Text(
-                        text = state.objectiveFa,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = spec.textSecondary,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                }
-
-                // ── نوار پیشرفت درون درس (بجای متن خشک) ──
+                // ── نوار پیشرفت درون درس (فشرده، همیشه دیده می‌شود) ──
                 val phase = state.phase
                 val progressLabel = when (phase) {
                     is LessonPhase.Exercising -> stringResource(
@@ -161,7 +160,9 @@ fun LessonScreen(
                 if (progressLabel != null) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(top = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp),
                     ) {
                         Text(
                             text = progressLabel,
@@ -182,11 +183,11 @@ fun LessonScreen(
                     }
                 }
 
-                // ── حباب سؤال با ماسکات «مهره» ──
+                // ── سؤال پین‌شده با حباب ماسکات «مهره» (هرگز از دید خارج نمی‌شود) ──
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 12.dp),
+                        .padding(top = 10.dp),
                     verticalAlignment = Alignment.Top,
                 ) {
                     MohrehMascot(
@@ -195,7 +196,7 @@ fun LessonScreen(
                             state.feedback != null -> MascotMood.GENTLE
                             else -> MascotMood.THINKING
                         },
-                        size = 56.dp,
+                        size = 52.dp,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     val questionCd = stringResource(R.string.lesson_question_cd, state.promptFa)
@@ -208,156 +209,50 @@ fun LessonScreen(
                             .weight(1f)
                             .semantics { contentDescription = questionCd },
                     ) {
-                        Box {
-                            // دم حباب (چپ‌چین به ماسکات)
-                            Text(
-                                text = state.promptFa,
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = spec.textPrimary,
-                                fontSize = (17 * fontScale).toInt().coerceAtLeast(17).sp,
-                                modifier = Modifier.padding(14.dp),
-                            )
-                        }
+                        Text(
+                            text = state.promptFa,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = spec.textPrimary,
+                            fontSize = (17 * fontScale).toInt().coerceAtLeast(17).sp,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(14.dp),
+                        )
                     }
                 }
 
-                state.workedExampleTitleFa?.let { title ->
-                    SoftCard(
-                        color = spec.warningSoft,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 10.dp),
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Text(
-                                title,
-                                style = MaterialTheme.typography.titleSmall,
-                                color = spec.textPrimary,
-                            )
-                            state.workedExampleStepsFa.forEachIndexed { i, step ->
-                                Text(
-                                    text = "${(i + 1).toPersianDigits()}. $step",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = spec.textSecondary,
-                                    modifier = Modifier.padding(top = 4.dp),
-                                )
-                            }
-                        }
-                    }
-                }
-
-                InteractiveAbacusComposable(
-                    state = state.abacusState,
-                    reduceMotion = reduceMotion,
-                    fontScale = fontScale,
-                    onToggleHeavenBead = viewModel::onToggleHeavenBead,
-                    onSetEarthBeads = viewModel::onSetEarthBeads,
-                )
-
-                state.errorMessageFa?.let { msg ->
-                    ErrorBanner(messageFa = msg, onDismiss = viewModel::clearMessages)
-                }
-
-                state.feedback?.let { feedback ->
-                    FeedbackCard(
-                        isCorrect = feedback.isCorrect,
-                        headlineFa = feedback.headlineFa,
-                        detailFa = feedback.detailFa,
-                        fontScale = fontScale,
+                // ── چرتکه: فضای باقی‌مانده را می‌گیرد و در نمایشگر کوچک جمع می‌شود (بخش C) ──
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                ) {
+                    val density = LocalDensity.current
+                    val availableHeight = with(density) { maxHeight.toDp() }
+                    // ارتفاع طبیعی چرتکه در scale=1 حدود ۴۶۰dp (نمایشگر + قاب + ستون‌ها)؛
+                    // مقیاس طوری محاسبه می‌شود که کامل در فضای موجود جا شود (حداقل ۰٫۵۵).
+                    val abacusScale = (availableHeight.value / 470f).coerceIn(0.55f, 1.0f)
+                    InteractiveAbacusComposable(
+                        state = state.abacusState,
                         reduceMotion = reduceMotion,
+                        fontScale = fontScale,
+                        scale = abacusScale,
+                        onToggleHeavenBead = viewModel::onToggleHeavenBead,
+                        onSetEarthBeads = viewModel::onSetEarthBeads,
+                        modifier = Modifier.align(Alignment.Center),
                     )
                 }
 
-                if (state.guidedSteps.isNotEmpty()) {
-                    SoftCard(
-                        color = spec.successSoft,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp),
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                androidx.compose.material3.Icon(
-                                    imageVector = UcmasIcons.Sparkle,
-                                    contentDescription = null,
-                                    tint = spec.success,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    stringResource(R.string.lesson_steps_title),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = spec.textPrimary,
-                                )
-                            }
-                            state.guidedSteps.forEachIndexed { i, step ->
-                                Text(
-                                    text = stringResource(R.string.lesson_step_item, (i + 1).toPersianDigits(), step),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = spec.textSecondary,
-                                    modifier = Modifier.padding(top = 4.dp),
-                                )
-                            }
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                // نوار اقدام: پیش از بررسی -> راهنما + بررسی؛ پس از بررسی -> تلاش دوباره / بعدی
-                if (state.feedback == null) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        UcmasGhostButton(
-                            text = stringResource(R.string.lesson_hint_button),
-                            onClick = viewModel::requestHint,
-                            modifier = Modifier.weight(1f),
-                            fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
-                        )
-                        UcmasGradientButton(
-                            text = stringResource(R.string.lesson_check_answer),
-                            onClick = viewModel::submitAnswer,
-                            modifier = Modifier.weight(1.8f),
-                            fontSizeSp = (16 * fontScale).toInt().coerceAtLeast(16),
-                        )
-                    }
-                } else {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        UcmasGhostButton(
-                            text = stringResource(R.string.lesson_retry),
-                            onClick = viewModel::onRetry,
-                            modifier = Modifier.weight(1f),
-                            fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
-                        )
-                        UcmasGradientButton(
-                            text = if (state.feedback?.isCorrect == true) {
-                                stringResource(R.string.lesson_continue)
-                            } else {
-                                stringResource(R.string.lesson_next_exercise)
-                            },
-                            onClick = viewModel::onNext,
-                            modifier = Modifier.weight(1.8f),
-                            fontSizeSp = (16 * fontScale).toInt().coerceAtLeast(16),
-                        )
-                    }
-                    state.lastDecision?.let { decision ->
-                        Text(
-                            text = stringResource(R.string.lesson_next_step_reason, decision.reasonCode.explanationFa),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = spec.textSecondary,
-                            modifier = Modifier.padding(top = 8.dp),
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(80.dp))
-                }
+                // ── ناحیه جزئیات پایین (قابل اسکرول): هدف درس، مثال، بازخورد، راهنما + اقدام‌ها ──
+                LessonDetailsArea(
+                    state = state,
+                    fontScale = fontScale,
+                    viewModel = viewModel,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(0.32f, fill = false),
+                )
             }
         }
 
@@ -379,6 +274,166 @@ fun LessonScreen(
                 onExit = onExit,
             )
         }
+    }
+}
+
+/**
+ * ناحیه جزئیات پایین صفحه درس: همیشه یک ظرف اسکرول‌پذیر است (قرارداد آزمون
+ * hasScrollAction) و نوار اقدام را در دسترس نگه می‌دارد.
+ */
+@Composable
+private fun LessonDetailsArea(
+    state: LessonUiState,
+    fontScale: Float,
+    viewModel: LessonViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val spec = LocalUcmasSpec.current
+    Column(
+        modifier = modifier
+            .height(150.dp)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        if (state.objectiveFa.isNotBlank()) {
+            Text(
+                text = state.objectiveFa,
+                style = MaterialTheme.typography.bodySmall,
+                color = spec.textSecondary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+        }
+
+        state.workedExampleTitleFa?.let { title ->
+            SoftCard(
+                color = spec.warningSoft,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Text(
+                        title,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = spec.textPrimary,
+                    )
+                    state.workedExampleStepsFa.forEachIndexed { i, step ->
+                        Text(
+                            text = "${(i + 1).toPersianDigits()}. $step",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = spec.textSecondary,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
+
+        state.errorMessageFa?.let { msg ->
+            ErrorBanner(messageFa = msg, onDismiss = viewModel::clearMessages)
+        }
+
+        state.feedback?.let { feedback ->
+            FeedbackCard(
+                isCorrect = feedback.isCorrect,
+                headlineFa = feedback.headlineFa,
+                detailFa = feedback.detailFa,
+                fontScale = fontScale,
+                reduceMotion = false,
+            )
+        }
+
+        if (state.guidedSteps.isNotEmpty()) {
+            SoftCard(
+                color = spec.successSoft,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.Icon(
+                            imageVector = UcmasIcons.Sparkle,
+                            contentDescription = null,
+                            tint = spec.success,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            stringResource(R.string.lesson_steps_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = spec.textPrimary,
+                        )
+                    }
+                    state.guidedSteps.forEachIndexed { i, step ->
+                        Text(
+                            text = stringResource(R.string.lesson_step_item, (i + 1).toPersianDigits(), step),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = spec.textSecondary,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // نوار اقدام: پیش از بررسی -> راهنما + بررسی؛ پس از بررسی -> تلاش دوباره / بعدی
+        if (state.feedback == null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                UcmasGhostButton(
+                    text = stringResource(R.string.lesson_hint_button),
+                    onClick = viewModel::requestHint,
+                    modifier = Modifier.weight(1f),
+                    fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
+                )
+                UcmasGradientButton(
+                    text = stringResource(R.string.lesson_check_answer),
+                    onClick = viewModel::submitAnswer,
+                    modifier = Modifier.weight(1.8f),
+                    fontSizeSp = (16 * fontScale).toInt().coerceAtLeast(16),
+                )
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                UcmasGhostButton(
+                    text = stringResource(R.string.lesson_retry),
+                    onClick = viewModel::onRetry,
+                    modifier = Modifier.weight(1f),
+                    fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
+                )
+                UcmasGradientButton(
+                    text = if (state.feedback?.isCorrect == true) {
+                        stringResource(R.string.lesson_continue)
+                    } else {
+                        stringResource(R.string.lesson_next_exercise)
+                    },
+                    onClick = viewModel::onNext,
+                    modifier = Modifier.weight(1.8f),
+                    fontSizeSp = (16 * fontScale).toInt().coerceAtLeast(16),
+                )
+            }
+            state.lastDecision?.let { decision ->
+                Text(
+                    text = stringResource(R.string.lesson_next_step_reason, decision.reasonCode.explanationFa),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = spec.textSecondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -435,7 +490,7 @@ private fun FeedbackCard(
                 if (!reduceMotion) {
                     MohrehMascot(
                         mood = if (isCorrect) MascotMood.CELEBRATE else MascotMood.GENTLE,
-                        size = 52.dp,
+                        size = 44.dp,
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                 }
@@ -452,6 +507,8 @@ private fun FeedbackCard(
                         style = MaterialTheme.typography.bodyMedium,
                         color = spec.textPrimary,
                         fontSize = (15 * fontScale).toInt().coerceAtLeast(15).sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 2.dp),
                     )
                     Text(
@@ -459,6 +516,8 @@ private fun FeedbackCard(
                         style = MaterialTheme.typography.bodyMedium,
                         color = spec.textSecondary,
                         fontSize = (15 * fontScale).toInt().coerceAtLeast(15).sp,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 2.dp),
                     )
                 }
