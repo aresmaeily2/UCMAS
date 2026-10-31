@@ -75,14 +75,26 @@ class P0R2InstrumentedTest {
         lastScreenshot = file
     }
 
-    /** فریم‌های پشت‌سرهم انیمیشن — بدون گیت تفاوت (رشته فریم واقعی) اما با تلاش برای تمایز */
+    /**
+     * فریم‌های رشته انیمیشن — با گارد تکرار: اگر فریم با فریم قبلی (یا مرجع) یکسان بود،
+     * چند بار دیگر با فاصله ثبت می‌شود (swiftshader گاهی فریم کهنه برمی‌گرداند).
+     */
     private fun frameBurst(baseName: String, count: Int, intervalMs: Long) {
+        var prev: File? = lastScreenshot
         for (i in 1..count) {
             val file = File(screenshotDir(), "$baseName-$i.png")
-            assertTrue("فریم $i گرفته نشد", device.takeScreenshot(file))
-            if (lastScreenshot == null) lastScreenshot = file
+            var tries = 0
+            do {
+                assertTrue("فریم $i گرفته نشد", device.takeScreenshot(file))
+                tries++
+                val sameAsPrev = prev?.let { it.exists() && it.readBytes().contentEquals(file.readBytes()) } == true
+                if (sameAsPrev && tries < 5) Thread.sleep(700)
+                if (!sameAsPrev) break
+            } while (tries < 5)
+            prev = file
             if (i < count) Thread.sleep(intervalMs)
         }
+        lastScreenshot = prev
     }
 
     private fun nodeExists(text: String): Boolean =
@@ -194,13 +206,15 @@ class P0R2InstrumentedTest {
         screenshot("19-physical-question-big")
         assertTrue("کی‌پد عددی باید باشد", nodeExists("پاک‌کردن"))
 
-        // پاسخ درست (قطعی: بانک_L0_BM_030 ⇒ ۴) — جشن + فریم‌های انیمیشن
+        // پاسخ درست (قطعی: بانک_L0_BM_030 ⇒ ۴) — جشن + شواهد فریمی
         clickDigit(4)
+        // فریم ۱ بلافاصله پس از کلیک: انیمیشن ۹۰۰ms از لحظه کلیک آغاز می‌شود،
+        // پس این فریم در میانه بارش ستاره‌هاست (شواهد F.3).
         rule.onNodeWithText("بررسی پاسخ").performClick()
+        frameBurst("21-celebration-frame", count = 1, intervalMs = 0)
         waitText("آفرین! درست بود")
-        // فریم‌های رشته انیمیشن جشن (بخش F.3): سه فریم واقعی پشت‌سرهم
-        frameBurst("21-celebration-frame", count = 3, intervalMs = 350)
-        screenshot("22-physical-correct-feedback")
+        Thread.sleep(1300) // پایان کامل انیمیشن — فریم تثبیت‌شده با کارت بازخورد
+        frameBurst("22-celebration-settled", count = 1, intervalMs = 0)
 
         // سؤال بعدی: پاسخ نادرست عامدانه (۹۹) → بازخورد آرام‌بخش آموزشی
         rule.onNodeWithText("سؤال بعدی").performClick()
