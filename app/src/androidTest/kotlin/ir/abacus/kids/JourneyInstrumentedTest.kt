@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.FixMethodOrder
 import org.junit.Rule
@@ -268,18 +269,24 @@ class JourneyInstrumentedTest {
     // ---------- ۳) تنظیمات + انتخاب تم واقعی (بازطراحی P0) ----------
     @Test
     fun t03_settingsScreenOpensAndReturns() {
+        val repository = (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
+            as ir.abacus.kids.UcmasApplication).container.learningRepository
         waitText("تنظیمات")
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
         screenshot("08-settings")
 
         // شواهد واقعی تم‌ها روی صفحات واقعی (بند ۱۶/۱۰ مأموریت بازطراحی):
-        // انتخابگر تم با پیش‌نمایش شش تم + اعمال واقعی تم تاریک روی خانه
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("تم اپلیکیشن"))
+        // مستقیم به کارت تم تاریک اسکرول می‌کنیم (هدف کلیک خود کارت است، نه سرصفحه)،
+        // انتخاب واقعی ثبت می‌شود و ادامه سفر بدون ادعای پنهان قابل تأیید است.
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("کهکشان جادویی"))
         device.waitForIdle(2_000)
-        Thread.sleep(1_200) // fix 22 (run #119): settle کامل فریم‌بافر پیش از ثبت شواهد انتخابگر تم
-        screenshot("06-theme-picker")
+        Thread.sleep(1_200)
         rule.onNodeWithText("کهکشان جادویی").performClick()
+        device.waitForIdle(2_000)
+        Thread.sleep(1_200)
+        // اکنون کارت تم تاریک واقعاً انتخاب‌شده است (حلقه انتخاب رندر شده) — ثبت شواهد
+        screenshot("06-theme-picker")
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("ذخیره تنظیمات"))
         rule.onNodeWithText("ذخیره تنظیمات").performClick()
         waitText("تنظیمات ذخیره شد.")
@@ -287,9 +294,15 @@ class JourneyInstrumentedTest {
         rule.onNodeWithText("بازگشت").performClick()
         // خانه حالا باید با تم تاریک «کهکشان جادویی» رندر شده باشد (اعمال سراسری واقعی تم)
         waitText("شروع تمرین")
+        // ادعای قابل‌اثبات: تم انتخابی باید واقعاً در DB پروفایل ذخیره شده باشد
+        assertEquals(
+            "تم تاریک باید در پروفایل ذخیره شده باشد",
+            "magical_universe",
+            kotlinx.coroutines.runBlocking { repository.getFirstProfile()?.themeId },
+        )
         screenshot("07-home-magical-universe")
 
-        // بازگرداندن تم پیش‌فرض برند برای ادامه سفر آزمون
+        // بازگرداندن تم پیش‌فرض برند برای ادامه سفر آزمون (+ اثبات برگشت)
         waitText("تنظیمات")
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
@@ -301,6 +314,11 @@ class JourneyInstrumentedTest {
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بازگشت"))
         rule.onNodeWithText("بازگشت").performClick()
         waitText("شروع تمرین")
+        assertEquals(
+            "تم پیش‌فرض باید بازیابی شده باشد",
+            "wonder_garden",
+            kotlinx.coroutines.runBlocking { repository.getFirstProfile()?.themeId },
+        )
     }
 
     /**
