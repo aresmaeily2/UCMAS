@@ -350,4 +350,35 @@ class P0R2InstrumentedTest {
         device.executeShellCommand("wm size reset")
         device.executeShellCommand("wm density reset")
     }
+
+    // ─────────────── d01: مسیر ماجراجویی با داده واقعی (بخش A) ───────────────
+
+    @Test
+    fun d01_adventurePath_realMasteryAndFunctionalStart() {
+        ensureOnboarded()
+        waitText("مسیر ماجراجویی")
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("مسیر ماجراجویی"))
+        rule.onNodeWithText("مسیر ماجراجویی").performClick()
+        waitText("مسیر ماجراجویی تو")
+        // ایستگاه فعلی واقعی (پروفایل تازه ⇒ L0) باید ماسکات و برچسب شروع داشته باشد
+        waitText("از همین‌جا شروع کن")
+        screenshot("29-adventure-path")
+        // ادعای عملکردی: کلیک ایستگاه فعلی باید درس همان مهارت را واقعاً باز کند
+        val currentNode = rule.onAllNodes(SemanticsMatcher("ایستگاه فعلی") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any {
+                it.contains("ایستگاه فعلی تو")
+            } == true
+        }).fetchSemanticsNodes()
+        assertTrue("ایستگاه فعلی در نقشه یافت نشد", currentNode.isNotEmpty())
+        rule.onAllNodes(SemanticsMatcher("ایستگاه فعلی") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any {
+                it.contains("ایستگاه فعلی تو")
+            } == true
+        })[0].performClick()
+        waitCd("سؤال:")
+        waitCd("مقدار فعلی چرتکه")
+        screenshot("30-adventure-path-starts-lesson")
+        rule.onNodeWithText("پایان جلسه").performClick()
+        waitText("شروع تمرین", timeoutMs = 40_000)
+    }
 }
