@@ -243,15 +243,38 @@ class JourneyInstrumentedTest {
         waitText("شروع تمرین")
     }
 
-    // ---------- ۳) تنظیمات ----------
+    // ---------- ۳) تنظیمات + انتخاب تم واقعی (بازطراحی P0) ----------
     @Test
     fun t03_settingsScreenOpensAndReturns() {
         waitText("تنظیمات")
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
         screenshot("08-settings")
-        // دکمه «بازگشت» در پایین صفحه اسکرول‌شدنی است؛ swipe ممکن است روی اسلایدر
-        // fontScale فرود بیاید و مصرف شود — پس با اسکرول کامپوزیتی به گره می‌رسیم
+
+        // شواهد واقعی تم‌ها روی صفحات واقعی (بند ۱۶/۱۰ مأموریت بازطراحی):
+        // انتخابگر تم با پیش‌نمایش شش تم + اعمال واقعی تم تاریک روی خانه
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("تم اپلیکیشن"))
+        device.waitForIdle(1_000)
+        screenshot("06-theme-picker")
+        rule.onNodeWithText("کهکشان جادویی").performClick()
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("ذخیره تنظیمات"))
+        rule.onNodeWithText("ذخیره تنظیمات").performClick()
+        waitText("تنظیمات ذخیره شد.")
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بازگشت"))
+        rule.onNodeWithText("بازگشت").performClick()
+        // خانه حالا باید با تم تاریک «کهکشان جادویی» رندر شده باشد (اعمال سراسری واقعی تم)
+        waitText("شروع تمرین")
+        screenshot("07-home-magical-universe")
+
+        // بازگرداندن تم پیش‌فرض برند برای ادامه سفر آزمون
+        waitText("تنظیمات")
+        rule.onNodeWithText("تنظیمات").performClick()
+        waitText("ذخیره تنظیمات")
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("باغ شگفتی"))
+        rule.onNodeWithText("باغ شگفتی").performClick()
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("ذخیره تنظیمات"))
+        rule.onNodeWithText("ذخیره تنظیمات").performClick()
+        waitText("تنظیمات ذخیره شد.")
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بازگشت"))
         rule.onNodeWithText("بازگشت").performClick()
         waitText("شروع تمرین")
