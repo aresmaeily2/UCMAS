@@ -1,17 +1,18 @@
 package ir.abacus.kids
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -132,8 +133,8 @@ class P0R2InstrumentedTest {
     private fun clickDigit(d: Int) {
         val label = d.toString().toPersianDigits()
         val matcher = SemanticsMatcher("کلید $label") { node ->
-            node.config.getOrNull(SemanticsProperties.Text)?.any { it == label } == true &&
-                node.config.getOrNull(SemanticsProperties.Actions)?.any { it.name == "OnClick" } == true
+            node.config.getOrNull(SemanticsProperties.Text)?.any { it.text == label } == true &&
+                node.config.getOrNull(SemanticsActions.OnClick) != null
         }
         val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
         assertTrue("کلید $label یافت نشد", nodes.isNotEmpty())
@@ -263,7 +264,7 @@ class P0R2InstrumentedTest {
         waitCd("سؤال:")
         waitCd("مقدار فعلی چرتکه")
 
-        val root = rule.onRoot(useUnmergedTree = true).fetchSemanticsNodes().first()
+        val root = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode()
         val viewport = root.boundsInRoot
         val questionNodes = rule.onAllNodes(SemanticsMatcher("سؤال") { node ->
             node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.startsWith("سؤال:") } == true
