@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +40,7 @@ import ir.abacus.kids.domain.exercises.ExerciseFormat
 import ir.abacus.kids.domain.model.MasteryStatus
 import ir.abacus.kids.domain.model.SkillId
 import ir.abacus.kids.domain.practice.PhysicalPracticeEngine
+import ir.abacus.kids.domain.practice.PracticeCheckResult
 import ir.abacus.kids.domain.practice.PracticeMode
 import ir.abacus.kids.ui.abacus.InteractiveAbacusComposable
 import ir.abacus.kids.ui.abacus.toPersianDigits

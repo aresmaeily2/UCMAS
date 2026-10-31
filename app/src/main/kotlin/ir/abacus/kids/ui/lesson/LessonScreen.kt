@@ -27,7 +27,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -228,11 +227,9 @@ fun LessonScreen(
                         .fillMaxWidth()
                         .weight(1f),
                 ) {
-                    val density = LocalDensity.current
-                    val availableHeight = with(density) { maxHeight.toDp() }
-                    // ارتفاع طبیعی چرتکه در scale=1 حدود ۴۶۰dp (نمایشگر + قاب + ستون‌ها)؛
+                    // ارتفاع طبیعی چرتکه در scale=1 حدود ۴۷۰dp (نمایشگر + قاب + ستون‌ها)؛
                     // مقیاس طوری محاسبه می‌شود که کامل در فضای موجود جا شود (حداقل ۰٫۵۵).
-                    val abacusScale = (availableHeight.value / 470f).coerceIn(0.55f, 1.0f)
+                    val abacusScale = (maxHeight.value / 470f).coerceIn(0.55f, 1.0f)
                     InteractiveAbacusComposable(
                         state = state.abacusState,
                         reduceMotion = reduceMotion,
