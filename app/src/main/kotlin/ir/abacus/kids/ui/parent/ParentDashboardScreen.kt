@@ -1,6 +1,8 @@
 package ir.abacus.kids.ui.parent
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,15 +10,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,9 +39,20 @@ import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
 import ir.abacus.kids.data.local.ChildProfileEntity
 import ir.abacus.kids.data.repository.LearningRepository
+import ir.abacus.kids.ui.design.MascotMood
+import ir.abacus.kids.ui.design.MohrehMascot
+import ir.abacus.kids.ui.design.SectionHeader
+import ir.abacus.kids.ui.design.SoftCard
+import ir.abacus.kids.ui.design.StatusDot
+import ir.abacus.kids.ui.design.UcmasCard
+import ir.abacus.kids.ui.design.UcmasGhostButton
+import ir.abacus.kids.ui.design.UcmasGradientButton
+import ir.abacus.kids.ui.design.UcmasIcons
 import ir.abacus.kids.domain.report.ParentProgressReportUiModel
 import ir.abacus.kids.domain.report.ParentReportBuilder
 import ir.abacus.kids.ui.abacus.toPersianDigits
+import ir.abacus.kids.ui.theme.Lalezar
+import ir.abacus.kids.ui.theme.LocalUcmasSpec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -46,8 +60,10 @@ import java.io.File
 
 /**
  * داشبورد والد (PARENT-01 / FR-11 / FR-12):
- * گزارش شفاف شاخص‌ها، اعلام صادقانه کمبود داده، خروجی JSON و حذف کامل پروفایل.
- * هیچ داده ساختگی نمایش داده نمی‌شود.
+ * گزارش شفاف شاخص‌ها با کارت‌های KPI، اعلام صادقانه کمبود داده، خروجی JSON و
+ * حذف کامل پروفایل. هیچ داده ساختگی نمایش داده نمی‌شود.
+ * بازطراحی P0: سلسله‌مراتب بصری با اعداد نمایشی، نقطه رنگی وضعیت مهارت و
+ * بخش مدیریت داده با آیکون — قرارداد متن‌های آزمون حفظ شده است.
  */
 @Composable
 fun ParentDashboardScreen(
@@ -56,10 +72,12 @@ fun ParentDashboardScreen(
     onBack: () -> Unit,
     onProfileDeleted: () -> Unit,
 ) {
+    val spec = LocalUcmasSpec.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var report by remember { mutableStateOf<ParentProgressReportUiModel?>(null) }
     var exportMessage by remember { mutableStateOf<String?>(null) }
+    var exportOk by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var deleteConfirmText by remember { mutableStateOf("") }
     val deleteKeyword = stringResource(R.string.dashboard_delete_keyword)
@@ -74,53 +92,130 @@ fun ParentDashboardScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
+            .padding(horizontal = 20.dp, vertical = 18.dp),
     ) {
-        Text(stringResource(R.string.dashboard_title), style = MaterialTheme.typography.headlineMedium, fontSize = 24.sp)
-        Text(
-            stringResource(R.string.dashboard_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(top = 4.dp),
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(46.dp)
+                    .background(spec.primarySoft, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                androidx.compose.material3.Icon(
+                    imageVector = UcmasIcons.Shield,
+                    contentDescription = null,
+                    tint = spec.primary,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+            Column {
+                Text(
+                    stringResource(R.string.dashboard_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = spec.textPrimary,
+                )
+                Text(
+                    stringResource(R.string.dashboard_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = spec.textSecondary,
+                )
+            }
+        }
         Spacer(modifier = Modifier.height(16.dp))
 
         report?.let { r ->
             if (!r.hasSufficientData) {
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                SoftCard(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        Text(stringResource(R.string.dashboard_insufficient), fontWeight = FontWeight.Bold)
-                        Text(r.insufficientDataNoteFa ?: "", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
+                        Text(
+                            stringResource(R.string.dashboard_insufficient),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = spec.textPrimary,
+                        )
+                        Text(
+                            r.insufficientDataNoteFa ?: "",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = spec.textSecondary,
+                            modifier = Modifier.padding(top = 6.dp),
+                        )
                     }
                 }
             } else {
-                ReportRow(label = stringResource(R.string.dashboard_active_days), value = r.activePracticeDaysLast7Days.toPersianDigits())
-                ReportRow(label = stringResource(R.string.dashboard_accuracy), value = stringResource(R.string.dashboard_percent_value, r.overallAccuracyPercent.toPersianDigits()))
-                ReportRow(label = stringResource(R.string.dashboard_independent_rate), value = stringResource(R.string.dashboard_percent_value, r.independentSolveRatePercent.toPersianDigits()))
-                SkillListCard(stringResource(R.string.dashboard_mastered), r.skillsLikelyMastered)
-                SkillListCard(stringResource(R.string.dashboard_learning), r.skillsInProgress)
-                SkillListCard(stringResource(R.string.dashboard_review), r.skillsDueForReview)
+                // ── کارت‌های KPI با عدد نمایشی ──
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    KpiCard(
+                        icon = UcmasIcons.Calendar,
+                        value = r.activePracticeDaysLast7Days.toPersianDigits(),
+                        label = stringResource(R.string.dashboard_kpi_active_days),
+                        modifier = Modifier.weight(1f),
+                    )
+                    KpiCard(
+                        icon = UcmasIcons.Chart,
+                        value = stringResource(R.string.dashboard_percent_value, r.overallAccuracyPercent.toPersianDigits()),
+                        label = stringResource(R.string.dashboard_kpi_accuracy),
+                        modifier = Modifier.weight(1f),
+                    )
+                    KpiCard(
+                        icon = UcmasIcons.Check,
+                        value = stringResource(R.string.dashboard_percent_value, r.independentSolveRatePercent.toPersianDigits()),
+                        label = stringResource(R.string.dashboard_kpi_independent),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                SkillListCard(stringResource(R.string.dashboard_mastered), r.skillsLikelyMastered, spec.success)
+                SkillListCard(stringResource(R.string.dashboard_learning), r.skillsInProgress, spec.secondary)
+                SkillListCard(stringResource(R.string.dashboard_review), r.skillsDueForReview, spec.warning)
                 r.topRecurringErrorExplanationFa?.let {
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), modifier = Modifier.padding(top = 10.dp)) {
+                    SoftCard(
+                        color = spec.warningSoft,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 10.dp),
+                    ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            Text(stringResource(R.string.dashboard_top_error), fontWeight = FontWeight.Bold)
-                            Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+                            Text(
+                                stringResource(R.string.dashboard_top_error),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = spec.textPrimary,
+                            )
+                            Text(
+                                it,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = spec.textSecondary,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
                         }
                     }
                 }
             }
-            Text(
-                r.recommendedNextStepFa,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(top = 12.dp),
-            )
+            // گام پیشنهادی بعدی با ماسکات
+            SoftCard(
+                color = spec.primarySoft,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp),
+            ) {
+                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    MohrehMascot(mood = MascotMood.CHEER, size = 44.dp)
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        r.recommendedNextStepFa,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = spec.textPrimary,
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(20.dp))
-        Text(stringResource(R.string.dashboard_data_management), style = MaterialTheme.typography.titleMedium, fontSize = 18.sp)
-        Spacer(modifier = Modifier.height(8.dp))
+        SectionHeader(icon = UcmasIcons.Download, title = stringResource(R.string.dashboard_data_management))
+        Spacer(modifier = Modifier.height(6.dp))
 
-        Button(
+        UcmasGradientButton(
+            text = stringResource(R.string.dashboard_export_button),
             onClick = {
                 scope.launch {
                     try {
@@ -129,33 +224,62 @@ fun ParentDashboardScreen(
                         val file = File(dir, "ucmas_export_${profile.id.take(8)}.json")
                         withContext(Dispatchers.IO) { file.writeText(json) }
                         exportMessage = context.getString(R.string.dashboard_export_success, file.absolutePath)
+                        exportOk = true
                     } catch (e: Exception) {
                         exportMessage = context.getString(R.string.dashboard_export_failed, e.message ?: "")
+                        exportOk = false
                     }
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text(stringResource(R.string.dashboard_export_button)) }
+        )
 
         exportMessage?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+            Surface(
+                color = if (exportOk) spec.successSoft else spec.errorSoft,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+            ) {
+                Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Icon(
+                        imageVector = if (exportOk) UcmasIcons.Check else UcmasIcons.Close,
+                        contentDescription = null,
+                        tint = if (exportOk) spec.success else spec.error,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = spec.textPrimary,
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(10.dp))
-        OutlinedButton(
+        UcmasGhostButton(
+            text = stringResource(R.string.dashboard_delete_button),
             onClick = { showDeleteDialog = true },
             modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-        ) { Text(stringResource(R.string.dashboard_delete_button)) }
+            contentColor = spec.error,
+        )
 
         Text(
             stringResource(R.string.dashboard_delete_note),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodySmall,
+            color = spec.textFaint,
             modifier = Modifier.padding(top = 6.dp),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.common_back)) }
+        UcmasGhostButton(
+            text = stringResource(R.string.common_back),
+            onClick = onBack,
+            modifier = Modifier.fillMaxWidth(),
+            contentColor = spec.textSecondary,
+        )
     }
 
     if (showDeleteDialog) {
@@ -169,7 +293,7 @@ fun ParentDashboardScreen(
             text = {
                 Column {
                     Text(stringResource(R.string.dashboard_delete_dialog_text))
-                    androidx.compose.material3.OutlinedTextField(
+                    OutlinedTextField(
                         value = deleteConfirmText,
                         onValueChange = { deleteConfirmText = it },
                         label = { Text(stringResource(R.string.dashboard_delete_dialog_label)) },
@@ -200,32 +324,73 @@ fun ParentDashboardScreen(
     }
 }
 
+/** کارت شاخص کلیدی با عدد نمایشی Lalezar */
 @Composable
-private fun ReportRow(label: String, value: String) {
-    Card(modifier = Modifier.padding(vertical = 4.dp)) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+private fun KpiCard(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
+    val spec = LocalUcmasSpec.current
+    UcmasCard(modifier = modifier) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
-            Text(value, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            androidx.compose.material3.Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = spec.primary,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                value,
+                fontFamily = Lalezar,
+                fontSize = 26.sp,
+                color = spec.textPrimary,
+            )
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                color = spec.textSecondary,
+                modifier = Modifier.padding(top = 2.dp),
+            )
         }
     }
 }
 
+/** لیست مهارت‌ها با نقطه رنگی وضعیت — تفکیک بصری سه وضعیت */
 @Composable
-private fun SkillListCard(title: String, skills: List<String>) {
-    Card(modifier = Modifier.padding(vertical = 4.dp)) {
+private fun SkillListCard(title: String, skills: List<String>, statusColor: androidx.compose.ui.graphics.Color) {
+    val spec = LocalUcmasSpec.current
+    UcmasCard(modifier = Modifier.padding(vertical = 4.dp)) {
         Column(modifier = Modifier.padding(14.dp)) {
-            Text(title, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                StatusDot(color = statusColor)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = spec.textPrimary,
+                )
+            }
             if (skills.isEmpty()) {
-                Text(stringResource(R.string.dashboard_empty_list), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(R.string.dashboard_empty_list),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = spec.textFaint,
+                    modifier = Modifier.padding(top = 6.dp, start = 18.dp),
+                )
             } else {
                 skills.forEach {
-                    Text("• $it", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "• $it",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = spec.textSecondary,
+                        modifier = Modifier.padding(top = 4.dp, start = 18.dp),
+                    )
                 }
             }
         }

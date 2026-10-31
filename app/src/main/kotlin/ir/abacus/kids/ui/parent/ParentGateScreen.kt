@@ -1,6 +1,7 @@
 package ir.abacus.kids.ui.parent
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,14 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,11 +34,23 @@ import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
 import ir.abacus.kids.data.repository.AdultChallengeGenerator
 import ir.abacus.kids.data.repository.ParentCredentialStore
+import ir.abacus.kids.ui.design.SoftCard
+import ir.abacus.kids.ui.design.UcmasCard
+import ir.abacus.kids.ui.design.UcmasGhostButton
+import ir.abacus.kids.ui.design.UcmasGradientButton
+import ir.abacus.kids.ui.design.UcmasIcons
+import ir.abacus.kids.ui.design.UcmasTextField
 import ir.abacus.kids.ui.abacus.toPersianDigits
+import ir.abacus.kids.ui.theme.Lalezar
+import ir.abacus.kids.ui.theme.LocalUcmasSpec
 
 /**
  * دروازه بخش والد (PARENT-01 / PRIV-01): پین ۴ تا ۸ رقمی + چالش ریاضی بزرگسال.
  * کودک نمی‌تواند با لمس اتفاقی به گزارش یا حذف داده برسد.
+ *
+ * بازطراحی P0: هویت بصری «فضای بزرگسال» — سپر و قفل، کارت چالش با عدد نمایشی
+ * و بنر خطای شفاف. قرارداد آزمون‌ها (لیبل‌های پین/تکرار پین/پاسخ و ارقام لاتین
+ * چالش) دقیقاً حفظ شده است.
  */
 @Composable
 fun ParentGateScreen(
@@ -46,6 +58,7 @@ fun ParentGateScreen(
     onUnlocked: () -> Unit,
     onCancel: () -> Unit,
 ) {
+    val spec = LocalUcmasSpec.current
     var pin by remember { mutableStateOf("") }
     var confirmPin by remember { mutableStateOf("") }
     var challenge = remember { mutableStateOf(AdultChallengeGenerator.generate()) }
@@ -66,91 +79,160 @@ fun ParentGateScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
+            .padding(horizontal = 24.dp, vertical = 28.dp),
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(
-            text = stringResource(R.string.parent_gate_title),
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Text(
-            text = if (isSetup) {
-                stringResource(R.string.parent_gate_setup_subtitle)
-            } else {
-                stringResource(R.string.parent_gate_enter_subtitle)
-            },
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(top = 8.dp),
-        )
-        Spacer(modifier = Modifier.height(18.dp))
+        // ── سربرگ فضای بزرگسال ──
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Surface(
+                color = spec.primarySoft,
+                shape = RoundedCornerShape(20.dp),
+            ) {
+                Box(modifier = Modifier.padding(16.dp)) {
+                    androidx.compose.material3.Icon(
+                        imageVector = UcmasIcons.Shield,
+                        contentDescription = null,
+                        tint = spec.primary,
+                        modifier = Modifier.size(34.dp),
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.parent_gate_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = spec.textPrimary,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+            Text(
+                text = if (isSetup) {
+                    stringResource(R.string.parent_gate_setup_subtitle)
+                } else {
+                    stringResource(R.string.parent_gate_enter_subtitle)
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = spec.textSecondary,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+            Text(
+                text = stringResource(R.string.parent_gate_security_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = spec.textFaint,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+        Spacer(modifier = Modifier.height(20.dp))
 
-        OutlinedTextField(
+        UcmasTextField(
             value = pin,
             onValueChange = { pin = it.filter { ch -> ch.isDigit() }.take(ParentCredentialStore.MAX_PIN_LENGTH) },
-            label = { Text(stringResource(R.string.parent_gate_pin_label)) },
+            label = stringResource(R.string.parent_gate_pin_label),
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
         )
         if (isSetup) {
-            OutlinedTextField(
+            UcmasTextField(
                 value = confirmPin,
                 onValueChange = { confirmPin = it.filter { ch -> ch.isDigit() }.take(ParentCredentialStore.MAX_PIN_LENGTH) },
-                label = { Text(stringResource(R.string.parent_gate_pin_confirm_label)) },
+                label = stringResource(R.string.parent_gate_pin_confirm_label),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 10.dp),
-                singleLine = true,
             )
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Spacer(modifier = Modifier.height(16.dp))
+        SoftCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp)) {
-                Text(stringResource(R.string.parent_gate_challenge_label), fontWeight = FontWeight.SemiBold)
-                Text(challenge.value.questionFa, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
-                OutlinedTextField(
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Icon(
+                        imageVector = UcmasIcons.Lock,
+                        contentDescription = null,
+                        tint = spec.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        stringResource(R.string.parent_gate_challenge_label),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = spec.textPrimary,
+                    )
+                }
+                Text(
+                    challenge.value.questionFa,
+                    fontFamily = Lalezar,
+                    fontSize = 26.sp,
+                    color = spec.textPrimary,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+                UcmasTextField(
                     value = challengeAnswer,
                     onValueChange = { challengeAnswer = it.filter { ch -> ch.isDigit() }.take(4) },
-                    label = { Text(stringResource(R.string.parent_gate_answer_label)) },
+                    label = stringResource(R.string.parent_gate_answer_label),
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp),
-                    singleLine = true,
                 )
             }
         }
 
         errorFa?.let {
-            Text(text = it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 10.dp))
+            Surface(
+                color = spec.errorSoft,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(12.dp)) {
+                    androidx.compose.material3.Icon(
+                        imageVector = UcmasIcons.Close,
+                        contentDescription = null,
+                        tint = spec.error,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = it,
+                        color = spec.error,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(18.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = onCancel, modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.common_cancel))
-            }
-            Button(
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            UcmasGhostButton(
+                text = stringResource(R.string.common_cancel),
+                onClick = onCancel,
+                modifier = Modifier.weight(1f),
+            )
+            UcmasGradientButton(
+                text = if (isSetup) setupButtonFa else enterButtonFa,
                 onClick = {
                     val answer = challengeAnswer.toIntOrNull()
                     if (answer == null || answer != challenge.value.answer) {
                         errorFa = challengeErrorFa
                         challenge.value = AdultChallengeGenerator.generate()
                         challengeAnswer = ""
-                        return@Button
+                        return@UcmasGradientButton
                     }
                     if (isSetup) {
                         if (pin.length < ParentCredentialStore.MIN_PIN_LENGTH) {
                             errorFa = pinLengthErrorFa
-                            return@Button
+                            return@UcmasGradientButton
                         }
                         if (pin != confirmPin) {
                             errorFa = pinMismatchErrorFa
-                            return@Button
+                            return@UcmasGradientButton
                         }
                         credentialStore.savePin(pin)
                     } else if (credentialStore.isLockedOut()) {
@@ -160,18 +242,16 @@ fun ParentGateScreen(
                             credentialStore.remainingLockoutSeconds().toPersianDigits(),
                         )
                         pin = ""
-                        return@Button
+                        return@UcmasGradientButton
                     } else if (!credentialStore.verifyPin(pin)) {
                         errorFa = if (credentialStore.isLockedOut()) pinLockedErrorFa else pinWrongErrorFa
                         pin = ""
-                        return@Button
+                        return@UcmasGradientButton
                     }
                     onUnlocked()
                 },
                 modifier = Modifier.weight(1f),
-            ) {
-                Text(if (isSetup) setupButtonFa else enterButtonFa)
-            }
+            )
         }
     }
 }

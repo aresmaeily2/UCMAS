@@ -37,6 +37,7 @@ data class ChildProfileEntity(
     val fontScale: Float = 1.1f,
     val currentLessonId: String = "lesson_l0_v1",
     val currentSkillId: String = "L0",
+    val themeId: String = "wonder_garden", // بازطراحی P0: انتخاب تم توسط کاربر (بند ۴ مأموریت)
     val createdAtEpochMs: Long,
     val updatedAtEpochMs: Long,
     val version: Int = 1,
@@ -221,7 +222,7 @@ data class ChildDataExportBundle(
         SkillMasteryEntity::class,
         SyncOperationEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -237,6 +238,16 @@ abstract class AppDatabase : RoomDatabase() {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE child_profiles ADD COLUMN reduceMotion INTEGER NOT NULL DEFAULT 0")
                 db.execSQL("ALTER TABLE child_profiles ADD COLUMN currentSkillId TEXT NOT NULL DEFAULT 'L0'")
+            }
+        }
+
+        /**
+         * مهاجرت ۲ به ۳ (بازطراحی P0): افزودن ستون انتخاب تم کاربر.
+         * مقدار پیش‌فرض = تم پیش‌فرض برند (Wonder Garden).
+         */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE child_profiles ADD COLUMN themeId TEXT NOT NULL DEFAULT 'wonder_garden'")
             }
         }
     }

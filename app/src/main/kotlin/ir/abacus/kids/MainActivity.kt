@@ -3,6 +3,16 @@ package ir.abacus.kids
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -11,11 +21,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ir.abacus.kids.audio.LessonAudio
 import ir.abacus.kids.data.local.ChildProfileEntity
 import ir.abacus.kids.data.repository.LearningRepository
+import ir.abacus.kids.ui.design.MohrehMascot
+import ir.abacus.kids.ui.design.MascotMood
 import ir.abacus.kids.ui.home.HomeScreen
 import ir.abacus.kids.ui.lesson.LessonScreen
 import ir.abacus.kids.ui.lesson.LessonViewModel
@@ -23,7 +39,9 @@ import ir.abacus.kids.ui.onboarding.OnboardingScreen
 import ir.abacus.kids.ui.parent.ParentDashboardScreen
 import ir.abacus.kids.ui.parent.ParentGateScreen
 import ir.abacus.kids.ui.settings.SettingsScreen
+import ir.abacus.kids.ui.theme.LocalUcmasSpec
 import ir.abacus.kids.ui.theme.UcmasTheme
+import ir.abacus.kids.ui.theme.themeById
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -31,6 +49,10 @@ import kotlinx.coroutines.withContext
 /**
  * ناوبری ساده حالت‌محور برای MVP (ADR-11): صفحات اصلی اپ بدون وابستگی ناوبری اضافه.
  * همه مسیرها به داده واقعی Room وصل‌اند و هیچ صفحه ساختگی وجود ندارد.
+ *
+ * بازطراحی P0: تم فعال از پروفایل کودک خوانده می‌شود (انتخاب تم در تنظیمات)،
+ * اسپلش برندشده «مهره» جای لودینگ خام را می‌گیرد و تنظیم کاهش حرکت کودک
+ * به همه لایه‌های انیمیشنی (چرتکه/جشن/پس‌زمینه) به‌طور واقعی سیم‌کشی می‌شود.
  */
 class MainActivity : ComponentActivity() {
 
@@ -74,71 +96,138 @@ private fun UcmasAppRoot(repository: LearningRepository) {
         profileLoaded = true
     }
 
-    when {
-        !profileLoaded -> Unit // لودینگ اولیه کوتاه
+    // تم و مقیاس متن از پروفایل واقعی کودک؛ پیش از لود، تم پیش‌فرض برند
+    val themeSpec = themeById(profile?.themeId)
+    val fontScale = profile?.fontScale ?: 1.0f
+    UcmasTheme(themeSpec = themeSpec, fontScale = fontScale) {
+        AmbientRoot(reduceMotion = profile?.reduceMotion ?: false) {
+            when {
+                !profileLoaded -> BrandedSplash()
 
-        profile == null -> OnboardingScreen { nickname, ageBand ->
-            scope.launch {
-                val created = withContext(Dispatchers.IO) {
-                    repository.createProfile(nickname, ageBand.name, System.currentTimeMillis())
+                profile == null -> OnboardingScreen { nickname, ageBand ->
+                    scope.launch {
+                        val created = withContext(Dispatchers.IO) {
+                            repository.createProfile(nickname, ageBand.name, System.currentTimeMillis())
+                        }
+                        profile = created
+                    }
                 }
-                profile = created
+
+                else -> when (screen) {
+                    Screen.Home -> profile?.let {
+                        HomeScreen(
+                            profile = it,
+                            repository = repository,
+                            onStartLesson = { screen = Screen.Lesson },
+                            onOpenSettings = { screen = Screen.Settings },
+                            onOpenParentSection = { screen = Screen.ParentGate },
+                        )
+                    }
+
+                    Screen.Lesson -> profile?.let { child ->
+                        val vm: LessonViewModel = viewModel(
+                            key = child.id,
+                            factory = LessonViewModel.Factory(child, repository, container.curriculumProvider),
+                        )
+                        // FR-13: راهنمای صوتی واقعی روی گوینده سیستم؛ فقط با رضایت audioEnabled
+                        val lessonAudio = remember { LessonAudio(context) { child.audioEnabled } }
+                        DisposableEffect(Unit) {
+                            onDispose { lessonAudio.release() }
+                        }
+                        LessonScreen(
+                            viewModel = vm,
+                            onExit = { screen = Screen.Home },
+                            fontScale = child.fontScale,
+                            audio = lessonAudio,
+                            reduceMotion = child.reduceMotion,
+                        )
+                    }
+
+                    Screen.Settings -> profile?.let {
+                        SettingsScreen(
+                            profile = it,
+                            repository = repository,
+                            onProfileUpdated = { updated -> profile = updated },
+                            onBack = { screen = Screen.Home },
+                        )
+                    }
+
+                    Screen.ParentGate -> ParentGateScreen(
+                        credentialStore = container.parentCredentialStore,
+                        onUnlocked = { screen = Screen.ParentDashboard },
+                        onCancel = { screen = Screen.Home },
+                    )
+
+                    Screen.ParentDashboard -> profile?.let {
+                        ParentDashboardScreen(
+                            profile = it,
+                            repository = repository,
+                            onBack = { screen = Screen.Home },
+                            onProfileDeleted = {
+                                profile = null
+                                screen = Screen.Home
+                            },
+                        )
+                    }
+                }
             }
         }
+    }
+}
 
-        else -> when (screen) {
-            Screen.Home -> profile?.let {
-                HomeScreen(
-                    profile = it,
-                    onStartLesson = { screen = Screen.Lesson },
-                    onOpenSettings = { screen = Screen.Settings },
-                    onOpenParentSection = { screen = Screen.ParentGate },
+/**
+ * پس‌زمینه محیطی سراسری: گرادیان و عناصر تزئینی تم فعال زیر همه صفحه‌ها؛
+ * با تنظیم کاهش حرکت کودک، نوسان عناصر شناور به‌طور کامل خاموش می‌شود.
+ */
+@Composable
+private fun AmbientRoot(
+    reduceMotion: Boolean,
+    content: @Composable () -> Unit,
+) {
+    ir.abacus.kids.ui.design.AmbientBackground(reduceMotion = reduceMotion) {
+        content()
+    }
+}
+
+/** اسپلش برندشده: ماسکات «مهره» + نام اپ — جای لودینگ پیش‌فرض سیستم */
+@Composable
+private fun BrandedSplash() {
+    val spec = LocalUcmasSpec.current
+    val transition = rememberInfiniteTransition(label = "splash")
+    val breathe by transition.animateFloat(
+        initialValue = 0.92f,
+        targetValue = 1.06f,
+        animationSpec = infiniteRepeatable(tween(900), androidx.compose.animation.core.RepeatMode.Reverse),
+        label = "breathe",
+    )
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(32.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+            // هاله نبض پشت ماسکات — حس زنده بودن اپ هنگام بارگذاری
+            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                drawCircle(
+                    color = spec.primary.copy(alpha = 0.16f),
+                    radius = size.minDimension * 0.22f * breathe,
                 )
             }
-
-            Screen.Lesson -> profile?.let { child ->
-                val vm: LessonViewModel = viewModel(
-                    key = child.id,
-                    factory = LessonViewModel.Factory(child, repository, container.curriculumProvider),
-                )
-                // FR-13: راهنمای صوتی واقعی روی گوینده سیستم؛ فقط با رضایت audioEnabled
-                val lessonAudio = remember { LessonAudio(context) { child.audioEnabled } }
-                DisposableEffect(Unit) {
-                    onDispose { lessonAudio.release() }
-                }
-                LessonScreen(
-                    viewModel = vm,
-                    onExit = { screen = Screen.Home },
-                    fontScale = child.fontScale,
-                    audio = lessonAudio,
-                )
-            }
-
-            Screen.Settings -> profile?.let {
-                SettingsScreen(
-                    profile = it,
-                    repository = repository,
-                    onBack = { screen = Screen.Home },
-                )
-            }
-
-            Screen.ParentGate -> ParentGateScreen(
-                credentialStore = container.parentCredentialStore,
-                onUnlocked = { screen = Screen.ParentDashboard },
-                onCancel = { screen = Screen.Home },
-            )
-
-            Screen.ParentDashboard -> profile?.let {
-                ParentDashboardScreen(
-                    profile = it,
-                    repository = repository,
-                    onBack = { screen = Screen.Home },
-                    onProfileDeleted = {
-                        profile = null
-                        screen = Screen.Home
-                    },
-                )
-            }
+            MohrehMascot(mood = MascotMood.HAPPY, size = 132.dp)
         }
+        Spacer(modifier = Modifier.height(20.dp))
+        androidx.compose.material3.Text(
+            text = stringResource(ir.abacus.kids.R.string.app_name),
+            style = androidx.compose.material3.MaterialTheme.typography.displaySmall,
+            color = spec.textPrimary,
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        androidx.compose.material3.Text(
+            text = stringResource(ir.abacus.kids.R.string.app_tagline),
+            style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+            color = spec.textSecondary,
+        )
     }
 }

@@ -81,9 +81,6 @@
     <string name="dashboard_title">گزارش پیشرفت کودک</string>
     <string name="dashboard_subtitle">نمایش داده واقعی ثبت‌شده روی این دستگاه؛ هیچ داده نمونه نمایش داده نمی‌شود.</string>
     <string name="dashboard_insufficient">داده کافی نیست</string>
-    <string name="dashboard_active_days">روزهای فعال در ۷ روز گذشته</string>
-    <string name="dashboard_accuracy">دقت کلی</string>
-    <string name="dashboard_independent_rate">نرخ حل مستقل (بدون راهنما)</string>
     <string name="dashboard_percent_value">٪%1$s</string>
     <string name="dashboard_mastered">احتمالاً مسلط</string>
     <string name="dashboard_learning">در حال یادگیری</string>
@@ -109,4 +106,32 @@
     <string name="abacus_earth_bead_cd">ستون %1$s، مهره زمینی شماره %2$s، %3$s</string>
     <string name="abacus_state_active">فعال</string>
     <string name="abacus_state_inactive">غیرفعال</string>
+
+    <!-- ===== بازطراحی P0: هویت، خانه داده‌محور، تم‌ها و بازخوردها ===== -->
+    <string name="app_tagline">دنیای شاد چرتکه و محاسبه ذهنی</string>
+    <string name="home_today_mission">مأموریت امروز تو</string>
+    <string name="home_start_cta_hint">هر روز چند دقیقه تمرین، معجزه می‌کند!</string>
+    <string name="home_stat_attempts">تمرین</string>
+    <string name="home_stat_correct">درست</string>
+    <string name="home_stat_streak">روز پیاپی</string>
+    <string name="home_stat_days7">روز فعال این هفته</string>
+    <string name="home_progress_title">مسیر رشد تو</string>
+    <string name="home_progress_subtitle">مهارت‌هایی که تا حالا تمرین کرده‌ای</string>
+    <string name="home_badges_title">نشان‌های تو</string>
+    <string name="home_no_data_yet">هنوز تمرینی ثبت نشده؛ اولین مأموریتت را شروع کن!</string>
+    <string name="home_skill_mastered">احتمالاً مسلط</string>
+    <string name="home_skill_learning">در حال یادگیری</string>
+    <string name="lesson_correct_celebration">آفرین! درست بود</string>
+    <string name="lesson_keep_going">اشکالی ندارد؛ دوباره امتحان کن</string>
+    <string name="theme_section_title">تم اپلیکیشن</string>
+    <string name="theme_section_subtitle">دنیای خودت را انتخاب کن</string>
+    <string name="settings_section_accessibility">دسترس‌پذیری</string>
+    <string name="settings_section_learning">یادگیری و صدا</string>
+    <string name="settings_section_display">نمایش و ظاهر</string>
+    <string name="settings_profile_card_title">پروفایل کودک</string>
+    <string name="settings_theme_applied_now">تم انتخابی همین حالا روی همه صفحه‌ها اعمال می‌شود.</string>
+    <string name="dashboard_kpi_active_days">روز فعال (۷ روز اخیر)</string>
+    <string name="dashboard_kpi_accuracy">دقت کل</string>
+    <string name="dashboard_kpi_independent">حل مستقل</string>
+    <string name="parent_gate_security_note">این بخش مخصوص بزرگسال‌هاست تا داده کودک محفوظ بماند.</string>
 </resources>

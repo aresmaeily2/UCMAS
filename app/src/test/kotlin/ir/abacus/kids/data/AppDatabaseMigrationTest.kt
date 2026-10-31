@@ -100,10 +100,10 @@ class AppDatabaseMigrationTest {
         v1.version = 1
         v1.close()
 
-        // ۲) بازکردن با Room + مهاجرت واقعی MIGRATION_1_2 —
-        //    Room پس از اجرای مهاجرت، اسکیمای نهایی را با نسخه ۲ اعتبارسنجی می‌کند.
+        // ۲) بازکردن با Room + مهاجرت‌های واقعی MIGRATION_1_2 و MIGRATION_2_3 —
+        //    Room پس از اجرای مهاجرت‌ها، اسکیمای نهایی را با نسخه ۳ اعتبارسنجی می‌کند.
         db = Room.databaseBuilder(context, AppDatabase::class.java, "migration-1-2-test.db")
-            .addMigrations(AppDatabase.MIGRATION_1_2)
+            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
             .allowMainThreadQueries()
             .build()
         val dao = db.abacusDao()
@@ -120,11 +120,67 @@ class AppDatabaseMigrationTest {
         // ۴) ستون‌های تازه باید با مقادیر DEFAULT مهاجرت پر شده باشند
         assertEquals(false, migratedProfile.reduceMotion) // DEFAULT 0
         assertEquals("L0", migratedProfile.currentSkillId) // DEFAULT 'L0'
+        assertEquals("wonder_garden", migratedProfile.themeId) // MIGRATION_2_3: DEFAULT تم پیش‌فرض برند
 
         // ۵) سایر جداول سالم مانده‌اند و با Room قابل کارند
         val attempts = dao.getAttemptsForSkill("child1", "L0")
         assertEquals(1, attempts.size)
         assertEquals(3L, attempts.first().expectedNumber)
+    }
+
+    @Test
+    fun migration2To3AddsThemeColumnPreservingData() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val dbFile = context.getDatabasePath("migration-2-3-test.db")
+        dbFile.parentFile?.mkdirs()
+        dbFile.delete()
+
+        // ۱) ساخت پایگاه داده نسخه ۲ (اسکیمای ۲ + ستون‌های مهاجرت ۱→۲) و درج داده واقعی
+        val v2 = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+        v2.execSQL(
+            "CREATE TABLE IF NOT EXISTS `child_profiles` (`id` TEXT NOT NULL, `guardianId` TEXT NOT NULL, " +
+                "`nickname` TEXT NOT NULL, `ageBand` TEXT NOT NULL, `locale` TEXT NOT NULL, " +
+                "`reduceMotion` INTEGER NOT NULL, `audioEnabled` INTEGER NOT NULL, `fontScale` REAL NOT NULL, " +
+                "`currentLessonId` TEXT NOT NULL, `currentSkillId` TEXT NOT NULL, " +
+                "`createdAtEpochMs` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, `version` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))"
+        )
+        v2.execSQL(v1ConsentRecords)
+        v2.execSQL(v1Attempts)
+        v2.execSQL("CREATE INDEX IF NOT EXISTS `index_attempts_profileId` ON `attempts` (`profileId`)")
+        v2.execSQL("CREATE INDEX IF NOT EXISTS `index_attempts_skillId` ON `attempts` (`skillId`)")
+        v2.execSQL(v1SkillMastery)
+        v2.execSQL(v1SyncOutbox)
+        v2.execSQL(
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_sync_outbox_idempotencyKey` ON `sync_outbox` (`idempotencyKey`)"
+        )
+        v2.execSQL("CREATE INDEX IF NOT EXISTS `index_sync_outbox_status` ON `sync_outbox` (`status`)")
+        v2.execSQL(
+            "INSERT INTO child_profiles (id, guardianId, nickname, ageBand, locale, reduceMotion, audioEnabled, " +
+                "fontScale, currentLessonId, currentSkillId, createdAtEpochMs, updatedAtEpochMs, version) VALUES " +
+                "('child2', 'guardian1', 'نازنین', 'AGE_4_6', 'fa', 1, 0, 1.25, 'lesson_l0_v1', 'L0', 3000, 4000, 2)"
+        )
+        v2.version = 2
+        v2.close()
+
+        // ۲) بازکردن با Room + مهاجرت واقعی MIGRATION_2_3 (نسخه فعلی اپ = ۳)
+        db = Room.databaseBuilder(context, AppDatabase::class.java, "migration-2-3-test.db")
+            .addMigrations(AppDatabase.MIGRATION_2_3)
+            .allowMainThreadQueries()
+            .build()
+        val dao = db.abacusDao()
+
+        // ۳) داده پیش از مهاجرت باید سالم مانده باشد و تم پیش‌فرض گرفته باشد
+        val migrated = dao.getProfileById("child2")
+        assertNotNull("پروفایل پس از مهاجرت ۲→۳ باید موجود باشد", migrated)
+        assertEquals("نازنین", migrated!!.nickname)
+        assertEquals(true, migrated.reduceMotion)
+        assertEquals(false, migrated.audioEnabled)
+        assertEquals("wonder_garden", migrated.themeId)
+
+        // ۴) به‌روزرسانی تنظیمات با تم جدید باید کار کند (انتخاب تم کاربر)
+        dao.upsertProfile(migrated.copy(themeId = "magical_universe", updatedAtEpochMs = 5000))
+        assertEquals("magical_universe", dao.getProfileById("child2")?.themeId)
     }
 
     @After
