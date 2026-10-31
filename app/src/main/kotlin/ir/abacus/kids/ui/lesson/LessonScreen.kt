@@ -82,10 +82,9 @@ fun LessonScreen(
             else -> Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 14.dp),
             ) {
-                // ── سربرگ: مهارت + خروج ──
+                // ── سربرگ ثابت (خارج از اسکرول): «پایان جلسه» همیشه در دسترس است ──
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -128,6 +127,13 @@ fun LessonScreen(
                     }
                 }
 
+                // ── محتوای اسکرول‌شونده درس ──
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                ) {
                 if (state.objectiveFa.isNotBlank()) {
                     Text(
                         text = state.objectiveFa,
@@ -351,6 +357,7 @@ fun LessonScreen(
                 }
 
                 Spacer(modifier = Modifier.height(80.dp))
+                }
             }
         }
 

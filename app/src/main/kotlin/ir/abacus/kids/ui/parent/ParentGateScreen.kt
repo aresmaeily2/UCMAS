@@ -79,32 +79,34 @@ fun ParentGateScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 28.dp),
+            // فشرده‌سازی عمودی: دکمه تأیید باید حتی با کیبورد باز (viewport کوچک‌شده IME)
+            // در دسترس لمس بماند — درس ایمنی از run #115
+            .padding(horizontal = 22.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.Center,
     ) {
-        // ── سربرگ فضای بزرگسال ──
+        // ── سربرگ فضای بزرگسال (فشرده) ──
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Surface(
                 color = spec.primarySoft,
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(16.dp),
             ) {
-                Box(modifier = Modifier.padding(16.dp)) {
+                Box(modifier = Modifier.padding(9.dp)) {
                     androidx.compose.material3.Icon(
                         imageVector = UcmasIcons.Shield,
                         contentDescription = null,
                         tint = spec.primary,
-                        modifier = Modifier.size(34.dp),
+                        modifier = Modifier.size(26.dp),
                     )
                 }
             }
             Text(
                 text = stringResource(R.string.parent_gate_title),
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineSmall,
                 color = spec.textPrimary,
-                modifier = Modifier.padding(top = 10.dp),
+                modifier = Modifier.padding(top = 7.dp),
             )
             Text(
                 text = if (isSetup) {
@@ -112,18 +114,18 @@ fun ParentGateScreen(
                 } else {
                     stringResource(R.string.parent_gate_enter_subtitle)
                 },
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 color = spec.textSecondary,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = 4.dp),
             )
             Text(
                 text = stringResource(R.string.parent_gate_security_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = spec.textFaint,
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(top = 2.dp),
             )
         }
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         UcmasTextField(
             value = pin,
@@ -142,13 +144,13 @@ fun ParentGateScreen(
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp),
+                    .padding(top = 6.dp),
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(10.dp))
         SoftCard(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     androidx.compose.material3.Icon(
                         imageVector = UcmasIcons.Lock,
@@ -166,9 +168,9 @@ fun ParentGateScreen(
                 Text(
                     challenge.value.questionFa,
                     fontFamily = Lalezar,
-                    fontSize = 26.sp,
+                    fontSize = 22.sp,
                     color = spec.textPrimary,
-                    modifier = Modifier.padding(top = 6.dp),
+                    modifier = Modifier.padding(top = 4.dp),
                 )
                 UcmasTextField(
                     value = challengeAnswer,
@@ -208,7 +210,7 @@ fun ParentGateScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             UcmasGhostButton(
                 text = stringResource(R.string.common_cancel),
