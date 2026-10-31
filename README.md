@@ -2,7 +2,7 @@
 
 اپلیکیشن اندرویدی فارسی و راست‌چین برای آموزش مرحله‌ای چرتکه سوروبان (۱:۴) با موتور تطبیقی توضیح‌پذیر، ذخیره‌سازی آفلاین و گزارش والد. این مخزن پیاده‌سازی MVP واقعی و قابل ساخت بر اساس مستندات PRD/TSD/Learning-Specification است.
 
-> **وضعیت:** MVP قابل build با ۱۰۵ بررسی خودکار سبز در CI (۹۷ آزمون واحد + ۷ آزمون شبیه‌ساز + ۱ probe اطلاعاتی صوتی)، lint بدون خطا (۱۵ هشدار/۱ اطلاع)، ۱۳ اسکرین‌شات واقعی از شبیه‌ساز CI و **پیاده‌سازی** صوت TTS فارسی — **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد؛ probe اطلاعاتی: status=-1). پایه شواهد: [run #107 (push)](https://github.com/aresmaeily2/UCMAS/actions/runs/41108079988) روی کامیت `6062ed8`. آزمون لمسی دستگاه فیزیکی، تأیید متخصص آموزشی و پایلوت هنوز انجام نشده‌اند (فهرست دقیق در [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)). جزئیات وضعیت در [`docs/STATUS.md`](docs/STATUS.md).
+> **وضعیت:** MVP قابل build با ۱۲۰ بررسی خودکار سبز در CI (۱۱۲ آزمون واحد + ۷ آزمون شبیه‌ساز + ۱ probe اطلاعاتی صوتی)، lint بدون خطا (۱۶ هشدار)، ۱۶ اسکرین‌شات واقعی از شبیه‌ساز CI و **پیاده‌سازی** صوت TTS فارسی — **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد؛ probe اطلاعاتی: status=-1). **بازطراحی P0 هویت بصری/UX کامل شد:** ۶ تم، Design System توکن‌محور، ماسکات «مهره»، فونت‌های Vazirmatn/Lalezar، خانه داده‌محور — گالری در [`docs/design/gallery/`](docs/design/gallery/README.md). پایه شواهد: [run #125 (push)](https://github.com/aresmaeily2/UCMAS/actions/runs/41202364587) روی کامیت `a8a9826`. آزمون لمسی دستگاه فیزیکی، تأیید متخصص آموزشی و پایلوت هنوز انجام نشده‌اند (فهرست دقیق در [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)). جزئیات وضعیت در [`docs/STATUS.md`](docs/STATUS.md).
 
 ## قابلیت‌های اصلی
 
@@ -90,7 +90,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - همگام‌سازی ابری: مکانیزم Outbox/تعارض کامل است ولی کلاینت شبکه و سرور وجود ندارد (ADR-12).
 - صوت فارسی (FR-13) با TTS سیستم پیاده‌سازی شده است (گیت والد + کاهش شایسته — فاز ۷)؛ **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد — L-2).
 - یادآور محلی (FR-14) خارج از محدوده MVP است (فعال‌سازی نیازمند تصمیم صریح کارفرما).
-- آزمون instrumentation و ۱۳ اسکرین‌شات واقعی روی شبیه‌ساز KVM در CI انجام می‌شود (run #107)؛ آزمون لمسی/TalkBack روی دستگاه فیزیکی باقی است (L-6/L-8). فهرست کامل در `docs/STATUS.md`.
+- آزمون instrumentation و ۱۶ اسکرین‌شات واقعی روی شبیه‌ساز KVM در CI انجام می‌شود (run #125)؛ آزمون لمسی/TalkBack روی دستگاه فیزیکی باقی است (L-6/L-8). فهرست کامل در `docs/STATUS.md`.
 
 ## مستندات تکمیلی
 
@@ -99,6 +99,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — تصمیمات فنی (ADR)
 - [`docs/STATUS.md`](docs/STATUS.md) — وضعیت قابلیت‌ها و کارهای باقی‌مانده
 - [`docs/TESTING.md`](docs/TESTING.md) — فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده
+- [`docs/design/`](docs/design/) — بازطراحی P0: ممیزی، مفاهیم، هویت بصری، Design System و گالری تصاویر واقعی
 - [`docs/SECURITY-REVIEW.md`](docs/SECURITY-REVIEW.md) — بازبینی امنیت و حریم خصوصی
 - [`docs/CURRICULUM_REVIEW.md`](docs/CURRICULUM_REVIEW.md) — وضعیت محتوای آموزشی و تأیید انسانی
 - [`docs/RELEASE-READINESS.md`](docs/RELEASE-READINESS.md) — معیارهای پذیرش و آمادگی انتشار

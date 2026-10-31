@@ -1,6 +1,6 @@
 # سند آزمون (TESTING.md)
 
-آخرین به‌روزرسانی: 2026-10-31 (تثبیت نهایی شواهد — پایه: run #107 @ `6062ed8`) | شاخه: `feat/ucmas-abacus-mvp` | این سند تنها مرجع «فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده» است و با RELEASE-READINESS.md ناسازگار نیست (RELEASE-READINESS جمع‌بندی انتشار است).
+آخرین به‌روزرسانی: 2026-10-31 (بازطراحی P0 — پایه: run #125 @ `a8a9826`؛ پایه قبلی: run #107 @ `6062ed8` تاریخی شد) | شاخه: `feat/ucmas-abacus-mvp` | این سند تنها مرجع «فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده» است و با RELEASE-READINESS.md ناسازگار نیست (RELEASE-READINESS جمع‌بندی انتشار است).
 
 ## ۱. محیط‌های اجرا
 
@@ -14,23 +14,23 @@
 
 ## ۲. فرمان‌ها و نتیجه واقعی آخرین اجرا
 
-پایه شواهد (آخرین اجرای کامل): `6062ed8` — **run #107 (push، id 41108079988)**، هر دو جاب `success`.
+پایه شواهد (آخرین اجرای کامل): `a8a9826` — **run #125 (push، id 41202364587)**، هر دو جاب `success`. در run #126 (pull_request همین کامیت) جاب instrumentation طبق طراحی workflow اجرا نمی‌شود.
 لینک: https://github.com/aresmaeily2/UCMAS/actions/runs/41108079988
-وضعیت instrumentation در دو نوع event: روی **push** اجرا می‌شود (run #107 — هر دو جاب)؛ روی **pull_request** طبق طراحی workflow (`if: github.event_name == 'push' || 'workflow_dispatch'`) جاب instrumentation `skipped` می‌شود (run #108، id 41108086473، فقط build-and-test سبز) — شواهد push برای کامیت head همان PR معتبر است.
+وضعیت instrumentation در دو نوع event: روی **push** اجرا می‌شود (run #125 — هر دو جاب)؛ روی **pull_request** طبق طراحی workflow (`if: github.event_name == 'push' || 'workflow_dispatch'`) جاب instrumentation `skipped` می‌شود (run #126، id 41202370261، فقط build-and-test سبز) — شواهد push برای کامیت head همان PR معتبر است.
 اجراهای قبلی (run #97 روی `58275a3`، #78 روی `58945c5`، #82 روی `bae4e11`، #11 روی `1089bab` و…) شواهد تاریخی همان کامیت‌های خودند.
 
 | فرمان | محیط | نتیجه واقعی | مدرک |
 |---|---|---|---|
-| `./gradlew :core-domain:test` | CI run #107 | ✅ **۵۷ تست، ۰ شکست، ۰ خطا** | آرتیفکت `test-results` (XML تجزیه‌شده: ۷ کلاس) |
-| `./gradlew testDebugUnitTest` | CI run #107 | ✅ **۴۰ تست (۳۵ Robolectric + ۵ JVM صوتی)، ۰ شکست** | همان آرتیفکت، پوشه `app/...` |
-| `./gradlew lintDebug` | CI run #107 | ✅ **۰ خطا، ۱۵ هشدار، ۱ اطلاع** (GradleDependency ۱۲، ModifierParameter ۱، MonochromeLauncherIcon ۱، OldTargetApi ۱، AutoboxingStateCreation ۱) | آرتیفکت `lint-report` (`lint-results-debug.xml` تجزیه‌شده) |
-| `./gradlew assembleDebug` | CI run #107 | ✅ `app-debug.apk` — **۸٬۴۸۶٬۳۹۰ بایت**، SHA-256: `092df533785d9c17522c09c29e8d868fcb01eb5f34531507054645a9413dd2ab` | آرتیفکت `app-debug-apk` (hash روی فایل دانلودشده) |
-| `am instrument` (۶ سفر + ۱ کارایی) | CI run #107 — شبیه‌ساز API 30 | ✅ **۷/۷ پاس** — `OK (7 tests)` | آرتیفکت `device-capture` + verdict `INSTRUMENTATION_TESTS_OK` در لاگ جاب |
+| `./gradlew :core-domain:test` | CI run #125 | ✅ **۶۵ تست، ۰ شکست، ۰ خطا** (۵۷ قبلی + ۸ آزمون ProgressSummaryBuilder) | آرتیفکت `test-results` (XML تجزیه‌شده) |
+| `./gradlew testDebugUnitTest` | CI run #125 | ✅ **۴۷ تست، ۰ شکست** (۴۰ قبلی + ۷ آزمون ThemeSpec) | همان آرتیفکت، پوشه `app/...` |
+| `./gradlew lintDebug` | CI run #125 | ✅ **۰ خطا، ۱۶ هشدار** (GradleDependency ۱۲، ModifierParameter ۲، UnusedResources و…) | آرتیفکت `lint-report` (`lint-results-debug.xml` تجزیه‌شده) |
+| `./gradlew assembleDebug` | CI run #125 | ✅ `app-debug.apk` — **۹٬۰۳۸٬۵۹۲ بایت** (+۵۵۰KB فونت‌های OFL)، SHA-256: `63cf55bd06856aaf39dd29acde014ce4140d9f3db5fa21548cb6aaa92c5a779c` | آرتیفکت `app-debug-apk` (hash روی فایل دانلودشده) |
+| `am instrument` (۶ سفر + ۱ کارایی) | CI run #125 — شبیه‌ساز API 30 | ✅ **۷/۷ پاس** (سفر کامل + انتخاب تم با اثبات DB + نشان اولین قدم) — `OK (7 tests)` | آرتیفکت `device-capture` + verdict `INSTRUMENTATION_TESTS_OK` در لاگ جاب |
 | `am instrument` (probe صوتی اطلاعاتی) | CI run #107 — فراخوانی مجزا پس از مسیر اصلی | ✅ **۱/۱** — `OK (1 test)`؛ ثبت صادقانه: شبیه‌ساز CI سرویس TTS ندارد (status=-1، engines=[]، AppsFilter BLOCKED) — L-2 | `device-capture/reports/tts_availability.txt` + verdict `AUDIO_PROBE_REPORT_OK` |
-| اسکرین‌شات واقعی | CI run #107 | ✅ **۱۳ تصویر 1080×2340، md5 همه یکتا** (verdict `NO_DUPLICATE_SCREENSHOTS`) | آرتیفکت `device-capture/screenshots` |
-| گزارش کارایی | CI run #107 | ✅ `reports/abacus_touch_path_emulator.txt` — **avg=28.9µs، p50=9µs، p95=14µs، max=5.14ms** (هدف PRD: 100ms) | همان آرتیفکت + verdict `PERF_REPORT_OK` |
+| اسکرین‌شات واقعی | CI run #125 | ✅ **۱۶ تصویر 1080×2340، md5 همه یکتا** (شامل 06 انتخابگر تم، 07 خانه تم تاریک، 16 نشان اولین قدم) (verdict `NO_DUPLICATE_SCREENSHOTS`) | آرتیفکت `device-capture/screenshots` |
+| گزارش کارایی | CI run #125 | ✅ `reports/abacus_touch_path_emulator.txt` — **p50=36µs، p95=80µs** (هدف PRD: 100ms) | همان آرتیفکت + verdict `PERF_REPORT_OK` |
 
-## ۳. تفکیک کامل ۹۷ آزمون واحد + ۸ آزمون دستگاه (از XML آرتیفکت test-results، run #107)
+## ۳. تفکیک ۱۱۲ آزمون واحد + ۸ آزمون دستگاه (از XML آرتیفکت test-results، run #125؛ تفکیک ۹۷تایی run #107 تاریخی)
 
 | کلاس آزمون | تعداد | نتیجه | حوزه |
 |---|---|---|---|
@@ -61,12 +61,12 @@
 
 | حوزه | وضعیت | دلیل فنی | اقدام لازم برای پوشش |
 |---|---|---|---|
-| تست instrumentation/UI (Compose UI Test) | ✅ در CI روی شبیه‌ساز سبز (آخرین: run #107، ۷/۷ + probe) | — | — |
+| تست instrumentation/UI (Compose UI Test) | ✅ در CI روی شبیه‌ساز سبز (آخرین: run #125، ۷/۷ + probe) | — | — |
 | اجرای APK + اسکرین‌شات واقعی | ✅ در CI (۱۳ تصویر بدون تکرار + متادیتای دستگاه) | — | بازبینی بصری انسانی اسکرین‌شات‌ها (کارفرما/طراح) |
-| اندازه‌گیری کارایی ≤100ms | ✅ روی شبیه‌ساز (p95=14µs در run #107؛ **دستگاه مرجع فیزیکی نیست** — در گزارش صادقانه ثبت شده) | — | تکرار بنچمارک روی دستگاه مرجع پس از آلفا |
+| اندازه‌گیری کارایی ≤100ms | ✅ روی شبیه‌ساز (p95=80µs در run #125؛ **دستگاه مرجع فیزیکی نیست** — در گزارش صادقانه ثبت شده) | — | تکرار بنچمارک روی دستگاه مرجع پس از آلفا |
 | crash-recovery | ✅ ProcessDeathRecoveryTest (Robolectric، فایل واقعی Room) + سفر instrumentation شامل حذف کامل | — | — |
 | property-based با seed | ✅ ۶۰۰۰ تبدیل با ۳ seed ثبت‌شده + ۵۰ چرخه reset/ظرفیت | — | توسعه fuzz بیشتر در صورت صلاحدید |
-| پخش واقعی صوت TTS فارسی | ✅ پیاده‌سازی + کاهش شایسته (فاز ۷، ADR-15)؛ 🟡 سنجش کیفیت گوینده روی دستگاه فیزیکی | شبیه‌ساز CI هیچ سرویس TTS ندارد (probe اطلاعاتی run #107: status=-1، engines=[]) | سنجش گوینده فارسی روی دستگاه فیزیکی (L-2) |
+| پخش واقعی صوت TTS فارسی | ✅ پیاده‌سازی + کاهش شایسته (فاز ۷، ADR-15)؛ 🟡 سنجش کیفیت گوینده روی دستگاه فیزیکی | شبیه‌ساز CI هیچ سرویس TTS ندارد (probe اطلاعاتی run #125: status=-1، engines=[]) | سنجش گوینده فارسی روی دستگاه فیزیکی (L-2) |
 | آزمون TalkBack فارسی و لمس واقعی روی دستگاه | ❌ انجام نشده | نیازمند دستگاه فیزیکی | بازبینی دستی با TalkBack روی دستگاه (L-8) |
 | مهاجرت ۱→۲ با MigrationTestHelper روی instrumentation | 🟡 جایگزین Robolectric سبز است | فایل اسکیمای v1 export نشده بود (نسخه ۱ منتشر نشده) | Helper برای مهاجرت‌های آینده (schema export از نسخه فعلی فعال است) |
 | بازبینی امنیتی مستقل (MASVS) و dependency scanning | ❌ انجام نشده | نیازمند بودجه/دسترسی بیرونی | در KNOWN_LIMITATIONS.md (L-11) ثبت شده |
