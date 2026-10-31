@@ -1,6 +1,6 @@
 # سند آزمون (TESTING.md)
 
-آخرین به‌روزرسانی: 2026-10-30 (پس از فاز ۶) | شاخه: `feat/ucmas-abacus-mvp` | این سند تنها مرجع «فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده» است و با RELEASE-READINESS.md ناسازگار نیست (RELEASE-READINESS جمع‌بندی انتشار است).
+آخرین به‌روزرسانی: 2026-10-31 (تثبیت نهایی شواهد — پایه: run #107 @ `6062ed8`) | شاخه: `feat/ucmas-abacus-mvp` | این سند تنها مرجع «فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده» است و با RELEASE-READINESS.md ناسازگار نیست (RELEASE-READINESS جمع‌بندی انتشار است).
 
 ## ۱. محیط‌های اجرا
 
@@ -8,28 +8,29 @@
 |---|---|---|
 | CI گیت‌هاب — جاب `build-and-test` (GitHub-hosted `ubuntu-latest`) | JDK 21 (Temurin)، Gradle 8.7 (wrapper)، AGP 8.4.2، Kotlin 1.9.24 | تست دامنه JVM، تست اندروید Robolectric، `lintDebug`، `assembleDebug` |
 | CI گیت‌هاب — جاب `instrumentation` (همان runner + KVM + شبیه‌ساز API 30 google_apis/x86_64/pixel_5، بدون پنجره، swiftshader) | فقط روی push/workflow_dispatch | `installDebug` + `am instrument` — ۶ آزمون سفر واقعی + ۱ آزمون کارایی + گرفتن ۱۳ اسکرین‌شات + گزارش کارایی + logcat + متادیتای دستگاه |
-| محلی (این محیط build) | JDK 21، **بدون Android SDK / بدون `/dev/kvm` / بدون adb** (کش Gradle نیز در reset محیط پاک شد) | در حال حاضر هیچ (اجرای آزمون به CI موکول می‌شود) |
+| محلی (این محیط build) | JDK 21، **بدون Android SDK / بدون `/dev/kvm` / بدون adb** (کش Gradle نیز در reset محیط پاک شد) | 2026-10-31: بازتولید JVM دامنه روی کلون تمیز با kotlinc 1.9.24 + JUnit4 → `OK (57 tests)` — هم‌نتیجه با CI؛ ماژول app و شبیه‌ساز فقط در CI اجرا می‌شوند |
 
 نکته صداقت: ماژول `app` و شبیه‌ساز در محیط محلی قابل اجرا نیستند؛ اعتبارسنجی کامل هر push در CI انجام می‌شود و جاب instrumentation فقط روی push (نه pull_request) اجرا می‌شود (کنترل هزینه) — شواهد push برای کامیت head همان PR معتبر است.
 
 ## ۲. فرمان‌ها و نتیجه واقعی آخرین اجرا
 
-کامیت مرجع (فعلی): `58275a3` — **run #97 (push، id 41095855929)**، هر دو جاب `success`.
-لینک: https://github.com/aresmaeily2/UCMAS/actions/runs/41095855929
-اجراهای قبلی (run #78 روی `58945c5`، #82 روی `bae4e11`، #11 روی `1089bab` و…) شواهد تاریخی همان کامیت‌های خودند.
+پایه شواهد (آخرین اجرای کامل): `6062ed8` — **run #107 (push، id 41108079988)**، هر دو جاب `success`.
+لینک: https://github.com/aresmaeily2/UCMAS/actions/runs/41108079988
+وضعیت instrumentation در دو نوع event: روی **push** اجرا می‌شود (run #107 — هر دو جاب)؛ روی **pull_request** طبق طراحی workflow (`if: github.event_name == 'push' || 'workflow_dispatch'`) جاب instrumentation `skipped` می‌شود (run #108، id 41108086473، فقط build-and-test سبز) — شواهد push برای کامیت head همان PR معتبر است.
+اجراهای قبلی (run #97 روی `58275a3`، #78 روی `58945c5`، #82 روی `bae4e11`، #11 روی `1089bab` و…) شواهد تاریخی همان کامیت‌های خودند.
 
 | فرمان | محیط | نتیجه واقعی | مدرک |
 |---|---|---|---|
-| `./gradlew :core-domain:test` | CI run #97 | ✅ **۵۷ تست، ۰ شکست، ۰ خطا** | آرتیفکت `test-results` (XML تجزیه‌شده: ۷ کلاس) |
-| `./gradlew testDebugUnitTest` | CI run #97 | ✅ **۴۰ تست (۳۵ Robolectric + ۵ JVM صوتی)، ۰ شکست** | همان آرتیفکت، پوشه `app/...` |
-| `./gradlew lintDebug` | CI run #97 | ✅ **۰ خطا، ۱۶ هشدار، ۱ اطلاع** (فاز ۷-a: ۲ UnusedResources حذف شد) | آرتیفکت `lint-report` (`lint-results-debug.xml` تجزیه‌شده) |
-| `./gradlew assembleDebug` | CI run #97 | ✅ `app-debug.apk` — **۸٬۴۸۵٬۰۶۱ بایت**، SHA-256: `1e6cb9971d8a62c878382e0796a9c82965cb0d63bfc6ab71bf1111697b74464f` | آرتیفکت `app-debug-apk` (hash روی فایل دانلودشده) |
-| `am instrument` (۶ سفر + ۱ کارایی) | CI run #97 — شبیه‌ساز API 30 | ✅ **۷/۷ پاس** — `OK (7 tests)` | آرتیفکت `device-capture` + verdict `INSTRUMENTATION_TESTS_OK` در لاگ جاب |
-| `am instrument` (probe صوتی اطلاعاتی) | CI run #97 — فراخوانی مجزا پس از مسیر اصلی | ✅ **۱/۱** — `OK (1 test)`؛ ثبت صادقانه: شبیه‌ساز CI سرویس TTS ندارد (status=-1، engines=[]، AppsFilter BLOCKED) — L-2 | `device-capture/reports/tts_availability.txt` + verdict `AUDIO_PROBE_REPORT_OK` |
-| اسکرین‌شات واقعی | CI run #97 | ✅ **۱۳ تصویر 1080×2340، md5 همه یکتا** (verdict `NO_DUPLICATE_SCREENSHOTS`) | آرتیفکت `device-capture/screenshots` |
-| گزارش کارایی | CI run #97 | ✅ `reports/abacus_touch_path_emulator.txt` — **p50=12µs، p95=21µs، avg=76.4µs، max=77.8ms** (هدف PRD: 100ms) | همان آرتیفکت + verdict `PERF_REPORT_OK` |
+| `./gradlew :core-domain:test` | CI run #107 | ✅ **۵۷ تست، ۰ شکست، ۰ خطا** | آرتیفکت `test-results` (XML تجزیه‌شده: ۷ کلاس) |
+| `./gradlew testDebugUnitTest` | CI run #107 | ✅ **۴۰ تست (۳۵ Robolectric + ۵ JVM صوتی)، ۰ شکست** | همان آرتیفکت، پوشه `app/...` |
+| `./gradlew lintDebug` | CI run #107 | ✅ **۰ خطا، ۱۵ هشدار، ۱ اطلاع** (GradleDependency ۱۲، ModifierParameter ۱، MonochromeLauncherIcon ۱، OldTargetApi ۱، AutoboxingStateCreation ۱) | آرتیفکت `lint-report` (`lint-results-debug.xml` تجزیه‌شده) |
+| `./gradlew assembleDebug` | CI run #107 | ✅ `app-debug.apk` — **۸٬۴۸۶٬۳۹۰ بایت**، SHA-256: `092df533785d9c17522c09c29e8d868fcb01eb5f34531507054645a9413dd2ab` | آرتیفکت `app-debug-apk` (hash روی فایل دانلودشده) |
+| `am instrument` (۶ سفر + ۱ کارایی) | CI run #107 — شبیه‌ساز API 30 | ✅ **۷/۷ پاس** — `OK (7 tests)` | آرتیفکت `device-capture` + verdict `INSTRUMENTATION_TESTS_OK` در لاگ جاب |
+| `am instrument` (probe صوتی اطلاعاتی) | CI run #107 — فراخوانی مجزا پس از مسیر اصلی | ✅ **۱/۱** — `OK (1 test)`؛ ثبت صادقانه: شبیه‌ساز CI سرویس TTS ندارد (status=-1، engines=[]، AppsFilter BLOCKED) — L-2 | `device-capture/reports/tts_availability.txt` + verdict `AUDIO_PROBE_REPORT_OK` |
+| اسکرین‌شات واقعی | CI run #107 | ✅ **۱۳ تصویر 1080×2340، md5 همه یکتا** (verdict `NO_DUPLICATE_SCREENSHOTS`) | آرتیفکت `device-capture/screenshots` |
+| گزارش کارایی | CI run #107 | ✅ `reports/abacus_touch_path_emulator.txt` — **avg=28.9µs، p50=9µs، p95=14µs، max=5.14ms** (هدف PRD: 100ms) | همان آرتیفکت + verdict `PERF_REPORT_OK` |
 
-## ۳. تفکیک کامل ۹۷ آزمون واحد + ۸ آزمون دستگاه (از XML آرتیفکت test-results، run #97)
+## ۳. تفکیک کامل ۹۷ آزمون واحد + ۸ آزمون دستگاه (از XML آرتیفکت test-results، run #107)
 
 | کلاس آزمون | تعداد | نتیجه | حوزه |
 |---|---|---|---|
@@ -51,7 +52,7 @@
 | LessonAudioTest | 5 | ۰ شکست | **FR-13 (فاز ۷)**: صوت خاموش → هیچ گوینده‌ای ساخته/صدا‌یی پخش نمی‌شود؛ صوت روشن → سؤال + بازخورد («تیتر. توضیح») گفته می‌شود؛ سؤال خالی نادیده؛ release گوینده را می‌بندد؛ پس از release موتور تازه ساخته می‌شود |
 | **جمع واحد** | **97** | **۰ شکست، ۰ خطا** | |
 | JourneyInstrumentedTest (شبیه‌ساز) | 6 | ۰ شکست | سفر کامل واقعی: آنبوردینگ←خانه←درس+بازخورد←تنظیمات←قفل والد(پین+چالش بزرگسال)←داشبورد+خروجی JSON←پین نادرست←حذف کامل←آنبوردینگ (فاز ۷: اسکرول کامپوزیتی قطعی در داشبورد + تلاش مجدد قطعی دیالوگ حذف) |
-| AbacusTouchPathPerfTest (شبیه‌ساز) | 1 | ۰ شکست | بنچمارک مسیر لمس: ۲۰۰۰ تکرار — p95=21µs (هدف 100ms) |
+| AbacusTouchPathPerfTest (شبیه‌ساز) | 1 | ۰ شکست | بنچمارک مسیر لمس: ۲۰۰۰ تکرار — p95=14µs (هدف 100ms) |
 | AudioAvailabilityInstrumentedTest (شبیه‌ساز، اطلاعاتی) | 1 | ۰ شکست | **FR-13**: اندازه‌گیری صادقانه دسترس‌پذیری گوینده — روی این شبیه‌ساز هیچ سرویس TTS نیست (status=-1، engines=[])؛ نتیجه در `reports/tts_availability.txt`؛ گیت کیفیت نیست (L-2) |
 | **جمع دستگاه** | **8** | **۰ شکست** | |
 | **مجموع کل** | **105** | **۰ شکست، ۰ خطا** | |
@@ -60,12 +61,12 @@
 
 | حوزه | وضعیت | دلیل فنی | اقدام لازم برای پوشش |
 |---|---|---|---|
-| تست instrumentation/UI (Compose UI Test) | ✅ در CI روی شبیه‌ساز سبز (run #93، ۷/۷ + probe) | — | — |
+| تست instrumentation/UI (Compose UI Test) | ✅ در CI روی شبیه‌ساز سبز (آخرین: run #107، ۷/۷ + probe) | — | — |
 | اجرای APK + اسکرین‌شات واقعی | ✅ در CI (۱۳ تصویر بدون تکرار + متادیتای دستگاه) | — | بازبینی بصری انسانی اسکرین‌شات‌ها (کارفرما/طراح) |
-| اندازه‌گیری کارایی ≤100ms | ✅ روی شبیه‌ساز (p95=21µs؛ **دستگاه مرجع فیزیکی نیست** — در گزارش صادقانه ثبت شده) | — | تکرار بنچمارک روی دستگاه مرجع پس از آلفا |
+| اندازه‌گیری کارایی ≤100ms | ✅ روی شبیه‌ساز (p95=14µs در run #107؛ **دستگاه مرجع فیزیکی نیست** — در گزارش صادقانه ثبت شده) | — | تکرار بنچمارک روی دستگاه مرجع پس از آلفا |
 | crash-recovery | ✅ ProcessDeathRecoveryTest (Robolectric، فایل واقعی Room) + سفر instrumentation شامل حذف کامل | — | — |
 | property-based با seed | ✅ ۶۰۰۰ تبدیل با ۳ seed ثبت‌شده + ۵۰ چرخه reset/ظرفیت | — | توسعه fuzz بیشتر در صورت صلاحدید |
-| پخش واقعی صوت TTS فارسی | ✅ پیاده‌سازی + کاهش شایسته (فاز ۷، ADR-15)؛ 🟡 سنجش کیفیت گوینده روی دستگاه فیزیکی | شبیه‌ساز CI هیچ سرویس TTS ندارد (probe اطلاعاتی run #97: status=-1، engines=[]) | سنجش گوینده فارسی روی دستگاه فیزیکی (L-2) |
+| پخش واقعی صوت TTS فارسی | ✅ پیاده‌سازی + کاهش شایسته (فاز ۷، ADR-15)؛ 🟡 سنجش کیفیت گوینده روی دستگاه فیزیکی | شبیه‌ساز CI هیچ سرویس TTS ندارد (probe اطلاعاتی run #107: status=-1، engines=[]) | سنجش گوینده فارسی روی دستگاه فیزیکی (L-2) |
 | آزمون TalkBack فارسی و لمس واقعی روی دستگاه | ❌ انجام نشده | نیازمند دستگاه فیزیکی | بازبینی دستی با TalkBack روی دستگاه (L-8) |
 | مهاجرت ۱→۲ با MigrationTestHelper روی instrumentation | 🟡 جایگزین Robolectric سبز است | فایل اسکیمای v1 export نشده بود (نسخه ۱ منتشر نشده) | Helper برای مهاجرت‌های آینده (schema export از نسخه فعلی فعال است) |
 | بازبینی امنیتی مستقل (MASVS) و dependency scanning | ❌ انجام نشده | نیازمند بودجه/دسترسی بیرونی | در KNOWN_LIMITATIONS.md (L-11) ثبت شده |
@@ -84,6 +85,8 @@ cd UCMAS && git checkout feat/ucmas-abacus-mvp   # کامیت 58945c5 یا جد�
 adb shell am instrument -w ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-اجرای instrumentation در CI به‌صورت خودکار با شبیه‌ساز انجام می‌شود (`.github/workflows/android-ci.yml`، جاب `instrumentation`) و شواهد (اسکرین‌شات/گزارش کارایی/logcat/متادیتا) در آرتیفکت `device-capture` هر run push آپلود می‌شود.
+اجرای instrumentation در CI به‌صورت خودکار با شبیه‌ساز انجام می‌شود (`.github/workflows/android-ci.yml`، جاب `instrumentation` — فقط روی push/workflow_dispatch؛ در runهای pull_request طبق همین شرط `skipped` می‌شود) و شواهد (اسکرین‌شات/گزارش کارایی/logcat/متادیتا) در آرتیفکت `device-capture` هر run push آپلود می‌شود.
+
+بازتولید JVM بدون Android SDK (ثبت واقعی 2026-10-31): کلون تمیز `6062ed8` + kotlinc 1.9.24 (با پلاگین serialization) + JUnit4 → `OK (57 tests)` — دقیقاً همان ۵۷ تست کلاس‌به‌کلاس CI (`:core-domain:test`).
 
 نتایج خام هر اجرا در آرتیفکت‌های run مربوطه (`test-results`، `lint-report`، `app-debug-apk`، `instrumentation-results`، `device-capture`) با نگهداری پیش‌فرض GitHub (۹۰ روز؛ مطابق `expires_at` واقعی از API) نگه‌داری می‌شود.

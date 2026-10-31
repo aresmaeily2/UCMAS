@@ -1,6 +1,6 @@
 # ماتریس ردیابی نیازمندی‌ها (Requirements Traceability Matrix)
 
-تاریخ ممیزی: 2026-10-29 | شاخه: `feat/ucmas-abacus-mvp` | مبنای مقایسه: 01-PRD، 02-TSD، 03-Learning-Specification (نسخه 0.1)
+تاریخ ممیزی: 2026-10-29 (بازتأییدی 2026-10-31) | شاخه: `feat/ucmas-abacus-mvp` | مبنای مقایسه: 01-PRD، 02-TSD، 03-Learning-Specification (نسخه 0.1) | پایه شواهد CI: run #107 @ `6062ed8`
 
 علامت‌ها: ✅ پیاده‌سازی‌شده و آزمون واقعی | 🟡 نیمه‌کاره/ناقص با توضیح | ❌ پیاده‌نشده (خارج از MVP یا مسدود)
 
@@ -10,8 +10,8 @@
 |---|---|---|---|---|---|
 | FR-01 | پروفایل کودک با گروه سنی و دسترس‌پذیری توسط والد | OnboardingScreen، ChildProfileEntity، LearningRepository | AppDatabaseTest، AppDatabaseMigrationTest | ✅ | — |
 | FR-02 | آزمون تشخیصی و نقطه شروع با دلیل | diagnosticItems در curriculum JSON + LessonViewModel | CurriculumValidatorTest، AdaptiveEngineTest | ✅ | پیشنهاد سطح با ReasonCode در UI درس نمایش داده می‌شود |
-| FR-03 | چرتکه تعاملی؛ هم‌خوانی همیشگی عدد با مهره‌ها | AbacusEngine + InteractiveAbacusComposable | AbacusEngineTest + AbacusBoundaryTest (۲۱ تست) | ✅ | تست لمس واقعی روی دستگاه لازم است (بخش ۶ گزارش انتشار) |
-| FR-04 | درس نسخه‌بندی‌شده با هدف/مثال/تمرین/بازخورد/معیار تسلط | mvp_curriculum_v1.json + CurriculumProvider + LessonScreen | CurriculumValidatorTest (۵ تست) | ✅ | — |
+| FR-03 | چرتکه تعاملی؛ هم‌خوانی همیشگی عدد با مهره‌ها | AbacusEngine + InteractiveAbacusComposable | AbacusEngineTest + AbacusBoundaryTest (۲۳ تست) | ✅ | تست لمس واقعی روی دستگاه لازم است (L-6/L-8) |
+| FR-04 | درس نسخه‌بندی‌شده با هدف/مثال/تمرین/بازخورد/معیار تسلط | mvp_curriculum_v1.json + CurriculumProvider + LessonScreen | CurriculumValidatorTest (۶ تست) | ✅ | — |
 | FR-05 | ثبت کامل تلاش با داده کمینه | AttemptRecord/Entity + DAO (insertAttemptIdempotent) | AppDatabaseTest (idempotency) | ✅ | — |
 | FR-06 | بازخورد مشخص، محترمانه، خطامحور | ErrorClassifier + ErrorType (۷ کد) + پیام‌های فارسی | ErrorClassifierTest (۹ تست) | ✅ | — |
 | FR-07 | موتور تطبیقی قاعده‌محور نسخه‌بندی‌شده | AdaptiveEngine (۸ قاعده) + AdaptiveReasonCode | AdaptiveEngineTest (۸ شاخه) | ✅ | آستانه‌ها فرضیه اولیه‌اند تا پایلوت (PILOT-01) |
@@ -29,11 +29,11 @@
 | نیازمندی | شواهد پیاده‌سازی/آزمون | وضعیت |
 |---|---|---|
 | کارایی (پاسخ ≤100ms روی دستگاه مرجع) | منطق خالص قطعی بدون I/O در مسیر لمس (AbacusEngine)؛ اندازه‌گیری واقعی روی دستگاه مرجع هنوز انجام نشده | 🟡 نیازمند اندازه‌گیری دستگاه |
-| پایداری (خروج ناگهانی پیشرفت را نبرد) | Room تراکنشی؛ ثبت تلاش بلافاصله پس از هر پاسخ؛ حالت UI از DB بازسازی می‌شود | ✅ (طرح) — تست crash-recovery خودکار نداریم، صادقانه ثبت می‌شود |
+| پایداری (خروج ناگهانی پیشرفت را نبرد) | Room تراکنشی؛ ثبت تلاش بلافاصله پس از هر پاسخ؛ حالت UI از DB بازسازی می‌شود | ✅ — `ProcessDeathRecoveryTest` (بستن اجباری → بازگشایی → ادامه درس؛ فاز ۵، سبز در run #107) |
 | دسترس‌پذیری | اهداف لمسی ≥۴۸dp، fontScale در مدل، reduceMotion (ستون مهاجرت ۱→۲)، برچسب TalkBack فارسی، RTL سراسری | ✅ کد + 🟡 تست TalkBack روی دستگاه باقی است |
 | امنیت | PIN هش‌شده با salt + مقایسه زمان‌ثابت + قفل تلاش (SEC-02)؛ بدون مجوز شبکه؛ allowBackup=false | ✅ + بازبینی کامل در SECURITY-REVIEW.md |
 | حریم خصوصی | داده کمینه (نام مستعار، گروه سنی)، رضایت نسخه‌بندی‌شده، حذف/خروجی کامل | ✅ |
-| نگهداری | دو ماژول (core-domain خالص JVM + app)، ۶۶ تست، CI | ✅ |
+| نگهداری | دو ماژول (core-domain خالص JVM + app)، ۹۷ آزمون واحد + ۸ آزمون دستگاه در CI (run #107)، lint در CI | ✅ |
 | محلی‌سازی | رشته‌های فارسی در کد/محتوا، تبدیل ارقام فارسی، RTL | ✅ استخراج رشته‌ها به strings.xml کامل نیست (بخشی) 🟡 |
 
 ## ۳. قراردادهای TSD
@@ -45,10 +45,10 @@
 | §۴ ماژول‌ها | تفکیک app/core-domain | ساختار مخزن | ✅ (تجمیع چند feature در app به‌جای ماژول‌های جدا — مقیاس MVP) |
 | §۵ مدل داده | ۷ موجودیت TSD | ۵ موجودیت Room: ChildProfile، ConsentRecord، Attempt، SkillMastery، SyncOperation | ✅ (Skill و Lesson در فایل JSON نسخه‌بندی‌شده — مطابق §۶) |
 | §۶ قرارداد محتوا | id/version/locale/objective/.../authorApproval | mvp_curriculum_v1.json + CurriculumValidatorTest | ✅ — feedbackMap و accessibilityNotes به‌صورت پیام‌های ErrorType/متن درس؛ فیلد صریح JSON ندارند 🟡 |
-| §۷ قرارداد چرتکه | pure/deterministic، invariant، تست مرزی | AbacusEngine + ۲۱ تست (مرزی جدید شامل انتقال/قرض زنجیره‌ای، صفر، بیشینه، reset) | ✅ |
+| §۷ قرارداد چرتکه | pure/deterministic، invariant، تست مرزی | AbacusEngine + ۲۳ تست (مرزی جدید شامل انتقال/قرض زنجیره‌ای، صفر، بیشینه، reset + property ۶۰۰۰ تبدیل با ۳ seed) | ✅ |
 | §۸ همگام‌سازی | Outbox، retry+backoff، dead-letter، ادغام تعارض | SyncManager + SyncConflictResolver + تست‌ها | 🟡 کلاینت شبکه نیازمند سرور |
 | §۹ امنیت | بدون اسرار در مخزن، حداقل داده، MASVS | SECURITY-REVIEW.md؛ بازبینی کامل MASVS مستقل هنوز انجام نشده 🟡 | 🟡 |
-| §۱۰ آزمون و CI | Unit (چرتکه/قواعد/**migration**)، Property-based، lint، build | CI: تست دامنه + تست Android + **lintDebug (این نسخه اضافه شد)** + build + مهاجرت ۱→۲ واقعی | ✅ (تست UI خودکار در مسیر بحرانی ❌ — نیازمند device/instrumentation) |
+| §۱۰ آزمون و CI | Unit (چرتکه/قواعد/**migration**)، Property-based، lint، build | CI: تست دامنه + تست Android + lintDebug + build + مهاجرت ۱→۲ واقعی + **تست UI خودکار در مسیر بحرانی روی شبیه‌ساز KVM (از فاز ۶؛ run #107: ۷/۷ + probe اطلاعاتی)** | ✅ (تکرار دوره‌ای روی دستگاه‌های فیزیکی متنوع باقی است — L-7) |
 | §۱۱ انتشار | محیط‌های جدا، feature flags، rollback | اعمال‌نشده — مرحله انتشار پس از پایلوت | ❌ (طبق برنامه مرحله‌ای، مسدود به تصمیم کارفرما) |
 
 ## ۴. مشخصات آموزشی Learning-Specification
@@ -70,6 +70,6 @@
 1. **همگام‌سازی سرور (FR-10):** منطق سمت دستگاه کامل؛ بدون سرور واقعی قابل پایان نیست.
 2. **محتوای درس‌ها:** مسیر پایه L0..L5 کامل با کلید پاسخ و اعتبارسنجی خودکار است؛ L6/L7 صریحاً خارج از محدوده محتوای MVP است؛ **امضای متخصص چرتکه (CUR-01/CUR-02) باقی است.**
 3. **صوت (FR-13) و یادآور (FR-14):** صوت با TTS سیستم پیاده شد (فاز ۷، ADR-15) — سنجش کیفیت گوینده روی دستگاه فیزیکی باقی است (L-2)؛ یادآور پیاده‌نشده و نیازمند تأیید کارفرما (L-3).
-4. **تست UI خودکار و اجرای دستگاه واقعی:** در این محیط build بدون شبیه‌ساز/KVM ممکن نشد؛ به بازبینی کارفرما/تستر موکول می‌شود (بخش ۶ گزارش انتشار).
+4. **تست UI خودکار:** روی شبیه‌ساز KVM در CI سبز است (run #107 — ۷/۷ سفر + probe اطلاعاتی + ۱۳ اسکرین‌شات)؛ **اجرای لمسی/TalkBack روی دستگاه فیزیکی واقعی** به بازبینی کارفرما/تستر موکول می‌شود (L-6/L-8).
 5. **بازبینی مستقل OWASP MASVS و dependency scanning:** ساختار امنیتی رعایت شده؛ بازبینی امنیتی مستقل بیرونی در صف.
 6. **استخراج کامل رشته‌های فارسی به resources:** بخشی از رشته‌ها هنوز در کد Compose هستند.

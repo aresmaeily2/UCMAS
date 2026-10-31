@@ -59,7 +59,7 @@
 
 ---
 
-## ۶. بسته شواهد ممیزی مستقل (فاز ۱۰ — 2026-10-30، کامیت `ee9fdcf`)
+## ۶. بسته شواهد ممیزی مستقل (فاز ۱۰ @ `ee9fdcf` + تثبیت نهایی 2026-10-31 @ `6062ed8` — پایه شواهد: run #107)
 
 این بخش، شاخص واحد و بازتولیدپذیر همه شواهد است؛ ممیز مستقل بدون اعتماد به این سند می‌تواند هر مورد را بازتولید کند.
 
@@ -69,15 +69,17 @@
 |---|---|
 | مخزن | `aresmaeily2/UCMAS` (خصوصی) |
 | شاخه | `feat/ucmas-abacus-mvp` |
-| head فعلی | `ee9fdcf` (کامیت اسناد؛ کد: `58275a3`/`42dec26`/`9083095`) |
-| PR | **#2** — باز، بدون merge تا تأیید صریح کارفرما؛ متن PR با مجموعه شواهد run #97 هماهنگ است |
+| پایه شواهد (آخرین run کامل) | `6062ed8` — run #107 (push، id 41108079988، هر دو جاب سبز)؛ آخرین تغییر کد: `42dec26` (فاز ۸)؛ کامیت‌های docs-only پس از آن در WORKLOG ثبت‌اند (بازتأییدی 2026-10-31) |
+| PR | **#2** — باز، بدون merge تا تأیید صریح کارفرما؛ متن PR با مجموعه شواهد run #107 هماهنگ است (2026-10-31) |
 | تگ ممیزی قبلی | `v0.1.0-mvp-audit` (`44681b3`) |
 
 ### ۶.۲ زنجیره CI پذیرفته‌شده برای شواهد (push runs)
 
 | run | کامیت | نتیجه | نکته شواهد |
 |---|---|---|---|
-| [#97](https://github.com/aresmaeily2/UCMAS/actions/runs/41095855929) | `58275a3` | هر دو جاب سبز | **شواهد اصلی کد:** ۹۷ تست واحد (XML) + ۷/۷ instrumentation + probe صوتی + ۱۳ اسکرین‌شات یکتا + APK SHA-256 `1e6cb9971d8a62c878382e0796a9c82965cb0d63bfc6ab71bf1111697b74464f` (۸٬۴۸۵٬۰۶۱ بایت) + lint ۱۵ هشدار/۱ اطلاع (پس از فاز ۸: ۱۵) |
+| [#107](https://github.com/aresmaeily2/UCMAS/actions/runs/41108079988) | `6062ed8` | هر دو جاب سبز | **شواهد اصلی کد (فعلی — بازتأییدی 2026-10-31 از آرتیفکت‌های واقعی):** ۹۷ تست واحد (XML: ۵۷ core-domain + ۴۰ app) + ۷/۷ instrumentation + probe صوتی اطلاعاتی ۱/۱ + ۱۳ اسکرین‌شات یکتا + APK SHA-256 `092df533785d9c17522c09c29e8d868fcb01eb5f34531507054645a9413dd2ab` (۸٬۴۸۶٬۳۹۰ بایت) + lint ۱۵ هشدار/۱ اطلاع + submission گراف وابستگی (لاگ: سه snapshot) |
+| [#108](https://github.com/aresmaeily2/UCMAS/actions/runs/41108086473) | `6062ed8` | سبز | run هم‌زمان از نوع **pull_request**: فقط build-and-test سبز؛ جاب instrumentation طبق طراحی (`if: push \|\| workflow_dispatch`) `skipped` — با #107 اشتباه نشود |
+| [#97](https://github.com/aresmaeily2/UCMAS/actions/runs/41095855929) | `58275a3` | هر دو جاب سبز | **شواهد اصلی کد (قبلی — تاریخی):** ۹۷ تست واحد (XML) + ۷/۷ instrumentation + probe صوتی + ۱۳ اسکرین‌شات یکتا + APK SHA-256 `1e6cb9971d8a62c878382e0796a9c82965cb0d63bfc6ab71bf1111697b74464f` (۸٬۴۸۵٬۰۶۱ بایت) + lint ۱۵ هشدار/۱ اطلاع |
 | [#99](https://github.com/aresmaeily2/UCMAS/actions/runs/41098209652) | `e97baf8` | سبز | تأیید docs فاز ۷ |
 | [#101](https://github.com/aresmaeily2/UCMAS/actions/runs/41100220402) | `42dec26` | سبز | فاز ۸ (hardening بکاپ؛ lint ۱۶→۱۵ هشدار) |
 | [#103](https://github.com/aresmaeily2/UCMAS/actions/runs/41103959241) | `9083095` | سبز | submission گراف وابستگی (۴ snapshot پذیرفته شد — «not default branch» مستند شده) |
@@ -88,6 +90,13 @@
 ### ۶.۳ آرتیفکت‌های ممیزی (هر run: test-results / lint-report / app-debug-apk / device-capture / instrumentation-results)
 
 - XML نتایج آزمون (منبع اعداد) — تجزیه مستقل با پارسر XML؛ اعداد سند TESTING.md عیناً از همین XMLها است
+- هش SHA-256 آرتیفکت‌های دانلودشده run #107 (فایل zip آرتیفکت — ثبت 2026-10-31، فایل کامل `SHA256SUMS-zips.txt` در بسته شواهد تحویلی ممیز):
+  - `test-results.zip` = `d3f474252a8b1735cd33e292f0c08245ed79ceedd9dc56536d1a5fccb044859d`
+  - `lint-report.zip` = `7342075eb5c35e6efa1bfbe6d2a40055c7ee5017932fd13a12749d8b0b892c9e`
+  - `app-debug-apk.zip` = `bef0f71cc71299d4ca02efc307ea03e47c20ae3f73aa890cbca33e12b2cb0439`
+  - `instrumentation-results.zip` = `6cb595ec94c7e5302fbbb067ccae1072bdb7ca7150cea54cbcb8e8890920708b`
+  - `device-capture.zip` = `fde8982b6021b30e129963c692add9d19e1548da17d1dbbe82d41eafcff3cf86`
+  - APK استخراج‌شده: `092df533785d9c17522c09c29e8d868fcb01eb5f34531507054645a9413dd2ab` (۸٬۴۸۶٬۳۹۰ بایت)
 - گزارش lint (XML + HTML)
 - APK دیباگ + SHA-256 (hash روی فایل دانلودشده از آرتیفکت محاسبه شده)
 - device-capture: ۱۳ اسکرین‌شات (md5 یکتا — گارد CI) + متادیتای دستگاه + گزارش کارایی + `tts_availability.txt` (probe صوتی صادقانه)
@@ -97,13 +106,15 @@
 
 ```bash
 git clone https://github.com/aresmaeily2/UCMAS.git && cd UCMAS
-git checkout feat/ucmas-abacus-mvp   # سپس کامیت هدف (مثلاً 58275a3)
+git checkout feat/ucmas-abacus-mvp   # سپس کامیت هدف (پایه شواهد فعلی: 6062ed8)
 ./gradlew :core-domain:test          # ۵۷ تست، ۰ شکست
 ./gradlew testDebugUnitTest          # ۴۰ تست، ۰ شکست
 ./gradlew lintDebug                  # ۰ خطا، ۱۵ هشدار، ۱ اطلاع
-./gradlew assembleDebug              # APK — SHA-256 را با artifact run #97 مقایسه کنید
+./gradlew assembleDebug              # APK — SHA-256 را با artifact run #107 مقایسه کنید
 # instrumentation روی شبیه‌ساز (KVM): طبق .github/workflows/android-ci.yml (API 30، pixel_5)
 ```
+
+بازتولید JVM بدون Android SDK (فقط دامنه — ثبت واقعی 2026-10-31): کامپایل core-domain با kotlinc 1.9.24 + اجرای JUnit4 روی کلون تمیز `6062ed8` → `OK (57 tests)`.
 
 هیچ مرحله‌ای به cache محلی، فایل خارج از مخزن یا تعامل دستی وابسته نیست (build از clone تمیز — الگوی ثابت CI).
 

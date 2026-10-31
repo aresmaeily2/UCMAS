@@ -20,13 +20,14 @@
 
 ## ۲. اعتبارسنجی فنی خودکار (اجراهاشده — بدون ادعای آموزشی)
 
-`CurriculumValidatorTest` (۵ تست، آخرین اجرا: CI run #8 روی `44681b3` + اجرای محلی 2026-10-29 — هر دو ۰ شکست):
+`CurriculumValidatorTest` (۶ تست، آخرین اجرا: CI run #107 روی `6062ed8` — ۰ شکست؛ بازتولید محلی JVM روی کلون تمیز در 2026-10-31 نیز ۰ شکست):
 
 1. `bundled curriculum parses and passes full validation` — کل JSON هنگام build اعتبارسنجی می‌شود.
 2. `bundled curriculum covers base path L0 to L5 with diagnostics` — پوشش مسیر پایه L0..L5 + تشخیصی را اثبات می‌کند.
 3. `every lesson id matches its version and skill prerequisites exist` — یکسانی شناسه/نسخه و وجود پیش‌نیازها.
 4. `validator rejects tampered answer key` — کلید پاسخ دستکاری‌شده رد می‌شود (ضد غلط کلید).
 5. `validator rejects unknown skill and duplicate lesson` — مهارت ناشناس/درس تکراری رد می‌شود.
+6. `phase 5 - every lesson and exercise passes structural review individually` — ساختار و کلید پاسخ هر ۶ درس × ۵ تمرین جداگانه راستی‌آزمایی می‌شود (افزوده فاز ۵).
 
 این اعتبارسنجی **صحت فنی** (ساختار، کلید پاسخ، پیش‌نیازها، هم‌خوانی با موتور چرتکه) را تضمین می‌کند؛ **صحت آموزشی** (ترتیب فنّی مکمل‌ها، سنخ‌ زبانی برای گروه سنی، بار شناختی) فقط با بازبینی انسانی ممکن است.
 

@@ -1,6 +1,6 @@
 # وضعیت قابلیت‌ها و کارهای باقی‌مانده
 
-آخرین به‌روزرسانی: 2026-10-30 (پس از فاز ۷ — انتقال رشته‌ها به منابع + صوت واقعی TTS) | همه موارد با اجرای واقعی آزمون‌شده‌اند؛ وضعیت‌ها صادقانه‌اند. نتایج کامل آزمون در `docs/TESTING.md` است.
+آخرین به‌روزرسانی: 2026-10-31 (تثبیت نهایی شواهد پیش از ممیزی مستقل — پایه شواهد: run #107 @ `6062ed8`) | همه موارد با اجرای واقعی آزمون‌شده‌اند؛ وضعیت‌ها صادقانه‌اند. نتایج کامل آزمون در `docs/TESTING.md` است.
 
 ## ۱. وضعیت نیازمندی‌های کارکردی (FR)
 
@@ -20,23 +20,23 @@
 | FR-12 | حریم خصوصی | ✅ پیاده‌سازی‌شده | رضایت نسخه‌بندی‌شده، خروجی JSON، حذف تراکنشی | AppDatabaseTest.deleteEntireChildProfileData… |
 | (امنیت پین) | قفل والد | ✅ PBKDF2 ۱۲۰k + مهاجرت شفاف (CR-01، 2026-10-30) | ParentCredentialStore | ParentCredentialStoreTest (۱۳ آزمون) |
 | (CR-12) | چرخه داده | ✅ باگ بحرانی serialization کشف و رفع شد (کامپایل می‌شد، runtime کرش می‌کرد) | AppDatabase.kt | LearningRepositoryPrivacyTest (۴) |
-| FR-13 | صوت فارسی (P1) | ✅ پیاده‌سازی‌شده — پخش خودکار سؤال/بازخورد با گوینده سیستم فارسی، گیت audioEnabled والد، init خارج رشته UI، کاهش شایسته (گوینده ناموجود → بدون صدا، بدون کرش) | audio/LessonAudio + AndroidSpeechEngine + SpeechEngine | LessonAudioTest (۵) + AudioAvailabilityInstrumentedTest (۱ — ثبت صادقانه؛ شبیه‌ساز CI سرویس TTS ندارد: status=-1، engines=[]، AppsFilter BLOCKED — همان ثبت در run #97) |
+| FR-13 | صوت فارسی (P1) | ✅ پیاده‌سازی‌شده — پخش خودکار سؤال/بازخورد با گوینده سیستم فارسی، گیت audioEnabled والد، init خارج رشته UI، کاهش شایسته (گوینده ناموجود → بدون صدا، بدون کرش) | audio/LessonAudio + AndroidSpeechEngine + SpeechEngine | LessonAudioTest (۵) + AudioAvailabilityInstrumentedTest (۱ — ثبت صادقانه؛ شبیه‌ساز CI سرویس TTS ندارد: status=-1، engines=[]، AppsFilter BLOCKED — همان ثبت در run #107) |
 | FR-14 | یادآور محلی (P1) | ❌ پیاده‌نشده | — | خارج از محدوده MVP |
 | FR-15 | مدیریت محتوا (P1) | ✅ فایل‌محور نسخه‌بندی‌شده | schemaVersion + authorApproval | CurriculumValidatorTest |
 
 ## ۲. نتیجه اجرای واقعی آزمون‌ها و build (به‌روز — پس از فاز ۷)
 
-کامیت مرجع برای آخرین CI (کد): `58275a3` — **run #97 (push، id 41095855929) هر دو جاب سبز** (build-and-test + instrumentation روی شبیه‌ساز با دوفراخوانی مجزا: آزمون‌های مسیر اصلی اول، probe صوتی اطلاعاتی آخر). شواهد قدیمی (run #93 برای `8f5adee`، run #78 برای `58945c5`، run #82 برای `bae4e11` و…) تاریخی و فقط برای نسخه‌های خودشان معتبرند.
+پایه شواهد برای آخرین CI (کد): `6062ed8` — **run #107 (push، id 41108079988) هر دو جاب سبز** (build-and-test + instrumentation روی شبیه‌ساز با دوفراخوانی مجزا: آزمون‌های مسیر اصلی اول، probe صوتی اطلاعاتی آخر). در run #108 (pull_request، id 41108086473، همین کامیت) جاب instrumentation طبق طراحی workflow (`if: push || workflow_dispatch`) اجرا نمی‌شود و فقط build-and-test سبز است. شواهد قدیمی (run #97 برای `58275a3`، run #93 برای `8f5adee`، run #78 برای `58945c5`، run #82 برای `bae4e11` و…) تاریخی و فقط برای نسخه‌های خودشان معتبرند.
 
 | دستور | محیط | نتیجه واقعی |
 |---|---|---|
-| `./gradlew :core-domain:test` | CI run #97 | ✅ **۵۷ تست، ۰ شکست** |
-| `./gradlew testDebugUnitTest` | CI run #97 | ✅ **۴۰ تست (۳۵ Robolectric + ۵ JVM صوتی LessonAudioTest)، ۰ شکست** |
-| `./gradlew lintDebug` | CI run #97 | ✅ **۰ خطا، ۱۶ هشدار، ۱ اطلاع** (فاز ۷-a: ۲ هشدار UnusedResources حذف شد) |
-| `./gradlew assembleDebug` | CI run #97 | ✅ `app-debug.apk` — ۸٬۴۸۵٬۰۶۱ بایت، SHA-256 `1e6cb9971d8a62c878382e0796a9c82965cb0d63bfc6ab71bf1111697b74464f` (آرتیفکت `app-debug-apk`) |
-| instrumentation روی شبیه‌ساز (API 30، KVM در CI) | CI run #97 | ✅ **۷/۷ پاس** (۶ آزمون سفر + ۱ کارایی) + **۱/۱ probe صوتی اطلاعاتی** (گیت کیفیت نیست — L-2) |
-| اسکرین‌شات واقعی | CI run #97 | ✅ **۱۳ تصویر 1080×2340 بدون تکرار (verdict md5)** — آنبوردینگ تا حذف کامل پروفایل |
-| اندازه‌گیری کارایی مسیر لمس | CI run #97 | ✅ p50=12µs، p95=21µs، avg=76.4µs، max=77.8ms — حتی حداکثر زیر هدف ۱۰۰ms (روی شبیه‌ساز؛ دستگاه مرجع فیزیکی باقی است) |
+| `./gradlew :core-domain:test` | CI run #107 | ✅ **۵۷ تست، ۰ شکست** |
+| `./gradlew testDebugUnitTest` | CI run #107 | ✅ **۴۰ تست (۳۵ Robolectric + ۵ JVM صوتی LessonAudioTest)، ۰ شکست** |
+| `./gradlew lintDebug` | CI run #107 | ✅ **۰ خطا، ۱۵ هشدار، ۱ اطلاع** (GradleDependency ۱۲، ModifierParameter ۱، MonochromeLauncherIcon ۱، OldTargetApi ۱، AutoboxingStateCreation ۱) |
+| `./gradlew assembleDebug` | CI run #107 | ✅ `app-debug.apk` — ۸٬۴۸۶٬۳۹۰ بایت، SHA-256 `092df533785d9c17522c09c29e8d868fcb01eb5f34531507054645a9413dd2ab` (آرتیفکت `app-debug-apk`) |
+| instrumentation روی شبیه‌ساز (API 30، KVM در CI) | CI run #107 | ✅ **۷/۷ پاس** (۶ آزمون سفر + ۱ کارایی) + **۱/۱ probe صوتی اطلاعاتی** (گیت کیفیت نیست — L-2) |
+| اسکرین‌شات واقعی | CI run #107 | ✅ **۱۳ تصویر 1080×2340 بدون تکرار (verdict md5)** — آنبوردینگ تا حذف کامل پروفایل |
+| اندازه‌گیری کارایی مسیر لمس | CI run #107 | ✅ avg=28.9µs، p50=9µs، p95=14µs، max=5.14ms — هدف ۱۰۰ms (روی شبیه‌ساز؛ دستگاه مرجع فیزیکی باقی است) |
 | آزمون TalkBack و لمس واقعی روی دستگاه فیزیکی | — | ❌ نیازمند دستگاه فیزیکی (L-8) — صادقانه ثبت می‌شود |
 
 **مجموع ۱۰۵ آزمون (۹۷ واحد + ۸ دستگاه)، ۰ شکست، ۰ خطا** — تفکیک در `docs/TESTING.md`.

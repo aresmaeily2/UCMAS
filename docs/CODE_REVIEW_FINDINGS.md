@@ -1,6 +1,7 @@
 # یافته‌های بازبینی کد (CODE_REVIEW_FINDINGS.md)
 
 تاریخ بازبینی: 2026-10-29 | کامیت بازبینی‌شده: `1688d04` (کل تفاوت PR از `5d9b3d8` تا head)
+**بازتأییدی 2026-10-31 روی head `6062ed8` (CI run #107 سبز): وضعیت همه یافته‌های FIXED با آزمون‌های سبز همان run دوباره تأیید شد** (CR-01: ParentCredentialStoreTest ۱۳/۱۳؛ CR-02/03/04/05: SyncManagerOutboxTest ۶/۶ + LearningRepositoryPrivacyTest ۴/۴ + AppDatabaseTest ۷/۷؛ CR-12: EntitySerializationRegressionTest سبز)؛ یافته‌های DOCUMENTED بدون تغییر حفظ شدند — هیچ یافته تاریخی حذف نشده است.
 روش: خواندن کامل فایل‌های حساس + ردیابی مسیرها (قفل والد → داشبورد → خروجی/حذف، صف sync، مهاجرت)
 وضعیت‌ها: OPEN (در فاز بعدی رفع می‌شود) / FIXED (با آزمون رگرسیون) / DOCUMENTED (تصمیم ثبت شد)
 

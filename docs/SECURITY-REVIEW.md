@@ -59,13 +59,13 @@
 
 | بررسی | نتیجه واقعی | مدرک |
 |---|---|---|
-| secret scan کل مخزن (۹ الگوی توکن/کلید/رمز) | ✅ پاک — ۷۸ فایل، صفر یافته | `scripts/secret_scan.py` (اجرای واقعی محلی 2026-10-30) |
+| secret scan کل مخزن (۹ الگوی توکن/کلید/رمز) | ✅ پاک — ۷۸ فایل، صفر یافته | `scripts/secret_scan.py` (اجرای واقعی محلی 2026-10-30)؛ **بازتأییدی 2026-10-31**: پویش الگوهای `ghp_/gho_/github_pat_/AKIA/private key/AIza` روی **کل تاریخچه git** (`git log -p --all`) و روی کلون تمیز `6062ed8` → صفر یافته |
 | کلید امضا/keystore در مخزن | ✅ هیچ فایل jks/keystore/p12 وجود ندارد؛ release signing خارج از مخزن خواهد بود (فاز ۱۲) | جستجوی `git ls-files` + فایل‌سیستم |
 | `.env.example` | ✅ فقط placeholder؛ بدون مقدار واقعی | بازبینی دستی |
-| Dependabot vulnerability alerts | ✅ فعال شد (فاز ۸ — قبلاً غیرفعال بود) + automated security fixes؛ **اسکن مخزن‌سطحی پس از Merge به main** فعال می‌شود — GitHub نتایج وابستگی را فقط از شاخه پیش‌فرض می‌سازد (لاگ #103: «snapshot was accepted, but it is not for the default branch») | لاگ جاب build-and-test #103 + API `GET /dependabot/alerts` |
-| dependency graph / SBOM | ✅ submission واقعی در هر push (`dependency-graph: generate-and-submit`؛ جاب build `contents: write` دارد — تنها استثنا؛ instrumentation فقط read). ۴ snapshot در #103 پذیرفته شد؛ SBOM مخزن‌سطحی پس از merge به main پر می‌شود. **فهرست دستی وابستگی‌ها (میان‌یار):** پایین این جدول | android-ci.yml + لاگ #103 |
-| مجوزهای workflow | ✅ `permissions: contents: read` (حداقلی؛ هیچ secret استفاده نمی‌شود) | android-ci.yml |
-| pin اکشن‌ها | ✅ همه `uses:` با SHA + برچسب نسخه | android-ci.yml (کامنت ثبت SHAها) |
+| Dependabot vulnerability alerts + automated security fixes | ✅ فعال در سطح مخزن — بازتأییدی API 2026-10-31: `GET /vulnerability-alerts` → 204، `GET /automated-security-fixes` → `{"enabled":true,"paused":false}`. **اسکن مخزن‌سطحی پس از Merge به main** فعال می‌شود — GitHub نتایج وابستگی را فقط از شاخه پیش‌فرض می‌سازد (لاگ #103: «snapshot was accepted, but it is not for the default branch»). **فایل `dependabot.yml` (version updates) روی هیچ شاخه‌ای وجود ندارد** (بررسی `GET /contents/.github` روی هر دو شاخه، 2026-10-31) — یعنی Dependabot version-update PR ها فعال نیستند و فعال‌سازی آن‌ها تصمیم آینده است | API + لاگ جاب build-and-test #103/#107 |
+| dependency graph / SBOM | ✅ submission واقعی در هر push (`dependency-graph: generate-and-submit`؛ جاب build `contents: write` دارد — تنها استثنا؛ instrumentation فقط read). لاگ run #107 (بازتأییدی 2026-10-31): «Enabling dependency graph generation» + سه snapshot نوشته و submit شد؛ SBOM مخزن‌سطحی پس از merge به main پر می‌شود (API SBOM اکنون فقط بسته ریشه — ۱ package). **فهرست دستی وابستگی‌ها (میان‌یار):** پایین این جدول | android-ci.yml + لاگ #107 + API SBOM |
+| مجوزهای workflow | ✅ سطح workflow `permissions: contents: read` (حداقلی؛ هیچ secret استفاده نمی‌شود)؛ تنها استثنا: جاب build-and-test با `contents: write` برای submit گراف وابستگی — جاب instrumentation فقط read | android-ci.yml (بازتأییدی 2026-10-31) |
+| pin اکشن‌ها | ✅ هر ۵ اکشن (`checkout`، `setup-java`، `setup-gradle`، `upload-artifact`، `android-emulator-runner`) با SHA کامل + برچسب نسخه | android-ci.yml (بازتأییدی 2026-10-31) |
 | مجوزهای Android | ✅ **هیچ** مجوزی در manifest اعلان نشده (بدون شبکه — ادعای آفلاین معتبر) | AndroidManifest.xml |
 | بکاپ/استخراج داده | ✅ `allowBackup=false` + `dataExtractionRules`/`fullBackupContent` با exclude کامل (فاز ۸ — سخت‌سازی جدید؛ هشدار lint DataExtractionRules هم رفع شد) | AndroidManifest.xml + res/xml/* |
 | R8/minify در release | 🟡 `isMinifyEnabled=false` فعلاً — فعال‌سازی R8 نیازمند قواعد keep برای kotlinx-serialization/Room و **آزمون نصب/اجرای release امضاشده** است؛ گیت فاز ۱۲ (release) ثبت شد — کورکورانه flip نمی‌شود | app/build.gradle.kts §buildTypes |
