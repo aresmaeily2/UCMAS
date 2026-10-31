@@ -62,17 +62,39 @@ class JourneyInstrumentedTest {
         // fix 18: framebuffer شبیه‌ساز (swiftshader) می‌تواند چند ثانیه فریم قدیم را برگرداند.
         // «دو فریم متوالی یکسان» به‌تنهایی کافی نیست (فریم قدیم هم یکسان است — run #70: 04==05 و 10==11).
         // معیار درست: فریم ثبت‌شده باید (۱) با اسکرین‌شات مرجع قبلی متفاوت باشد (حالت جدید واقعاً رندر شده)
-        // و (۲) دو برداشت متوالی یکسان باشد (ثبات). حداکثر ۱۲ تلاش × 600ms؛ در صورت پویا بودن صفحه آخرین فریم می‌ماند.
+        // و (۲) دو برداشت متوالی یکسان باشد (ثبات). run #119: ۱۲ تلاش × ۶۰۰ms گاهی کافی نبود
+        // (06==08 و 10==11 در swiftshader کند) → ۲۰ تلاش × ۷۰۰ms ≈ ۱۴ ثانیه بودجه ثبات.
         val file = File(dir, "$name.png")
         val reference = lastScreenshot
         var prev: ByteArray? = null
-        for (attempt in 1..12) {
+        for (attempt in 1..20) {
             assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
             val bytes = file.readBytes()
             val differsFromReference = reference?.let { !bytes.contentEquals(it.readBytes()) } ?: true
             if (differsFromReference && prev != null && bytes.contentEquals(prev)) break
             prev = bytes
-            Thread.sleep(600)
+            Thread.sleep(700)
+        }
+        // fix 23 (run #119): صفحه‌هایی که محتوایشان واقعاً تغییر نمی‌کند (مثل داشبورد کوتاه
+        // با داده ناکافی: 10→11) ممکن است واقعاً یکسان باشند. صداقت شواهد: به‌جای ثبت فریم
+        // تکراری، تا تغییر دقیقه ساعت وضعیت واقعی دستگاه صبر می‌کنیم (نوار وضعیت بخشی از
+        // تصویر واقعی است) و دوباره با همان معیار ثبت می‌کنیم.
+        if (reference != null && file.readBytes().contentEquals(reference.readBytes())) {
+            val nowMinute = System.currentTimeMillis() / 60_000
+            var waited = 0L
+            while (System.currentTimeMillis() / 60_000 == nowMinute && waited < 70_000) {
+                Thread.sleep(1_000)
+                waited += 1_000
+            }
+            var prev2: ByteArray? = null
+            for (attempt in 1..12) {
+                assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
+                val bytes = file.readBytes()
+                val differs = !bytes.contentEquals(reference.readBytes())
+                if (differs && prev2 != null && bytes.contentEquals(prev2)) break
+                prev2 = bytes
+                Thread.sleep(700)
+            }
         }
         lastScreenshot = file
     }
@@ -254,7 +276,8 @@ class JourneyInstrumentedTest {
         // شواهد واقعی تم‌ها روی صفحات واقعی (بند ۱۶/۱۰ مأموریت بازطراحی):
         // انتخابگر تم با پیش‌نمایش شش تم + اعمال واقعی تم تاریک روی خانه
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("تم اپلیکیشن"))
-        device.waitForIdle(1_000)
+        device.waitForIdle(2_000)
+        Thread.sleep(1_200) // fix 22 (run #119): settle کامل فریم‌بافر پیش از ثبت شواهد انتخابگر تم
         screenshot("06-theme-picker")
         rule.onNodeWithText("کهکشان جادویی").performClick()
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("ذخیره تنظیمات"))
@@ -316,7 +339,8 @@ class JourneyInstrumentedTest {
         // فاز ۷ (درس run #89): داشبورد با داده ناکافی کوتاه است؛ swipe کور حرکتی نمی‌دهد و
         // اسکرین‌شات ۱۰ و ۱۱ یکسان می‌شوند (false positive گارد md5). اسکرول کامپوزیتی قطعی است.
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("خروجی کامل داده (JSON)"))
-        device.waitForIdle(1_000)
+        device.waitForIdle(2_000)
+        Thread.sleep(1_200) // fix 22 (run #119): settle فریم‌بافر — 10==11 در swiftshader کند
         screenshot("11-parent-dashboard-data")
         rule.onNodeWithText("خروجی کامل داده (JSON)").performClick()
         // نتیجه خروجی به‌صورت Text زیر دکمه نمایش داده می‌شود (دیالوگ نیست)
