@@ -180,11 +180,12 @@ class P0R2InstrumentedTest {
         screenshot("17-home-physical-card")
         rule.onNodeWithText("شروع تمرین فیزیکی").performClick()
 
-        // آماده‌سازی: شیوه هدایت‌شده + مرحله ۰
+        // آماده‌سازی: شیوه هدایت‌شده + مرحله ۰ (دکمه شروع زیر فولد است — اسکرول قطعی، الگوی fix 21)
         waitText("آماده‌سازی تمرین فیزیکی")
         screenshot("18-physical-setup")
         rule.onNodeWithText("تمرین هدایت‌شده").performClick()
         rule.onNodeWithText("مرحله ۰", substring = true).performClick()
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("شروع تمرین فیزیکی"))
         rule.onNodeWithText("شروع تمرین فیزیکی").performClick()
 
         // جلسه فعال: سؤال بزرگ + میز کار

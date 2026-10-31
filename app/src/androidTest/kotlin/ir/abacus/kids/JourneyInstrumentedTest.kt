@@ -275,6 +275,9 @@ class JourneyInstrumentedTest {
         val repository = (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
             as ir.abacus.kids.UcmasApplication).container.learningRepository
         waitText("تنظیمات")
+        // P0-R2: خانه با کارت تمرین فیزیکی بلندتر شد — دکمه‌های ثانویه ممکن است زیر فولد باشند
+        // (همان الگوی fix 21: اسکرول کامپوزیتی قطعی پیش از کلیک)
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("تنظیمات"))
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
         screenshot("08-settings")
@@ -307,6 +310,7 @@ class JourneyInstrumentedTest {
 
         // بازگرداندن تم پیش‌فرض برند برای ادامه سفر آزمون (+ اثبات برگشت)
         waitText("تنظیمات")
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("تنظیمات"))
         rule.onNodeWithText("تنظیمات").performClick()
         waitText("ذخیره تنظیمات")
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("باغ شگفتی"))
@@ -330,6 +334,8 @@ class JourneyInstrumentedTest {
      */
     private fun openParentDashboard(loginPin: String) {
         waitText("بخش والدین")
+        // P0-R2: خانه بلندتر شد — اسکرول قطعی پیش از کلیک (الگوی fix 21)
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بخش والدین"))
         rule.onNodeWithText("بخش والدین").performClick()
         val setupMarker = waitAnyOf("برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید.", "برای ورود، پین را وارد کنید.")
         val isSetup = setupMarker == "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
@@ -380,6 +386,7 @@ class JourneyInstrumentedTest {
         openParentDashboard("1234")
         backToHomeFromDashboard()
         waitText("بخش والدین")
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بخش والدین"))
         rule.onNodeWithText("بخش والدین").performClick()
         waitText("برای ورود، پین را وارد کنید.")
         rule.onNodeWithText("پین").performTextInput("9999")
