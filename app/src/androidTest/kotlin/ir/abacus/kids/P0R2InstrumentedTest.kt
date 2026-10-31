@@ -360,8 +360,10 @@ class P0R2InstrumentedTest {
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("مسیر ماجراجویی"))
         rule.onNodeWithText("مسیر ماجراجویی").performClick()
         waitText("مسیر ماجراجویی تو")
-        // ایستگاه فعلی واقعی (پروفایل تازه ⇒ L0) باید ماسکات و برچسب شروع داشته باشد
+        // ایستگاه فعلی واقعی (پروفایل تازه ⇒ L0) در پایین نقشه است — اسکرول قطعی پیش از ثبت/کلیک
         waitText("از همین‌جا شروع کن")
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("از همین‌جا شروع کن"))
+        device.waitForIdle(1_000)
         screenshot("29-adventure-path")
         // ادعای عملکردی: کلیک ایستگاه فعلی باید درس همان مهارت را واقعاً باز کند
         val currentNode = rule.onAllNodes(SemanticsMatcher("ایستگاه فعلی") { node ->
