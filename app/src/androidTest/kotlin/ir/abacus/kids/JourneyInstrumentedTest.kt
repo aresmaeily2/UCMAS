@@ -264,6 +264,9 @@ class JourneyInstrumentedTest {
         screenshot("05-lesson-error-feedback")
         rule.onNodeWithText("پایان جلسه").performClick()
         waitText("شروع تمرین")
+        // شواهد دستاورد واقعی (بند ۱۲ مأموریت بازطراحی): پس از اولین جلسه، خانه باید
+        // آمار واقعی (۱ تمرین) و نشان واقعی «اولین قدم» را نشان دهد — داده از Room
+        screenshot("16-home-with-first-badge")
     }
 
     // ---------- ۳) تنظیمات + انتخاب تم واقعی (بازطراحی P0) ----------
