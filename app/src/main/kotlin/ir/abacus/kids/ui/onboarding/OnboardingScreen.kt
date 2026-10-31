@@ -75,7 +75,8 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.onboarding_title),
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 color = spec.textPrimary,
             )
             Text(
@@ -155,9 +156,7 @@ private fun AgeBandCard(
     UcmasCard(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 5.dp)
-            // حالت انتخاب برای TalkBack (اعلان «انتخاب‌شده») و قطعیت آزمون instrumentation
-            .semantics { selected = isSelected },
+            .padding(vertical = 5.dp),
         containerColor = if (isSelected) spec.primarySoft else MaterialTheme.colorScheme.surface,
         borderColor = if (isSelected) spec.primary else null,
         elevation = if (isSelected) 4.dp else 2.dp,
@@ -165,7 +164,10 @@ private fun AgeBandCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .androidClickable(onClick),
+                .androidClickable(onClick)
+                // حالت انتخاب باید روی همان گره لمس‌پذیر باشد تا در درخت semantics ادغام‌شده
+                // هم‌زمان با متن کارت دیده شود (TalkBack + قطعیت آزمون instrumentation)
+                .semantics { selected = isSelected },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
