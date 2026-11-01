@@ -276,10 +276,21 @@ class JourneyInstrumentedTest {
             as ir.abacus.kids.UcmasApplication).container.learningRepository
         waitText("تنظیمات")
         // P0-R2: خانه با کارت تمرین فیزیکی بلندتر شد — دکمه‌های ثانویه ممکن است زیر فولد باشند
-        // (همان الگوی fix 21: اسکرول کامپوزیتی قطعی پیش از کلیک)
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("تنظیمات"))
-        rule.onNodeWithText("تنظیمات").performClick()
-        waitText("ذخیره تنظیمات")
+        // (همان الگوی fix 21: اسکرول کامپوزیتی قطعی پیش از کلیک). سخت‌سازی بیشتر (درس
+        // run #145): بین اسکرول و کلیک صبر ثبات + تلاش مجدد تا ۳ بار — کلیک خاموشِ
+        // وسط انیمیشن اسکرول دیگر شکست ایجاد نمی‌کند.
+        var settingsOpened = false
+        for (attempt in 1..3) {
+            rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("تنظیمات"))
+            device.waitForIdle(1_000)
+            Thread.sleep(500)
+            rule.onNodeWithText("تنظیمات").performClick()
+            if (waitUntilNodeContaining("ذخیره تنظیمات", timeoutMs = 8_000)) {
+                settingsOpened = true
+                break
+            }
+        }
+        if (!settingsOpened) waitText("ذخیره تنظیمات")
         screenshot("08-settings")
 
         // شواهد واقعی تم‌ها روی صفحات واقعی (بند ۱۶/۱۰ مأموریت بازطراحی):

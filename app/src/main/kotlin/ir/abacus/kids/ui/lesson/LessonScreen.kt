@@ -86,7 +86,11 @@ fun LessonScreen(
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    // P0-R2 بند ۵: ارتفاع صفحه برای سازگاری ناحیه جزئیات در گوشی‌های خیلی کوچک —
+    // ناحیه جزئیات در نمایشگر کوچک جمع می‌شود تا چرتکه همیشه کامل و قابل لمس بماند.
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val detailsHeightDp = (maxHeight.value * 0.20f).dp.coerceIn(96.dp, 150.dp)
+        Box(modifier = Modifier.fillMaxSize()) {
         when {
             state.isLoading -> LessonLoading(fontScale)
             else -> Column(
@@ -228,8 +232,10 @@ fun LessonScreen(
                         .weight(1f),
                 ) {
                     // ارتفاع طبیعی چرتکه در scale=1 حدود ۴۷۰dp (نمایشگر + قاب + ستون‌ها)؛
-                    // مقیاس طوری محاسبه می‌شود که کامل در فضای موجود جا شود (حداقل ۰٫۵۵).
-                    val abacusScale = (maxHeight.value / 470f).coerceIn(0.55f, 1.0f)
+                    // مقیاس طوری محاسبه می‌شود که کامل در فضای موجود جا شود.
+                    // حداقل مقیاس ۰٫۴۲: در کوچک‌ترین گوشی‌ها هم چرتکه کامل داخل فضای خودش
+                    // می‌ماند (زیر ناحیه جزئیات نمی‌رود) و مهره‌ها قابل لمس می‌شوند (بند ۵).
+                    val abacusScale = (maxHeight.value / 470f).coerceIn(0.42f, 1.0f)
                     InteractiveAbacusComposable(
                         state = state.abacusState,
                         reduceMotion = reduceMotion,
@@ -246,6 +252,7 @@ fun LessonScreen(
                     state = state,
                     fontScale = fontScale,
                     viewModel = viewModel,
+                    detailsHeight = detailsHeightDp,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(0.32f, fill = false),
@@ -271,6 +278,7 @@ fun LessonScreen(
                 onExit = onExit,
             )
         }
+        }
     }
 }
 
@@ -283,12 +291,13 @@ private fun LessonDetailsArea(
     state: LessonUiState,
     fontScale: Float,
     viewModel: LessonViewModel,
+    detailsHeight: androidx.compose.ui.unit.Dp,
     modifier: Modifier = Modifier,
 ) {
     val spec = LocalUcmasSpec.current
     Column(
         modifier = modifier
-            .height(150.dp)
+            .height(detailsHeight)
             .verticalScroll(rememberScrollState()),
     ) {
         if (state.objectiveFa.isNotBlank()) {
