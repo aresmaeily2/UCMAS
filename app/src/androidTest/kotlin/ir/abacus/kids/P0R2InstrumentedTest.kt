@@ -202,6 +202,28 @@ class P0R2InstrumentedTest {
         rule.onAllNodes(matcher)[0].performClick()
     }
 
+    /** آیا نمایشگر چرتکه همین حالا این مقدار را نشان می‌دهد؟ */
+    private fun abacusShows(value: Long): Boolean {
+        val expectedCd = "مقدار فعلی چرتکه ${value.toPersianDigits()} است"
+        return rule.onAllNodes(SemanticsMatcher("cd==$expectedCd") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it == expectedCd } == true
+        }).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    /** انتظار برای نمایشگر مقدار چرتکه با مقدار دقیق — نسخه بی‌صدک برای گارد بازکلیک */
+    private fun waitAbacusValueQuiet(value: Long, timeoutMs: Long): Boolean {
+        val expectedCd = "مقدار فعلی چرتکه ${value.toPersianDigits()} است"
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            val found = rule.onAllNodes(SemanticsMatcher("cd==$expectedCd") { node ->
+                node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it == expectedCd } == true
+            }).fetchSemanticsNodes().isNotEmpty()
+            if (found) return true
+            Thread.sleep(250)
+        }
+        return false
+    }
+
     /** انتظار برای نمایشگر مقدار چرتکه با مقدار دقیق (ارقام فارسی) */
     private fun waitAbacusValue(value: Long, timeoutMs: Long = 15_000) {
         val expectedCd = "مقدار فعلی چرتکه ${value.toPersianDigits()} است"
@@ -213,7 +235,13 @@ class P0R2InstrumentedTest {
             if (found) return
             Thread.sleep(250)
         }
-        failWithTreeDump("نمایشگر چرتکه مقدار ${value.toPersianDigits()} نشان نداد (انتظار CD=$expectedCd)")
+        // تشخیص: مقدار واقعی نمایش‌داده‌شده چرتکه + مرز مهره هدف را گزارش کن
+        val actualCds = rule.onAllNodes(SemanticsMatcher("cd prefix") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.startsWith("مقدار فعلی چرتکه") } == true
+        }).fetchSemanticsNodes().mapNotNull { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
+        }
+        failWithTreeDump("نمایشگر چرتکه مقدار ${value.toPersianDigits()} نشان نداد (انتظار CD=$expectedCd) — CDهای واقعی: $actualCds")
     }
 
     /** انتظار برای سؤال تمرین فیزیکی با صورت دقیق (گقطعیت دنباله بانک) */
@@ -439,9 +467,17 @@ class P0R2InstrumentedTest {
         assertTrue("چرتکه بیرون از دید است: $aBounds / $viewport", aBounds.top >= viewport.top && aBounds.bottom <= viewport.bottom)
 
         // آزمون عملکردی منطق سوروبان تحت مقیاس: مهره یکان = ۱، سپس مهره دهگان = ۱۱
+        // (درس run #147: اگر کلیک در مقیاس خیلی کوچک نادیده گرفته شد و مقدار هنوز صفر
+        // بود، یک‌بار دیگر قطعی کلیک می‌شود؛ اگر مقدار دیگری شد، dump واقعی گزارش می‌شود)
         clickEarthBead("یکان", 1)
+        if (!waitAbacusValueQuiet(1, timeoutMs = 4_000) && abacusShows(0)) {
+            clickEarthBead("یکان", 1)
+        }
         waitAbacusValue(1)
         clickEarthBead("دهگان", 1)
+        if (!waitAbacusValueQuiet(11, timeoutMs = 4_000) && abacusShows(1)) {
+            clickEarthBead("دهگان", 1)
+        }
         waitAbacusValue(11)
         val abacusAfter = rule.onAllNodes(SemanticsMatcher("چرتکه۲") { node ->
             node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.startsWith("مقدار فعلی چرتکه") } == true
