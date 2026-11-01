@@ -75,6 +75,8 @@ data class PhysicalPracticeUiState(
     val hintStepsFa: List<String> = emptyList(),
     val showVisualize: Boolean = false,
     val remainingMs: Long? = null,
+    /** لحظه توقف جلسه — null یعنی در حال اجرا (P0-R2 بند ۴: توقف/ادامه) */
+    val pausedAtMs: Long? = null,
     val answeredCount: Int = 0,
     val correctCount: Int = 0,
     val summary: PhysicalSessionSummary? = null,
@@ -164,12 +166,17 @@ class PhysicalPracticeViewModel(
     }
 
     private fun startTimer(budgetMs: Long) {
+        startTimerFromRemaining(budgetMs)
+    }
+
+    /** شروع زمان‌سنج از باقی‌مانده مشخص (پس از ادامه از توقف، بودجه کامل از نو شمارش نمی‌شود) */
+    private fun startTimerFromRemaining(remainingBudgetMs: Long) {
         timerJob?.cancel()
         timerJob = viewModelScope.launch {
             val start = System.currentTimeMillis()
             while (isActive) {
                 val elapsed = System.currentTimeMillis() - start
-                val remaining = budgetMs - elapsed
+                val remaining = remainingBudgetMs - elapsed
                 if (remaining <= 0) {
                     _state.value = _state.value.copy(remainingMs = 0L)
                     finishSession(reasonFa = "زمان تمام شد")
@@ -179,6 +186,42 @@ class PhysicalPracticeViewModel(
                 delay(500)
             }
         }
+    }
+
+    /** توقف جلسه: زمان‌سنج و زمان‌سنجی سؤال می‌ایستد؛ وضعیت سؤال دست‌نخورده می‌ماند */
+    fun pauseSession() {
+        val s = _state.value
+        if (s.phase !is PhysicalPhase.Active || s.pausedAtMs != null) return
+        timerJob?.cancel()
+        _state.value = s.copy(pausedAtMs = System.currentTimeMillis())
+    }
+
+    /** ادامه جلسه از توقف: مدت توقف از زمان‌سنجی سؤال/جلسه و بودجه TIMED کسر می‌شود */
+    fun resumeSession() {
+        val s = _state.value
+        val pausedAt = s.pausedAtMs ?: return
+        val pauseDurationMs = System.currentTimeMillis() - pausedAt
+        questionStartedAtMs += pauseDurationMs
+        sessionStartedAtMs += pauseDurationMs
+        _state.value = s.copy(pausedAtMs = null)
+        if (s.mode == PracticeMode.TIMED && s.timedBudgetMs != null) {
+            startTimerFromRemaining(s.remainingMs ?: s.timedBudgetMs)
+        }
+    }
+
+    /** تلاش دوباره همان سؤال پس از پاسخ نادرست — تلاش نادرست در سابقه Room می‌ماند (تاریخچه صادقانه) */
+    fun retrySameQuestion() {
+        val s = _state.value
+        val phase = s.phase as? PhysicalPhase.Active ?: return
+        if (s.feedback == null || s.feedback.isCorrect) return
+        _state.value = s.copy(
+            typedAnswer = "",
+            feedback = null,
+            hintsUsed = 0,
+            hintStepsFa = emptyList(),
+            showVisualize = phase.question.visualizeDisplayMs > 0,
+        )
+        questionStartedAtMs = System.currentTimeMillis()
     }
 
     private fun beginQuestion(question: PracticeQuestion, index: Int, total: Int) {

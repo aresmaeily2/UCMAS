@@ -22,6 +22,7 @@ import ir.abacus.kids.domain.model.NextActionType
 import ir.abacus.kids.domain.model.SkillId
 import ir.abacus.kids.domain.model.SkillMasteryState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -104,7 +105,7 @@ class LessonViewModel(
 ) : ViewModel() {
 
     private val adaptiveEngine = AdaptiveEngine()
-    private val sessionId = UUID.randomUUID().toString()
+    private var sessionId: String = UUID.randomUUID().toString()
 
     private val _state = MutableStateFlow(LessonUiState())
     val state: StateFlow<LessonUiState> = _state.asStateFlow()
@@ -116,9 +117,29 @@ class LessonViewModel(
     private var diagnosticIndex = 0
     private var exerciseStartedAtMs = 0L
     private var currentSkillId: String = profile.currentSkillId
+    private var startJob: Job? = null
 
     init {
-        viewModelScope.launch(Dispatchers.IO) {
+        beginFreshSession()
+    }
+
+    /**
+     * شروع نشست کاملاً تازه (P0-R2 بند ۲ دستور — وضعیت اولیه قابل‌پیش‌بینی):
+     * هر ورود به صفحه درس این متد را صدا می‌زند؛ حتی اگر ViewModel بین ورودها
+     * دوباره استفاده شده باشد (Activity-scoped با key = child.id)، شناسه نشست،
+     * اندیس تمرین، وضعیت چرتکه و فاز همه از صفر بازسازی می‌شود و هیچ حالتی
+     * از نشست قبلی به سناریوی بعدی نمی‌برد.
+     */
+    fun beginFreshSession() {
+        startJob?.cancel()
+        sessionId = UUID.randomUUID().toString()
+        currentLesson = null
+        currentLessonSkillId = ""
+        exerciseIndex = 0
+        diagnostics = emptyList()
+        diagnosticIndex = 0
+        _state.value = LessonUiState(isLoading = true)
+        startJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 val curriculum = curriculumProvider.load()
                 diagnostics = curriculum.diagnosticItems

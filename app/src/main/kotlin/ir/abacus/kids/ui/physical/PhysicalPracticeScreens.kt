@@ -102,6 +102,9 @@ fun PhysicalPracticeRoute(
             onExit = {
                 viewModel.finishSession(reasonFa = "خروج زودهنگام")
             },
+            onPause = viewModel::pauseSession,
+            onResume = viewModel::resumeSession,
+            onRetry = viewModel::retrySameQuestion,
             onVisualizeElapsed = viewModel::onVisualizeElapsed,
         )
         PhysicalPhase.Summary -> PhysicalPracticeSummaryScreen(
@@ -272,6 +275,9 @@ private fun PhysicalPracticeActiveScreen(
     onNext: () -> Unit,
     onFinish: () -> Unit,
     onExit: () -> Unit,
+    onPause: () -> Unit,
+    onResume: () -> Unit,
+    onRetry: () -> Unit,
     onVisualizeElapsed: () -> Unit,
 ) {
     val spec = LocalUcmasSpec.current
@@ -287,12 +293,13 @@ private fun PhysicalPracticeActiveScreen(
         }
     }
 
+    Box(modifier = Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
-        // ── سربرگ: شیوه + پیشرفت/زمان + پایان ──
+        // ── سربرگ: شیوه + پیشرفت/زمان + توقف + پایان ──
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -323,6 +330,22 @@ private fun PhysicalPracticeActiveScreen(
                     style = MaterialTheme.typography.labelLarge,
                     color = spec.textSecondary,
                 )
+            }
+            // P0-R2 بند ۴: توقف جلسه — کودک می‌تواند استراحت کند و بعد ادامه بدهد
+            if (state.pausedAtMs == null) {
+                Surface(
+                    onClick = onPause,
+                    shape = RoundedCornerShape(14.dp),
+                    color = Color.Transparent,
+                    border = androidx.compose.foundation.BorderStroke(1.2.dp, spec.secondary.copy(alpha = 0.55f)),
+                ) {
+                    Text(
+                        text = stringResource(R.string.physical_pause_button),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = spec.textSecondary,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    )
+                }
             }
             Surface(
                 onClick = onExit,
@@ -575,17 +598,28 @@ private fun PhysicalPracticeActiveScreen(
             }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (state.mode == PracticeMode.TIMED) {
+                if (state.feedback?.isCorrect == true) {
+                    // پس از پاسخ درست: پایان جلسه + سؤال بعدی (همان چیدمان پیشین)
+                    if (state.mode != PracticeMode.TIMED) {
+                        UcmasGhostButton(
+                            text = stringResource(R.string.physical_finish_button),
+                            onClick = onFinish,
+                            modifier = Modifier.weight(1f),
+                            fontSizeSp = 15,
+                        )
+                    }
                     UcmasGradientButton(
                         text = stringResource(R.string.physical_next_button),
                         onClick = onNext,
-                        modifier = Modifier.weight(2.8f),
+                        modifier = Modifier.weight(1.8f),
                         fontSizeSp = 16,
                     )
                 } else {
+                    // P0-R2 بند ۴: پس از پاسخ نادرست، تلاش دوباره‌ی همان سؤال در دسترس است
+                    // (تلاش نادرست در سابقه می‌ماند؛ سؤال عوض نمی‌شود)
                     UcmasGhostButton(
-                        text = stringResource(R.string.physical_finish_button),
-                        onClick = onFinish,
+                        text = stringResource(R.string.physical_retry_button),
+                        onClick = onRetry,
                         modifier = Modifier.weight(1f),
                         fontSizeSp = 15,
                     )
@@ -598,6 +632,56 @@ private fun PhysicalPracticeActiveScreen(
                 }
             }
         }
+    }
+
+    // ── لایه توقف: کل صفحه را می‌پوشاند؛ زمان‌سنج ایستاده و سؤال حفظ می‌شود ──
+    if (state.pausedAtMs != null) {
+        val pausedCd = stringResource(R.string.physical_cd_paused_overlay)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(spec.textPrimary.copy(alpha = 0.35f))
+                .semantics { contentDescription = pausedCd },
+            contentAlignment = Alignment.Center,
+        ) {
+            UcmasCard(modifier = Modifier.padding(24.dp), elevation = 10.dp) {
+                Column(
+                    modifier = Modifier.padding(22.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    MohrehMascot(mood = MascotMood.GENTLE, size = 88.dp)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.physical_paused_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = spec.textPrimary,
+                        fontFamily = Lalezar,
+                    )
+                    Text(
+                        text = stringResource(R.string.physical_paused_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = spec.textSecondary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+                    UcmasGradientButton(
+                        text = stringResource(R.string.physical_resume_button),
+                        onClick = onResume,
+                        modifier = Modifier.fillMaxWidth(),
+                        fontSizeSp = 17,
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    UcmasGhostButton(
+                        text = stringResource(R.string.physical_finish_button),
+                        onClick = onFinish,
+                        modifier = Modifier.fillMaxWidth(),
+                        fontSizeSp = 15,
+                    )
+                }
+            }
+        }
+    }
     }
 }
 

@@ -915,17 +915,20 @@ object ExerciseBankGenerator {
     private fun detectSubtractionClaim(
         id: String, skillId: String, format: ExerciseFormat, guided: Boolean, difficulty: Int, rng: Random,
     ): GeneratedExercise {
-        val targetOnes = rng.nextInt(0, 4)
-        val targetTens = rng.nextInt(2, 8)
-        val target = targetTens * 10 + targetOnes
-        val opOnes = rng.nextInt(targetOnes + 1, 10)
+        // اصلاح صحت (کشف‌شده توسط صحت‌سنجی مستقل ExerciseBankEvidenceTest):
+        // ساخت قبلی وقتی targetOnes==0 بود، «نتیجه غلط» را برابر نتیجه درست می‌ساخت
+        // و کلید پاسخ (۰) با ریاضیات تناقض داشت. حالا ساخت از شروع/عملوند با
+        // قرض الزامی انجام می‌شود و wrongResult به‌طور ساختاری همیشه ≠ نتیجه درست است.
+        val startOnes = rng.nextInt(0, 4) // یکان شروع < یکان عملوند ⇒ قرض از دهگان لازم است
+        val startTens = rng.nextInt(2, 9)
+        val opOnes = rng.nextInt(startOnes + 1, 10)
         val op = opOnes.toLong()
-        val start = (target + op).toLong()
-        val trueResult = target.toLong()
+        val start = (startTens * 10 + startOnes).toLong()
+        val trueResult = start - op
         val claimIsTrue = rng.nextBoolean()
-        // خطای رایج: قرض نگرفتن ⇒ کودک یکان را برعکس تفریق می‌زند (opOnes - startOnes)
-        val startOnes = (start % 10).toInt()
-        val wrongResult = (targetTens * 10 + (opOnes - startOnes)).toLong()
+        // خطای رایج: قرض نگرفتن ⇒ یکان برعکس تفریق می‌شود و دهگان بدون کم‌شدن می‌ماند
+        val wrongResult = (startTens * 10 + (opOnes - startOnes)).toLong()
+        check(wrongResult != trueResult) { "نتیجه غلطِ ادعا نباید برابر نتیجه درست باشد ($id)" }
         val claimed = if (claimIsTrue) trueResult else wrongResult
         return GeneratedExercise(
             id = id, skillId = skillId, format = format, guided = guided,

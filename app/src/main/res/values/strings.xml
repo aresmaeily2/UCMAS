@@ -177,6 +177,13 @@
     <string name="physical_cd_answer_input">ورودی پاسخ تمرین فیزیکی</string>
     <string name="physical_clear_button">پاک‌کردن</string>
     <string name="physical_exit_button">خروج</string>
+    <!-- P0-R2 بند ۴: توقف/ادامه و تلاش دوباره در تمرین فیزیکی -->
+    <string name="physical_pause_button">توقف</string>
+    <string name="physical_paused_title">تمرین متوقف شد</string>
+    <string name="physical_paused_hint">هر وقت آماده بودی، چرتکه‌ات را بردار و ادامه بده؛ زمان‌سنج هم منتظرت می‌ماند.</string>
+    <string name="physical_resume_button">ادامه تمرین</string>
+    <string name="physical_retry_button">تلاش دوباره</string>
+    <string name="physical_cd_paused_overlay">تمرین فیزیکی متوقف شده است</string>
 
     <!-- ===== P0-R2 بخش A: مسیر ماجراجویی ===== -->
     <string name="journey_title">مسیر ماجراجویی تو</string>

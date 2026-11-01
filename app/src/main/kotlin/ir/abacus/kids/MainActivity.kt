@@ -137,6 +137,16 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                             key = child.id,
                             factory = LessonViewModel.Factory(child, repository, container.curriculumProvider),
                         )
+                        // P0-R2 بند ۲: هر ورود به درس، نشست تازه و قطعی آغاز می‌کند
+                        // (حتی اگر ViewModel بین ورودها دوباره استفاده شود)؛ پرچم
+                        // rememberSaveable جلوی بازآغاز ناخواسته در recreate (چرخش/تغییر اندازه) را می‌گیرد.
+                        val freshSessionStarted = androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                        LaunchedEffect(child.id) {
+                            if (!freshSessionStarted.value) {
+                                freshSessionStarted.value = true
+                                vm.beginFreshSession()
+                            }
+                        }
                         // FR-13: راهنمای صوتی واقعی روی گوینده سیستم؛ فقط با رضایت audioEnabled
                         val lessonAudio = remember { LessonAudio(context) { child.audioEnabled } }
                         DisposableEffect(Unit) {
@@ -158,6 +168,14 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                             key = child.id,
                             factory = PhysicalPracticeViewModel.Factory(child, repository),
                         )
+                        // P0-R2 بند ۲: ورود به تمرین فیزیکی همیشه از وضعیت آماده‌سازی شروع می‌شود
+                        val freshStarted = androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                        LaunchedEffect(child.id) {
+                            if (!freshStarted.value) {
+                                freshStarted.value = true
+                                vm.resetToSetup()
+                            }
+                        }
                         val practiceAudio = remember { LessonAudio(context) { child.audioEnabled } }
                         DisposableEffect(Unit) {
                             onDispose { practiceAudio.release() }
@@ -174,13 +192,20 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                     // انتخاب ایستگاه، درس همان مهارت را باز می‌کند (skill جاری به‌روزرسانی می‌شود).
                     Screen.Journey -> profile?.let { child ->
                         var masteries by remember { mutableStateOf<List<SkillMasteryState>>(emptyList()) }
+                        // P0-R2 بند ۶: نقشه از وضعیت واقعی و تازه‌ی Room خوانده می‌شود؛
+                        // اگر موتور تطبیقی currentSkillId را جلو برده باشد، نقشه همان را نشان می‌دهد
+                        // (پروفایل منجمدِ ابتدای اپ دیگر مبنای نقشه نیست).
+                        var journeyProfile by remember { mutableStateOf(child) }
                         LaunchedEffect(child.id) {
+                            journeyProfile = withContext(Dispatchers.IO) {
+                                runCatching { repository.getProfile(child.id) }.getOrNull() ?: child
+                            }
                             masteries = withContext(Dispatchers.IO) {
                                 runCatching { repository.getMasteries(child.id) }.getOrDefault(emptyList())
                             }
                         }
                         AdventurePathScreen(
-                            profile = child,
+                            profile = journeyProfile,
                             masteries = masteries,
                             onBack = { screen = Screen.Home },
                             onStartSkill = { skillId ->
