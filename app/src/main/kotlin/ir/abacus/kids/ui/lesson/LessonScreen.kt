@@ -24,9 +24,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -226,18 +230,19 @@ fun LessonScreen(
                 }
 
                 // ── چرتکه: فضای باقی‌مانده را می‌گیرد و در نمایشگر کوچک جمع می‌شود (بخش C) ──
+                // P0-R2 (درس run #147..#155): مقیاس با «اندازه‌گیری واقعی» همگرا می‌شود،
+                // نه فرمول ثابت — محتوا با scale=1 اندازه‌گیری می‌شود و نسبت فضای موجود
+                // به ارتفاع واقعی، مقیاس بعدی می‌شود؛ تا وقتی تغییر بیش از ۲٪ باشد
+                // بازترکیب ادامه می‌گیرد (۱-۲ گام) و در نقطه ثابت می‌ایستد. این روش
+                // کف‌های کوچک فونت و هر تغییر آینده چیدمان را خودکار دربر می‌گیرد.
                 BoxWithConstraints(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
                 ) {
-                    // ارتفاع طبیعی چرتکه در scale=1 حدود ۴۷۰dp (نمایشگر + قاب + ستون‌ها)؛
-                    // مقیاس طوری محاسبه می‌شود که کامل در فضای موجود جا شود.
-                    // مقیاس «جاسب» مقدم است: چرتکه همیشه کامل داخل فضای خودش جا می‌شود
-                    // (کف ۰٫۱۵ فقط برای جلوگیری از صفرشدن) — در گوشی خیلی کوچک هم
-                    // هیچ سرریزی زیر ناحیه جزئیات رخ نمی‌کند (درس run #147).
-                    // ۵۲۰ = ارتفاع طبیعی محتوا + حاشیه اطمینان برای کف‌های کوچک فونت
-                    val abacusScale = (maxHeight.value / 520f).coerceIn(0.15f, 1.0f)
+                    val boxHeightPx = constraints.maxHeight
+                    var fitScale by remember { mutableStateOf<Float?>(null) }
+                    val abacusScale = fitScale ?: 1f
                     InteractiveAbacusComposable(
                         state = state.abacusState,
                         reduceMotion = reduceMotion,
@@ -245,7 +250,17 @@ fun LessonScreen(
                         scale = abacusScale,
                         onToggleHeavenBead = viewModel::onToggleHeavenBead,
                         onSetEarthBeads = viewModel::onSetEarthBeads,
-                        modifier = Modifier.align(Alignment.Center),
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .onSizeChanged { size ->
+                                if (size.height > 0 && boxHeightPx > 0) {
+                                    val want = (boxHeightPx.toFloat() / size.height).coerceIn(0.15f, 1f)
+                                    val current = fitScale
+                                    if (current == null || kotlin.math.abs(want - current) > 0.02f) {
+                                        fitScale = want
+                                    }
+                                }
+                            },
                     )
                 }
 

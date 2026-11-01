@@ -189,6 +189,11 @@ class P0R2InstrumentedTest {
     private fun clickEarthBead(placeName: String, beadNumber: Int) {
         val cdPart = "ستون $placeName، مهره زمینی شماره ${beadNumber.toPersianDigits()}"
         if (clickByRealTouch(cdPart)) return
+        clickEarthBeadViaSemantics(placeName, beadNumber)
+    }
+
+    private fun clickEarthBeadViaSemantics(placeName: String, beadNumber: Int) {
+        val cdPart = "ستون $placeName، مهره زمینی شماره ${beadNumber.toPersianDigits()}"
         val matcher = SemanticsMatcher("مهره $cdPart") { node ->
             node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
         }
@@ -501,10 +506,16 @@ class P0R2InstrumentedTest {
         if (!waitAbacusValueQuiet(1, timeoutMs = 4_000) && abacusShows(0)) {
             clickEarthBead("یکان", 1)
         }
+        if (!waitAbacusValueQuiet(1, timeoutMs = 3_000) && abacusShows(0)) {
+            clickEarthBeadViaSemantics("یکان", 1)
+        }
         waitAbacusValue(1)
         clickEarthBead("دهگان", 1)
         if (!waitAbacusValueQuiet(11, timeoutMs = 4_000) && abacusShows(1)) {
             clickEarthBead("دهگان", 1)
+        }
+        if (!waitAbacusValueQuiet(11, timeoutMs = 3_000) && abacusShows(1)) {
+            clickEarthBeadViaSemantics("دهگان", 1)
         }
         waitAbacusValue(11)
         val abacusAfter = rule.onAllNodes(SemanticsMatcher("چرتکه۲") { node ->
