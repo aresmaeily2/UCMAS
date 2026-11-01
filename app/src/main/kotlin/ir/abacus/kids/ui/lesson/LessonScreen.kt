@@ -89,7 +89,7 @@ fun LessonScreen(
     // P0-R2 بند ۵: ارتفاع صفحه برای سازگاری ناحیه جزئیات در گوشی‌های خیلی کوچک —
     // ناحیه جزئیات در نمایشگر کوچک جمع می‌شود تا چرتکه همیشه کامل و قابل لمس بماند.
     androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val detailsHeightDp = (maxHeight.value * 0.20f).dp.coerceIn(96.dp, 150.dp)
+        val detailsHeightDp = (maxHeight.value * 0.16f).dp.coerceIn(80.dp, 150.dp)
         Box(modifier = Modifier.fillMaxSize()) {
         when {
             state.isLoading -> LessonLoading(fontScale)
@@ -236,7 +236,8 @@ fun LessonScreen(
                     // مقیاس «جاسب» مقدم است: چرتکه همیشه کامل داخل فضای خودش جا می‌شود
                     // (کف ۰٫۱۵ فقط برای جلوگیری از صفرشدن) — در گوشی خیلی کوچک هم
                     // هیچ سرریزی زیر ناحیه جزئیات رخ نمی‌کند (درس run #147).
-                    val abacusScale = (maxHeight.value / 470f).coerceIn(0.15f, 1.0f)
+                    // ۵۲۰ = ارتفاع طبیعی محتوا + حاشیه اطمینان برای کف‌های کوچک فونت
+                    val abacusScale = (maxHeight.value / 520f).coerceIn(0.15f, 1.0f)
                     InteractiveAbacusComposable(
                         state = state.abacusState,
                         reduceMotion = reduceMotion,

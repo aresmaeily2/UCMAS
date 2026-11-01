@@ -117,7 +117,7 @@ fun InteractiveAbacusComposable(
                         text = stringResource(R.string.abacus_value_label, abacusValue),
                         color = spec.primary,
                         fontFamily = Lalezar,
-                        fontSize = (26 * fontScale * s).toInt().coerceAtLeast(18).sp,
+                        fontSize = (26 * fontScale * s).toInt().coerceAtLeast(8).sp,
                         modifier = Modifier.padding(horizontal = (22 * s).dp, vertical = (8 * s).dp),
                     )
                 }
@@ -191,7 +191,7 @@ private fun AbacusRodColumn(
         Text(
             text = placeName,
             color = spec.abacusLabel,
-            fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(9).sp,
+            fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(5).sp,
             fontWeight = FontWeight.Medium,
         )
 
@@ -294,7 +294,7 @@ private fun AbacusRodColumn(
                 text = rodState.digitValue.toPersianDigits(),
                 color = if (rodState.digitValue > 0) spec.textPrimary else spec.abacusLabel,
                 fontFamily = Lalezar,
-                fontSize = (18 * fontScale * scale).toInt().coerceAtLeast(12).sp,
+                fontSize = (18 * fontScale * scale).toInt().coerceAtLeast(6).sp,
                 modifier = Modifier.padding(horizontal = (10 * scale).dp, vertical = 1.dp),
             )
         }
