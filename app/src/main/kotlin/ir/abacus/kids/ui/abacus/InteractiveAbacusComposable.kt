@@ -69,8 +69,11 @@ fun String.toPersianDigits(): String {
  * اهداف لمسی استاندارد (>= 48dp)، برچسب TalkBack فارسی و پشتیبانی کامل از کاهش حرکت.
  *
  * P0-R2: پارامتر [scale] برای جای‌گیری هم‌زمان سؤال و چرتکه در هر اندازه نمایشگر —
- * چرتکه در فضای موجود جمع می‌شود (min 0.55) تا کودک هرگز مجبور به جابه‌جایی بین
+ * چرتکه در فضای موجود جمع می‌شود تا کودک هرگز مجبور به جابه‌جایی بین
  * صفحه سؤال و صفحه چرتکه نشود. scale=1 (پیش‌فرض) دقیقاً همان ظاهر پیشین است.
+ * کف مقیاس در فراخواننده (LessonScreen — «جاسب‌اول») تعیین می‌شود؛ اینجا فقط
+ * ضدصفر/ضدمنفی است — کف داخلی ۰٫۵۵ قبلی مقیاسِ فراخواننده را باطل می‌کرد و در
+ * گوشی خیلی کوچک باعث سرریز و مرز صفر مهره‌ها می‌شد (درس run #149/#151).
  *
  * قرارداد مدل/semantics دقیقاً حفظ شده است: onToggleHeavenBead / onSetEarthBeads
  * و contentDescription «مقدار فعلی چرتکه…» که آزمون instrumentation به آن وابسته است.
@@ -87,7 +90,7 @@ fun InteractiveAbacusComposable(
     modifier: Modifier = Modifier,
 ) {
     val spec = LocalUcmasSpec.current
-    val s = scale.coerceIn(0.55f, 1.0f)
+    val s = scale.coerceIn(0.15f, 1.0f)
     val abacusValue = state.toNumber().toPersianDigits()
     val valueCd = stringResource(R.string.abacus_value_cd, abacusValue)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
