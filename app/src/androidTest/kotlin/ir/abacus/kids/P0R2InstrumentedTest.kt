@@ -17,6 +17,7 @@ import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiSelector
 import ir.abacus.kids.ui.abacus.toPersianDigits
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -156,7 +157,7 @@ class P0R2InstrumentedTest {
         } catch (e: Exception) {
             "tree dump failed: ${e.message}"
         }
-        throw AssertionError("$reason\n--- درخت UI (۱۲۰۰ نویسه اول) ---\n${tree.take(1200)}")
+        throw AssertionError("$reason\n--- درخت UI (۴۰۰۰ نویسه اول) ---\n${tree.take(4000)}")
     }
 
     /** کلیک قطعی کلید کی‌پد: نود قابل‌کلیک با متن دقیق رقم */
@@ -180,9 +181,14 @@ class P0R2InstrumentedTest {
         rule.onAllNodesWithText(text, useUnmergedTree = true)[0].performClick()
     }
 
-    /** مهره زمینی شماره k در ستون مشخص (CD: «ستون یکان، مهره زمینی شماره ۲، …») */
+    /** مهره زمینی شماره k در ستون مشخص (CD: «ستون یکان، مهره زمینی شماره ۲، …»)
+     *  لمس واقعی از مسیر دسترس‌پذیری/ورودی سیستم (نزدیک‌ترین به لمس کودک)؛
+     *  اگر نود از مسیر UiAutomator نیامد، کلیک semantics fallback می‌شود.
+     *  (درس run #147/#149: در مقیاس خیلی کوچک کلیک semantics بدون اثر می‌ماند؛
+     *  لمس واقعی همان چیزی است که تجربه کاربر واقعی را می‌سنجد.) */
     private fun clickEarthBead(placeName: String, beadNumber: Int) {
         val cdPart = "ستون $placeName، مهره زمینی شماره ${beadNumber.toPersianDigits()}"
+        if (clickByRealTouch(cdPart)) return
         val matcher = SemanticsMatcher("مهره $cdPart") { node ->
             node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
         }
@@ -191,15 +197,37 @@ class P0R2InstrumentedTest {
         rule.onAllNodes(matcher)[0].performClick()
     }
 
-    /** مهره ۵ (آسمانی) ستون مشخص */
+    /** مهره ۵ (آسمانی) ستون مشخص — با لمس واقعی + fallback */
     private fun clickHeavenBead(placeName: String) {
         val cdPart = "ستون $placeName، مهره ۵،"
+        if (clickByRealTouch(cdPart)) return
         val matcher = SemanticsMatcher("مهره $cdPart") { node ->
             node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
         }
         val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
         assertTrue("مهره $cdPart یافت نشد", nodes.isNotEmpty())
         rule.onAllNodes(matcher)[0].performClick()
+    }
+
+    /**
+     * لمس واقعی مرکز نود دسترس‌پذیری با input tap سیستم.
+     * خروجی: true اگر نود پیدا و لمس شد؛ false برای مسیر fallback.
+     * اگر نود پیدا شد اما بعد از لمس هم مشکل بماند، مرزهای دقیق نود در dump شکست
+     * نهایی دیده می‌شود (تشخیص از بین‌رفتن شواهد بهتر است).
+     */
+    private fun clickByRealTouch(cdPart: String): Boolean {
+        return try {
+            val obj = device.findObject(UiSelector().descriptionContains(cdPart))
+            if (!obj.waitForExists(4_000)) return false
+            val bounds = obj.bounds
+            val cx = bounds.centerX()
+            val cy = bounds.centerY()
+            device.executeShellCommand("input tap $cx $cy")
+            device.waitForIdle(600)
+            true
+        } catch (e: Exception) {
+            false
+        }
     }
 
     /** آیا نمایشگر چرتکه همین حالا این مقدار را نشان می‌دهد؟ */
