@@ -372,9 +372,13 @@ class P0R2InstrumentedTest {
     private fun submitPhysicalAnswer(answer: Long, expectCorrect: Boolean) {
         // درس run #173 (dump واقعی): پنجرهٔ اپ ۱۵۲۳px بود نه ۲۳۴۰ — IME باز مانده و
         // پنجره را کوتاه کرده بود؛ کیپد بیرون از دید و کلیک‌های semantics خاموش
-        // می‌مانند (همان درس run #143). بستن ایمن IME + اثبات دیدبودن کی‌پد.
-        device.executeShellCommand("input keyevent 111")
-        device.waitForIdle(600)
+        // می‌مانند (درس run #143).
+        // درس run #175: ESC وقتی IME باز نیست = BACK است و از صفحه خارج می‌شود —
+        // بستن IME فقط وقتی واقعاً باز است (mInputShown).
+        if (device.executeShellCommand("dumpsys input_method").contains("mInputShown=true")) {
+            device.executeShellCommand("input keyevent 111")
+            device.waitForIdle(600)
+        }
         scrollSettleAssertVisible(hasText("پاک‌کردن"), "کی‌پد عددی", requireFull = false)
         val digits = answer.toString()
         for (c in digits) clickDigit(Character.getNumericValue(c))
@@ -674,10 +678,13 @@ class P0R2InstrumentedTest {
         val l1Title = "شمارش و تطبیق مقدار با نمایش مهره‌ها"
         val l2Title = "ساخت و خواندن عدد دو و سه‌رقمی"
         // درس run #169: ثبت ۳۵ دقیقاً همان نمای ۳۳ بود (نقشهٔ یکسان قبل از تسلط →
-        // فریم یکسان md5). مبنای «قبل از تسلط» اکنون ایستگاه بعدیِ باز است:
-        // L1 «در حال یادگیری» — نمای معنادار، متمایز از ۳۳ و مکمل ۳۸ (بعد از تسلط)
+        // فریم یکسان md5). مبنای «قبل از تسلط» اکنون کارت ایستگاه بعدی (L1) است —
+        // نمای معنادار، متمایز از ۳۳ و مکمل ۳۸ (بعد از تسلط)
         assertNodeCdContains(l0Title, "ایستگاه فعلی تو")
-        assertNodeCdContains(l1Title, "در حال یادگیری") // باز است (پیش‌نیاز L0 برآورده) ولی شروع نشده
+        // وضعیت L1 در شروع به جمع تلاش‌های a01 وابسته است (درس run #175 — شکست
+        // آبشاری هنگام ناتمامی a01)؛ آنچه e01 اثبات می‌کند انتقال L0: فعلی→مسلط
+        // و L1: باز→فعلی در ۳۸ است، پس پیش‌شرط صادقانه فقط «L1 هنوز مسلط نشده» است
+        assertNodeCdNotContains(l1Title, "مسلط شدی")
         assertNodeCdContains(l2Title, "هنوز قفل است")
         scrollSettleAssertVisible(hasText(l1Title), l1Title)
         screenshot("35-journey-before-mastery")
@@ -737,6 +744,22 @@ class P0R2InstrumentedTest {
         assertNodeCdContains(l0Title, "مسلط شدی")
         assertNodeCdContains(l1Title, "ایستگاه فعلی تو")
         assertNodeCdContains(l2Title, "هنوز قفل است")
+    }
+
+    /** برعکس [assertNodeCdContains]: CD نود نباید شامل بخش موردنظر باشد */
+    private fun assertNodeCdNotContains(titlePart: String, forbiddenPart: String) {
+        val matcher = SemanticsMatcher("نود $titlePart") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(titlePart) } == true
+        }
+        val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
+        assertTrue("نودی با عنوان «$titlePart» یافت نشد", nodes.isNotEmpty())
+        val cds = rule.onAllNodes(matcher).fetchSemanticsNodes().mapNotNull { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
+        }
+        assertTrue(
+            "نود «$titlePart» نباید برچسب «$forbiddenPart» داشت باشد؛ CDها: $cds",
+            cds.none { it.contains(forbiddenPart) },
+        )
     }
 
     /** انتظار بی‌صدا: اگر پیدا شد true، وگرنه false (بدون شکست) */
