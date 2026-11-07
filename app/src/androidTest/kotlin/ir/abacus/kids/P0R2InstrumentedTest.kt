@@ -241,12 +241,32 @@ class P0R2InstrumentedTest {
         device.waitForIdle(800)
         val nodes = rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("نود متن «$text» پس از اسکرول یافت نشد", nodes.isNotEmpty())
+        // ترجیح: گره‌ای که واقعاً OnClick دارد (روی صفحه ممکن است متنِ تزئینی هم‌نام باشد)
+        val target = nodes.firstOrNull { it.config.getOrNull(SemanticsActions.OnClick) != null } ?: nodes.first()
         // کلیک روی گره بیرون از دید خاموش می‌ماند (درس run #143/#171) — مرکز باید در دید باشد
         val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-        val b = nodes.first().boundsInRoot
+        val b = target.boundsInRoot
         val cy = (b.top + b.bottom) / 2f
         assertTrue("مرکز «$text» بیرون از دید است: $b / $viewport", cy >= viewport.top && cy <= viewport.bottom)
-        rule.onAllNodesWithText(text, useUnmergedTree = true)[0].performClick()
+        val idx = nodes.indexOf(target)
+        rule.onAllNodesWithText(text, useUnmergedTree = true)[idx].performClick()
+    }
+
+    /**
+     * کلیک تا اثر — الگوی قطعی b01: کلیک + تأیید واقعی انتقال، و در صورت بی‌اثری
+     * تلاش مجدد (درس run #179: کلیک منفرد روی کارت مسیر در خانه گاهی خاموش می‌ماند).
+     */
+    private fun clickTextUntil(text: String, verify: () -> Boolean, attempts: Int = 4) {
+        repeat(attempts) { i ->
+            scrollToTextAndClick(text)
+            val deadline = System.currentTimeMillis() + 4_000
+            while (System.currentTimeMillis() < deadline) {
+                if (verify()) return
+                Thread.sleep(300)
+            }
+            println("CLICK-RETRY: «$text» attempt ${i + 1}/$attempts had no effect, retrying")
+        }
+        failWithTreeDump("کلیک «$text» پس از $attempts تلاش اثر نکرد")
     }
 
     /** مهره زمینی شماره k در ستون مشخص (CD: «ستون یکان، مهره زمینی شماره ۲، …»)
@@ -653,10 +673,9 @@ class P0R2InstrumentedTest {
     fun d01_adventurePath_currentNodeAndRealLessonStart() {
         ensureOnboarded()
         waitText("مسیر ماجراجویی")
-        scrollToTextAndClick("مسیر ماجراجویی")
+        // درس run #179: کلیک منفرد کارت مسیر گاهی بی‌اثر می‌ماند — الگوی b01 (کلیک تا اثر)
+        clickTextUntil("مسیر ماجراجویی") { nodeExists("مسیر ماجراجویی تو") }
         waitText("مسیر ماجراجویی تو")
-        waitText("از همین‌جا شروع کن")
-        // درس run #167: شاهد ۳۳ باید ایستگاه فعلی را واقعاً در کادر نشان دهد
         scrollSettleAssertVisible(hasText("از همین‌جا شروع کن"), "از همین‌جا شروع کن")
         screenshot("33-adventure-path")
 
@@ -702,7 +721,8 @@ class P0R2InstrumentedTest {
             }
         }
         waitText("مسیر ماجراجویی")
-        scrollToTextAndClick("مسیر ماجراجویی")
+        // درس run #179: الگوی b01 (کلیک تا اثر) — مشابه d01
+        clickTextUntil("مسیر ماجراجویی") { nodeExists("مسیر ماجراجویی تو") }
         waitText("مسیر ماجراجویی تو")
         waitText("از همین‌جا شروع کن")
         // بند ۶: مرحله فعلی، مرحله بعدیِ باز، و قفل‌بودن مرحله‌های دورتر — همگی واقعی
