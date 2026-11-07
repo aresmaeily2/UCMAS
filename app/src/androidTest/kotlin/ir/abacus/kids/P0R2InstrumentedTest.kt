@@ -258,18 +258,35 @@ class P0R2InstrumentedTest {
     }
 
     /**
-     * کلیک تا اثر — الگوی قطعی b01: کلیک + تأیید واقعی انتقال، و در صورت بی‌اثری
-     * تلاش مجدد (درس run #179: کلیک منفرد روی کارت مسیر در خانه گاهی خاموش می‌ماند).
+     * کلیک تا اثر — الگوی قطعی b01، ارتقای run #187: به‌جای حدس دربارهٔ «کدام نود
+     * هم‌نام»، همهٔ هم‌نام‌های واقعی UiAutomator یکی‌یکی لمس می‌شوند و بعد از هر
+     * لمس، اثر واقعی با [verify] سنجیده می‌شود؛ سپس fallback کلیک semantics.
+     * (کلیک semantics منفرد روی دکمهٔ مسیر در خانه در runs #179..#187 حتی با
+     * مرکز در دید بی‌اثر ماند — لمس واقعی سیستم معیار تجربهٔ کودک است.)
      */
-    private fun clickTextUntil(text: String, attempts: Int = 4, verify: () -> Boolean) {
+    private fun clickTextUntil(text: String, attempts: Int = 3, verify: () -> Boolean) {
         repeat(attempts) { i ->
-            scrollToTextAndClick(text)
-            val deadline = System.currentTimeMillis() + 4_000
-            while (System.currentTimeMillis() < deadline) {
+            scrollToNodeAnyContainer(hasText(text), text)
+            device.waitForIdle(600)
+            val candidates = device.findObjects(UiSelector().text(text))
+            for (o in candidates) {
+                val bb = o.bounds
+                if (bb.width() <= 0 || bb.height() <= 0) continue
+                device.executeShellCommand("input tap ${bb.centerX()} ${bb.centerY()}")
+                device.waitForIdle(700)
                 if (verify()) return
-                Thread.sleep(300)
             }
-            println("CLICK-RETRY: «$text» attempt ${i + 1}/$attempts had no effect, retrying")
+            val nodes = rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
+            val target = nodes.firstOrNull { it.config.getOrNull(SemanticsActions.OnClick) != null }
+            if (target != null) {
+                rule.onAllNodesWithText(text, useUnmergedTree = true)[nodes.indexOf(target)].performClick()
+                val deadline = System.currentTimeMillis() + 3_000
+                while (System.currentTimeMillis() < deadline) {
+                    if (verify()) return
+                    Thread.sleep(300)
+                }
+            }
+            println("CLICK-RETRY: «$text» attempt ${i + 1}/$attempts candidates=${candidates.size} had no effect")
         }
         failWithTreeDump("کلیک «$text» پس از $attempts تلاش اثر نکرد")
     }
