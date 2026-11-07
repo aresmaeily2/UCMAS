@@ -654,17 +654,18 @@ class P0R2InstrumentedTest {
         scrollToTextAndClick("مسیر ماجراجویی")
         waitText("مسیر ماجراجویی تو")
         waitText("از همین‌جا شروع کن")
-        // درس run #167: ثبت ۳۵ بدون گارانتی دیدبودن ایستگاه فعلی بود و روی ناحیهٔ قفل ثابت شد
-        scrollSettleAssertVisible(hasText("از همین‌جا شروع کن"), "از همین‌جا شروع کن")
-        screenshot("35-journey-before-mastery")
-
         // بند ۶: مرحله فعلی، مرحله بعدیِ باز، و قفل‌بودن مرحله‌های دورتر — همگی واقعی
         val l0Title = "آشنایی و کنترل مهره‌های چرتکه"
         val l1Title = "شمارش و تطبیق مقدار با نمایش مهره‌ها"
         val l2Title = "ساخت و خواندن عدد دو و سه‌رقمی"
+        // درس run #169: ثبت ۳۵ دقیقاً همان نمای ۳۳ بود (نقشهٔ یکسان قبل از تسلط →
+        // فریم یکسان md5). مبنای «قبل از تسلط» اکنون ایستگاه بعدیِ باز است:
+        // L1 «در حال یادگیری» — نمای معنادار، متمایز از ۳۳ و مکمل ۳۸ (بعد از تسلط)
         assertNodeCdContains(l0Title, "ایستگاه فعلی تو")
         assertNodeCdContains(l1Title, "در حال یادگیری") // باز است (پیش‌نیاز L0 برآورده) ولی شروع نشده
         assertNodeCdContains(l2Title, "هنوز قفل است")
+        scrollSettleAssertVisible(hasText(l1Title), l1Title)
+        screenshot("35-journey-before-mastery")
 
         // ورود به درس از ایستگاه فعلی
         val currentMatcher = SemanticsMatcher("ایستگاه فعلی") { node ->
