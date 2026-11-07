@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiSelector
 import ir.abacus.kids.ui.abacus.toPersianDigits
@@ -268,9 +269,9 @@ class P0R2InstrumentedTest {
         repeat(attempts) { i ->
             scrollToNodeAnyContainer(hasText(text), text)
             device.waitForIdle(600)
-            val candidates = device.findObjects(UiSelector().text(text))
+            val candidates = device.findObjects(By.text(text))
             for (o in candidates) {
-                val bb = o.bounds
+                val bb = o.getVisibleBounds()
                 if (bb.width() <= 0 || bb.height() <= 0) continue
                 device.executeShellCommand("input tap ${bb.centerX()} ${bb.centerY()}")
                 device.waitForIdle(700)
