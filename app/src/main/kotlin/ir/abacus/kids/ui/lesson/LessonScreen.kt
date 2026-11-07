@@ -23,14 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -49,6 +44,7 @@ import ir.abacus.kids.ui.design.UcmasGhostButton
 import ir.abacus.kids.ui.design.UcmasGradientButton
 import ir.abacus.kids.ui.design.UcmasIcons
 import ir.abacus.kids.ui.design.UcmasProgressTrack
+import ir.abacus.kids.ui.abacus.AbacusFitArea
 import ir.abacus.kids.ui.abacus.InteractiveAbacusComposable
 import ir.abacus.kids.ui.abacus.toPersianDigits
 import ir.abacus.kids.ui.theme.Lalezar
@@ -230,19 +226,17 @@ fun LessonScreen(
                 }
 
                 // ── چرتکه: فضای باقی‌مانده را می‌گیرد و در نمایشگر کوچک جمع می‌شود (بخش C) ──
-                // P0-R2 (درس run #147..#155): مقیاس با «اندازه‌گیری واقعی» همگرا می‌شود،
-                // نه فرمول ثابت — محتوا با scale=1 اندازه‌گیری می‌شود و نسبت فضای موجود
-                // به ارتفاع واقعی، مقیاس بعدی می‌شود؛ تا وقتی تغییر بیش از ۲٪ باشد
-                // بازترکیب ادامه می‌گیرد (۱-۲ گام) و در نقطه ثابت می‌ایستد. این روش
-                // کف‌های کوچک فونت و هر تغییر آینده چیدمان را خودکار دربر می‌گیرد.
-                BoxWithConstraints(
+                // P0-R2-fix7 (ریشه‌یابی run #157): مقیاس با اندازه‌گیریِ «ذاتیِ بی‌سقف»
+                // در همان پاس چیدمان (AbacusFitArea) حل می‌شود؛ سازوکار پیشین
+                // (onSizeChanged + fitScale) ارتفاعِ پس از clamp والد را می‌دید، در
+                // صفحه‌های خیلی کوچک فعال نمی‌شد و هدف‌های لمسی مهره‌ها با ارتفاع صفر
+                // فرومی‌پاشیدند (b01: مقدار روی «۰» قفل شد). قرارداد semantics و
+                // رفتار مهره‌ها دقیقاً حفظ شده است.
+                AbacusFitArea(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
-                ) {
-                    val boxHeightPx = constraints.maxHeight
-                    var fitScale by remember { mutableStateOf<Float?>(null) }
-                    val abacusScale = fitScale ?: 1f
+                ) { abacusScale ->
                     InteractiveAbacusComposable(
                         state = state.abacusState,
                         reduceMotion = reduceMotion,
@@ -250,17 +244,6 @@ fun LessonScreen(
                         scale = abacusScale,
                         onToggleHeavenBead = viewModel::onToggleHeavenBead,
                         onSetEarthBeads = viewModel::onSetEarthBeads,
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .onSizeChanged { size ->
-                                if (size.height > 0 && boxHeightPx > 0) {
-                                    val want = (boxHeightPx.toFloat() / size.height).coerceIn(0.15f, 1f)
-                                    val current = fitScale
-                                    if (current == null || kotlin.math.abs(want - current) > 0.02f) {
-                                        fitScale = want
-                                    }
-                                }
-                            },
                     )
                 }
 
