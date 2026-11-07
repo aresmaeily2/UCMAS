@@ -100,17 +100,26 @@ class P0R2InstrumentedTest {
      * md5) در حالی که ادعاهای semantics پاس می‌شد — یعنی ثبت شاهد بدون گارانتیِ
      * دیدبودن هدف انجام می‌شد. این کمک، ثبت را قطعی می‌کند یا صریح شکست می‌خورد.
      */
-    private fun scrollSettleAssertVisible(matcher: SemanticsMatcher, label: String) {
+    private fun scrollSettleAssertVisible(matcher: SemanticsMatcher, label: String, requireFull: Boolean = true) {
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(matcher)
         device.waitForIdle(1_000)
         val nodes = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("گره «$label» پس از اسکرول یافت نشد", nodes.isNotEmpty())
         val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         val bounds = nodes.first().boundsInRoot
-        assertTrue(
-            "گره «$label» درون viewport نیست: $bounds / $viewport",
-            bounds.top >= viewport.top && bounds.bottom <= viewport.bottom,
-        )
+        if (requireFull) {
+            assertTrue(
+                "گره «$label» درون viewport نیست: $bounds / $viewport",
+                bounds.top >= viewport.top && bounds.bottom <= viewport.bottom,
+            )
+        } else {
+            // برای کلیک‌پذیری، مرکز گره در دید کافی است (کی‌پد ممکن است کامل در دید نیاید)
+            val cy = (bounds.top + bounds.bottom) / 2f
+            assertTrue(
+                "مرکز گره «$label» بیرون از viewport است: $bounds / $viewport",
+                cy >= viewport.top && cy <= viewport.bottom,
+            )
+        }
     }
 
     /**
@@ -361,9 +370,15 @@ class P0R2InstrumentedTest {
 
     /** پاسخ عددی + بررسی + انتظار بازخورد */
     private fun submitPhysicalAnswer(answer: Long, expectCorrect: Boolean) {
+        // درس run #173 (dump واقعی): پنجرهٔ اپ ۱۵۲۳px بود نه ۲۳۴۰ — IME باز مانده و
+        // پنجره را کوتاه کرده بود؛ کیپد بیرون از دید و کلیک‌های semantics خاموش
+        // می‌مانند (همان درس run #143). بستن ایمن IME + اثبات دیدبودن کی‌پد.
+        device.executeShellCommand("input keyevent 111")
+        device.waitForIdle(600)
+        scrollSettleAssertVisible(hasText("پاک‌کردن"), "کی‌پد عددی", requireFull = false)
         val digits = answer.toString()
         for (c in digits) clickDigit(Character.getNumericValue(c))
-        rule.onNodeWithText("بررسی پاسخ").performClick()
+        scrollToTextAndClick("بررسی پاسخ")
         if (expectCorrect) waitText("آفرین! درست بود") else waitText("اشکالی ندارد، بیا با هم نگاه کنیم")
     }
 
@@ -386,7 +401,7 @@ class P0R2InstrumentedTest {
         frameBurst("21-celebration-settled", count = 1, intervalMs = 0) // شاهد نوع ۲: تثبیت‌شده
 
         // سؤال ۲ (قطعی: bank_L0_BM_043 = ۰+۲ ⇒ ۲): پاسخ نادرست عامدانه
-        rule.onNodeWithText("سؤال بعدی").performClick()
+        scrollToTextAndClick("سؤال بعدی")
         waitPhysicalQuestion(guidedL0[1].prompt)
         submitPhysicalAnswer(99, expectCorrect = false)
         screenshot("22-physical-wrong-feedback")
@@ -394,11 +409,11 @@ class P0R2InstrumentedTest {
         // تلاش دوباره همان سؤال: صورت سؤال و شماره سؤال عوض نمی‌شود (تلاش نادرست در سابقه می‌ماند)
         val retryButton = rule.onAllNodesWithText("تلاش دوباره").fetchSemanticsNodes()
         assertTrue("دکمه تلاش دوباره پس از پاسخ نادرست باید باشد", retryButton.isNotEmpty())
-        rule.onNodeWithText("تلاش دوباره").performClick()
+        scrollToTextAndClick("تلاش دوباره")
         waitPhysicalQuestion(guidedL0[1].prompt)
         screenshot("23-physical-retry-same-question")
         submitPhysicalAnswer(guidedL0[1].expected, expectCorrect = true)
-        rule.onNodeWithText("سؤال بعدی").performClick()
+        scrollToTextAndClick("سؤال بعدی")
 
         // سؤال ۳ (قطعی: bank_L0_BM_039 = ۰+۲ ⇒ ۲): توقف و ادامه در میانه جلسه
         waitPhysicalQuestion(guidedL0[2].prompt)
@@ -411,7 +426,7 @@ class P0R2InstrumentedTest {
         submitPhysicalAnswer(guidedL0[2].expected, expectCorrect = true)
 
         // پایان تمرین → خلاصه واقعی
-        rule.onNodeWithText("پایان تمرین").performClick()
+        scrollToTextAndClick("پایان تمرین")
         waitText("جمع‌بندی تمرین فیزیکی")
         waitTextContaining("در دستگاه ذخیره شد")
         screenshot("25-physical-summary")
