@@ -667,6 +667,10 @@ class P0R2InstrumentedTest {
         scrollSettleAssertVisible(hasText(l1Title), l1Title)
         screenshot("35-journey-before-mastery")
 
+        // درس run #171: پس از اسکرول به L1، ایستگاه فعلی بیرون از دید است و
+        // کلیک روی گره بیرون از دید خاموش می‌ماند (درس run #143) — بازگشت قطعی به ایستگاه فعلی
+        scrollSettleAssertVisible(hasText("از همین‌جا شروع کن"), "از همین‌جا شروع کن")
+
         // ورود به درس از ایستگاه فعلی
         val currentMatcher = SemanticsMatcher("ایستگاه فعلی") { node ->
             node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains("ایستگاه فعلی تو") } == true
