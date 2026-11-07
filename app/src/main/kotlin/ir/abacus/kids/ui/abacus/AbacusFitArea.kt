@@ -12,6 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import kotlin.math.abs
 
 /**
@@ -27,9 +29,10 @@ import kotlin.math.abs
  * v2: اندازه‌گیریِ «ذاتیِ بی‌محدودیت» با wrapContentSize(unbounded = true) —
  * محتوا همیشه با ارتفاع طبیعی خودش اندازه‌گیری می‌شود (هیچ‌وقت clamp نمی‌شود)،
  * پس نسبت فضای موجود به ارتفاع طبیعی، مقیاس درست را در ۱-۲ گام همگرا می‌کند.
- * همگرایی قطعی است: h(scale) نافزاینده در scale است ⇒ دنبالهٔ scale نزولی و
- * همگرا؛ گارد [maxFitSteps] و آستانهٔ ۲٪ جلوی هر نوسان را می‌گیرد. با تغییر
- * اندازهٔ صفحه (چرخش/تاشو/resize) وضعیت با کلید constraints صفر می‌شود.
+ * قانون به‌روزرسانی «فقط کوچک‌کننده» است: h(scale) نافزاینده در scale ⇒ نسبت خام
+ * (availH/h) حول نقطهٔ ثابت نوسان می‌کند؛ min(s, want) دنباله را یکنوا و همگرا
+ * می‌کند (گارد [maxFitSteps] و آستانهٔ ۲٪). رشد مجدد فقط با تغییر constraints رخ
+ * می‌دهد که کلید remember وضعیت را صفر می‌کند.
  *
  * تضمین‌ها:
  * • فقط «یک» نمونهٔ چرتکه در درخت semantics وجود دارد (قرارداد آزمون‌ها و TalkBack).
@@ -48,6 +51,13 @@ fun AbacusFitArea(
     content: @Composable (scale: Float) -> Unit,
 ) {
     BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.Center) {
+        // فضای عمودی موجود — یک‌بار به پیکسل تبدیل می‌شود تا داخل lambda اندازه‌گیری
+        // به receiver scope نیاز نباشد (درس کامپایل run #165) و یکاها یکسان بمانند
+        val availHpx = if (maxHeight != Dp.Infinity) {
+            with(LocalDensity.current) { maxHeight.roundToPx() }
+        } else {
+            Int.MAX_VALUE
+        }
         // کلید constraints: با هر تغییر اندازهٔ صفحه، همگرایی از نو و تمیز شروع می‌شود
         var scale by remember(maxWidth, maxHeight) { mutableStateOf(1f) }
         var steps by remember(maxWidth, maxHeight) { mutableStateOf(0) }
@@ -60,13 +70,10 @@ fun AbacusFitArea(
         ) {
             Box(
                 modifier = Modifier.onSizeChanged { size ->
-                    if (size.height > 0 && maxHeight > 0) {
+                    if (size.height > 0 && availHpx > 0) {
                         measuredOnce = true
-                        val want = (maxHeight.toFloat() / size.height).coerceIn(minScale, 1f)
-                        // فقط کوچک‌کننده: h(scale) نافزاینده در scale است، پس نسبت خام
-                        // (availH/h) حول نقطهٔ ثابت نوسان می‌کند (بازهٔ کف‌ها)؛ min(s, want)
-                        // دنباله را یکنوا و همگرا می‌کند. رشد مجدد فقط با تغییر constraints
-                        // رخ می‌دهد که کلید remember وضعیت را صفر می‌کند.
+                        val want = (availHpx.toFloat() / size.height).coerceIn(minScale, 1f)
+                        // فقط کوچک‌کننده — استدلال یکنوایی در KDoc بالا
                         if (want < scale && abs(want - scale) > 0.02f && steps < maxFitSteps) {
                             scale = want
                             steps++
