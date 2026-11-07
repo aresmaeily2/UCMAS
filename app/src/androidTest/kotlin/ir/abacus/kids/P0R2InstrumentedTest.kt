@@ -95,6 +95,25 @@ class P0R2InstrumentedTest {
     }
 
     /**
+     * اسکرول قطعی + تثبیت + **اثبات دیدبودن** گره هدف درون viewport پیش از ثبت شاهد بصری.
+     * درس run #167: نماهای ۳۵/۳۸ نقشهٔ سفر روی ناحیهٔ «قفل» ثابت شدند (فریم‌های یکسان
+     * md5) در حالی که ادعاهای semantics پاس می‌شد — یعنی ثبت شاهد بدون گارانتیِ
+     * دیدبودن هدف انجام می‌شد. این کمک، ثبت را قطعی می‌کند یا صریح شکست می‌خورد.
+     */
+    private fun scrollSettleAssertVisible(matcher: SemanticsMatcher, label: String) {
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(matcher)
+        device.waitForIdle(1_000)
+        val nodes = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
+        assertTrue("گره «$label» پس از اسکرول یافت نشد", nodes.isNotEmpty())
+        val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val bounds = nodes.first().boundsInRoot
+        assertTrue(
+            "گره «$label» درون viewport نیست: $bounds / $viewport",
+            bounds.top >= viewport.top && bounds.bottom <= viewport.bottom,
+        )
+    }
+
+    /**
      * فریم‌های رشته انیمیشن — شاهد نوع ۱ (فریم میانی در حال اجرا)؛ در مقابل
      * «فریم تثبیت‌شده» (شاهد نوع ۲) به‌عنوان دو شاهد مجزا گزارش می‌شوند.
      */
@@ -103,13 +122,21 @@ class P0R2InstrumentedTest {
         for (i in 1..count) {
             val file = File(screenshotDir(), "$baseName-$i.png")
             var tries = 0
+            var distinct = false
             do {
                 assertTrue("فریم $i گرفته نشد", device.takeScreenshot(file))
                 tries++
                 val sameAsPrev = prev?.let { it.exists() && it.readBytes().contentEquals(file.readBytes()) } == true
                 if (sameAsPrev && tries < 5) Thread.sleep(700)
-                if (!sameAsPrev) break
+                if (!sameAsPrev) { distinct = true; break }
             } while (tries < 5)
+            if (!distinct) {
+                // درس run #167: فریم تکراری (UI ایستا) هیچ اطلاع تازه‌ای ندارد —
+                // ذخیره‌اش گیت md5 را (درست) قرمز می‌کند. حذف صادقانه + ثبت در stdout.
+                file.delete()
+                println("EVIDENCE-NOTE: $baseName-$i skipped — UI static after retries (no new information; duplicate not stored)")
+                break
+            }
             prev = file
             if (i < count) Thread.sleep(intervalMs)
         }
@@ -545,9 +572,17 @@ class P0R2InstrumentedTest {
         rule.onNodeWithText("شروع تمرین").performClick()
         waitCd("مقدار فعلی چرتکه")
 
+        // درس run #167 (شاهد تصویری ۳۱): هر دو کلیک بی‌اثر بود و مقدار روی «۰» ماند؛
+        // آزمون چون ادعای مقداری نداشت سبز شده بود و فقط گیت md5 فریم‌های یکسان را
+        // (درست) رد کرد. از این بعد هر کلیک باید اثر وضعیت خود را اثبات کند —
+        // وگرنه شکست صریح با tree dump (تشخیص از بین‌رفتن شواهد بهتر است).
         clickEarthBead("یکان", 1)
+        waitAbacusValue(1)
+        waitTextContaining("عدد چرتکه: ۱") // رندر واقعی نمایشگر — نه فقط semantics
         frameBurst("31-beadmove-frame", count = 2, intervalMs = 90) // فریم میانی انیمیشن
         clickEarthBead("یکان", 2)
+        waitAbacusValue(2)
+        waitTextContaining("عدد چرتکه: ۲")
         Thread.sleep(250)
         frameBurst("32-beadmove-settled", count = 1, intervalMs = 0) // وضعیت تثبیت‌شده
 
@@ -570,8 +605,8 @@ class P0R2InstrumentedTest {
         scrollToTextAndClick("مسیر ماجراجویی")
         waitText("مسیر ماجراجویی تو")
         waitText("از همین‌جا شروع کن")
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("از همین‌جا شروع کن"))
-        device.waitForIdle(1_000)
+        // درس run #167: شاهد ۳۳ باید ایستگاه فعلی را واقعاً در کادر نشان دهد
+        scrollSettleAssertVisible(hasText("از همین‌جا شروع کن"), "از همین‌جا شروع کن")
         screenshot("33-adventure-path")
 
         // ایستگاه فعلی واقعی باید وجود داشته باشد (بند ۶: کودک مرحله فعلی را می‌بیند)
@@ -619,7 +654,8 @@ class P0R2InstrumentedTest {
         scrollToTextAndClick("مسیر ماجراجویی")
         waitText("مسیر ماجراجویی تو")
         waitText("از همین‌جا شروع کن")
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("از همین‌جا شروع کن"))
+        // درس run #167: ثبت ۳۵ بدون گارانتی دیدبودن ایستگاه فعلی بود و روی ناحیهٔ قفل ثابت شد
+        scrollSettleAssertVisible(hasText("از همین‌جا شروع کن"), "از همین‌جا شروع کن")
         screenshot("35-journey-before-mastery")
 
         // بند ۶: مرحله فعلی، مرحله بعدیِ باز، و قفل‌بودن مرحله‌های دورتر — همگی واقعی
@@ -674,7 +710,9 @@ class P0R2InstrumentedTest {
         // نقشه پس از پیشرفت: L0 مسلط، L1 ایستگاه فعلی، L2 هنوز قفل
         scrollToTextAndClick("مسیر ماجراجویی")
         waitText("مسیر ماجراجویی تو")
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("مسلط شدی", substring = true))
+        // درس run #167: ثبت ۳۸ روی همان فریم ۳۵ ثابت شد (md5 یکسان) — دیدبودن نشان
+        // «مسلط شدی» باید اثبات شود وگرنه شکست صریح، نه شاهد بی‌اعتبار
+        scrollSettleAssertVisible(hasText("مسلط شدی", substring = true), "مسلط شدی")
         screenshot("38-journey-after-mastery")
         assertNodeCdContains(l0Title, "مسلط شدی")
         assertNodeCdContains(l1Title, "ایستگاه فعلی تو")
