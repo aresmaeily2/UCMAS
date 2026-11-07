@@ -248,28 +248,13 @@ class P0R2InstrumentedTest {
         val b = target.boundsInRoot
         val cy = (b.top + b.bottom) / 2f
         assertTrue("مرکز «$text» بیرون از دید است: $b / $viewport", cy >= viewport.top && cy <= viewport.bottom)
-        // درس run #179/#183: کلیک semantics روی دکمهٔ مسیر در خانه حتی با مرکز در دید
-        // ۴/۴ بی‌اثر ماند؛ لمس واقعی سیستم (همان مسیر کودک — الگوی مهره‌ها) معیار است،
-        // semantics فقط fallback است.
-        if (!clickByRealTouchText(text)) {
-            val idx = nodes.indexOf(target)
-            rule.onAllNodesWithText(text, useUnmergedTree = true)[idx].performClick()
-        }
-    }
-
-    /** لمس واقعی مرکز نودِ متن‌دار با input tap سیستم؛ false برای fallback به semantics */
-    private fun clickByRealTouchText(text: String): Boolean = try {
-        val obj = device.findObject(UiSelector().text(text))
-        if (!obj.waitForExists(3_000)) {
-            false
-        } else {
-            val bb = obj.bounds
-            device.executeShellCommand("input tap ${bb.centerX()} ${bb.centerY()}")
-            device.waitForIdle(600)
-            true
-        }
-    } catch (e: Exception) {
-        false
+        // درس run #179/#183/#185: کلیک semantics روی دکمهٔ مسیر حتی با مرکز در دید
+        // ۴/۴ بی‌اثر ماند و UiSelector().text اولین هم‌نام را می‌گیرد که ممکن است
+        // برچسب ردیف مسیر باشد نه دکمه — لمس واقعی دقیقاً روی گرهٔ تأییدشده
+        // (boundsInWindow همان target) — همان مسیر کودک؛ semantics فقط fallback.
+        val wb = target.boundsInWindow
+        device.executeShellCommand("input tap ${wb.center.x} ${wb.center.y}")
+        device.waitForIdle(600)
     }
 
     /**
