@@ -1,35 +1,41 @@
 package ir.abacus.kids.ui.abacus
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.SubcomposeLayout
-import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import kotlin.math.abs
 
 /**
- * AbacusFitArea — P0-R2-fix7 (ریشه‌یابی run #157).
+ * AbacusFitArea v2 — P0-R2-fix7 (ریشه‌یابی run #157) + v2 (ریشه‌یابی run #161).
  *
- * مسئلهٔ ریشه‌ای که در run #157 (SHA c2f41ad) روی صفحهٔ خیلی کوچک ۴۸۰×۸۰۰@۲۴۰ کشف شد:
- * سازوکار قبلی («جاسب‌اول» + onSizeChanged + وضعیت fitScale) ارتفاعِ گزارش‌شده را از
- * یک اندازه‌گیریِ «پس از اعمال محدودیت والد» می‌گرفت. وقتی ارتفاعِ ذاتی چرتکه از فضای
- * weight(1f) بیشتر می‌شد، والد اندازهٔ فرزند را می‌بُرید (clamp)؛ نتیجه:
- * ۱) ارتفاعِ گزارش‌شده هرگز از فضای موجود بیشتر نمی‌شد ⇒ حلقهٔ همگرایی هرگز فعال نمی‌شد؛
- * ۲) درخت semantics نشان داد هدف‌های لمسی مهره‌ها با ارتفاع صفر (t=b) بیرون از کادر
- *    چرتکه فروپاشیده‌اند و مقدار چرتکه روی «۰» قفل ماند (شکست b01، ۱۲/۱۳).
+ * v1 (SubcomposeLayout با حلقهٔ چنداندازه‌گیری) دو نقص ساختاری داشت:
+ * ۱) run #157: سازوکار قدیمی (onSizeChanged روی محتوای clamp‌شده) کور بود —
+ *    ارتفاع گزارش‌شده هرگز از فضای والد بیشتر نمی‌شد، حلقه فعال نمی‌شد و
+ *    هدف‌های لمسی مهره با ارتفاع صفر فرومی‌پاشید (b01، ۴۸۰×۸۰۰).
+ * ۲) run #161: استفادهٔ دوباره از یک slot در «همان» پاس اندازه‌گیری ممنوع است
+ *    (IllegalArgumentException: Key was already used) — ۵ آزمون به همان خطا خوردند.
  *
- * بازطراحی (نه وصله): اندازه‌گیریِ «ذاتی و بدون سقف» در همان پاس چیدمان با
- * SubcomposeLayout — مقیاس از نسبت ارتفاعِ واقعیِ بدون‌محدودیت به فضای موجود حل
- * می‌شود و تا جا شدنِ واقعی تکرار می‌گردد (حداکثر [maxIterations] گام). هیچ حالت
- * (state)، هیچ بازترکیبِ نوسانی و هیچ کوری به clamp والد وجود ندارد؛ با هر تغییر
- * اندازهٔ صفحه (چرخش/تاشو/resize) در همان فریم درست مقداردهی می‌شود.
+ * v2: اندازه‌گیریِ «ذاتیِ بی‌محدودیت» با wrapContentSize(unbounded = true) —
+ * محتوا همیشه با ارتفاع طبیعی خودش اندازه‌گیری می‌شود (هیچ‌وقت clamp نمی‌شود)،
+ * پس نسبت فضای موجود به ارتفاع طبیعی، مقیاس درست را در ۱-۲ گام همگرا می‌کند.
+ * همگرایی قطعی است: h(scale) نافزاینده در scale است ⇒ دنبالهٔ scale نزولی و
+ * همگرا؛ گارد [maxFitSteps] و آستانهٔ ۲٪ جلوی هر نوسان را می‌گیرد. با تغییر
+ * اندازهٔ صفحه (چرخش/تاشو/resize) وضعیت با کلید constraints صفر می‌شود.
  *
  * تضمین‌ها:
- * • محتوا همیشه با مقیاس انتخابی «داخل» فضای موجود جا می‌شود یا — اگر کف‌های
- *   حداقلی (فونت/لمس) اجازهٔ نزول بیشتری ندهند — در مرکز با سرریزِ محدود و مشخص
- *   قرار می‌گیرد؛ فروپاشی ارتفاع صفر ممکن نیست، چون اندازه‌گیری نهایی همیشه
- *   بدون سقفِ ارتفاع انجام شده است.
- * • فقط «یک» زیرترکیب زنده وجود دارد (یک slot بازاستفاده‌شونده) ⇒ semantics
- *   تک‌نسخه می‌ماند و قرارداد آزمون‌ها و TalkBreak/TalkBack حفظ می‌شود.
+ * • فقط «یک» نمونهٔ چرتکه در درخت semantics وجود دارد (قرارداد آزمون‌ها و TalkBack).
+ * • فریم اول پیش از نخستین اندازه‌گیری نامرئی است (alpha=0) تا سرریز لحظه‌ای دیده نشود.
+ * • اگر کف‌های حداقلی (فونت/لمس) اجازهٔ نزول ندهند، آخرین مقیاس ممکن به‌کار می‌رود
+ *   و سرریز باقی‌مانده محدود و مستند است (docs/P0R2-FIX7-RUN157.md §۶).
  * • قرارداد semantics («مقدار فعلی چرتکه…» و مهره‌ها) دست‌نخورده می‌ماند.
  *
  * [content] با مقیاسِ حل‌شده فراخوانی می‌شود؛ مقیاس ۱f یعنی اندازهٔ کامل.
@@ -38,54 +44,38 @@ import kotlin.math.abs
 fun AbacusFitArea(
     modifier: Modifier = Modifier,
     minScale: Float = 0.15f,
-    maxIterations: Int = 6,
-    tolerance: Float = 0.02f,
+    maxFitSteps: Int = 6,
     content: @Composable (scale: Float) -> Unit,
 ) {
-    SubcomposeLayout(modifier = modifier) { constraints ->
-        val maxWidth = constraints.maxWidth
-        val maxHeight = constraints.maxHeight
-        val available = if (maxHeight == Constraints.Infinity) Int.MAX_VALUE else maxHeight
+    BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.Center) {
+        // کلید constraints: با هر تغییر اندازهٔ صفحه، همگرایی از نو و تمیز شروع می‌شود
+        var scale by remember(maxWidth, maxHeight) { mutableStateOf(1f) }
+        var steps by remember(maxWidth, maxHeight) { mutableStateOf(0) }
+        var measuredOnce by remember(maxWidth, maxHeight) { mutableStateOf(false) }
 
-        // یک slot واحد: هر فراخوانی محتوای قبلی را جایگزین می‌کند تا semantics تک‌نسخه بماند
-        fun measureIntrinsicAt(scale: Float): Int = subcompose(AbacusFitSlot) { content(scale) }
-            .firstOrNull()
-            ?.measure(Constraints(maxWidth = maxWidth)) // ارتفاع بی‌سقف ⇒ اندازه‌گیری ذاتی
-            ?.height
-            ?: 0
-
-        var scale = 1f
-        var measured = measureIntrinsicAt(scale)
-        if (measured > available) {
-            var iterations = 0
-            while (measured > available && iterations < maxIterations) {
-                val next = (scale * available.toFloat() / measured.toFloat())
-                    .coerceIn(minScale, 1f)
-                // اگر کف‌های حداقلی مانع نزول شدند، تلاش بیشتر بی‌نتیجه است
-                if (abs(next - scale) <= tolerance * scale) break
-                scale = next
-                measured = measureIntrinsicAt(scale)
-                iterations++
+        Box(
+            modifier = Modifier
+                .wrapContentSize(unbounded = true, align = Alignment.Center)
+                .graphicsLayer { alpha = if (measuredOnce) 1f else 0f },
+        ) {
+            Box(
+                modifier = Modifier.onSizeChanged { size ->
+                    if (size.height > 0 && maxHeight > 0) {
+                        measuredOnce = true
+                        val want = (maxHeight.toFloat() / size.height).coerceIn(minScale, 1f)
+                        // فقط کوچک‌کننده: h(scale) نافزاینده در scale است، پس نسبت خام
+                        // (availH/h) حول نقطهٔ ثابت نوسان می‌کند (بازهٔ کف‌ها)؛ min(s, want)
+                        // دنباله را یکنوا و همگرا می‌کند. رشد مجدد فقط با تغییر constraints
+                        // رخ می‌دهد که کلید remember وضعیت را صفر می‌کند.
+                        if (want < scale && abs(want - scale) > 0.02f && steps < maxFitSteps) {
+                            scale = want
+                            steps++
+                        }
+                    }
+                },
+            ) {
+                content(scale)
             }
-        }
-
-        // محتوای نهایی با مقیاس حل‌شده — همان slot؛ اندازه‌گیری بی‌سقف (بدون فروپاشی)
-        val placeable = subcompose(AbacusFitSlot) { content(scale) }
-            .firstOrNull()
-            ?.measure(Constraints(maxWidth = maxWidth))
-        val w = placeable?.width ?: 0
-        val h = placeable?.height ?: 0
-        val finiteW = maxWidth != Constraints.Infinity
-        val finiteH = maxHeight != Constraints.Infinity
-        val layoutWidth = if (finiteW) maxWidth else w
-        val layoutHeight = if (finiteH) maxHeight else h
-        val x = if (finiteW) ((maxWidth - w) / 2).coerceAtLeast(0) else 0
-        val y = if (finiteH) ((maxHeight - h) / 2).coerceAtLeast(0) else 0
-        layout(layoutWidth, layoutHeight) {
-            placeable?.placeRelative(x, y)
         }
     }
 }
-
-/** slot_id بازاستفاده‌شونده برای زیرترکیب تک‌نسخه‌ای چرتکه داخل AbacusFitArea */
-private object AbacusFitSlot
