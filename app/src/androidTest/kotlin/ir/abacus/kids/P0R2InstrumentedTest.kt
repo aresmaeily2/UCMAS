@@ -125,28 +125,26 @@ class P0R2InstrumentedTest {
 
     /**
      * اسکرول تا پیدا شدن گره در «هر» ناحیهٔ اسکرول‌پذیر — نه فقط اولی.
-     * درس run #175/#177 (dump واقعی): صفحهٔ تمرین فیزیکی چند ناحیهٔ اسکرول دارد؛
-     * [0] ممکن است ناحیهٔ نادرست باشد و performScrollToNode با «No node found
-     * in scrollable container» شکست بخورد در حالی که گره در ناحیهٔ دیگر است.
+     * درس run #175/#177: صفحه ممکن است چند ناحیهٔ اسکرول داشته باشد؛ [0] ممکن است
+     * ناحیهٔ نادرست باشد.
+     * درس run #179..#191 (تعیین‌کننده): در Column غیرتنبل، نود زیر فولد هم «composed»
+     * است — پس «هست بودن در درخت» دلیل دید بودن نیست و پرش از اسکرول یعنی کلیک روی
+     * نود زیر فولد که خاموش می‌ماند. اسکرول همیشه انجام می‌شود.
      */
     private fun scrollToNodeAnyContainer(matcher: SemanticsMatcher, label: String) {
         val scrollables = rule.onAllNodes(hasScrollAction())
-        var matched = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
-        if (matched.isEmpty()) {
-            val count = scrollables.fetchSemanticsNodes().size
-            for (i in 0 until count) {
-                try {
-                    scrollables[i].performScrollToNode(matcher)
-                    device.waitForIdle(500)
-                } catch (e: AssertionError) {
-                    // این ناحیه شامل گره نیست — ناحیهٔ بعدی
-                } catch (e: IllegalStateException) {
-                    // همین‌طور
-                }
-                matched = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
-                if (matched.isNotEmpty()) break
+        val count = scrollables.fetchSemanticsNodes().size
+        for (i in 0 until count) {
+            try {
+                scrollables[i].performScrollToNode(matcher)
+                device.waitForIdle(400)
+            } catch (e: AssertionError) {
+                // این ناحیه شامل گره نیست — ناحیهٔ بعدی
+            } catch (e: IllegalStateException) {
+                // همین‌طور
             }
         }
+        val matched = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("گره «$label» در هیچ ناحیهٔ اسکرول‌پذیری یافت نشد", matched.isNotEmpty())
     }
 
