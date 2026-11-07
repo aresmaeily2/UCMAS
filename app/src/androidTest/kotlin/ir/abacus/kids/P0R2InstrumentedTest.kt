@@ -256,7 +256,7 @@ class P0R2InstrumentedTest {
      * کلیک تا اثر — الگوی قطعی b01: کلیک + تأیید واقعی انتقال، و در صورت بی‌اثری
      * تلاش مجدد (درس run #179: کلیک منفرد روی کارت مسیر در خانه گاهی خاموش می‌ماند).
      */
-    private fun clickTextUntil(text: String, verify: () -> Boolean, attempts: Int = 4) {
+    private fun clickTextUntil(text: String, attempts: Int = 4, verify: () -> Boolean) {
         repeat(attempts) { i ->
             scrollToTextAndClick(text)
             val deadline = System.currentTimeMillis() + 4_000
