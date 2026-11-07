@@ -101,7 +101,7 @@ class P0R2InstrumentedTest {
      * دیدبودن هدف انجام می‌شد. این کمک، ثبت را قطعی می‌کند یا صریح شکست می‌خورد.
      */
     private fun scrollSettleAssertVisible(matcher: SemanticsMatcher, label: String, requireFull: Boolean = true) {
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(matcher)
+        scrollToNodeAnyContainer(matcher, label)
         device.waitForIdle(1_000)
         val nodes = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("گره «$label» پس از اسکرول یافت نشد", nodes.isNotEmpty())
@@ -120,6 +120,33 @@ class P0R2InstrumentedTest {
                 cy >= viewport.top && cy <= viewport.bottom,
             )
         }
+    }
+
+    /**
+     * اسکرول تا پیدا شدن گره در «هر» ناحیهٔ اسکرول‌پذیر — نه فقط اولی.
+     * درس run #175/#177 (dump واقعی): صفحهٔ تمرین فیزیکی چند ناحیهٔ اسکرول دارد؛
+     * [0] ممکن است ناحیهٔ نادرست باشد و performScrollToNode با «No node found
+     * in scrollable container» شکست بخورد در حالی که گره در ناحیهٔ دیگر است.
+     */
+    private fun scrollToNodeAnyContainer(matcher: SemanticsMatcher, label: String) {
+        val scrollables = rule.onAllNodes(hasScrollAction())
+        var matched = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
+        if (matched.isEmpty()) {
+            val count = scrollables.fetchSemanticsNodes().size
+            for (i in 0 until count) {
+                try {
+                    scrollables[i].performScrollToNode(matcher)
+                    device.waitForIdle(500)
+                } catch (e: AssertionError) {
+                    // این ناحیه شامل گره نیست — ناحیهٔ بعدی
+                } catch (e: IllegalStateException) {
+                    // همین‌طور
+                }
+                matched = rule.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
+                if (matched.isNotEmpty()) break
+            }
+        }
+        assertTrue("گره «$label» در هیچ ناحیهٔ اسکرول‌پذیری یافت نشد", matched.isNotEmpty())
     }
 
     /**
@@ -208,12 +235,17 @@ class P0R2InstrumentedTest {
         rule.onAllNodes(matcher)[0].performClick()
     }
 
-    /** اسکرول قطعی (الگوی fix-21) تا نود متن‌دار داخل دید بیاید، بعد کلیک */
+    /** اسکرول قطعی (الگوی fix-21، ارتقای run #177: جست‌وجو در همهٔ نواحی اسکرول) تا نود متن‌دار داخل دید بیاید، بعد اثبات مرکز-در-دید و کلیک */
     private fun scrollToTextAndClick(text: String) {
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText(text))
+        scrollToNodeAnyContainer(hasText(text), text)
         device.waitForIdle(800)
         val nodes = rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("نود متن «$text» پس از اسکرول یافت نشد", nodes.isNotEmpty())
+        // کلیک روی گره بیرون از دید خاموش می‌ماند (درس run #143/#171) — مرکز باید در دید باشد
+        val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val b = nodes.first().boundsInRoot
+        val cy = (b.top + b.bottom) / 2f
+        assertTrue("مرکز «$text» بیرون از دید است: $b / $viewport", cy >= viewport.top && cy <= viewport.bottom)
         rule.onAllNodesWithText(text, useUnmergedTree = true)[0].performClick()
     }
 
