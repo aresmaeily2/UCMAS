@@ -124,6 +124,24 @@ class AbacusTouchTargetTest {
         if (!(b.top >= vp.top && b.bottom <= vp.bottom)) scrollBeadFullyIntoView(cdPart)
     }
 
+    /**
+     * انتظار برای تثبیت layout چرتکه (درس run #227 — شواهد RAW): collectِ زودهنگام در
+     * میانهٔ اولین پاس چیدمان، مهره‌های زمینی را با مرز صفر/نیمه می‌بیند (bead1=22px،
+     * bead2..4=[0,0,0,0]) در حالی که بهشتی‌ها کامل‌اند. تثبیت = دو collect متوالی یکسان
+     * با ۲۵ مرز غیرصفر. این «انتظار برای پایان کار UI» است، نه شُل‌کردن ادعا.
+     */
+    private fun settleAbacusLayout() {
+        var prev = ""
+        for (attempt in 1..12) {
+            val snapshot = collectBeadTargets().joinToString("|") { "${it.left},${it.top},${it.right},${it.bottom}" }
+            val allReal = collectBeadTargets().all { it.widthPx > 0 && it.heightPx > 0 }
+            if (snapshot == prev && allReal && snapshot.split("|").size == 25) return
+            prev = snapshot
+            Thread.sleep(400)
+        }
+        // حتی اگر تثبیت کامل نشد ادامه می‌دهیم — ادعاهای اصلی خودشان شکست صریح می‌دهند
+    }
+
     /** همهٔ مهره‌ها باید action کلیک داشته باشند (قرارداد لمس/دسترس‌پذیری) */
     private fun assertAllClickable(count: Int) {
         val nodes = rule.onAllNodes(beadMatcher(), useUnmergedTree = true).fetchSemanticsNodes()
@@ -290,6 +308,7 @@ class AbacusTouchTargetTest {
         for ((size, density, label) in sizes) {
             if (label != sizes.first().third) applyDisplaySize(size, density)
             enterLesson()
+            settleAbacusLayout()
             assertAllClickable(count = 25) // ۵ ستون × (۴ زمینی + ۱ بهشتی) — A-9: نود هر مهره کلیک دارد
 
             val densityF = screenDensity()
@@ -365,6 +384,7 @@ class AbacusTouchTargetTest {
         for ((size, density, label) in sizes) {
             if (label != sizes.first().third) applyDisplaySize(size, density)
             enterLesson()
+            settleAbacusLayout()
 
             // A-6 — تپ سریع صعودی ۱..۴ بدون مکث (مهره‌های زمینی فقط ۱..۴ هستند — درس run #207):
             // هر رویداد دقیقاً یک‌بار ثبت شود ⇒ ۴
