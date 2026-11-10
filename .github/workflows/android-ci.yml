@@ -138,7 +138,7 @@ jobs:
             # فقط اندازه‌گیری است و گیت کیفیت نیست؛ شکست/گیر آن نباید شواهد مسیر
             # اصلی یا CI را خراب کند (گوینده سیستم روی شبیه‌ساز -noaudio ممکن است
             # init ندهد یا کند باشد — ثبت صادقانه L-2).
-            adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+            adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest,ir.abacus.kids.AbacusTouchTargetTest,ir.abacus.kids.AbacusTouchNonInteractiveTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
             grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
             timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
             grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
@@ -151,6 +151,8 @@ jobs:
             adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
             adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
             cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
+            # p1b1-diag: نسخه کامل stdout در device-capture هم آرشیو شود تا در صورت موفقیت آپلود، همه شواهد در دسترس باشد
+            cp ./device-capture-instrument-stdout.txt ./device-capture/instrument-stdout.txt 2>/dev/null || true
             adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
             adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
             adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
@@ -162,9 +164,9 @@ jobs:
             find ./device-capture -name '*.png' | wc -l
             # fix 15: در خروجی am instrument -wِ کاملاً موفق فقط «OK (n tests)» می‌آید؛ خط‌های Failures:/Errors: فقط هنگام شکست چاپ می‌شوند (درس run #64 — ۷/۷ پاس ولی verdict سبز نشد)
             # verdict فقط روی آزمون‌های مسیر اصلی است (probe صوتی جداگانه و اطلاعاتی است)
-            # p1b1-diag (درس run #199: tail-40 فقط آخرین dump را می‌گیرد و stdout به‌دلیل سهمیه آپلود نمی‌شود) —
-            # در شکست، خط «class>test FAILED» هر آزمون شکسته چاپ می‌شود تا هر ۳ شکست شناسایی شوند
-            grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — per-test FAILED lines:"; grep -nE ">.* FAILED" ./device-capture-instrument-stdout.txt | head -30; echo "— tail of output:"; tail -40 ./device-capture-instrument-stdout.txt; exit 1; }
+            # p1b1-diag (درس run #199: tail-40 فقط آخرین dump را می‌گیرد و stdout به‌دلیل سهمیه آپلود نمی‌شود؛ درس run #201: قالب خط per-test در am instrument متغیر است) —
+            # در شکست، خطوط شناسه‌دار آزمون‌های شکسته با چند الگوی عمومی چاپ می‌شود
+            grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -12; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -30 ./device-capture-instrument-stdout.txt; exit 1; }
             find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
             # fix 16: اسکرین‌شات تکراری (فریم کهنه takeScreenshot) شواهد را بی‌اعتبار می‌کند (run #66: دو جفت یکسان)
             # fix 17: هر خط در شل جدا اجرا می‌شود (fix 9) — متغیر بین خط‌ها باقی نمی‌ماند؛ verdict باید تک‌خطی و خودبسنده باشد (باطل‌شدن verdict در run #68)

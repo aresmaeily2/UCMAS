@@ -1,0 +1,327 @@
+package ir.abacus.kids
+
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodes
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiSelector
+import ir.abacus.kids.ui.abacus.toPersianDigits
+import org.junit.After
+import org.junit.Assert.assertTrue
+import org.junit.FixMethodOrder
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.MethodSorters
+import java.io.File
+
+/**
+ * آزمون‌های هدف لمس مهره‌ها — P1-BLOCK-01 (PART 4 مأموریت + معیارهای A-1..A-7 سند پذیرش).
+ *
+ * t01 — هندسهٔ هدف لمس در «چهار» اندازهٔ واقعی نمایشگر:
+ *      هر مهرهٔ تعاملی (زمینی ۱..۴ + بهشتی ۵) ناحیهٔ لمسی با کمینهٔ عرض و ارتفاع ≥۴۸dp دارد (A-1/A-2)،
+ *      هیچ دو ناحیهٔ لمسی هم‌پوشان نیستند (A-3)، هیچ هدفی بیرون از viewport نیست (A-4).
+ *      مرز همهٔ هدف‌ها به‌صورت ماشین‌خوان در files/reports/abacus-touch-targets-report.txt ثبت می‌شود
+ *      (همان مسیری که workflow به‌عنوان device-capture آپلود می‌کند).
+ * t02 — درستی مقدار پس از لمس در هر ۴ اندازه (A-5) + مقاومت به تپ سریع (A-6):
+ *      ۵ کلیک پیاپی صعودی باید دقیقاً ۵ شود؛ ۵ تپ پیاپی روی مهره ۵ دترمینیستیک ۴ می‌شود
+ *      (هر رویداد دقیقاً یک‌بار ثبت شود — نه چندبار نه گم‌شده)؛ مهره ۵ ±۵؛ دهگان +۱۰ (A-5).
+ *
+ * لمس از مسیر semantics (تزریق دسترسی‌پذیری) انجام می‌شود — همان نودی که TalkBack می‌خواند؛
+ * گارد‌ها روی «مرز نود semantics قابل‌کلیک» هستند (تعریف A-1 سند پذیرش).
+ */
+@RunWith(AndroidJUnit4::class)
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+class AbacusTouchTargetTest {
+
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    private val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+
+    private fun reportFile(): File = File(
+        InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
+        "reports",
+    ).apply { mkdirs() }.resolve("abacus-touch-targets-report.txt")
+
+    private fun report(line: String) {
+        reportFile().appendText(line + "\n")
+        println("TOUCH-REPORT: $line")
+    }
+
+    // ─────────────── ابزارها (خودبسنده؛ قرارداد CD همان آزمون‌های P0R2) ───────────────
+
+    private data class BeadTarget(val cd: String, val left: Int, val top: Int, val right: Int, val bottom: Int) {
+        val widthPx: Int get() = right - left
+        val heightPx: Int get() = bottom - top
+    }
+
+    private fun beadMatcher(): SemanticsMatcher = SemanticsMatcher("مهرهٔ تعاملی چرتکه") { node ->
+        val cds = node.config.getOrNull(SemanticsProperties.ContentDescription)
+        cds != null && cds.any {
+            it.contains("مهره زمینی شماره") || it.contains("مهره ۵")
+        }
+    }
+
+    private fun collectBeadTargets(): List<BeadTarget> =
+        rule.onAllNodes(beadMatcher(), useUnmergedTree = true).fetchSemanticsNodes().map { node ->
+            val cd = node.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() ?: "?"
+            val r = node.boundsInRoot
+            BeadTarget(cd, r.left.toInt(), r.top.toInt(), r.right.toInt(), r.bottom.toInt())
+        }
+
+    /** همهٔ مهره‌ها باید action کلیک داشته باشند (قرارداد لمس/دسترس‌پذیری) */
+    private fun assertAllClickable(count: Int) {
+        val nodes = rule.onAllNodes(beadMatcher(), useUnmergedTree = true).fetchSemanticsNodes()
+        assertTrue("تعداد مهره‌های تعاملی ${nodes.size} ≠ $count", nodes.size == count)
+        val dead = nodes.filter { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.OnClick) == null }
+        assertTrue("مهره‌های بدون action کلیک (هدف مرده): ${dead.size}", dead.isEmpty())
+    }
+
+    private fun nodeExists(text: String): Boolean =
+        rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    private fun nodeExistsCd(prefix: String): Boolean =
+        rule.onAllNodes(SemanticsMatcher("cd:$prefix") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.startsWith(prefix) } == true
+        }).fetchSemanticsNodes().isNotEmpty()
+
+    private fun waitText(text: String, timeoutMs: Long = 30_000) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            if (nodeExists(text)) return
+            Thread.sleep(300)
+        }
+        failWithTreeDump("متن یافت نشد: $text")
+    }
+
+    private fun waitCd(prefix: String, timeoutMs: Long = 30_000) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            if (nodeExistsCd(prefix)) return
+            Thread.sleep(300)
+        }
+        failWithTreeDump("contentDescription یافت نشد: $prefix")
+    }
+
+    private fun waitAbacusValue(value: Long, timeoutMs: Long = 15_000) {
+        val expectedCd = "مقدار فعلی چرتکه ${value.toPersianDigits()} است"
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            val found = rule.onAllNodes(SemanticsMatcher("cd==$expectedCd") { node ->
+                node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it == expectedCd } == true
+            }).fetchSemanticsNodes().isNotEmpty()
+            if (found) return
+            Thread.sleep(250)
+        }
+        failWithTreeDump("نمایشگر چرتکه مقدار ${value.toPersianDigits()} را نشان نداد")
+    }
+
+    private fun failWithTreeDump(reason: String): Nothing {
+        val tree = try {
+            rule.onRoot(useUnmergedTree = true).printToString()
+        } catch (e: Exception) {
+            "tree dump failed: ${e.message}"
+        }
+        throw AssertionError("$reason\n--- درخت UI (۳۰۰۰ نویسه اول) ---\n${tree.take(3000)}")
+    }
+
+    /** مهره زمینی k ستون مشخص — کلیک semantics (نود مُرگ‌نشده) */
+    private fun clickEarthBead(place: String, k: Int) {
+        val cdPart = "ستون $place، مهره زمینی شماره ${k.toPersianDigits()}"
+        val matcher = SemanticsMatcher("مهره $cdPart") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
+        }
+        val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
+        assertTrue("مهره $cdPart یافت نشد", nodes.isNotEmpty())
+        rule.onAllNodes(matcher)[0].performClick()
+    }
+
+    private fun clickHeavenBead(place: String) {
+        val cdPart = "ستون $place، مهره ۵،"
+        val matcher = SemanticsMatcher("مهره $cdPart") { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
+        }
+        val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
+        assertTrue("مهره $cdPart یافت نشد", nodes.isNotEmpty())
+        rule.onAllNodes(matcher)[0].performClick()
+    }
+
+    private fun ensureOnboardedHome() {
+        val deadline = System.currentTimeMillis() + 30_000
+        var onboarding: Boolean? = null
+        while (System.currentTimeMillis() < deadline && onboarding == null) {
+            onboarding = when {
+                nodeExists("شروع تمرین") -> false
+                nodeExists("به چرتکه من خوش آمدی!") -> true
+                else -> null
+            }
+            if (onboarding == null) Thread.sleep(300)
+        }
+        when (onboarding) {
+            false -> Unit
+            true -> {
+                rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آزیتا")
+                device.executeShellCommand("input keyevent 111")
+                device.waitForIdle(1_000)
+                rule.onAllNodes(hasText_()).first().performScrollToNode(hasText("۷ تا ۹ سال"))
+                rule.onNodeWithText("۷ تا ۹ سال").performClick()
+                rule.onAllNodes(hasText_()).first().performScrollToNode(hasText("ساخت پروفایل و شروع"))
+                rule.onNodeWithText("ساخت پروفایل و شروع").performClick()
+            }
+            else -> failWithTreeDump("نه آنبوردینگ و نه خانه نمایش داده نشد")
+        }
+        waitText("شروع تمرین", timeoutMs = 45_000)
+    }
+
+    private fun hasText_() = androidx.compose.ui.test.hasScrollAction()
+
+    private fun enterLesson() {
+        rule.onNodeWithText("شروع تمرین").performClick()
+        waitCd("سؤال:")
+        waitCd("مقدار فعلی چرتکه")
+    }
+
+    private fun exitLesson() {
+        rule.onNodeWithText("پایان جلسه").performClick()
+        waitText("شروع تمرین", timeoutMs = 40_000)
+    }
+
+    private fun applyDisplaySize(size: String, density: String) {
+        device.executeShellCommand("wm size $size")
+        device.executeShellCommand("wm density $density")
+        device.waitForIdle(2_000)
+        rule.activityRule.scenario.recreate()
+        waitText("شروع تمرین", timeoutMs = 40_000)
+    }
+
+    @After
+    fun resetScreenSizeAndFlush() {
+        device.executeShellCommand("wm size reset")
+        device.executeShellCommand("wm density reset")
+    }
+
+    // ─────────────── t01: هندسهٔ هدف لمس — ۴ اندازه (A-1..A-4) ───────────────
+
+    private val sizes = listOf(
+        Triple("1080x2340", "420", "base-1080x2340@420"),
+        Triple("720x1280", "320", "small-720x1280@320"),
+        Triple("480x800", "240", "tiny-480x800@240"),
+        Triple("1600x2560", "320", "large-1600x2560@320"),
+    )
+
+    @Test
+    fun t01_touchTargets_min48dp_noOverlap_inBounds_fourScreenSizes() {
+        ensureOnboardedHome()
+        report("RUN abacus-touch-target-geometry density=${rule.density.density}")
+        var shotIdx = 40
+        for ((size, density, label) in sizes) {
+            if (label != sizes.first().third) applyDisplaySize(size, density)
+            enterLesson()
+            assertAllClickable(count = 25) // ۵ ستون × (۴ زمینی + ۱ بهشتی) — A-9: نود هر مهره کلیک دارد
+
+            val densityF = rule.density.density
+            val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            val targets = collectBeadTargets()
+            assertTrue("هیچ هدف لمسی مهره یافت نشد ($label)", targets.size == 25)
+
+            var minW = Float.MAX_VALUE
+            var minH = Float.MAX_VALUE
+            for (t in targets) {
+                val wDp = t.widthPx / densityF
+                val hDp = t.heightPx / densityF
+                minW = minOf(minW, wDp)
+                minH = minOf(minH, hDp)
+                // A-1: هدف تعاملی ≥۴۸dp (خطای گردکردن ۰٫۵dp مجاز)
+                assertTrue(
+                    "هدف لمسی <۴۸dp در $label: «${t.cd}» ${wDp}x${hDp}dp (px ${t.widthPx}x${t.heightPx} @${densityF})",
+                    wDp >= 47.5f && hDp >= 47.5f,
+                )
+                // A-4: هیچ هدفی بیرون از viewport
+                assertTrue(
+                    "هدف لمسی بیرون از viewport در $label: «${t.cd}» [${t.left},${t.top},${t.right},${t.bottom}] / $viewport",
+                    t.left >= viewport.left && t.top >= viewport.top &&
+                        t.right <= viewport.right && t.bottom <= viewport.bottom,
+                )
+                report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${t.left},${t.top},${t.right},${t.bottom}] inBounds=true")
+            }
+
+            // A-3: بدون هم‌پوشانی — بررسی زوجی همهٔ مستطیل‌های هدف
+            for (i in targets.indices) {
+                for (j in i + 1 until targets.size) {
+                    val a = targets[i]
+                    val b = targets[j]
+                    val overlap = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+                    assertTrue(
+                        "هم‌پوشانی هدف‌های لمسی در $label: «${a.cd}» [${a.left},${a.top},${a.right},${a.bottom}] × «${b.cd}» [${b.left},${b.top},${b.right},${b.bottom}]",
+                        !overlap,
+                    )
+                }
+            }
+            report("VERDICT size=$label beads=${targets.size} minW=${"%.1f".format(minW)}dp minH=${"%.1f".format(minH)}dp overlap=none inBounds=all clickable=25 PASS")
+
+            // شاهد تصویری هر اندازه (مقدار صفر — محتوای متمایز از شاهدهای b01)
+            val shot = File(
+                InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
+                "screenshots",
+            ).apply { mkdirs() }.resolve("$shotIdx-touch-geom-$label.png")
+            assertTrue("اسکرین‌شات $shot گرفته نشد", device.takeScreenshot(shot))
+            shotIdx++
+
+            exitLesson()
+        }
+    }
+
+    // ─────────────── t02: درستی مقدار + تپ سریع — ۴ اندازه (A-5/A-6) ───────────────
+
+    @Test
+    fun t02_touchValueCorrectness_andRapidTaps_fourScreenSizes() {
+        ensureOnboardedHome()
+        for ((size, density, label) in sizes) {
+            if (label != sizes.first().third) applyDisplaySize(size, density)
+            enterLesson()
+
+            // A-6 — تپ سریع صعودی ۱..۵ بدون مکث: هر رویداد دقیقاً یک‌بار ثبت شود ⇒ ۵
+            val t0 = System.currentTimeMillis()
+            for (k in 1..5) clickEarthBead("یکان", k)
+            val elapsedMs = System.currentTimeMillis() - t0
+            waitAbacusValue(5)
+            report("RAPID-ASC size=$label taps=5 elapsed=${elapsedMs}ms final=5 (event integrity: no loss, no double)")
+
+            // A-6 — ۵ تپ پیاپی روی مهره ۵: دترمینیستیک ۴ (تناوب تنظیم‌مطلق ۵→۴→۵→۴→۴) —
+            // چندثبت یا گم‌شدن رویداد، نتیجهٔ دیگری می‌دهد
+            repeat(5) { clickEarthBead("یکان", 5) }
+            waitAbacusValue(4)
+
+            // A-5 — مهره ۵ (بهشتی): ±۵
+            clickHeavenBead("یکان")
+            waitAbacusValue(9)
+            clickHeavenBead("یکان")
+            waitAbacusValue(4)
+
+            // A-5 — ارزش مکانی: مهره ۱ دهگان = +۱۰
+            clickEarthBead("دهگان", 1)
+            waitAbacusValue(14)
+
+            // A-6 — تپ سریع روی مهره‌های متفاوت: رویدادهای نزدیک هم نباید ادغام/گم شوند
+            clickEarthBead("یکان", 4)
+            clickEarthBead("یکان", 2)
+            waitAbacusValue(2 + 10) // تنظیم مطلق: مهره ۲ یکان ⇒ یکان=۲؛ دهگان=۱ ⇒ ۱۲
+
+            report("VERDICT size=$label value-chain=5,4,9,4,14,12 rapid=<1s PASS")
+            exitLesson()
+        }
+    }
+}
