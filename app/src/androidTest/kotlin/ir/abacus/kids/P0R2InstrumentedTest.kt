@@ -644,7 +644,9 @@ class P0R2InstrumentedTest {
         assertTrue("چرتکه پس از حرکت مهره بیرون از دید است: $aAfter / $viewport", aAfter.top >= viewport.top && aAfter.bottom <= viewport.bottom)
 
         // دکمه بررسی در ناحیه جزئیات اسکرول‌پذیر است؛ دسترسی قطعی با اسکرول
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بررسی پاسخ"))
+        // (P1-BLOCK-01 تطبیق compact: حالا دو ناحیه اسکرول وجود دارد — جست‌وجو در «همه»
+        // نواحی، الگوی scrollToNodeAnyContainer؛ ترتیب نودها قرارداد نیست)
+        scrollToNodeAnyContainer(hasText("بررسی پاسخ"), "بررسی پاسخ")
         val checkNodes = rule.onAllNodesWithText("بررسی پاسخ").fetchSemanticsNodes()
         assertTrue("دکمه بررسی پاسخ نیست", checkNodes.isNotEmpty())
         val cBounds = checkNodes.first().boundsInRoot

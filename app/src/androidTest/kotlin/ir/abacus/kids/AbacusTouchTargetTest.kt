@@ -288,6 +288,8 @@ class AbacusTouchTargetTest {
 
             var minW = Float.MAX_VALUE
             var minH = Float.MAX_VALUE
+            // درس run #217: همهٔ مرزهای خام اول گزارش شوند (در شکست، شواهد کامل باشد)
+            for (t in targets) report("RAW size=$label cd=${t.cd} px=[${t.left},${t.top},${t.right},${t.bottom}]")
             for (t in targets) {
                 val wDp = t.widthPx / densityF
                 val hDp = t.heightPx / densityF
