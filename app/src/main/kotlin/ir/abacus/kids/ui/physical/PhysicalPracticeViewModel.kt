@@ -253,7 +253,8 @@ class PhysicalPracticeViewModel(
         if (s.typedAnswer.length >= 6) return
         _state.value = when {
             s.typedAnswer.isEmpty() && d == 0 -> s.copy(typedAnswer = "0")
-            s.typedAnswer == "0" && d != 0 -> s.copy(typedAnswer = d.toString())
+            s.typedAnswer == "0" && d == 0 -> s // «۰۰» نمی‌سازیم؛ صفرِ تنها می‌ماند
+            s.typedAnswer == "0" -> s.copy(typedAnswer = d.toString())
             else -> s.copy(typedAnswer = s.typedAnswer + d.toString())
         }
     }
