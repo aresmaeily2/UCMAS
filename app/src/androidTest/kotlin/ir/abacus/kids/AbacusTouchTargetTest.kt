@@ -215,23 +215,33 @@ class AbacusTouchTargetTest {
     // ─────────────── t01: هندسهٔ هدف لمس — ۴ اندازه (A-1..A-4) ───────────────
 
     private val sizes = listOf(
-        Triple("1080x2340", "420", "base-1080x2340@420"),
+        Triple("1080x2340", "440", "base-1080x2340@440"),
         Triple("720x1280", "320", "small-720x1280@320"),
         Triple("480x800", "240", "tiny-480x800@240"),
         Triple("1600x2560", "320", "large-1600x2560@320"),
     )
 
+    /**
+     * دانسیتهٔ لحظه‌ای صفحه — درس run #207: [rule.density] دانسیتهٔ هنگام ساخت rule است
+     * و پس از wm density + recreate کهنه می‌ماند (۲٫۷۵ ثابت ماند در حالی که صفحه ۲٫۰ شده بود؛
+     * نتیجه: ۹۶px صحیحِ ۴۸dp به‌غلط ۳۴٫۹dp خوانده شد). مرجع درست: configuration اکتیویتیِ جاری.
+     */
+    private fun screenDensity(): Float {
+        val conf = rule.activity.resources.configuration
+        return conf.densityDpi / 160f
+    }
+
     @Test
     fun t01_touchTargets_min48dp_noOverlap_inBounds_fourScreenSizes() {
         ensureOnboardedHome()
-        report("RUN abacus-touch-target-geometry density=${rule.density.density}")
+        report("RUN abacus-touch-target-geometry density=${screenDensity()}")
         var shotIdx = 40
         for ((size, density, label) in sizes) {
             if (label != sizes.first().third) applyDisplaySize(size, density)
             enterLesson()
             assertAllClickable(count = 25) // ۵ ستون × (۴ زمینی + ۱ بهشتی) — A-9: نود هر مهره کلیک دارد
 
-            val densityF = rule.density.density
+            val densityF = screenDensity()
             val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
             val targets = collectBeadTargets()
             assertTrue("هیچ هدف لمسی مهره یافت نشد ($label)", targets.size == 25)
@@ -292,34 +302,35 @@ class AbacusTouchTargetTest {
             if (label != sizes.first().third) applyDisplaySize(size, density)
             enterLesson()
 
-            // A-6 — تپ سریع صعودی ۱..۵ بدون مکث: هر رویداد دقیقاً یک‌بار ثبت شود ⇒ ۵
+            // A-6 — تپ سریع صعودی ۱..۴ بدون مکث (مهره‌های زمینی فقط ۱..۴ هستند — درس run #207):
+            // هر رویداد دقیقاً یک‌بار ثبت شود ⇒ ۴
             val t0 = System.currentTimeMillis()
-            for (k in 1..5) clickEarthBead("یکان", k)
+            for (k in 1..4) clickEarthBead("یکان", k)
             val elapsedMs = System.currentTimeMillis() - t0
-            waitAbacusValue(5)
-            report("RAPID-ASC size=$label taps=5 elapsed=${elapsedMs}ms final=5 (event integrity: no loss, no double)")
-
-            // A-6 — ۵ تپ پیاپی روی مهره ۵: دترمینیستیک ۴ (تناوب تنظیم‌مطلق ۵→۴→۵→۴→۴) —
-            // چندثبت یا گم‌شدن رویداد، نتیجهٔ دیگری می‌دهد
-            repeat(5) { clickEarthBead("یکان", 5) }
             waitAbacusValue(4)
+            report("RAPID-ASC size=$label taps=4 elapsed=${elapsedMs}ms final=4 (event integrity: no loss, no double)")
+
+            // A-6 — ۵ تپ پیاپی روی مهره ۴: دترمینیستیک ۳ (تناوب تنظیم‌مطلق ۴→۳→۴→۳→۴→۳... ۵ تپ = ۳) —
+            // چندثبت یا گم‌شدن رویداد، نتیجهٔ دیگری می‌دهد
+            repeat(5) { clickEarthBead("یکان", 4) }
+            waitAbacusValue(3)
 
             // A-5 — مهره ۵ (بهشتی): ±۵
             clickHeavenBead("یکان")
-            waitAbacusValue(9)
+            waitAbacusValue(8)
             clickHeavenBead("یکان")
-            waitAbacusValue(4)
+            waitAbacusValue(3)
 
             // A-5 — ارزش مکانی: مهره ۱ دهگان = +۱۰
             clickEarthBead("دهگان", 1)
-            waitAbacusValue(14)
+            waitAbacusValue(13)
 
             // A-6 — تپ سریع روی مهره‌های متفاوت: رویدادهای نزدیک هم نباید ادغام/گم شوند
             clickEarthBead("یکان", 4)
             clickEarthBead("یکان", 2)
             waitAbacusValue(2 + 10) // تنظیم مطلق: مهره ۲ یکان ⇒ یکان=۲؛ دهگان=۱ ⇒ ۱۲
 
-            report("VERDICT size=$label value-chain=5,4,9,4,14,12 rapid=<1s PASS")
+            report("VERDICT size=$label value-chain=4,3,8,3,13,14,12 rapid=<1s PASS")
             exitLesson()
         }
     }

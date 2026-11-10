@@ -100,9 +100,10 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test:runner:1.5.2")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    // P1-BLOCK-01 (run #205): createComposeRule برای آزمون قرارداد non-interactive به
-    // EmptyComposeActivity از ui-test-manifest نیاز دارد؛ بدون آن همه آزمون‌های compose-rule
-    // با «could not find activity» می‌میرند
-    androidTestImplementation("androidx.compose.ui:ui-test-manifest")
+    // P1-BLOCK-01 (run #205/#207): createComposeRule برای آزمون قرارداد non-interactive به
+    // EmptyComposeActivity از ui-test-manifest نیاز دارد؛ این وابستگی باید در manifest اپِ
+    // debug ادغام شود (debugImplementation) — androidTestImplementation باعث می‌شد activity در
+    // پروسه test رزولو شود («Intent resolved to different process») و هر ۳ آزمون compose-rule بمیرند
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.2.0")
 }

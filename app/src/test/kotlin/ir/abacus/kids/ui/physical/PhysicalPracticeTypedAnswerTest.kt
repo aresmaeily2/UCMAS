@@ -3,7 +3,6 @@ package ir.abacus.kids.ui.physical
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import ir.abacus.kids.data.local.AppDatabase
 import ir.abacus.kids.data.repository.LearningRepository
 import ir.abacus.kids.data.repository.RepositoryJson
@@ -14,6 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
 /**
  * قفل رفتاری کی‌پد تمرین فیزیکی — P1-BLOCK-01 (ریشه‌یابی run #199/#201/#205).
@@ -24,7 +24,7 @@ import org.junit.runner.RunWith
  * رشته خالی بی‌صدا return می‌کرد و هیچ بازخوردی نمایش داده نمی‌شد (شکست a01/a02).
  * این آزمون‌ها رفتار صحیح را قفل می‌کنند.
  */
-@RunWith(AndroidJUnit4::class)
+@RunWith(RobolectricTestRunner::class)
 class PhysicalPracticeTypedAnswerTest {
 
     private lateinit var db: AppDatabase
