@@ -62,6 +62,9 @@ jobs:
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: test-results
+          # p1b1-quota (PART 8 مأموریت): سهمیه ذخیره‌سازی حساب پر شده (run #199) — نگهداری محدود
+          # تا رشد متوقف شود؛ شواهد موجود حذف نمی‌شوند و داده‌های کلیدی در docs/evidence متعهدند
+          retention-days: 14
           path: |
             **/build/test-results/**/*.xml
 
@@ -70,6 +73,7 @@ jobs:
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: lint-report
+          retention-days: 14
           path: |
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml
@@ -78,6 +82,7 @@ jobs:
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: app-debug-apk
+          retention-days: 14
           path: app/build/outputs/apk/debug/app-debug.apk
 
   # فاز ۶ — اجرای واقعی instrumentation روی شبیه‌ساز با KVM در GitHub-hosted runner.
@@ -157,7 +162,9 @@ jobs:
             find ./device-capture -name '*.png' | wc -l
             # fix 15: در خروجی am instrument -wِ کاملاً موفق فقط «OK (n tests)» می‌آید؛ خط‌های Failures:/Errors: فقط هنگام شکست چاپ می‌شوند (درس run #64 — ۷/۷ پاس ولی verdict سبز نشد)
             # verdict فقط روی آزمون‌های مسیر اصلی است (probe صوتی جداگانه و اطلاعاتی است)
-            grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — tail of output:"; tail -40 ./device-capture-instrument-stdout.txt; exit 1; }
+            # p1b1-diag (درس run #199: tail-40 فقط آخرین dump را می‌گیرد و stdout به‌دلیل سهمیه آپلود نمی‌شود) —
+            # در شکست، خط «class>test FAILED» هر آزمون شکسته چاپ می‌شود تا هر ۳ شکست شناسایی شوند
+            grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — per-test FAILED lines:"; grep -nE ">.* FAILED" ./device-capture-instrument-stdout.txt | head -30; echo "— tail of output:"; tail -40 ./device-capture-instrument-stdout.txt; exit 1; }
             find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
             # fix 16: اسکرین‌شات تکراری (فریم کهنه takeScreenshot) شواهد را بی‌اعتبار می‌کند (run #66: دو جفت یکسان)
             # fix 17: هر خط در شل جدا اجرا می‌شود (fix 9) — متغیر بین خط‌ها باقی نمی‌ماند؛ verdict باید تک‌خطی و خودبسنده باشد (باطل‌شدن verdict در run #68)
@@ -176,6 +183,7 @@ jobs:
             device-capture-instrument-stdout.txt
             device-capture-audio-probe-stdout.txt
           if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload real device screenshots + perf report
         if: always()
@@ -185,3 +193,4 @@ jobs:
           path: |
             device-capture/**/*
           if-no-files-found: error
+          retention-days: 14
