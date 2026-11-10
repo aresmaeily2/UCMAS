@@ -158,6 +158,20 @@ class AbacusTouchTargetTest {
         failWithTreeDump("contentDescription یافت نشد: $prefix")
     }
 
+    /** انتظار بی‌صدا: true اگر نمایشگر همین حالا (یا تا سقف زمان) این مقدار را نشان دهد */
+    private fun waitAbacusValueQuiet(value: Long, timeoutMs: Long): Boolean {
+        val expectedCd = "مقدار فعلی چرتکه ${value.toPersianDigits()} است"
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            val found = rule.onAllNodes(SemanticsMatcher("cd==$expectedCd") { node ->
+                node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it == expectedCd } == true
+            }).fetchSemanticsNodes().isNotEmpty()
+            if (found) return true
+            Thread.sleep(250)
+        }
+        return false
+    }
+
     private fun waitAbacusValue(value: Long, timeoutMs: Long = 15_000) {
         val expectedCd = "مقدار فعلی چرتکه ${value.toPersianDigits()} است"
         val deadline = System.currentTimeMillis() + timeoutMs
