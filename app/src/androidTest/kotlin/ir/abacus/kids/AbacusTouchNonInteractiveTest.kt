@@ -5,7 +5,6 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodes
 import ir.abacus.kids.domain.abacus.AbacusState
 import ir.abacus.kids.ui.abacus.InteractiveAbacusComposable
 import ir.abacus.kids.ui.theme.UcmasTheme
@@ -45,7 +44,7 @@ class AbacusTouchNonInteractiveTest {
     fun t04a_nonInteractive_beadsHaveNoClickAction_noDeadTargets() {
         rule.setContent {
             UcmasTheme {
-                InteractiveAbacusComposable(state = AbacusState.reset(), interactive = false)
+                InteractiveAbacusComposable(state = AbacusState.fromNumber(0L), interactive = false)
             }
         }
         rule.waitForIdle()
@@ -63,7 +62,7 @@ class AbacusTouchNonInteractiveTest {
     fun t04b_nonInteractive_semanticsValueAndBeadCdsPreserved() {
         rule.setContent {
             UcmasTheme {
-                InteractiveAbacusComposable(state = AbacusState.reset(), interactive = false)
+                InteractiveAbacusComposable(state = AbacusState.fromNumber(0L), interactive = false)
             }
         }
         rule.waitForIdle()
@@ -85,7 +84,7 @@ class AbacusTouchNonInteractiveTest {
     fun t05_interactive_all25BeadsClickable() {
         rule.setContent {
             UcmasTheme {
-                InteractiveAbacusComposable(state = AbacusState.reset(), interactive = true)
+                InteractiveAbacusComposable(state = AbacusState.fromNumber(0L), interactive = true)
             }
         }
         rule.waitForIdle()

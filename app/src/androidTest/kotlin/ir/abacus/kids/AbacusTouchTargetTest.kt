@@ -3,15 +3,16 @@ package ir.abacus.kids
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -176,17 +177,15 @@ class AbacusTouchTargetTest {
                 rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آزیتا")
                 device.executeShellCommand("input keyevent 111")
                 device.waitForIdle(1_000)
-                rule.onAllNodes(hasText_()).first().performScrollToNode(hasText("۷ تا ۹ سال"))
+                rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("۷ تا ۹ سال"))
                 rule.onNodeWithText("۷ تا ۹ سال").performClick()
-                rule.onAllNodes(hasText_()).first().performScrollToNode(hasText("ساخت پروفایل و شروع"))
+                rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("ساخت پروفایل و شروع"))
                 rule.onNodeWithText("ساخت پروفایل و شروع").performClick()
             }
             else -> failWithTreeDump("نه آنبوردینگ و نه خانه نمایش داده نشد")
         }
         waitText("شروع تمرین", timeoutMs = 45_000)
     }
-
-    private fun hasText_() = androidx.compose.ui.test.hasScrollAction()
 
     private fun enterLesson() {
         rule.onNodeWithText("شروع تمرین").performClick()
