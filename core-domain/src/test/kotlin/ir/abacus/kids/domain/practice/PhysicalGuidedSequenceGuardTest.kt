@@ -24,13 +24,14 @@ class PhysicalGuidedSequenceGuardTest {
 
     private data class Pinned(val index: Int, val id: String, val expected: Long, val prompt: String)
 
-    /** خروجی واقعی موتور — با اجرای مستقیم PhysicalPracticeEngine تولید و مهر شده است */
+    /** خروجی واقعی موتور — با اجرای مستقیم PhysicalPracticeEngine تولید و مهر شده است
+     *  (بازتولید مهر پس از بازطراحی بانک P1-2 — متریک‌ها در docs/education/EXERCISE-DIVERSITY-AUDIT.md) */
     private val pinned = listOf(
-        Pinned(0, "bank_L0_BM_030", 4L, "چرتکه الان ۶ را نشان می‌دهد؛ ۲ کم کن تا عدد هدف ساخته شود."),
-        Pinned(1, "bank_L0_BM_043", 2L, "چرتکه الان ۰ را نشان می‌دهد؛ ۲ اضافه کن تا عدد هدف ساخته شود."),
-        Pinned(2, "bank_L0_BM_039", 2L, "چرتکه الان ۰ را نشان می‌دهد؛ ۲ اضافه کن تا عدد هدف ساخته شود."),
-        Pinned(3, "bank_L0_DO_046", 3L, "۰ + ۳ = ؟"),
-        Pinned(4, "bank_L0_BM_030", 4L, "چرتکه الان ۶ را نشان می‌دهد؛ ۲ کم کن تا عدد هدف ساخته شود."),
+        Pinned(0, "bank_L0_BM_030", 0L, "چرتکه روی ۹ است؛ همه مهره‌ها را جمع کن تا صفر شود."),
+        Pinned(1, "bank_L0_BM_043", 8L, "از ۲ شروع کن؛ ۷ اضافه و بعد ۱ کم کن."),
+        Pinned(2, "bank_L0_BM_039", 1L, "از ۲ شروع کن؛ ۵ اضافه و بعد ۶ کم کن."),
+        Pinned(3, "bank_L0_DO_046", 0L, "چرتکه روی ۶ است؛ همهٔ مهره‌ها را خاموش کن: ۶ − ۶ = ؟"),
+        Pinned(4, "bank_L0_BM_030", 0L, "چرتکه روی ۹ است؛ همه مهره‌ها را جمع کن تا صفر شود."),
     )
 
     private fun liveSequence(): List<PracticeQuestion> {

@@ -75,9 +75,9 @@ class ExerciseBankGeneratorTest {
     }
 
     @Test
-    fun `difficulty is bounded 1 to 3 and guided flag exists`() {
+    fun `difficulty is bounded 1 to 5 and guided flag exists`() {
         val full = ExerciseBankGenerator.fullBank().values.flatten()
-        assertTrue(full.all { it.difficulty in 1..3 })
+        assertTrue(full.all { it.difficulty in 1..5 })
         assertTrue(full.any { it.guided })
         assertTrue(full.any { !it.guided })
     }
@@ -114,8 +114,9 @@ class ExerciseBankGeneratorTest {
         val bank = ExerciseBankGenerator.generateForSkill("L5")
         for (e in bank) {
             assertTrue("نتیجه منفی در ${e.id}", e.expectedNumber >= 0)
-            if (e.format != ExerciseFormat.CHAIN_OP && e.format != ExerciseFormat.ERROR_DETECT) {
-                // برای زنجیره/تشخیص خطا، پیوستگی و کدگذاری پاسخ در آزمون‌های جداگانه سنجیده می‌شود
+            if (e.operationSymbol == "-" && e.format != ExerciseFormat.CHAIN_OP) {
+                // قرارداد تفریق مستقیم: کلید = شروع منهای عملوند
+                // (زنجیره‌ها کلیدشان نتیجهٔ آخر است؛ واریانت‌های معکوس شنیداری با «+»اند)
                 assertEquals(
                     "کلید تفریق ${e.id}",
                     e.expectedNumber,

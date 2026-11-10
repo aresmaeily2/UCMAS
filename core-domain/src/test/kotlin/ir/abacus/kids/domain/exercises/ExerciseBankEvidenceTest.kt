@@ -53,37 +53,28 @@ class ExerciseBankEvidenceTest {
         else -> null
     }
 
-    /** صحت‌سنجی مستقل تمرین DETECT: claimed از پرامپت، true از عملوندها/توضیح */
+    /**
+     * صحت‌سنجی مستقل تمرین DETECT (قرارداد پذیرش B-6):
+     * «مقدار واقعی» از فیلد ماشینی claimNumber گرفته می‌شود (نه از کلید expectedNumber)،
+     * «مقدار ادعاشده» از متن پرامپت بازخوانی می‌شود (مستقل از ژنراتور)،
+     * و هر سه منبع (پرامپت، توضیح، کلید) باید با هم سازگار باشند:
+     *   - claimNumber باید در اعداد توضیح هم دیده شود (تطابق متن/داده)
+     *   - expectedNumber باید دقیقاً (claimed == true) باشد
+     */
     private fun verifyDetect(e: GeneratedExercise): Boolean {
         if (e.expectedNumber !in 0..1L) return false
-        // claimed از متن پرامپت: «عدد X را نشان می‌دهد؟» یا «نتیجه X نوشته شده است»
+        val trueValue = e.claimNumber ?: return false
         val claimed: Long = when {
-            "را نشان می‌دهد؟" in e.promptFa -> faNums(e.promptFa).firstOrNull() ?: return false
-            "نوشته شده است" in e.promptFa -> {
-                val m = Regex("نتیجه ([۰-۹]+) نوشته شده").find(e.promptFa) ?: return false
-                faToLong(m.groupValues[1])
-            }
-            else -> return false
+            // ادعای خواندن چرتکه یا ادعای معکوس — عدد ادعاشده اولین عدد پرامپت است
+            "نشان می‌دهد؟" in e.promptFa || e.variantId.endsWith("_reverse_claim") ->
+                faNums(e.promptFa).firstOrNull() ?: return false
+            else ->
+                // ادعای معادله‌ای: عدد بعد از علامت «=»
+                Regex("=\\s*([۰-۹]+)").find(e.promptFa)?.groupValues?.get(1)?.let { faToLong(it) } ?: return false
         }
-        return when (e.skillId) {
-            // L1 ادعای ستون یکان است؛ مقدار واقعی فقط در توضیح است — سازگاری متن/کلید:
-            // اگر ادعا درست است توضیح باید همان عدد را تأیید کند؛ اگر نادرست است
-            // توضیح باید عدد واقعیِ متفاوت از ادعا را بگوید.
-            "L1" -> {
-                val explNums = faNums(e.explanationFa)
-                if (e.expectedNumber == 1L) claimed in explNums
-                else explNums.any { it != claimed }
-            }
-            // بقیه عملوندهای واقعی در فیلدها هستند: بازتولید کامل
-            else -> {
-                val trueResult = when {
-                    e.skillId == "L5" -> e.startNumber - e.operand // تفریق: start = target + op
-                    else -> e.startNumber + e.operand
-                }
-                (if (e.expectedNumber == 1L) claimed == trueResult else claimed != trueResult) &&
-                    e.explanationFa.contains(Regex("[۰-۹]+"))
-            }
-        }
+        val explConsistent = faNums(e.explanationFa).contains(trueValue)
+        val expectedConsistent = (if (claimed == trueValue) 1L else 0L) == e.expectedNumber
+        return explConsistent && expectedConsistent
     }
 
     private fun verifyOne(e: GeneratedExercise): String? {
@@ -118,9 +109,10 @@ class ExerciseBankEvidenceTest {
         val total: Int,
         val authored: Int,
         val distinctPatterns: Int,
+        val distinctVariantIds: Int,
         val distinctNumericTuples: Int,
         val formats: List<ExerciseFormat>,
-        val d1: Int, val d2: Int, val d3: Int,
+        val d1: Int, val d2: Int, val d3: Int, val d4: Int, val d5: Int,
         val listening: Int,
         val physical: Int,
         val virtual: Int,
@@ -157,9 +149,11 @@ class ExerciseBankEvidenceTest {
             total = items.size,
             authored = if (spec.lessonId != null) 5 else 0,
             distinctPatterns = patterns,
+            distinctVariantIds = items.map { it.variantId }.distinct().size,
             distinctNumericTuples = tuples,
             formats = items.map { it.format }.distinct(),
             d1 = byD[1]?.size ?: 0, d2 = byD[2]?.size ?: 0, d3 = byD[3]?.size ?: 0,
+            d4 = byD[4]?.size ?: 0, d5 = byD[5]?.size ?: 0,
             listening = items.count { it.format == ExerciseFormat.LISTENING },
             physical = physical,
             virtual = virtual,
@@ -173,20 +167,20 @@ class ExerciseBankEvidenceTest {
 
     private fun tableMarkdown(rows: List<LessonRow>): String {
         val sb = StringBuilder()
-        sb.appendLine("| درس | تمرین بانک | تألیف‌شده | الگوهای مستقل | ترکیب عددی مستقل | انواع تمرین | دشواری ۱/۲/۳ | شنیداری | چرتکه فیزیکی | چرتکه مجازی | تصویرسازی ذهنی | ترکیبی (زنجیره) | قابل سرو در مرور |")
-        sb.appendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        sb.appendLine("| درس | تمرین بانک | تألیف‌شده | الگوهای مستقل | variantId متمایز | ترکیب عددی مستقل | انواع تمرین | دشواری ۱/۲/۳/۴/۵ | شنیداری | چرتکه فیزیکی | چرتکه مجازی | تصویرسازی ذهنی | ترکیبی (زنجیره) | قابل سرو در مرور |")
+        sb.appendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for (r in rows) {
             sb.appendLine(
-                "| ${r.skillId} | ${r.total} | ${r.authored} | ${r.distinctPatterns} | ${r.distinctNumericTuples} | ${r.formats.size} (${r.formats.joinToString("،") { it.code }}) | ${r.d1}/${r.d2}/${r.d3} | ${r.listening} | ${r.physical} | ${r.virtual} | ${r.visualization} | ${r.chained} | ${r.reviewEligible} |",
+                "| ${r.skillId} | ${r.total} | ${r.authored} | ${r.distinctPatterns} | ${r.distinctVariantIds} | ${r.distinctNumericTuples} | ${r.formats.size} (${r.formats.joinToString("،") { it.code }}) | ${r.d1}/${r.d2}/${r.d3}/${r.d4}/${r.d5} | ${r.listening} | ${r.physical} | ${r.virtual} | ${r.visualization} | ${r.chained} | ${r.reviewEligible} |",
             )
         }
         return sb.toString()
     }
 
     private fun csv(rows: List<LessonRow>): String {
-        val head = "skill_id,bank_total,authored,distinct_prompt_patterns,distinct_numeric_tuples,distinct_formats,difficulty_1,difficulty_2,difficulty_3,listening,physical_abacus,virtual_abacus,mental_visualization,chained,review_eligible"
+        val head = "skill_id,bank_total,authored,distinct_prompt_patterns,distinct_variant_ids,distinct_numeric_tuples,distinct_formats,difficulty_1,difficulty_2,difficulty_3,difficulty_4,difficulty_5,listening,physical_abacus,virtual_abacus,mental_visualization,chained,review_eligible"
         val lines = rows.map { r ->
-            "${r.skillId},${r.total},${r.authored},${r.distinctPatterns},${r.distinctNumericTuples},${r.formats.size},${r.d1},${r.d2},${r.d3},${r.listening},${r.physical},${r.virtual},${r.visualization},${r.chained},${r.reviewEligible}"
+            "${r.skillId},${r.total},${r.authored},${r.distinctPatterns},${r.distinctVariantIds},${r.distinctNumericTuples},${r.formats.size},${r.d1},${r.d2},${r.d3},${r.d4},${r.d5},${r.listening},${r.physical},${r.virtual},${r.visualization},${r.chained},${r.reviewEligible}"
         }
         return (listOf(head) + lines).joinToString("\n") + "\n"
     }

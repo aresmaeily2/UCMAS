@@ -67,9 +67,9 @@ class P0R2InstrumentedTest {
     private data class PinnedQuestion(val id: String, val expected: Long, val prompt: String)
 
     private val guidedL0 = listOf(
-        PinnedQuestion("bank_L0_BM_030", 4L, "چرتکه الان ۶ را نشان می‌دهد؛ ۲ کم کن تا عدد هدف ساخته شود."),
-        PinnedQuestion("bank_L0_BM_043", 2L, "چرتکه الان ۰ را نشان می‌دهد؛ ۲ اضافه کن تا عدد هدف ساخته شود."),
-        PinnedQuestion("bank_L0_BM_039", 2L, "چرتکه الان ۰ را نشان می‌دهد؛ ۲ اضافه کن تا عدد هدف ساخته شود."),
+        PinnedQuestion("bank_L0_BM_030", 0L, "چرتکه روی ۹ است؛ همه مهره‌ها را جمع کن تا صفر شود."),
+        PinnedQuestion("bank_L0_BM_043", 8L, "از ۲ شروع کن؛ ۷ اضافه و بعد ۱ کم کن."),
+        PinnedQuestion("bank_L0_BM_039", 1L, "از ۲ شروع کن؛ ۵ اضافه و بعد ۶ کم کن."),
     )
 
     // ─────────────── ابزارها ───────────────
@@ -469,7 +469,7 @@ class P0R2InstrumentedTest {
         screenshot("19-physical-question-big")
         assertTrue("کی‌پد عددی باید باشد", nodeExists("پاک‌کردن"))
 
-        // سؤال ۱ (قطعی: bank_L0_BM_030 = ۶−۲ ⇒ ۴): فریم میانی جشن + فریم تثبیت‌شده
+        // سؤال ۱ (قطعی: bank_L0_BM_030 = خاموش‌سازی ۹ ⇒ ۰): فریم میانی جشن + فریم تثبیت‌شده
         waitPhysicalQuestion(guidedL0[0].prompt)
         submitPhysicalAnswer(guidedL0[0].expected, expectCorrect = true)
         frameBurst("20-celebration-frame", count = 1, intervalMs = 0) // شاهد نوع ۱: میانه انیمیشن ۹۰۰ms
@@ -477,7 +477,7 @@ class P0R2InstrumentedTest {
         Thread.sleep(1300)
         frameBurst("21-celebration-settled", count = 1, intervalMs = 0) // شاهد نوع ۲: تثبیت‌شده
 
-        // سؤال ۲ (قطعی: bank_L0_BM_043 = ۰+۲ ⇒ ۲): پاسخ نادرست عامدانه
+        // سؤال ۲ (قطعی: bank_L0_BM_043 = ۲+۷−۱ ⇒ ۸): پاسخ نادرست عامدانه
         scrollToTextAndClick("سؤال بعدی")
         waitPhysicalQuestion(guidedL0[1].prompt)
         submitPhysicalAnswer(99, expectCorrect = false)
@@ -492,7 +492,7 @@ class P0R2InstrumentedTest {
         submitPhysicalAnswer(guidedL0[1].expected, expectCorrect = true)
         scrollToTextAndClick("سؤال بعدی")
 
-        // سؤال ۳ (قطعی: bank_L0_BM_039 = ۰+۲ ⇒ ۲): توقف و ادامه در میانه جلسه
+        // سؤال ۳ (قطعی: bank_L0_BM_039 = ۲+۵−۶ ⇒ ۱): توقف و ادامه در میانه جلسه
         waitPhysicalQuestion(guidedL0[2].prompt)
         rule.onNodeWithText("توقف").performClick()
         waitText("تمرین متوقف شد")
