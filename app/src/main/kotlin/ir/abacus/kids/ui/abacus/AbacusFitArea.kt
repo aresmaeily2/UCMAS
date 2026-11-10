@@ -34,6 +34,12 @@ import kotlin.math.abs
  * می‌کند (گارد [maxFitSteps] و آستانهٔ ۲٪). رشد مجدد فقط با تغییر constraints رخ
  * می‌دهد که کلید remember وضعیت را صفر می‌کند.
  *
+ * v3 (P1-BLOCK-01): «همگرایی کف‌آگاه» — با لایه لمس ۴۸dp مهره‌ها، محتوا از یک
+ * ارتفاع حداقلیِ ناشی از کف‌های لمس کوچک‌تر نمی‌شود. وقتی دو اندازه‌گیری پیاپی
+ * ارتفاع یکسان بدهند (کف فعال شده)، کاهش متوقف می‌شود تا مقیاس بی‌دلیل زیر
+ * نقطهٔ بی‌اثر نرود (خوانایی فونت‌ها حفظ می‌ماند). سرریز باقی‌مانده محدود و
+ * مستند است (docs/quality/ABACUS-TOUCH-TARGET-AUDIT.md §۶).
+ *
  * تضمین‌ها:
  * • فقط «یک» نمونهٔ چرتکه در درخت semantics وجود دارد (قرارداد آزمون‌ها و TalkBack).
  * • فریم اول پیش از نخستین اندازه‌گیری نامرئی است (alpha=0) تا سرریز لحظه‌ای دیده نشود.
@@ -62,6 +68,7 @@ fun AbacusFitArea(
         var scale by remember(maxWidth, maxHeight) { mutableStateOf(1f) }
         var steps by remember(maxWidth, maxHeight) { mutableStateOf(0) }
         var measuredOnce by remember(maxWidth, maxHeight) { mutableStateOf(false) }
+        var lastMeasuredH by remember(maxWidth, maxHeight) { mutableStateOf(Int.MIN_VALUE) }
 
         Box(
             modifier = Modifier
@@ -72,12 +79,15 @@ fun AbacusFitArea(
                 modifier = Modifier.onSizeChanged { size ->
                     if (size.height > 0 && availHpx > 0) {
                         measuredOnce = true
+                        // کف لمس فعال شده (ارتفاع محتوا با scale دیگر تغییر نمی‌کند) ⇒ توقف
+                        if (size.height == lastMeasuredH) return@onSizeChanged
                         val want = (availHpx.toFloat() / size.height).coerceIn(minScale, 1f)
                         // فقط کوچک‌کننده — استدلال یکنوایی در KDoc بالا
                         if (want < scale && abs(want - scale) > 0.02f && steps < maxFitSteps) {
                             scale = want
                             steps++
                         }
+                        lastMeasuredH = size.height
                     }
                 },
             ) {

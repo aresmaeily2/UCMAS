@@ -64,20 +64,27 @@ fun String.toPersianDigits(): String {
 }
 
 /**
- * چرتکه تعاملی کودک (بازطراحی P0 + P0-R2 بخش C): مهره‌های بیضی واقعی سوروبان با گرادیان و
- * هایلایت نور، قاب چوبی گرم هم‌رنگ تم، نمایشگر عدد نمایشی با فونت Lalezar و
- * اهداف لمسی استاندارد (>= 48dp)، برچسب TalkBack فارسی و پشتیبانی کامل از کاهش حرکت.
+ * چرتکه تعاملی کودک (بازطراحی P0 + P0-R2 بخش C + P1-BLOCK-01 لایه لمس).
  *
- * P0-R2: پارامتر [scale] برای جای‌گیری هم‌زمان سؤال و چرتکه در هر اندازه نمایشگر —
- * چرتکه در فضای موجود جمع می‌شود تا کودک هرگز مجبور به جابه‌جایی بین
- * صفحه سؤال و صفحه چرتکه نشود. scale=1 (پیش‌فرض) دقیقاً همان ظاهر پیشین است.
- * مقیاس از P0-R2-fix7 به بعد توسط AbacusFitArea (اندازه‌گیری ذاتی بی‌سقف در همان
- * پاس چیدمان) حل می‌شود؛ اینجا فقط ضدصفر/ضدمنفی است — کف داخلی ۰٫۵۵ قبلی مقیاسِ
- * فراخواننده را باطل می‌کرد و در گوشی خیلی کوچک باعث سرریز و مرز صفر مهره‌ها می‌شد
- * (درس run #149/#151؛ فروپاشی هدف‌های لمسی در run #157).
+ * P1-BLOCK-01 (P1-1): «لایه لمس مستقل مهره‌ها ≥۴۸dp» — اندازه بصری مهره و اندازه
+ * ناحیه تعاملی از این به بعد دو کمیتی جدا هستند:
+ *  ۱) ناحیه تعاملی هر مهره یک «اسلات» با کف ۴۸dp در هر دو بُعد است و با scale کوچک نمی‌شود؛
+ *  ۲) مهره بصری (بیضی گرادیانی) داخل اسلات همان‌طور که قبل ترسیم می‌شود و در مقیاس
+ *     کوچک مجاز است از ۴۸dp کوچک‌تر دیده شود؛
+ *  ۳) گام اسلات‌های زمینی max(48dp, 70×scale) است — این فرمول دقیقاً همان ظاهر
+ *     «پارک‌شدن مهره‌های غیرفعال با فاصله ۲۲×scale» را حفظ می‌کند (۲۲s + ۴۸s = ۷۰s)
+ *     و در سقف کف ۴۸dp تضمین می‌کند مهره بصری هرگز از اسلات تعاملی خود بیرون نزند؛
+ *     پس هم لمس کودک روی مهرهٔ مرئی به همان مهره می‌رسد، هم ناحیه‌های لمسی هیچ‌گاه
+ *     هم‌پوشان نمی‌شوند، هم هیچ هدفی بیرون از محدوده‌اش قرار نمی‌گیرد.
+ *  ۴) مهره بهشتی: اسلات با کف ۴۸dp + سفر ۲۸×scale؛ فرمول همین تضمین را می‌دهد.
+ *  ۵) [compact] (حالت فشرده برای نمایشگرهای خیلی کوچک): برچسب جایگاه‌ها مخفی و
+ *     فاصله‌های تزئینی فشرده می‌شوند — کف‌های ۴۸dp لمسی در این حالت هم برقرارند.
+ *  ۶) [interactive=false] (نمایش VISUALIZE تمرین فیزیکی): اسلات‌ها action کلیک
+ *     ندارند تا «هدف لمسی مرده» ثبت نشود؛ CD و ظاهر حفظ می‌شود.
  *
  * قرارداد مدل/semantics دقیقاً حفظ شده است: onToggleHeavenBead / onSetEarthBeads
- * و contentDescription «مقدار فعلی چرتکه…» که آزمون instrumentation به آن وابسته است.
+ * و contentDescription «مقدار فعلی چرتکه…» و CDهای مهره‌ها که آزمون‌های
+ * instrumentation به آن وابسته‌اند (لمس مرکز نود = رفتار همان مهره).
  */
 @Composable
 fun InteractiveAbacusComposable(
@@ -86,8 +93,10 @@ fun InteractiveAbacusComposable(
     reduceMotion: Boolean = false,
     fontScale: Float = 1.0f,
     scale: Float = 1.0f,
-    onToggleHeavenBead: (rodIndex: Int, activate: Boolean) -> Unit,
-    onSetEarthBeads: (rodIndex: Int, activeCount: Int) -> Unit,
+    compact: Boolean = false,
+    interactive: Boolean = true,
+    onToggleHeavenBead: (rodIndex: Int, activate: Boolean) -> Unit = { _, _ -> },
+    onSetEarthBeads: (rodIndex: Int, activeCount: Int) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
 ) {
     val spec = LocalUcmasSpec.current
@@ -98,7 +107,7 @@ fun InteractiveAbacusComposable(
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .padding((12 * s).dp),
+                .padding(((if (compact) 8 else 12) * s).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // نمایشگر عدد معادل وضعیت فعلی مهره‌ها — عدد قهرمان صفحه (فونت نمایشی Lalezar)
@@ -108,7 +117,7 @@ fun InteractiveAbacusComposable(
                 shadowElevation = 3.dp,
                 border = androidx.compose.foundation.BorderStroke(1.5.dp, spec.primary.copy(alpha = 0.35f)),
                 modifier = Modifier
-                    .padding(bottom = (12 * s).dp)
+                    .padding(bottom = ((if (compact) 8 else 12) * s).dp)
                     .semantics {
                         contentDescription = valueCd
                     },
@@ -119,7 +128,10 @@ fun InteractiveAbacusComposable(
                         color = spec.primary,
                         fontFamily = Lalezar,
                         fontSize = (26 * fontScale * s).toInt().coerceAtLeast(8).sp,
-                        modifier = Modifier.padding(horizontal = (22 * s).dp, vertical = (8 * s).dp),
+                        modifier = Modifier.padding(
+                            horizontal = ((if (compact) 14 else 22) * s).dp,
+                            vertical = ((if (compact) 5 else 8) * s).dp,
+                        ),
                     )
                 }
             }
@@ -133,7 +145,7 @@ fun InteractiveAbacusComposable(
                         Brush.verticalGradient(listOf(spec.abacusFrameTop, spec.abacusFrame)),
                         RoundedCornerShape(22.dp),
                     )
-                    .padding((12 * s).dp),
+                    .padding(((if (compact) 8 else 12) * s).dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 for (rodIndex in 0 until state.rodCount) {
@@ -146,6 +158,8 @@ fun InteractiveAbacusComposable(
                         reduceMotion = reduceMotion,
                         fontScale = fontScale,
                         scale = s,
+                        compact = compact,
+                        interactive = interactive,
                         onToggleHeaven = { activate -> onToggleHeavenBead(rodIndex, activate) },
                         onSelectEarthCount = { count -> onSetEarthBeads(rodIndex, count) },
                     )
@@ -163,6 +177,8 @@ private fun AbacusRodColumn(
     reduceMotion: Boolean,
     fontScale: Float,
     scale: Float,
+    compact: Boolean,
+    interactive: Boolean,
     onToggleHeaven: (Boolean) -> Unit,
     onSelectEarthCount: (Int) -> Unit,
 ) {
@@ -173,8 +189,18 @@ private fun AbacusRodColumn(
     val heavenBeadCd = stringResource(R.string.abacus_heaven_bead_cd, placeName, if (rodState.heavenActive) activeFa else inactiveFa)
     val animSpec: androidx.compose.animation.core.FiniteAnimationSpec<Dp> =
         if (reduceMotion) snap() else tween(durationMillis = 160, easing = UcmasMotion.EasingStandard)
+
+    // ── هندسه لایه لمس (P1-1): کف ۴۸dp مستقل از scale ──
+    // گام اسلات زمینی: max(48, 70×scale) — مهره بصری (۴۸×scale با پدینگ) + سفر پارک ۲۲×scale
+    // دقیقاً در ۷۰×scale جا می‌شود؛ زیر آستانهٔ ۰٫۶۸۶ کف ۴۸dp می‌ماند و ۲۲s+۴۸s ≤ ۴۸ برقرار است.
+    val earthSlotPitch = maxOf(48f, 70f * scale).dp
+    val heavenSlotHeight = maxOf(48f, 48f * scale).dp // کف لمس مهره ۵
+    val heavenTravel = (28f * scale).dp               // سفر فعال‌سازی مهره ۵ (حفظ ظاهر)
+    val slotWidth = maxOf(48f, 56f * scale).dp        // کف عرض ناحیه لمس
+    val rodWidth = maxOf(64f * scale, 56f).dp
+
     val heavenTopOffset by animateDpAsState(
-        targetValue = if (rodState.heavenActive) (30 * scale).dp else (2 * scale).dp,
+        targetValue = if (rodState.heavenActive) heavenTravel else (2f * scale).dp,
         animationSpec = animSpec,
         label = "heavenOffset",
     )
@@ -182,27 +208,28 @@ private fun AbacusRodColumn(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .width((64 * scale).dp)
+            .width(rodWidth)
             .background(
                 if (isHighlighted) spec.secondary.copy(alpha = 0.22f) else Color.Transparent,
                 RoundedCornerShape(12.dp),
             )
-            .padding(vertical = (6 * scale).dp),
+            .padding(vertical = ((if (compact) 4 else 6) * scale).dp),
     ) {
-        Text(
-            text = placeName,
-            color = spec.abacusLabel,
-            fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(5).sp,
-            fontWeight = FontWeight.Medium,
-        )
+        if (!compact) {
+            Text(
+                text = placeName,
+                color = spec.abacusLabel,
+                fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(5).sp,
+                fontWeight = FontWeight.Medium,
+            )
+            Spacer(modifier = Modifier.height(((if (compact) 4 else 6) * scale).dp))
+        }
 
-        Spacer(modifier = Modifier.height((6 * scale).dp))
-
-        // بخش مهره بهشتی (ارزش ۵)
+        // بخش مهره بهشتی (ارزش ۵) — اسلات لمس کف‌دار + سفر انیمیشن
         Box(
             modifier = Modifier
-                .height((76 * scale).dp)
-                .width((56 * scale).dp),
+                .height(heavenSlotHeight + heavenTravel + (2f * scale).dp)
+                .width(slotWidth),
             contentAlignment = Alignment.TopCenter,
         ) {
             // میله عمودی
@@ -212,16 +239,26 @@ private fun AbacusRodColumn(
                     .width((6 * scale).dp)
                     .background(spec.abacusRod, RoundedCornerShape(3.dp)),
             )
-            // مهره ۵ — بیضی سوروبان با گرادیان نور
-            SorobanBead(
-                active = rodState.heavenActive,
-                activeColor = spec.heavenBeadActive,
-                idleColor = spec.heavenBead,
-                offsetY = heavenTopOffset,
-                scale = scale,
-                onClick = { onToggleHeaven(!rodState.heavenActive) },
-                contentDescription = heavenBeadCd,
-            )
+            // ناحیه لمس مهره ۵ — کف ۴۸dp؛ برخلاف مهره‌های زمینی «کل اسلات» با انیمیشن
+            // سفر می‌کند (تنها مهرهٔ بخش خودش است؛ هم‌پوشانی موضوعیت ندارد) و هدف لمس
+            // همیشه دقیقاً روی مهرهٔ مرئی می‌ماند
+            Box(modifier = Modifier.offset(y = heavenTopOffset)) {
+                BeadTouchSlot(
+                    width = slotWidth,
+                    height = heavenSlotHeight,
+                    beadOffset = 0.dp,
+                    interactive = interactive,
+                    onClick = { onToggleHeaven(!rodState.heavenActive) },
+                    contentDescription = heavenBeadCd,
+                    scale = scale,
+                    active = rodState.heavenActive,
+                    activeColor = spec.heavenBeadActive,
+                    idleColor = spec.heavenBead,
+                    highlightPaddingTop = (5 * scale).dp,
+                    highlightPaddingStart = (8 * scale).dp,
+                    highlightPaddingEnd = (22 * scale).dp,
+                )
+            }
         }
 
         // خط میانی (Beam) چرتکه
@@ -232,11 +269,11 @@ private fun AbacusRodColumn(
                 .background(spec.abacusBeam, RoundedCornerShape(3.dp)),
         )
 
-        // بخش ۴ مهره زمینی (هرکدام ارزش ۱)
+        // بخش ۴ مهره زمینی — اسلات‌های پیوسته با گام ≥۴۸dp؛ مهره بصری داخل اسلات خودش سفر می‌کند
         Box(
             modifier = Modifier
-                .height((216 * scale).dp)
-                .width((56 * scale).dp),
+                .height(earthSlotPitch * 4)
+                .width(slotWidth),
             contentAlignment = Alignment.TopCenter,
         ) {
             Box(
@@ -253,8 +290,10 @@ private fun AbacusRodColumn(
             ) {
                 for (beadPos in 1..4) {
                     val isBeadActive = beadPos <= rodState.activeEarthCount
+                    // سفر پارک مهره غیرفعال «داخل اسلات ثابت خودش» — فرمول گام (۷۰×scale)
+                    // تضمین می‌کند مهره (۴۸×scale با پدینگ) + سفر ۲۲×scale دقیقاً در اسلات جا شود
                     val gapOffset by animateDpAsState(
-                        targetValue = if (isBeadActive) 0.dp else (22 * scale).dp,
+                        targetValue = if (isBeadActive) 0.dp else (22f * scale).dp,
                         animationSpec = animSpec,
                         label = "earthOffset$beadPos",
                     )
@@ -264,12 +303,11 @@ private fun AbacusRodColumn(
                         beadPos.toPersianDigits(),
                         if (isBeadActive) activeFa else inactiveFa,
                     )
-                    SorobanBead(
-                        active = isBeadActive,
-                        activeColor = spec.earthBeadActive,
-                        idleColor = spec.earthBead,
-                        offsetY = gapOffset,
-                        scale = scale,
+                    BeadTouchSlot(
+                        width = slotWidth,
+                        height = earthSlotPitch,
+                        beadOffset = gapOffset,
+                        interactive = interactive,
                         onClick = {
                             val nextCount = if (isBeadActive && rodState.activeEarthCount == beadPos) {
                                 beadPos - 1
@@ -279,12 +317,19 @@ private fun AbacusRodColumn(
                             onSelectEarthCount(nextCount)
                         },
                         contentDescription = earthBeadCd,
+                        scale = scale,
+                        active = isBeadActive,
+                        activeColor = spec.earthBeadActive,
+                        idleColor = spec.earthBead,
+                        highlightPaddingTop = (5 * scale).dp,
+                        highlightPaddingStart = (8 * scale).dp,
+                        highlightPaddingEnd = (22 * scale).dp,
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height((6 * scale).dp))
+        Spacer(modifier = Modifier.height(((if (compact) 4 else 6) * scale).dp))
 
         // نمایش رقم همین ستون در پایین ستون
         Surface(
@@ -302,44 +347,68 @@ private fun AbacusRodColumn(
     }
 }
 
-/** مهره بیضی سوروبان: گرادیان نوری + هایلایت براق + سایه لطیف — هم‌رنگ تم فعال */
+/**
+ * اسلات تعاملی مهره (P1-1): جعبه لمس «ثابت» با اندازه مستقل از scale (کف ۴۸dp) که
+ * «کل ناحیه» آن clickable است و CD semantics را حمل می‌کند؛ مهره بصری
+ * (بیضی سوروبان) داخل آن با [beadOffset] سفر می‌کند و صرفاً نمایشی است —
+ * پس ناحیه لمس هیچ‌گاه جابه‌جا/هم‌پوشان نمی‌شود. استثنا: مهره بهشتی که کل اسلاتش
+ * با انیمیشن سفر می‌کند (یک مهره در بخش خودش است؛ هم‌پوشانی موضوعیت ندارد).
+ * وقتی [interactive=false] است action کلیک ثبت نمی‌شود (نمایش غیرتعاملی).
+ */
 @Composable
-private fun SorobanBead(
+private fun BeadTouchSlot(
+    width: Dp,
+    height: Dp,
+    beadOffset: Dp,
+    interactive: Boolean,
+    onClick: () -> Unit,
+    contentDescription: String,
+    scale: Float,
     active: Boolean,
     activeColor: Color,
     idleColor: Color,
-    offsetY: Dp,
-    scale: Float = 1.0f,
-    onClick: () -> Unit,
-    contentDescription: String,
+    highlightPaddingTop: Dp,
+    highlightPaddingStart: Dp,
+    highlightPaddingEnd: Dp,
 ) {
     val baseColor = if (active) activeColor else idleColor
+    var slotModifier = Modifier
+        .size(width = width, height = height)
+    slotModifier = if (interactive) {
+        slotModifier.clickable(onClickLabel = contentDescription) { onClick() }
+    } else {
+        slotModifier
+    }
     Box(
-        modifier = Modifier
-            .offset(y = offsetY)
-            .padding(vertical = (2 * scale).dp)
-            .size(width = (54 * scale).dp, height = (44 * scale).dp)
-            .shadow(3.dp, CircleShape, clip = false)
-            .clip(CircleShape)
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        baseColor.copy(alpha = 0.96f),
-                        baseColor.darkenForBead(),
-                    ),
-                ),
-            )
-            .clickable { onClick() }
-            .semantics { this.contentDescription = contentDescription },
+        modifier = slotModifier.semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.TopCenter,
     ) {
-        // هایلایت براق بالا (حس مهره‌ی چوبی/صیقلی)
+        // مهره بیضی سوروبان با گرادیان نوری — فقط نمایشی؛ ناحیه لمس، کل اسلات است
         Box(
             modifier = Modifier
-                .padding(top = (5 * scale).dp, start = (8 * scale).dp, end = (22 * scale).dp)
-                .size(width = (24 * scale).dp, height = (10 * scale).dp)
+                .offset(y = beadOffset)
+                .padding(vertical = (2 * scale).dp)
+                .size(width = (54 * scale).dp, height = (44 * scale).dp)
+                .shadow(3.dp, CircleShape, clip = false)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.4f)),
-        )
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            baseColor.copy(alpha = 0.96f),
+                            baseColor.darkenForBead(),
+                        ),
+                    ),
+                ),
+        ) {
+            // هایلایت براق بالا (حس مهره‌ی چوبی/صیقلی)
+            Box(
+                modifier = Modifier
+                    .padding(top = highlightPaddingTop, start = highlightPaddingStart, end = highlightPaddingEnd)
+                    .size(width = (24 * scale).dp, height = (10 * scale).dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.4f)),
+            )
+        }
     }
 }
 

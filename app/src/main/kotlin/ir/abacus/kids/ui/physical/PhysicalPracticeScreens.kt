@@ -457,12 +457,12 @@ private fun PhysicalPracticeActiveScreen(
                                         color = spec.textSecondary,
                                     )
                                     // نمایش وضعیت واقعی هدف — کودک باید عدد را به حافظه بسپارد
+                                    // P1-BLOCK-01 (A-8): نمایش غیرتعاملی — بدون هدف لمسی مرده
                                     InteractiveAbacusComposable(
                                         state = AbacusState.fromNumber(question.expectedNumber),
                                         reduceMotion = true,
                                         scale = 0.55f,
-                                        onToggleHeavenBead = { _, _ -> },
-                                        onSetEarthBeads = { _, _ -> },
+                                        interactive = false,
                                     )
                                 }
                             }

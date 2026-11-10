@@ -89,8 +89,17 @@ fun LessonScreen(
 
     // P0-R2 بند ۵: ارتفاع صفحه برای سازگاری ناحیه جزئیات در گوشی‌های خیلی کوچک —
     // ناحیه جزئیات در نمایشگر کوچک جمع می‌شود تا چرتکه همیشه کامل و قابل لمس بماند.
+    // P1-BLOCK-01: با کف لمس ۴۸dp مهره‌ها، در نمایشگرهای خیلی کوچک حالت «فشرده»
+    // فعال می‌شود: برچسب پیشرفت داخل چیپ سربرگ می‌رود، ناحیه جزئیات جمع‌تر می‌شود
+    // و چرتکه حالت فشرده می‌گیرد — تا سؤال + مقدار فعلی + چرتکه هم‌زمان کامل در
+    // دید بمانند و کف ۴۸dp همهٔ مهره‌ها برقرار بماند (A-7 ماتریس پذیرش).
     androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val detailsHeightDp = (maxHeight.value * 0.16f).dp.coerceIn(80.dp, 150.dp)
+        val lessonCompact = maxHeight < 500.dp
+        val detailsHeightDp = if (lessonCompact) {
+            56.dp
+        } else {
+            (maxHeight.value * 0.16f).dp.coerceIn(80.dp, 150.dp)
+        }
         Box(modifier = Modifier.fillMaxSize()) {
         when {
             state.isLoading -> LessonLoading(fontScale)
@@ -100,6 +109,21 @@ fun LessonScreen(
                     .padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
                 // ── سربرگ ثابت (خارج از اسکرول): «پایان جلسه» همیشه در دسترس است ──
+                // (P1-BLOCK-01: برچسب پیشرفت در حالت فشرده داخل چیپ مهارت می‌آید)
+                val phase = state.phase
+                val progressLabel = when (phase) {
+                    is LessonPhase.Exercising -> stringResource(
+                        R.string.lesson_progress_exercise,
+                        (phase.index + 1).toPersianDigits(),
+                        phase.total.toPersianDigits(),
+                    )
+                    is LessonPhase.Diagnostic -> stringResource(
+                        R.string.lesson_progress_diagnostic,
+                        (phase.index + 1).toPersianDigits(),
+                        phase.total.toPersianDigits(),
+                    )
+                    else -> null
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -109,16 +133,34 @@ fun LessonScreen(
                         color = spec.primarySoft,
                         shape = RoundedCornerShape(14.dp),
                     ) {
-                        Text(
-                            text = state.skillTitleFa,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = spec.textPrimary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier
-                                .widthIn(max = 210.dp)
-                                .padding(horizontal = 12.dp, vertical = 7.dp),
-                        )
+                        if (lessonCompact && progressLabel != null) {
+                            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                                Text(
+                                    text = state.skillTitleFa,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = spec.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.widthIn(max = 210.dp),
+                                )
+                                Text(
+                                    text = progressLabel,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = spec.textSecondary,
+                                )
+                            }
+                        } else {
+                            Text(
+                                text = state.skillTitleFa,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = spec.textPrimary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier
+                                    .widthIn(max = 210.dp)
+                                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                            )
+                        }
                     }
                     Surface(
                         onClick = onExit,
@@ -147,21 +189,8 @@ fun LessonScreen(
                 }
 
                 // ── نوار پیشرفت درون درس (فشرده، همیشه دیده می‌شود) ──
-                val phase = state.phase
-                val progressLabel = when (phase) {
-                    is LessonPhase.Exercising -> stringResource(
-                        R.string.lesson_progress_exercise,
-                        (phase.index + 1).toPersianDigits(),
-                        phase.total.toPersianDigits(),
-                    )
-                    is LessonPhase.Diagnostic -> stringResource(
-                        R.string.lesson_progress_diagnostic,
-                        (phase.index + 1).toPersianDigits(),
-                        phase.total.toPersianDigits(),
-                    )
-                    else -> null
-                }
-                if (progressLabel != null) {
+                // در حالت فشردهٔ P1-BLOCK-01 برچسب پیشرفت به سربرگ منتقل شده است.
+                if (progressLabel != null && !lessonCompact) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
@@ -243,6 +272,7 @@ fun LessonScreen(
                         reduceMotion = reduceMotion,
                         fontScale = fontScale,
                         scale = abacusScale,
+                        compact = lessonCompact,
                         onToggleHeavenBead = viewModel::onToggleHeavenBead,
                         onSetEarthBeads = viewModel::onSetEarthBeads,
                     )
