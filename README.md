@@ -1,15 +1,15 @@
 # UCMAS — پلتفرم خودآموز چرتکه برای کودکان
 
-اپلیکیشن اندرویدی فارسی و راست‌چین برای آموزش مرحله‌ای چرتکه سوروبان (۱:۴) با موتور تطبیقی توضیح‌پذیر، ذخیره‌سازی آفلاین و گزارش والد. این مخزن پیاده‌سازی MVP واقعی و قابل ساخت بر اساس مستندات PRD/TSD/Learning-Specification است.
+اپلیکیشن اندرویدی **فارسی و راست‌چین** برای آموزش مرحله‌ای چرتکه سوروبان (۱:۴) به کودکان ۷ تا ۹ سال، با موتور تطبیقی توضیح‌پذیر، ذخیره‌سازی آفلاین و گزارش والد. پیاده‌سازی MVP واقعی و قابل ساخت بر اساس مستندات PRD/TSD/Learning-Specification.
 
-> **وضعیت:** MVP قابل build با ۱۲۰ بررسی خودکار سبز در CI (۱۱۲ آزمون واحد + ۷ آزمون شبیه‌ساز + ۱ probe اطلاعاتی صوتی)، lint بدون خطا (۱۶ هشدار)، ۱۶ اسکرین‌شات واقعی از شبیه‌ساز CI و **پیاده‌سازی** صوت TTS فارسی — **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد؛ probe اطلاعاتی: status=-1). **بازطراحی P0 هویت بصری/UX کامل شد:** ۶ تم، Design System توکن‌محور، ماسکات «مهره»، فونت‌های Vazirmatn/Lalezar، خانه داده‌محور — گالری در [`docs/design/gallery/`](docs/design/gallery/README.md). پایه شواهد: [run #125 (push)](https://github.com/aresmaeily2/UCMAS/actions/runs/41202364587) روی کامیت `a8a9826`. آزمون لمسی دستگاه فیزیکی، تأیید متخصص آموزشی و پایلوت هنوز انجام نشده‌اند (فهرست دقیق در [`docs/product/KNOWN_LIMITATIONS.md`](docs/product/KNOWN_LIMITATIONS.md)). جزئیات وضعیت در [`docs/product/STATUS.md`](docs/product/STATUS.md).
+> **وضعیت (به‌روز ۲۰۲۶-۱۱-۱۰):** بلوک اول P1 (دقت لمس + تنوع تمرین + اعتبارسنجی آموزشی) در جریان است. آخرین CI سبز کامل: runs **#195/#196** روی `cc4f5e2` (۱۳/۱۳ شبیه‌ساز + ۳۸ اسکرین‌شات واقعی). پس از آن، CI روی SHAهای جدید **قرمز** است با دو ریشه مستندشده: (الف) پرشدن سهمیه ذخیره‌سازی artifact حساب GitHub (شکست زیرساختی — مراحل build/test/lint سبز)، (ب) ۳ شکست flaky در instrumentation که شناسایی دقیقشان در run #203 ارتقا یافته است. ژنراتور تمرین بازنویسی شد (۱۴۵ واریانت معنایی، تکرار یکسان ۳۳٫۲٪→۷٫۴٪) و لایه لمس مهره‌ها به کف ۴۸dp رسید. جزئیات: [`docs/quality/P1-BLOCK-01-RESUME-AUDIT.md`](docs/quality/P1-BLOCK-01-RESUME-AUDIT.md). محدودیت‌ها: [`docs/product/KNOWN_LIMITATIONS.md`](docs/product/KNOWN_LIMITATIONS.md).
 
-## قابلیت‌های اصلی
+## چه چیزهایی دارد
 
 | قابلیت | توضیح |
 |---|---|
-| چرتکه تعاملی سوروبان ۱:۴ | حرکت مهره بهشتی (۵) و ۴ مهره زمینی با invariantهای قانونی؛ نمایش عدد زنده با اعداد فارسی |
-| مسیر آموزش L0 تا L5 | درس‌های نسخه‌بندی‌شده با مثال حل‌شده، تمرین هدایت‌شده/مستقل و کلید پاسخ راستی‌آزمایی‌شده توسط موتور |
+| چرتکه تعاملی سوروبان ۱:۴ | حرکت مهره بهشتی (۵) و ۴ مهره زمینی؛ **لایه لمس مستقل با کف ۴۸dp** (هدف لمسی جدا از اندازه بصری)؛ نمایش عدد زنده با اعداد فارسی |
+| مسیر آموزش L0 تا L5 | ۶ درس نسخه‌بندی‌شده با مثال حل‌شده + بانک ۴۷۰ تمرین تولیدی قطعی (۱۴۵ واریانت معنایی، دشواری ۵سطحی واقعی) |
 | طبقه‌بندی خطا | ۷ کد خطای آموزشی (E-REP تا E-HELP) با بازخورد محترمانه فارسی |
 | موتور تطبیقی | قواعد شفاف با ReasonCode؛ ممنوعیت ارتقا با یک پاسخ یا سرعت؛ مرور فاصله‌دار ۱/۳/۷/۱۴ روز |
 | آزمون تشخیصی | ۳ آیتم کوتاه برای تعیین نقطه شروع با سیاست محافظه‌کارانه |
@@ -18,91 +18,95 @@
 | حریم خصوصی (FR-12) | خروجی کامل JSON و حذف تراکنشی کامل داده کودک |
 | Offline-First | Room منبع حقیقت؛ صف Outbox با idempotencyKey برای همگام‌سازی آینده |
 
-## پیش‌نیازها
+## برای چه کسی؟
 
-- **JDK 17+** (تست‌شده با Temurin 21)
-- **Android SDK**: `compileSdk=34`, `minSdk=24`, `targetSdk=34` (تست‌شده با build-tools 34.0.0)
-- **Gradle 8.7** (از طریق wrapper دانلود می‌شود)
-- Kotlin **1.9.24** + AGP **8.4.2** + KSP **1.9.24-1.0.20** (نسخه‌ها در `build.gradle.kts` ریشه پین شده‌اند)
-
-## ساخت، اجرا و تست
-
-```bash
-# ۱) اجرای همه آزمون‌های واحد (دامنه + اپ؛ روی JVM، بدون شبیه‌ساز)
-./gradlew test
-
-# یا جداگانه:
-./gradlew :core-domain:test        # ۵۷ تست موتور چرتکه/تطبیقی/محتوا/گزارش/تعارض
-./gradlew testDebugUnitTest        # ۴۰ تست Room/PIN/مهاجرت/صوت (۳۵ Robolectric + ۵ JVM صوتی)
-
-# ۲) ساخت APK قابل نصب Debug
-./gradlew assembleDebug
-# خروجی: app/build/outputs/apk/debug/app-debug.apk
-
-# ۳) نصب روی دستگاه/شبیه‌ساز متصل
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
-
-پروژه از یک clone تازه قابل ساخت است؛ `local.properties` به‌صورت خودکار/دستی با `sdk.dir` ساخته می‌شود و نباید کامیت شود. CI در `.github/workflows/android-ci.yml` همین مراحل را روی هر PR اجرا می‌کند.
+- **کودک ۷–۹ سال**: درس‌های کوتاه (۶–۱۲ دقیقه) با چرتکه مجازی، بازخورد آرام، جشن پیشرفت و نشان‌های واقعی.
+- **والد**: داشبورد پیشرفت، کنترل صوت/حرکت/مقیاس متن، خروجی و حذف کامل داده.
+- **متخصص آموزشی/توسعه‌دهنده**: قراردادهای پذیرش مکتوب، ماتریس اعتبارسنجی ۸ محوری هر درس، بانک تمرین ممیزی‌پذیر با شواهد متعهدشده.
 
 ## معماری
 
+```mermaid
+flowchart TB
+    subgraph app[":app — Compose UI + Room + WorkManager"]
+        UI["ui/ onboarding → home → lesson → physical → parent"]
+        REPO["data/repository (LearningRepository)"]
+        DB[("data/local (Room, DAO, Outbox)")]
+    end
+    subgraph core[":core-domain — Pure Kotlin (بدون اندروید)"]
+        ENG["abacus/AbacusEngine (چرتکه ۱:۴)"]
+        GEN["exercises/ExerciseBankGenerator (قطعی، seedدار)"]
+        AD["adaptive/AdaptiveEngine + ErrorClassifier"]
+        CUR["curriculum/CurriculumValidator"]
+        REP["report/ParentReportBuilder + sync/SyncConflictResolver"]
+    end
+    JSON["app/src/main/assets/curriculum/mvp_curriculum_v1.json<br/>(۶ درس نسخه‌دار، authorApproval)"]
+    UI -->|"هر لمس مهره = یک رویداد"| ENG
+    UI --> REPO --> DB
+    GEN --> AD
+    CUR --> JSON
+    AD --> REPO
 ```
-┌───────────────────────────────────────────────┐
-│ :app (Compose UI + Room + WorkManager)        │
-│  ui/onboarding → home → lesson → parent       │
-│         ↓ (فراخوانی)                          │
-│  data/repository (LearningRepository)         │
-│  data/local (Room, DAO, Outbox)               │
-└──────────────┬────────────────────────────────┘
-               ↓ وابستگی یک‌طرفه
-┌───────────────────────────────────────────────┐
-│ :core-domain (Pure Kotlin — بدون اندروید)     │
-│  abacus/AbacusEngine — چرتکه ۱:۴ و گام‌ها     │
-│  adaptive/AdaptiveEngine + ErrorClassifier    │
-│  curriculum/CurriculumValidator               │
-│  report/ParentReportBuilder                   │
-│  sync/SyncConflictResolver                    │
-└───────────────────────────────────────────────┘
+
+- منطق ریاضی/تطبیقی **Pure Kotlin** و ۱۰۰٪ تست‌پذیر روی JVM (ADR-06 — [`docs/adr/DECISIONS.md`](docs/adr/DECISIONS.md)).
+- جریان یک پاسخ: لمس ← موتور ← `ErrorClassifier` ← ثبت تلاش در Room ← `AdaptiveEngine` ← به‌روزرسانی تسلط/مرور.
+- مرز تولید/انتخاب: بانک تمرین قطعی تولید می‌شود؛ انتخاب جلسه توسط موتور تطبیقی انجام می‌شود ([`docs/education/EXERCISE-GENERATOR-DESIGN.md`](docs/education/EXERCISE-GENERATOR-DESIGN.md)).
+
+## ساخت و تست
+
+```bash
+./gradlew test                  # همه آزمون‌های JVM (core-domain + app)
+./gradlew :core-domain:test     # فقط هسته دامنه (۱۱۲ تست)
+./gradlew testDebugUnitTest     # آزمون‌های Android unit (Robolectric)
+./gradlew lintDebug             # Android Lint
+./gradlew assembleDebug         # APK دیباگ → app/build/outputs/apk/debug/
+./gradlew installDebug installDebugAndroidTest   # برای instrumentation روی دستگاه/شبیه‌ساز متصل
 ```
 
-- منطق ریاضی و تطبیقی **Pure Kotlin** و ۱۰۰٪ تست‌پذیر روی JVM است (ADR-06).
-- رندر Compose فقط نمایش مدل است؛ هر لمس مهره یک رویداد به `AbacusEngine` می‌فرستد.
-- جریان یک پاسخ: لمس ← موتور ← بررسی با `ErrorClassifier` ← ثبت تلاش در Room ← `AdaptiveEngine` ← به‌روزرسانی تسلط/مرور.
+پیش‌نیازها: JDK 17+ (تست‌شده Temurin 21)، Android SDK (compileSdk 34 / minSdk 24)، Gradle 8.7 (wrapper). `local.properties` کامیت نمی‌شود. CI: `.github/workflows/android-ci.yml` — هر push: JVM + unit + lint + build؛ push همچنین instrumentation روی شبیه‌ساز KVM با جمع‌آوری اسکرین‌شات/گزارش واقعی و گاردهای صداقت شواهد (md5 فریم تکراری، حداقل ۱۰ تصویر، گزارش کارایی لمس).
 
-## دسترس‌پذیری
+## ساختار مخزن (خلاصه)
 
-- چیدمان RTL کامل و اعداد فارسی
-- اهداف لمسی مهره ۵۴×۴۴dp با فاصله؛ برچسب‌های TalkBack فارسی برای همه مهره‌ها و نمایشگر
-- کلید «کاهش حرکت» در تنظیمات (انیمیشن snap)
-- مقیاس متن قابل تنظیم (۱.۰ / ۱.۱ / ۱.۲۵) بر اساس گروه سنی
+```text
+UCMAS/
+├── .github/            # CI workflow + قالب‌های issue/PR
+├── app/                # ماژول اندروید (src، schemas/Room، res)
+├── core-domain/        # هسته Pure Kotlin + همه آزمون‌های JVM
+├── assets/
+│   ├── illustrations/  # تصاویر مفهومی ماسکات
+│   ├── reference/      # مجوزهای OFL فونت‌های باندل‌شده
+│   └── screenshots/    # گالری قبل/بعد + برش‌های موضوعی (شواهد واقعی CI)
+├── docs/
+│   ├── adr/            # سجل تصمیمات معماری
+│   ├── architecture/   # ساختار مخزن و معماری
+│   ├── audit/          # ممیزی‌های مستقل
+│   ├── curriculum/     # بازبینی برنامه درسی
+│   ├── design/         # اسناد طراحی (۵ سند)
+│   ├── education/      # ماتریس درس‌ها، تنوع تمرین، طراحی ژنراتور
+│   ├── product/        # وضعیت، بک‌لاگ، محدودیت‌ها
+│   ├── quality/        # دروازه‌های پذیرش P0/P1 + حسابرسی بازسازی
+│   ├── release/        # آمادگی انتشار
+│   ├── reports/        # دفتر کار + شواهد ماشینی متعهدشده (evidence/)
+│   ├── security/       # بازبینی امنیت
+│   └── testing/        # راهنما و نتایج آزمون
+├── app/src/main/assets/curriculum/   # منبع واحد محتوا (runtime)
+└── README.md · CHANGELOG.md · CONTRIBUTING.md · SECURITY.md
+```
 
-## حریم خصوصی
+دسترس‌پذیری: RTL کامل و اعداد فارسی؛ کف هدف لمسی ۴۸dp برای هر مهره (تست ماشینی ۴ اندازه صفحه)؛ TalkBack با CD فارسی همه مهره‌ها؛ کاهش حرکت و مقیاس متن قابل تنظیم. حریم خصوصی: بدون اینترنت/تبلیغ/ردیابی؛ پین والد PBKDF2-120k؛ حذف تراکنشی کامل (FR-12).
 
-- بدون اینترنت، بدون تبلیغ، بدون ردیابی؛ همه داده در Room محلی
-- نام مستعار اختیاری؛ بدون نام واقعی، کد ملی یا تاریخ تولد
-- رضایت والد نسخه‌بندی‌شده، خروجی JSON کامل و حذف تراکنشی (FR-12)
-- پین والد با PBKDF2-HMAC-SHA256 (۱۲۰٬۰۰۰ تکرار + salt تصادفی + فرمت نسخه‌دار) ذخیره می‌شود و رکوردهای قدیمی SHA-256 در نخستین ورود موفق شفاف مهاجرت می‌کنند (ADR-09 به‌روز؛ Keystore پس از MVP — L-10)
+## مشارکت
 
-## محدودیت‌های شناخته‌شده MVP
+راهنمای کامل شاخه/کامیت/PR/بازبینی: [`CONTRIBUTING.md`](CONTRIBUTING.md) · گزارش آسیب‌پذیری: [`SECURITY.md`](SECURITY.md) · تاریخ نسخه‌ها: [`CHANGELOG.md`](CHANGELOG.md)
 
-- درس‌های L6 و L7 محتوا ندارند؛ موتور و UI این را صادقانه اعلام می‌کنند و در L5 تثبیت ادامه می‌یابد.
-- همگام‌سازی ابری: مکانیزم Outbox/تعارض کامل است ولی کلاینت شبکه و سرور وجود ندارد (ADR-12).
-- صوت فارسی (FR-13) با TTS سیستم پیاده‌سازی شده است (گیت والد + کاهش شایسته — فاز ۷)؛ **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد — L-2).
-- یادآور محلی (FR-14) خارج از محدوده MVP است (فعال‌سازی نیازمند تصمیم صریح کارفرما).
-- آزمون instrumentation و ۱۶ اسکرین‌شات واقعی روی شبیه‌ساز KVM در CI انجام می‌شود (run #125)؛ آزمون لمسی/TalkBack روی دستگاه فیزیکی باقی است (L-6/L-8). فهرست کامل در `docs/product/STATUS.md`.
+### نقشه مستندات
 
-## مستندات تکمیلی
-
-- [`docs/audit/AUDIT.md`](docs/audit/AUDIT.md) — گزارش ممیزی مستندات و ترمیم کد
-- [`docs/audit/CODE_REVIEW_FINDINGS.md`](docs/audit/CODE_REVIEW_FINDINGS.md) — یافته‌های بازبینی کد با شناسه/شدت/وضعیت
-- [`docs/adr/DECISIONS.md`](docs/adr/DECISIONS.md) — تصمیمات فنی (ADR)
-- [`docs/product/STATUS.md`](docs/product/STATUS.md) — وضعیت قابلیت‌ها و کارهای باقی‌مانده
-- [`docs/testing/TESTING.md`](docs/testing/TESTING.md) — فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده
-- [`docs/design/`](docs/design/) — بازطراحی P0: ممیزی، مفاهیم، هویت بصری، Design System و گالری تصاویر واقعی
-- [`docs/security/SECURITY-REVIEW.md`](docs/security/SECURITY-REVIEW.md) — بازبینی امنیت و حریم خصوصی
-- [`docs/curriculum/CURRICULUM_REVIEW.md`](docs/curriculum/CURRICULUM_REVIEW.md) — وضعیت محتوای آموزشی و تأیید انسانی
-- [`docs/release/RELEASE-READINESS.md`](docs/release/RELEASE-READINESS.md) — معیارهای پذیرش و آمادگی انتشار
-- [`docs/product/KNOWN_LIMITATIONS.md`](docs/product/KNOWN_LIMITATIONS.md) — محدودیت‌های تأییدشده
-- [`docs/quality/TRACEABILITY.md`](docs/quality/TRACEABILITY.md) — ماتریس ردیابی FR-01..FR-15
-- [`docs/reports/WORKLOG.md`](docs/reports/WORKLOG.md) — دفتر کار مرحله‌به‌مرحله
+| دسته | مسیر |
+|---|---|
+| وضعیت و برنامه | [`docs/product/STATUS.md`](docs/product/STATUS.md) · [`docs/product/BACKLOG-45.md`](docs/product/BACKLOG-45.md) |
+| پذیرش و کیفیت | [`docs/quality/P0R2-ACCEPTANCE.md`](docs/quality/P0R2-ACCEPTANCE.md) · [`docs/quality/TRACEABILITY.md`](docs/quality/TRACEABILITY.md) · [`docs/quality/P1-BLOCK-01-ACCEPTANCE.md`](docs/quality/P1-BLOCK-01-ACCEPTANCE.md) |
+| آموزشی | [`docs/education/LESSON-VALIDATION-MATRIX.md`](docs/education/LESSON-VALIDATION-MATRIX.md) · [`docs/education/EXERCISE-DIVERSITY-AUDIT.md`](docs/education/EXERCISE-DIVERSITY-AUDIT.md) · [`docs/education/EXERCISE-GENERATOR-DESIGN.md`](docs/education/EXERCISE-GENERATOR-DESIGN.md) · [`docs/curriculum/CURRICULUM_REVIEW.md`](docs/curriculum/CURRICULUM_REVIEW.md) |
+| طراحی و دارایی‌ها | [`docs/design/`](docs/design/) · [`assets/screenshots/`](assets/screenshots/) · [`assets/illustrations/`](assets/illustrations/) |
+| آزمون و انتشار | [`docs/testing/TESTING.md`](docs/testing/TESTING.md) · [`docs/release/RELEASE-READINESS.md`](docs/release/RELEASE-READINESS.md) |
+| ممیزی و امنیت | [`docs/audit/AUDIT.md`](docs/audit/AUDIT.md) · [`docs/audit/CODE_REVIEW_FINDINGS.md`](docs/audit/CODE_REVIEW_FINDINGS.md) · [`docs/security/SECURITY-REVIEW.md`](docs/security/SECURITY-REVIEW.md) |
+| شواهد و تصمیمات | [`docs/reports/evidence/`](docs/reports/evidence/) · [`docs/adr/DECISIONS.md`](docs/adr/DECISIONS.md) · [`docs/reports/WORKLOG.md`](docs/reports/WORKLOG.md) |
