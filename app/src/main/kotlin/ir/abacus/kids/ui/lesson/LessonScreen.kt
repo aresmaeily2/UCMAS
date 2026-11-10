@@ -262,6 +262,30 @@ fun LessonScreen(
                     }
                 }
 
+                // ── چیپ مقدار سنجاق‌شده (فقط compact): CD قرارداد «مقدار فعلی چرتکه…» همیشه در دید —
+                // تطبیق A-4 (run #213/#215): در پنجرهٔ ‎≈۳۸۹dp هندسهٔ «سؤال + چرتکهٔ کامل با کف ۴۸dp + جزئیات»
+                // امکان‌ناپذیر است؛ مقدار سنجاق می‌شود و ناحیه چرتکه اسکرول‌پذیر می‌گردد (هر هدف ≥۴۸dp
+                // و کاملاً reachable — آزمون t01 reachability را اثبات می‌کند)
+                if (lessonCompact) {
+                    val chipValue = state.abacusState.toNumber().toPersianDigits()
+                    val chipCd = stringResource(R.string.abacus_value_cd, chipValue)
+                    Surface(
+                        color = spec.secondary.copy(alpha = 0.14f),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .padding(top = 4.dp)
+                            .semantics { contentDescription = chipCd },
+                    ) {
+                        Text(
+                            text = stringResource(R.string.abacus_value_label, chipValue),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = spec.primary,
+                            fontFamily = Lalezar,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
+                        )
+                    }
+                }
+
                 // ── چرتکه: فضای باقی‌مانده را می‌گیرد و در نمایشگر کوچک جمع می‌شود (بخش C) ──
                 // P0-R2-fix7 (ریشه‌یابی run #157): مقیاس با اندازه‌گیریِ «ذاتیِ بی‌سقف»
                 // در همان پاس چیدمان (AbacusFitArea) حل می‌شود؛ سازوکار پیشین
@@ -269,20 +293,35 @@ fun LessonScreen(
                 // صفحه‌های خیلی کوچک فعال نمی‌شد و هدف‌های لمسی مهره‌ها با ارتفاع صفر
                 // فرومی‌پاشیدند (b01: مقدار روی «۰» قفل شد). قرارداد semantics و
                 // رفتار مهره‌ها دقیقاً حفظ شده است.
-                AbacusFitArea(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                ) { abacusScale ->
+                val abacusContent: @Composable (Float) -> Unit = { abacusScale ->
                     InteractiveAbacusComposable(
                         state = state.abacusState,
                         reduceMotion = reduceMotion,
                         fontScale = fontScale,
                         scale = abacusScale,
                         compact = lessonCompact,
+                        showValueDisplay = !lessonCompact,
                         onToggleHeavenBead = viewModel::onToggleHeavenBead,
                         onSetEarthBeads = viewModel::onSetEarthBeads,
                     )
+                }
+                if (lessonCompact) {
+                    // تطبیق A-4: ناحیه چرتکه در compact اسکرول‌پذیر است (سقف مقیاس ۰٫۶) تا
+                    // همهٔ هدف‌های ≥۴۸dp کامل reachable بمانند؛ سؤال و چیپ مقدار سنجاق‌اند
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .verticalScroll(rememberScrollState()),
+                    ) {
+                        AbacusFitArea(modifier = Modifier.fillMaxWidth(), maxScale = 0.6f) { abacusContent(it) }
+                    }
+                } else {
+                    AbacusFitArea(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                    ) { abacusContent(it) }
                 }
 
                 // ── ناحیه جزئیات پایین (قابل اسکرول): هدف درس، مثال، بازخورد، راهنما + اقدام‌ها ──

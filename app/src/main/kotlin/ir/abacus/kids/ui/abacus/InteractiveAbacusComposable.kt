@@ -97,6 +97,7 @@ fun InteractiveAbacusComposable(
     fontScale: Float = 1.0f,
     scale: Float = 1.0f,
     compact: Boolean = false,
+    showValueDisplay: Boolean = true,
     interactive: Boolean = true,
     onToggleHeavenBead: (rodIndex: Int, activate: Boolean) -> Unit = { _, _ -> },
     onSetEarthBeads: (rodIndex: Int, activeCount: Int) -> Unit = { _, _ -> },
@@ -113,9 +114,10 @@ fun InteractiveAbacusComposable(
                 .padding(((if (compact) 6 else 12) * s).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // نمایشگر عدد معادل وضعیت مهره‌ها — در compact حذف بصری و CD به قاب چرتکه منتقل
-            // می‌شود (تطبیق ارتفاع A-4 در پنجرهٔ ‎≈۳۸۹dp؛ CD قرارداد آزمون‌ها و TalkBack است)
-            if (!compact) Surface(
+            // نمایشگر عدد معادل وضعیت مهره‌ها — در compact نمایشگر بصریِ درون‌چرتکه حذف می‌شود
+            // و «چیپ مقدار سنجاق‌شده» بیرون ناحیه اسکرول (LessonScreen) CD قرارداد را حمل می‌کند
+            // (تطبیق ارتفاع A-4؛ CD همیشه در دید است)
+            if (showValueDisplay) Surface(
                 color = spec.surface,
                 shape = RoundedCornerShape(18.dp),
                 shadowElevation = 3.dp,
@@ -149,9 +151,7 @@ fun InteractiveAbacusComposable(
                         Brush.verticalGradient(listOf(spec.abacusFrameTop, spec.abacusFrame)),
                         RoundedCornerShape(22.dp),
                     )
-                    .padding(((if (compact) 6 else 12) * s).dp)
-                    // در compact CD «مقدار فعلی چرتکه…» روی قاب است (نمایشگر بصری حذف شده — تطبیق A-4)
-                    .then(if (compact) Modifier.semantics { contentDescription = valueCd } else Modifier),
+                    .padding(((if (compact) 6 else 12) * s).dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 for (rodIndex in 0 until state.rodCount) {

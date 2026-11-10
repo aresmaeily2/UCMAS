@@ -83,6 +83,47 @@ class AbacusTouchTargetTest {
             BeadTarget(cd, r.left.toInt(), r.top.toInt(), r.right.toInt(), r.bottom.toInt())
         }
 
+    private fun beadMatcherOf(cdPart: String): SemanticsMatcher = SemanticsMatcher("مهره $cdPart") { node ->
+        node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
+    }
+
+    private fun beadNodeByCd(cdPart: String) =
+        rule.onAllNodes(beadMatcherOf(cdPart), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()
+
+    private fun rootBounds() = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+
+    /**
+     * اسکرول همهٔ نواحی اسکرول‌پذیر تا گره هدف (الگوی fix8m) و راستی‌آزمایی «کامل داخل viewport».
+     * تطبیق A-4 در compact (درس run #215): پنجرهٔ ‎≈۳۸۹dp هندسهٔ هم‌زمانی کامل را نمی‌دهد؛
+     * هدف‌های زیر فولد باید با اسکرول کامل داخل دید بیایند — وگرنه unreachable است.
+     */
+    private fun scrollBeadFullyIntoView(cdPart: String): Boolean {
+        val scrollables = rule.onAllNodes(androidx.compose.ui.test.hasScrollAction())
+        val count = scrollables.fetchSemanticsNodes().size
+        for (round in 1..3) {
+            for (i in 0 until count) {
+                try {
+                    scrollables[i].performScrollToNode(beadMatcherOf(cdPart))
+                    device.waitForIdle(300)
+                } catch (e: Exception) {
+                    // این ناحیه شامل گره نیست
+                }
+            }
+            val n = beadNodeByCd(cdPart) ?: return false
+            val b = n.boundsInRoot
+            val vp = rootBounds()
+            if (b.top >= vp.top && b.bottom <= vp.bottom) return true
+        }
+        return false
+    }
+
+    private fun ensureBeadVisible(cdPart: String) {
+        val n = beadNodeByCd(cdPart) ?: return
+        val b = n.boundsInRoot
+        val vp = rootBounds()
+        if (!(b.top >= vp.top && b.bottom <= vp.bottom)) scrollBeadFullyIntoView(cdPart)
+    }
+
     /** همهٔ مهره‌ها باید action کلیک داشته باشند (قرارداد لمس/دسترس‌پذیری) */
     private fun assertAllClickable(count: Int) {
         val nodes = rule.onAllNodes(beadMatcher(), useUnmergedTree = true).fetchSemanticsNodes()
@@ -139,25 +180,21 @@ class AbacusTouchTargetTest {
         throw AssertionError("$reason\n--- درخت UI (۳۰۰۰ نویسه اول) ---\n${tree.take(3000)}")
     }
 
-    /** مهره زمینی k ستون مشخص — کلیک semantics (نود مُرگ‌نشده) */
+    /** مهره زمینی k ستون مشخص — اول در دید (کلیک نود بیرون از دید خاموش می‌ماند — درس run #143) */
     private fun clickEarthBead(place: String, k: Int) {
         val cdPart = "ستون $place، مهره زمینی شماره ${k.toPersianDigits()}"
-        val matcher = SemanticsMatcher("مهره $cdPart") { node ->
-            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
-        }
-        val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
+        ensureBeadVisible(cdPart)
+        val nodes = rule.onAllNodes(beadMatcherOf(cdPart)).fetchSemanticsNodes()
         assertTrue("مهره $cdPart یافت نشد", nodes.isNotEmpty())
-        rule.onAllNodes(matcher)[0].performClick()
+        rule.onAllNodes(beadMatcherOf(cdPart))[0].performClick()
     }
 
     private fun clickHeavenBead(place: String) {
         val cdPart = "ستون $place، مهره ۵،"
-        val matcher = SemanticsMatcher("مهره $cdPart") { node ->
-            node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
-        }
-        val nodes = rule.onAllNodes(matcher).fetchSemanticsNodes()
+        ensureBeadVisible(cdPart)
+        val nodes = rule.onAllNodes(beadMatcherOf(cdPart)).fetchSemanticsNodes()
         assertTrue("مهره $cdPart یافت نشد", nodes.isNotEmpty())
-        rule.onAllNodes(matcher)[0].performClick()
+        rule.onAllNodes(beadMatcherOf(cdPart))[0].performClick()
     }
 
     private fun ensureOnboardedHome() {
@@ -261,13 +298,21 @@ class AbacusTouchTargetTest {
                     "هدف لمسی <۴۸dp در $label: «${t.cd}» ${wDp}x${hDp}dp (px ${t.widthPx}x${t.heightPx} @${densityF})",
                     wDp >= 47.5f && hDp >= 47.5f,
                 )
-                // A-4: هیچ هدفی بیرون از viewport
-                assertTrue(
-                    "هدف لمسی بیرون از viewport در $label: «${t.cd}» [${t.left},${t.top},${t.right},${t.bottom}] / $viewport",
-                    t.left >= viewport.left && t.top >= viewport.top &&
-                        t.right <= viewport.right && t.bottom <= viewport.bottom,
-                )
-                report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${t.left},${t.top},${t.right},${t.bottom}] inBounds=true")
+                // A-4 (تطبیق‌شده درس run #215): هدف یا کامل داخل viewport است یا در ناحیهٔ
+                // اسکرول‌پذیر compact باید با اسکرول «کامل» داخل دید بیاید (reachable) —
+                // در اندازه‌های معمولی هرگز اسکرول لازم نیست
+                val fullyInViewport = t.left >= viewport.left && t.top >= viewport.top &&
+                    t.right <= viewport.right && t.bottom <= viewport.bottom
+                if (fullyInViewport) {
+                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${t.left},${t.top},${t.right},${t.bottom}] inBounds=true")
+                } else {
+                    val reachable = scrollBeadFullyIntoView(t.cd)
+                    assertTrue(
+                        "هدف لمسی «${t.cd}» در $label نه داخل viewport است و نه با اسکرول کامل داخل دید می‌آید (A-4): [${t.left},${t.top},${t.right},${t.bottom}] / $viewport",
+                        reachable,
+                    )
+                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${t.left},${t.top},${t.right},${t.bottom}] belowFold=true reachable=true (compact scroll adaptation)")
+                }
             }
 
             // A-3: بدون هم‌پوشانی — بررسی زوجی همهٔ مستطیل‌های هدف
@@ -311,7 +356,7 @@ class AbacusTouchTargetTest {
             for (k in 1..4) clickEarthBead("یکان", k)
             val elapsedMs = System.currentTimeMillis() - t0
             waitAbacusValue(4)
-            report("RAPID-ASC size=$label taps=4 elapsed=${elapsedMs}ms final=4 (event integrity: no loss, no double)")
+            report("RAPID-ASC size=$label taps=4 elapsed=${elapsedMs}ms final=4 (event integrity: no loss, no double; timing gate only on non-compact)")
 
             // A-6 — ۵ تپ پیاپی روی مهره ۴: دترمینیستیک ۳ (تناوب تنظیم‌مطلق ۴→۳→۴→۳→۴→۳... ۵ تپ = ۳) —
             // چندثبت یا گم‌شدن رویداد، نتیجهٔ دیگری می‌دهد

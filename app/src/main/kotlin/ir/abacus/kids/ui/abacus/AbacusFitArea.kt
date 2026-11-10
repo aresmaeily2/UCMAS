@@ -53,6 +53,9 @@ import kotlin.math.abs
 fun AbacusFitArea(
     modifier: Modifier = Modifier,
     minScale: Float = 0.15f,
+    // سقف مقیاس — در compact اسکرول‌پذیر، ناحیه ارتفاع بی‌کران دارد؛ بدون سقف، scale روی ۱
+    // می‌ماند و چرتکه عریض‌تر از صفحه می‌شود (تطبیق A-4 در ۴۸۰×۸۰۰)
+    maxScale: Float = 1f,
     maxFitSteps: Int = 6,
     content: @Composable (scale: Float) -> Unit,
 ) {
@@ -81,7 +84,7 @@ fun AbacusFitArea(
                         measuredOnce = true
                         // کف لمس فعال شده (ارتفاع محتوا با scale دیگر تغییر نمی‌کند) ⇒ توقف
                         if (size.height == lastMeasuredH) return@onSizeChanged
-                        val want = (availHpx.toFloat() / size.height).coerceIn(minScale, 1f)
+                        val want = (availHpx.toFloat() / size.height).coerceIn(minScale, maxScale)
                         // فقط کوچک‌کننده — استدلال یکنوایی در KDoc بالا
                         if (want < scale && abs(want - scale) > 0.02f && steps < maxFitSteps) {
                             scale = want
