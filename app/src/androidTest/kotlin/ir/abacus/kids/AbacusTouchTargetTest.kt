@@ -243,6 +243,9 @@ class AbacusTouchTargetTest {
 
             val densityF = screenDensity()
             val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            // شواهد پنجره واقعی (درس run #209: در ۴۸۰×۸۰۰@۲۴۰ پنجره اپ ۵۸۳px بود نه ۸۰۰px —
+            // اندازه پنجره ≠ اندازه فیزیکی؛ مرز هدف‌ها باید نسبت به «همین» viewport سنجیده شود)
+            report("WINDOW size=$label rootPx=${viewport.width.toInt()}x${viewport.height.toInt()} density=${screenDensity()}")
             val targets = collectBeadTargets()
             assertTrue("هیچ هدف لمسی مهره یافت نشد ($label)", targets.size == 25)
 

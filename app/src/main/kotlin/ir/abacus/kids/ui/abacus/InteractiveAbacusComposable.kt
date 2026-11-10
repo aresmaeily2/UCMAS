@@ -77,8 +77,13 @@ fun String.toPersianDigits(): String {
  *     پس هم لمس کودک روی مهرهٔ مرئی به همان مهره می‌رسد، هم ناحیه‌های لمسی هیچ‌گاه
  *     هم‌پوشان نمی‌شوند، هم هیچ هدفی بیرون از محدوده‌اش قرار نمی‌گیرد.
  *  ۴) مهره بهشتی: اسلات با کف ۴۸dp + سفر ۲۸×scale؛ فرمول همین تضمین را می‌دهد.
- *  ۵) [compact] (حالت فشرده برای نمایشگرهای خیلی کوچک): برچسب جایگاه‌ها مخفی و
- *     فاصله‌های تزئینی فشرده می‌شوند — کف‌های ۴۸dp لمسی در این حالت هم برقرارند.
+ *  ۵) [compact] (حالت فشرده برای نمایشگرهای خیلی کوچک): برچسب جایگاه‌ها و رقم هر ستون مخفی،
+ *     فاصله‌های تزئینی فشرده — کف‌های ۴۸dp لمسی در این حالت هم برقرارند.
+ *     P1-BLOCK-01 (ریشه‌یابی run #209 — یافتهٔ t01): با کف‌های ۴۸dp، ارتفاع حداقلی چرتکه در
+ *     ۴۸۰×۸۰۰@۲۴۰ (پنجرهٔ واقعی ‎≈۳۸۹dp) از فضای موجود بیشتر می‌شد و مهره ۴ زیر فولد می‌رفت
+ *     (نقض A-4). تطبیق مستند چیدمان (مجاز طبق مأموریت PART 4): سفر بهشتی ۲۸s→۲۰s،
+ *     خط میانی ۱۰s→۶s، رقم ستون مخفی، نمایشگر مقدار لاغرتر، پدینگ‌های تزئینی کمتر،
+ *     ارتفاع ناحیه جزئیات ۵۶→۴۴dp. کف ۴۸dp و قرارداد CDها دست‌نخورده‌اند.
  *  ۶) [interactive=false] (نمایش VISUALIZE تمرین فیزیکی): اسلات‌ها action کلیک
  *     ندارند تا «هدف لمسی مرده» ثبت نشود؛ CD و ظاهر حفظ می‌شود.
  *
@@ -107,7 +112,7 @@ fun InteractiveAbacusComposable(
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(((if (compact) 8 else 12) * s).dp),
+                .padding(((if (compact) 6 else 12) * s).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // نمایشگر عدد معادل وضعیت فعلی مهره‌ها — عدد قهرمان صفحه (فونت نمایشی Lalezar)
@@ -117,7 +122,7 @@ fun InteractiveAbacusComposable(
                 shadowElevation = 3.dp,
                 border = androidx.compose.foundation.BorderStroke(1.5.dp, spec.primary.copy(alpha = 0.35f)),
                 modifier = Modifier
-                    .padding(bottom = ((if (compact) 8 else 12) * s).dp)
+                    .padding(bottom = ((if (compact) 6 else 12) * s).dp)
                     .semantics {
                         contentDescription = valueCd
                     },
@@ -127,10 +132,10 @@ fun InteractiveAbacusComposable(
                         text = stringResource(R.string.abacus_value_label, abacusValue),
                         color = spec.primary,
                         fontFamily = Lalezar,
-                        fontSize = (26 * fontScale * s).toInt().coerceAtLeast(8).sp,
+                        fontSize = ((if (compact) 20 else 26) * fontScale * s).toInt().coerceAtLeast(8).sp,
                         modifier = Modifier.padding(
-                            horizontal = ((if (compact) 14 else 22) * s).dp,
-                            vertical = ((if (compact) 5 else 8) * s).dp,
+                            horizontal = ((if (compact) 10 else 22) * s).dp,
+                            vertical = ((if (compact) 3 else 8) * s).dp,
                         ),
                     )
                 }
@@ -145,7 +150,7 @@ fun InteractiveAbacusComposable(
                         Brush.verticalGradient(listOf(spec.abacusFrameTop, spec.abacusFrame)),
                         RoundedCornerShape(22.dp),
                     )
-                    .padding(((if (compact) 8 else 12) * s).dp),
+                    .padding(((if (compact) 6 else 12) * s).dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 for (rodIndex in 0 until state.rodCount) {
@@ -195,7 +200,7 @@ private fun AbacusRodColumn(
     // دقیقاً در ۷۰×scale جا می‌شود؛ زیر آستانهٔ ۰٫۶۸۶ کف ۴۸dp می‌ماند و ۲۲s+۴۸s ≤ ۴۸ برقرار است.
     val earthSlotPitch = maxOf(48f, 70f * scale).dp
     val heavenSlotHeight = maxOf(48f, 48f * scale).dp // کف لمس مهره ۵
-    val heavenTravel = (28f * scale).dp               // سفر فعال‌سازی مهره ۵ (حفظ ظاهر)
+    val heavenTravel = ((if (compact) 20f else 28f) * scale).dp // سفر فعال‌سازی مهره ۵ (حفظ ظاهر؛ در compact کوتاه‌تر — تطبیق A-4)
     val slotWidth = maxOf(48f, 56f * scale).dp        // کف عرض ناحیه لمس
     val rodWidth = maxOf(64f * scale, 56f).dp
 
@@ -213,7 +218,7 @@ private fun AbacusRodColumn(
                 if (isHighlighted) spec.secondary.copy(alpha = 0.22f) else Color.Transparent,
                 RoundedCornerShape(12.dp),
             )
-            .padding(vertical = ((if (compact) 4 else 6) * scale).dp),
+            .padding(vertical = ((if (compact) 3 else 6) * scale).dp),
     ) {
         if (!compact) {
             Text(
@@ -265,7 +270,7 @@ private fun AbacusRodColumn(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height((10 * scale).dp)
+                .height(((if (compact) 6 else 10) * scale).dp)
                 .background(spec.abacusBeam, RoundedCornerShape(3.dp)),
         )
 
@@ -329,10 +334,10 @@ private fun AbacusRodColumn(
             }
         }
 
-        Spacer(modifier = Modifier.height(((if (compact) 4 else 6) * scale).dp))
+        Spacer(modifier = Modifier.height(((if (compact) 3 else 6) * scale).dp))
 
-        // نمایش رقم همین ستون در پایین ستون
-        Surface(
+        // نمایش رقم همین ستون در پایین ستون — در compact مخفی (تطبیق ارتفاع A-4؛ CD قراردادی ندارد)
+        if (!compact) Surface(
             color = if (rodState.digitValue > 0) spec.secondary.copy(alpha = 0.16f) else Color.Transparent,
             shape = RoundedCornerShape(8.dp),
         ) {

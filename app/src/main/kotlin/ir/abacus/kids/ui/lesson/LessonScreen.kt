@@ -96,7 +96,10 @@ fun LessonScreen(
     androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val lessonCompact = maxHeight < 500.dp
         val detailsHeightDp = if (lessonCompact) {
-            56.dp
+            // P1-BLOCK-01 (run #209 تطبیق A-4): ۵۶→۴۴dp — کف‌های ۴۸dp مهره‌ها ارتفاع حداقلی
+            // چرتکه ساختند که با ۵۶dp جزئیات، مهره ۴ در ۴۸۰×۸۰۰ زیر فولد می‌رفت؛ ناحیه جزئیات
+            // اسکرول‌پذیر است و دکمه‌ها با اسکرول قطعی در دسترس می‌مانند
+            44.dp
         } else {
             (maxHeight.value * 0.16f).dp.coerceIn(80.dp, 150.dp)
         }
