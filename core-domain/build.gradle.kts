@@ -1,6 +1,6 @@
 // Pure-Kotlin JVM module: abacus domain, adaptive engine, error taxonomy.
 // Deliberately free of any Android dependency so the whole learning core is
-// unit-testable on the JVM (see docs/DECISIONS.md ADR-06).
+// unit-testable on the JVM (see docs/adr/DECISIONS.md ADR-06).
 plugins {
     id("org.jetbrains.kotlin.jvm")
     id("org.jetbrains.kotlin.plugin.serialization")

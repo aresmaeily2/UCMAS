@@ -1,6 +1,6 @@
 # حسابرسی کیفیت بانک تمرین — P1-2 (مأموریت‌های ۳، ۴۱، ۴۲ منشور)
 
-تاریخ ممیزی: ۲۰۲۶-۱۱-۰۷ · Agent مسئول: 2 (Learning) با اجرای مجدد Agent 5 (QA) · روش: اجرای قطعی ژنراتور با seedهای ثبت‌شده روی JVM محلی (runner `ExerciseBankAudit` — متد در docs/BACKLOG-45.md P1-2) + بازخوانی کد `core-domain/src/main/kotlin/ir/abacus/kids/domain/exercises/ExerciseBank.kt`
+تاریخ ممیزی: ۲۰۲۶-۱۱-۰۷ · Agent مسئول: 2 (Learning) با اجرای مجدد Agent 5 (QA) · روش: اجرای قطعی ژنراتور با seedهای ثبت‌شده روی JVM محلی (runner `ExerciseBankAudit` — متد در docs/product/BACKLOG-45.md P1-2) + بازخوانی کد `core-domain/src/main/kotlin/ir/abacus/kids/domain/exercises/ExerciseBank.kt`
 
 ## ۱) متریک‌های واقعی اندازه‌گیری‌شده (قابل بازتولید)
 

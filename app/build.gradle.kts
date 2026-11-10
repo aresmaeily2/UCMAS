@@ -86,7 +86,7 @@ dependencies {
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
 
-    // Resilient local outbox processing (server binding postponed; see docs/DECISIONS.md ADR-12)
+    // Resilient local outbox processing (server binding postponed; see docs/adr/DECISIONS.md ADR-12)
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
     // Kotlinx Serialization for Versioned Curriculum & Data Export

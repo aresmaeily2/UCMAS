@@ -23,7 +23,7 @@ import java.io.File
  *  ۵) عبور از درس فقط با «تعداد سؤال» رخ نمی‌دهد (سه گیت مستقل)
  *
  * خروجی واقعی هر سناریو (اعداد و کد تصمیم) در
- * docs/evidence/adaptive-report.md ثبت و هم‌نسخگی آن با کد در CI سنجیده می‌شود.
+ * docs/reports/evidence/adaptive-report.md ثبت و هم‌نسخگی آن با کد در CI سنجیده می‌شود.
  */
 class AdaptiveScenarioEvidenceTest {
 
@@ -257,13 +257,13 @@ class AdaptiveScenarioEvidenceTest {
     fun `five adaptive scenarios produce repeatable outcomes`() {
         val report = buildReport()
         val root = repoRoot()
-        val file = File(root, "docs/evidence/adaptive-report.md")
+        val file = File(root, "docs/reports/evidence/adaptive-report.md")
         if (!file.exists()) {
             file.parentFile.mkdirs()
             file.writeText(report)
             org.junit.Assert.fail("فایل شواهد ساخته شد؛ دوباره اجرا کنید تا هم‌نسخه‌بودن تأیید شود")
         }
-        assertEquals("docs/evidence/adaptive-report.md با خروجی کد هم‌نسخه نیست", report, file.readText())
+        assertEquals("docs/reports/evidence/adaptive-report.md با خروجی کد هم‌نسخه نیست", report, file.readText())
     }
 
     private fun repoRoot(): File {

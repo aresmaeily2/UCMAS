@@ -1,7 +1,7 @@
 # ممیزی تنوع بانک تمرین (Agent 5 — Independent Educational Review + Agent 3-B)
 
 مأموریت: P1-BLOCK-01 · PART 6 · تاریخ: ۲۰۲۶-۱۱-۱۰
-پایه شواهد: `docs/evidence/exercise-bank-report.md` + `exercise-bank-table.csv` (نسخه متعهدشدهٔ کامیت `14dd54a`، بازتولید قطعی با آزمون `ExerciseBankEvidenceTest`) · مبنای پیشین: `docs/evidence/exercise-bank-audit-2026-11-07.md` (پایه ۴۷۰ تمرین، تکرار الگو ۳۳٫۲٪)
+پایه شواهد: `docs/reports/evidence/exercise-bank-report.md` + `exercise-bank-table.csv` (نسخه متعهدشدهٔ کامیت `14dd54a`، بازتولید قطعی با آزمون `ExerciseBankEvidenceTest`) · مبنای پیشین: `docs/reports/evidence/exercise-bank-audit-2026-11-07.md` (پایه ۴۷۰ تمرین، تکرار الگو ۳۳٫۲٪)
 معیارهای پذیرش: B-1..B-8 در `docs/quality/P1-BLOCK-01-ACCEPTANCE.md` §۳
 
 ---
@@ -20,7 +20,7 @@
 
 ## ۲) متریک‌های استخراج‌شده از اجرای واقعی ژنراتور (B-1/B-2/B-4)
 
-داده از `docs/evidence/exercise-bank-table.csv` (نسخه متعهدشده، هم‌آزمون با کد):
+داده از `docs/reports/evidence/exercise-bank-table.csv` (نسخه متعهدشده، هم‌آزمون با کد):
 
 | درس | تمرین بانک | الگوهای مستقل | variantId متمایز | ترکیب عددی مستقل | دشواری ۱/۲/۳/۴/۵ | قالب‌ها |
 |---|---|---|---|---|---|---|

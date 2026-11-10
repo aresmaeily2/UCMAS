@@ -35,13 +35,13 @@
 
 | نام در دستور | فایل معادل در این مخزن | توضیح |
 |---|---|---|
-| `docs/AUDIT.md` | `docs/AUDIT.md` | موجود |
-| `docs/STATUS.md` | `docs/STATUS.md` | موجود و به‌روز |
-| `docs/TESTING.md` | `docs/TESTING.md` | همین نسخه جدید |
-| `docs/SECURITY.md` | `docs/SECURITY-REVIEW.md` | معادل موجود — برای پرهیز از نسخه متناقض، فایل جدید ساخته نشد |
-| `docs/CURRICULUM_REVIEW.md` | `docs/CURRICULUM_REVIEW.md` | همین نسخه جدید |
-| `docs/RELEASE_CHECKLIST.md` | `docs/RELEASE-READINESS.md` | معادل موجود — فایل جدید ساخته نشد |
-| `docs/KNOWN_LIMITATIONS.md` | `docs/KNOWN_LIMITATIONS.md` | همین نسخه جدید |
+| `docs/audit/AUDIT.md` | `docs/audit/AUDIT.md` | موجود |
+| `docs/product/STATUS.md` | `docs/product/STATUS.md` | موجود و به‌روز |
+| `docs/testing/TESTING.md` | `docs/testing/TESTING.md` | همین نسخه جدید |
+| `SECURITY.md` | `docs/security/SECURITY-REVIEW.md` | معادل موجود — برای پرهیز از نسخه متناقض، فایل جدید ساخته نشد |
+| `docs/curriculum/CURRICULUM_REVIEW.md` | `docs/curriculum/CURRICULUM_REVIEW.md` | همین نسخه جدید |
+| `docs/RELEASE_CHECKLIST.md` | `docs/release/RELEASE-READINESS.md` | معادل موجود — فایل جدید ساخته نشد |
+| `docs/product/KNOWN_LIMITATIONS.md` | `docs/product/KNOWN_LIMITATIONS.md` | همین نسخه جدید |
 
 ## ۴. توصیه انتشار (خلاصه — جزئیات در RELEASE-READINESS §۸)
 

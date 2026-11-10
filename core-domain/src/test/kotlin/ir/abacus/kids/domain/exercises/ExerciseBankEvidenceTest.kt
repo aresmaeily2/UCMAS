@@ -14,7 +14,7 @@ import java.io.File
  *    بازتولید جواب از عملوندها بدون استفاده از کلید پاسخ ژنراتور:
  *    جمع/تفریق مستقیم، زنجیره عملیات، شنیداری و تشخیص خطا (claim-vs-true).
  * ۳) برای هر نوع تمرین یک نمونه واقعی با پاسخ و راه‌حل ارائه می‌کند.
- * ۴) خروجی را با فایل متعهدشده docs/evidence/exercise-bank-report.md و
+ * ۴) خروجی را با فایل متعهدشده docs/reports/evidence/exercise-bank-report.md و
  *    exercise-bank-table.csv مقایسه می‌کند — اگر کد و سند از هم جدا شوند،
  *    همین آزمون در CI قرمز می‌شود (شواهد همیشه هم‌نسخه کد است).
  */
@@ -293,15 +293,15 @@ class ExerciseBankEvidenceTest {
         val root = repoRoot()
         val report = buildReport()
         val tableCsv = csv(buildRows())
-        val reportFile = File(root, "docs/evidence/exercise-bank-report.md")
-        val csvFile = File(root, "docs/evidence/exercise-bank-table.csv")
+        val reportFile = File(root, "docs/reports/evidence/exercise-bank-report.md")
+        val csvFile = File(root, "docs/reports/evidence/exercise-bank-table.csv")
         if (!reportFile.exists() || !csvFile.exists()) {
             reportFile.parentFile.mkdirs()
             reportFile.writeText(report)
             csvFile.writeText(tableCsv)
             org.junit.Assert.fail("فایل شواهد ساخته شد؛ دوباره اجرا کنید تا هم‌نسخه‌بودن تأیید شود")
         }
-        assertEquals("docs/evidence/exercise-bank-report.md با خروجی کد هم‌نسخه نیست", report, reportFile.readText())
-        assertEquals("docs/evidence/exercise-bank-table.csv با خروجی کد هم‌نسخه نیست", tableCsv, csvFile.readText())
+        assertEquals("docs/reports/evidence/exercise-bank-report.md با خروجی کد هم‌نسخه نیست", report, reportFile.readText())
+        assertEquals("docs/reports/evidence/exercise-bank-table.csv با خروجی کد هم‌نسخه نیست", tableCsv, csvFile.readText())
     }
 }

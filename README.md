@@ -2,7 +2,7 @@
 
 اپلیکیشن اندرویدی فارسی و راست‌چین برای آموزش مرحله‌ای چرتکه سوروبان (۱:۴) با موتور تطبیقی توضیح‌پذیر، ذخیره‌سازی آفلاین و گزارش والد. این مخزن پیاده‌سازی MVP واقعی و قابل ساخت بر اساس مستندات PRD/TSD/Learning-Specification است.
 
-> **وضعیت:** MVP قابل build با ۱۲۰ بررسی خودکار سبز در CI (۱۱۲ آزمون واحد + ۷ آزمون شبیه‌ساز + ۱ probe اطلاعاتی صوتی)، lint بدون خطا (۱۶ هشدار)، ۱۶ اسکرین‌شات واقعی از شبیه‌ساز CI و **پیاده‌سازی** صوت TTS فارسی — **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد؛ probe اطلاعاتی: status=-1). **بازطراحی P0 هویت بصری/UX کامل شد:** ۶ تم، Design System توکن‌محور، ماسکات «مهره»، فونت‌های Vazirmatn/Lalezar، خانه داده‌محور — گالری در [`docs/design/gallery/`](docs/design/gallery/README.md). پایه شواهد: [run #125 (push)](https://github.com/aresmaeily2/UCMAS/actions/runs/41202364587) روی کامیت `a8a9826`. آزمون لمسی دستگاه فیزیکی، تأیید متخصص آموزشی و پایلوت هنوز انجام نشده‌اند (فهرست دقیق در [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)). جزئیات وضعیت در [`docs/STATUS.md`](docs/STATUS.md).
+> **وضعیت:** MVP قابل build با ۱۲۰ بررسی خودکار سبز در CI (۱۱۲ آزمون واحد + ۷ آزمون شبیه‌ساز + ۱ probe اطلاعاتی صوتی)، lint بدون خطا (۱۶ هشدار)، ۱۶ اسکرین‌شات واقعی از شبیه‌ساز CI و **پیاده‌سازی** صوت TTS فارسی — **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد؛ probe اطلاعاتی: status=-1). **بازطراحی P0 هویت بصری/UX کامل شد:** ۶ تم، Design System توکن‌محور، ماسکات «مهره»، فونت‌های Vazirmatn/Lalezar، خانه داده‌محور — گالری در [`docs/design/gallery/`](docs/design/gallery/README.md). پایه شواهد: [run #125 (push)](https://github.com/aresmaeily2/UCMAS/actions/runs/41202364587) روی کامیت `a8a9826`. آزمون لمسی دستگاه فیزیکی، تأیید متخصص آموزشی و پایلوت هنوز انجام نشده‌اند (فهرست دقیق در [`docs/product/KNOWN_LIMITATIONS.md`](docs/product/KNOWN_LIMITATIONS.md)). جزئیات وضعیت در [`docs/product/STATUS.md`](docs/product/STATUS.md).
 
 ## قابلیت‌های اصلی
 
@@ -90,19 +90,19 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - همگام‌سازی ابری: مکانیزم Outbox/تعارض کامل است ولی کلاینت شبکه و سرور وجود ندارد (ADR-12).
 - صوت فارسی (FR-13) با TTS سیستم پیاده‌سازی شده است (گیت والد + کاهش شایسته — فاز ۷)؛ **کیفیت گوینده فارسی روی دستگاه فیزیکی سنجیده نشده** (شبیه‌ساز CI سرویس TTS ندارد — L-2).
 - یادآور محلی (FR-14) خارج از محدوده MVP است (فعال‌سازی نیازمند تصمیم صریح کارفرما).
-- آزمون instrumentation و ۱۶ اسکرین‌شات واقعی روی شبیه‌ساز KVM در CI انجام می‌شود (run #125)؛ آزمون لمسی/TalkBack روی دستگاه فیزیکی باقی است (L-6/L-8). فهرست کامل در `docs/STATUS.md`.
+- آزمون instrumentation و ۱۶ اسکرین‌شات واقعی روی شبیه‌ساز KVM در CI انجام می‌شود (run #125)؛ آزمون لمسی/TalkBack روی دستگاه فیزیکی باقی است (L-6/L-8). فهرست کامل در `docs/product/STATUS.md`.
 
 ## مستندات تکمیلی
 
-- [`docs/AUDIT.md`](docs/AUDIT.md) — گزارش ممیزی مستندات و ترمیم کد
-- [`docs/CODE_REVIEW_FINDINGS.md`](docs/CODE_REVIEW_FINDINGS.md) — یافته‌های بازبینی کد با شناسه/شدت/وضعیت
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) — تصمیمات فنی (ADR)
-- [`docs/STATUS.md`](docs/STATUS.md) — وضعیت قابلیت‌ها و کارهای باقی‌مانده
-- [`docs/TESTING.md`](docs/TESTING.md) — فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده
+- [`docs/audit/AUDIT.md`](docs/audit/AUDIT.md) — گزارش ممیزی مستندات و ترمیم کد
+- [`docs/audit/CODE_REVIEW_FINDINGS.md`](docs/audit/CODE_REVIEW_FINDINGS.md) — یافته‌های بازبینی کد با شناسه/شدت/وضعیت
+- [`docs/adr/DECISIONS.md`](docs/adr/DECISIONS.md) — تصمیمات فنی (ADR)
+- [`docs/product/STATUS.md`](docs/product/STATUS.md) — وضعیت قابلیت‌ها و کارهای باقی‌مانده
+- [`docs/testing/TESTING.md`](docs/testing/TESTING.md) — فرمان‌ها، محیط، نتایج واقعی و تست‌های اجرا‌نشده
 - [`docs/design/`](docs/design/) — بازطراحی P0: ممیزی، مفاهیم، هویت بصری، Design System و گالری تصاویر واقعی
-- [`docs/SECURITY-REVIEW.md`](docs/SECURITY-REVIEW.md) — بازبینی امنیت و حریم خصوصی
-- [`docs/CURRICULUM_REVIEW.md`](docs/CURRICULUM_REVIEW.md) — وضعیت محتوای آموزشی و تأیید انسانی
-- [`docs/RELEASE-READINESS.md`](docs/RELEASE-READINESS.md) — معیارهای پذیرش و آمادگی انتشار
-- [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) — محدودیت‌های تأییدشده
-- [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) — ماتریس ردیابی FR-01..FR-15
-- [`docs/WORKLOG.md`](docs/WORKLOG.md) — دفتر کار مرحله‌به‌مرحله
+- [`docs/security/SECURITY-REVIEW.md`](docs/security/SECURITY-REVIEW.md) — بازبینی امنیت و حریم خصوصی
+- [`docs/curriculum/CURRICULUM_REVIEW.md`](docs/curriculum/CURRICULUM_REVIEW.md) — وضعیت محتوای آموزشی و تأیید انسانی
+- [`docs/release/RELEASE-READINESS.md`](docs/release/RELEASE-READINESS.md) — معیارهای پذیرش و آمادگی انتشار
+- [`docs/product/KNOWN_LIMITATIONS.md`](docs/product/KNOWN_LIMITATIONS.md) — محدودیت‌های تأییدشده
+- [`docs/quality/TRACEABILITY.md`](docs/quality/TRACEABILITY.md) — ماتریس ردیابی FR-01..FR-15
+- [`docs/reports/WORKLOG.md`](docs/reports/WORKLOG.md) — دفتر کار مرحله‌به‌مرحله

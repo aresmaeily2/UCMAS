@@ -100,13 +100,13 @@ class PhysicalGuidedSequenceGuardTest {
             sb.appendLine()
         }
         val root = repoRoot()
-        val file = File(root, "docs/evidence/physical-guided-l0-sequence.md")
+        val file = File(root, "docs/reports/evidence/physical-guided-l0-sequence.md")
         if (!file.exists()) {
             file.parentFile.mkdirs()
             file.writeText(sb.toString())
             org.junit.Assert.fail("فایل شواهد ساخته شد؛ دوباره اجرا کنید تا هم‌نسخه‌بودن تأیید شود")
         }
-        assertEquals("docs/evidence/physical-guided-l0-sequence.md با خروجی کد هم‌نسخه نیست", sb.toString(), file.readText())
+        assertEquals("docs/reports/evidence/physical-guided-l0-sequence.md با خروجی کد هم‌نسخه نیست", sb.toString(), file.readText())
     }
 
     private fun repoRoot(): File {

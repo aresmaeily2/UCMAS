@@ -9,7 +9,7 @@
 **وضعیت: تکمیل‌شده**
 
 - کامیت شروع فاز: `e623aa0` (head شاخه `feat/ucmas-abacus-mvp`)
-- **کشف و بررسی تغییر هم‌زمان:** کامیت `e623aa0` توسط مالک مخزن (aresmaeily2) push شده بود («docs: align docs/STATUS.md with final CI run #11»). بازبینی شد: تغییر ۵ خطی معقول و صحیح در `docs/STATUS.md` (ارجاع CI از run #8 به run #11 و برچسب شواهد قدیمی). تصمیم: **حفظ بدون بازنویسی**؛ local با `git pull --ff-only` همگام شد.
+- **کشف و بررسی تغییر هم‌زمان:** کامیت `e623aa0` توسط مالک مخزن (aresmaeily2) push شده بود («docs: align docs/product/STATUS.md with final CI run #11»). بازبینی شد: تغییر ۵ خطی معقول و صحیح در `docs/product/STATUS.md` (ارجاع CI از run #8 به run #11 و برچسب شواهد قدیمی). تصمیم: **حفظ بدون بازنویسی**؛ local با `git pull --ff-only` همگام شد.
 - وضعیت شاخه: تمیز، بدون stash، بدون کامیت منتشرنشده؛ `feat/ucmas-abacus-mvp...origin` هم‌گام.
 - CI روی `e623aa0`: run #12 (push) و run #13 (pull_request) — هر دو **success** (کامل‌شده، نه در حال اجرا).
 - PR #2: باز، mergeable=True، head=`e623aa0`، **بدون Merge**.
