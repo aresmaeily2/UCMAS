@@ -77,13 +77,11 @@ fun String.toPersianDigits(): String {
  *     پس هم لمس کودک روی مهرهٔ مرئی به همان مهره می‌رسد، هم ناحیه‌های لمسی هیچ‌گاه
  *     هم‌پوشان نمی‌شوند، هم هیچ هدفی بیرون از محدوده‌اش قرار نمی‌گیرد.
  *  ۴) مهره بهشتی: اسلات با کف ۴۸dp + سفر ۲۸×scale؛ فرمول همین تضمین را می‌دهد.
- *  ۵) [compact] (حالت فشرده برای نمایشگرهای خیلی کوچک): برچسب جایگاه‌ها و رقم هر ستون مخفی،
- *     فاصله‌های تزئینی فشرده — کف‌های ۴۸dp لمسی در این حالت هم برقرارند.
- *     P1-BLOCK-01 (ریشه‌یابی run #209 — یافتهٔ t01): با کف‌های ۴۸dp، ارتفاع حداقلی چرتکه در
- *     ۴۸۰×۸۰۰@۲۴۰ (پنجرهٔ واقعی ‎≈۳۸۹dp) از فضای موجود بیشتر می‌شد و مهره ۴ زیر فولد می‌رفت
- *     (نقض A-4). تطبیق مستند چیدمان (مجاز طبق مأموریت PART 4): سفر بهشتی ۲۸s→۲۰s،
- *     خط میانی ۱۰s→۶s، رقم ستون مخفی، نمایشگر مقدار لاغرتر، پدینگ‌های تزئینی کمتر،
- *     ارتفاع ناحیه جزئیات ۵۶→۴۴dp. کف ۴۸dp و قرارداد CDها دست‌نخورده‌اند.
+ *  ۵) [compact] (نمایشگرهای خیلی کوچک — تطبیق مستند run #209/#213): کف‌های ۴۸dp ارتفاع حداقلی
+ *     چرتکه (‎≈۲۵۰dp با ۵ ستون) در پنجرهٔ واقعی ‎≈۳۸۹dp فقط با حذف chrome تزئینی جا می‌شود:
+ *     نمایشگر بصری مقدار حذف و CD آن به «قاب چرتکه» منتقل می‌شود (قرارداد CD و TalkBack حفظ)،
+ *     برچسب/رقم ستون‌ها و ماسکات سؤال مخفی، خط میانی و پدینگ‌ها حداقلی.
+ *     کف ۴۸dp مهره‌های تعاملی غیرقابل مذاکره است (A-1).
  *  ۶) [interactive=false] (نمایش VISUALIZE تمرین فیزیکی): اسلات‌ها action کلیک
  *     ندارند تا «هدف لمسی مرده» ثبت نشود؛ CD و ظاهر حفظ می‌شود.
  *
@@ -115,8 +113,9 @@ fun InteractiveAbacusComposable(
                 .padding(((if (compact) 6 else 12) * s).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // نمایشگر عدد معادل وضعیت فعلی مهره‌ها — عدد قهرمان صفحه (فونت نمایشی Lalezar)
-            Surface(
+            // نمایشگر عدد معادل وضعیت مهره‌ها — در compact حذف بصری و CD به قاب چرتکه منتقل
+            // می‌شود (تطبیق ارتفاع A-4 در پنجرهٔ ‎≈۳۸۹dp؛ CD قرارداد آزمون‌ها و TalkBack است)
+            if (!compact) Surface(
                 color = spec.surface,
                 shape = RoundedCornerShape(18.dp),
                 shadowElevation = 3.dp,
@@ -150,7 +149,9 @@ fun InteractiveAbacusComposable(
                         Brush.verticalGradient(listOf(spec.abacusFrameTop, spec.abacusFrame)),
                         RoundedCornerShape(22.dp),
                     )
-                    .padding(((if (compact) 6 else 12) * s).dp),
+                    .padding(((if (compact) 6 else 12) * s).dp)
+                    // در compact CD «مقدار فعلی چرتکه…» روی قاب است (نمایشگر بصری حذف شده — تطبیق A-4)
+                    .then(if (compact) Modifier.semantics { contentDescription = valueCd } else Modifier),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 for (rodIndex in 0 until state.rodCount) {
@@ -173,7 +174,6 @@ fun InteractiveAbacusComposable(
         }
     }
 }
-
 @Composable
 private fun AbacusRodColumn(
     rodIndex: Int,
@@ -195,13 +195,13 @@ private fun AbacusRodColumn(
     val animSpec: androidx.compose.animation.core.FiniteAnimationSpec<Dp> =
         if (reduceMotion) snap() else tween(durationMillis = 160, easing = UcmasMotion.EasingStandard)
 
-    // ── هندسه لایه لمس (P1-1): کف ۴۸dp مستقل از scale ──
-    // گام اسلات زمینی: max(48, 70×scale) — مهره بصری (۴۸×scale با پدینگ) + سفر پارک ۲۲×scale
-    // دقیقاً در ۷۰×scale جا می‌شود؛ زیر آستانهٔ ۰٫۶۸۶ کف ۴۸dp می‌ماند و ۲۲s+۴۸s ≤ ۴۸ برقرار است.
-    val earthSlotPitch = maxOf(48f, 70f * scale).dp
-    val heavenSlotHeight = maxOf(48f, 48f * scale).dp // کف لمس مهره ۵
-    val heavenTravel = ((if (compact) 20f else 28f) * scale).dp // سفر فعال‌سازی مهره ۵ (حفظ ظاهر؛ در compact کوتاه‌تر — تطبیق A-4)
-    val slotWidth = maxOf(48f, 56f * scale).dp        // کف عرض ناحیه لمس
+    // ── هندسه لایه لمس (P1-1): کف ۴۸dp مستقل از scale — فقط برای «تعاملی» (A-2)؛
+    // در interactive=false هدف لمسی وجود ندارد و هندسهٔ قدیمی ۷۰×scale حفظ می‌شود
+    // (کف تکلیف هدف لمسی است، نه نمایش — نمایش VISUALIZE مثل P0 جمع می‌شود).
+    val earthSlotPitch = (if (interactive) maxOf(48f, 70f * scale) else 70f * scale).dp
+    val heavenSlotHeight = (if (interactive) maxOf(48f, 48f * scale) else 48f * scale).dp
+    val heavenTravel = ((if (compact) 10f else 28f) * scale).dp // سفر فعال‌سازی مهره ۵ (compact کوتاه‌تر — تطبیق A-4)
+    val slotWidth = (if (interactive) maxOf(48f, 56f * scale) else 56f * scale).dp
     val rodWidth = maxOf(64f * scale, 56f).dp
 
     val heavenTopOffset by animateDpAsState(

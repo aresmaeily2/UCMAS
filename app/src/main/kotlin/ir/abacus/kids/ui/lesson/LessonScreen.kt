@@ -109,7 +109,7 @@ fun LessonScreen(
             else -> Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 16.dp, vertical = if (lessonCompact) 6.dp else 10.dp),
             ) {
                 // ── سربرگ ثابت (خارج از اسکرول): «پایان جلسه» همیشه در دسترس است ──
                 // (P1-BLOCK-01: برچسب پیشرفت در حالت فشرده داخل چیپ مهارت می‌آید)
@@ -220,21 +220,25 @@ fun LessonScreen(
                 }
 
                 // ── سؤال پین‌شده با حباب ماسکات «مهره» (هرگز از دید خارج نمی‌شود) ──
+                // P1-BLOCK-01 تطبیق A-4: در compact ماسکات تزئینی مخفی و پدینگ کم می‌شود
+                // (ماسکات CD ندارد؛ سؤال و چرتکه باید هم‌زمان در دید بمانند)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 10.dp),
+                        .padding(top = if (lessonCompact) 6.dp else 10.dp),
                     verticalAlignment = Alignment.Top,
                 ) {
-                    MohrehMascot(
-                        mood = when {
-                            state.feedback?.isCorrect == true -> MascotMood.CELEBRATE
-                            state.feedback != null -> MascotMood.GENTLE
-                            else -> MascotMood.THINKING
-                        },
-                        size = 52.dp,
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    if (!lessonCompact) {
+                        MohrehMascot(
+                            mood = when {
+                                state.feedback?.isCorrect == true -> MascotMood.CELEBRATE
+                                state.feedback != null -> MascotMood.GENTLE
+                                else -> MascotMood.THINKING
+                            },
+                            size = 52.dp,
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
                     val questionCd = stringResource(R.string.lesson_question_cd, state.promptFa)
                     Surface(
                         color = spec.surface,
