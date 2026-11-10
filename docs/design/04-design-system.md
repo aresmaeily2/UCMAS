@@ -48,7 +48,7 @@ app/src/main/kotlin/ir/abacus/kids/ui/
 `ucmasTypography(fontScale: Float)` → Typography کامل M3؛ همه صفحه‌ها از
 `MaterialTheme.typography` استفاده می‌کنند (بدون ضرب دستی sp — الگوی قدیمی حذف شد).
 فونت‌های باندل‌شده با مجوز OFL: `res/font/vazirmatn_{regular,medium,semibold,bold}.ttf` + `lalezar.ttf`
-(اسناد مجوز: `docs/design/fonts/`).
+(اسناد مجوز: `assets/reference/`).
 
 ## ۵. Shape / Elevation / Spacing
 

@@ -2,7 +2,7 @@
 
 > مکمل: `01-design-audit.md` (مرحله A) و `02-concepts.md` (مرحله B)
 > Commit نهایی: `a8a9826` روی `feat/ucmas-abacus-mvp` — CI سبز: run **#125** (41202364587)
-> گالری تصاویر: `docs/design/gallery/` (ساختار ۱۳ پوشه بند ۱۷ مأموریت)
+> گالری تصاویر: `assets/screenshots/` (گالری قبل/بعد) (ساختار ۱۳ پوشه بند ۱۷ مأموریت)
 
 ## ۱. Design System (مرحله C) — پیاده‌سازی واقعی
 
