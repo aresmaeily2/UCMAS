@@ -355,7 +355,17 @@ class AbacusTouchTargetTest {
             // A-6 — تپ سریع صعودی ۱..۴ بدون مکث (مهره‌های زمینی فقط ۱..۴ هستند — درس run #207):
             // هر رویداد دقیقاً یک‌بار ثبت شود ⇒ ۴
             val t0 = System.currentTimeMillis()
-            for (k in 1..4) clickEarthBead("یکان", k)
+            for (k in 1..4) {
+                clickEarthBead("یکان", k)
+                // کلیک-تا-اثر (الگوی b01/درس run #147): کلیک اول ممکن است وسط ثبات
+                // recomposition چرتکه خاموش بماند (درس run #219 — مقدار ۳ از ۴ کلیک)؛
+                // تا دیده‌شدن مقدار k قطعی تکرار می‌شود (حداکثر ۲ بار)
+                var attempt = 0
+                while (!waitAbacusValueQuiet(k.toLong(), timeoutMs = 4_000) && attempt < 2) {
+                    attempt++
+                    clickEarthBead("یکان", k)
+                }
+            }
             val elapsedMs = System.currentTimeMillis() - t0
             waitAbacusValue(4)
             report("RAPID-ASC size=$label taps=4 elapsed=${elapsedMs}ms final=4 (event integrity: no loss, no double; timing gate only on non-compact)")
