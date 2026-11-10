@@ -238,13 +238,24 @@ class PhysicalPracticeViewModel(
         questionStartedAtMs = System.currentTimeMillis()
     }
 
-    /** ورود رقم (کی‌پد فارسی) — برای فرمت‌های عددی */
+    /**
+     * ورود رقم (کی‌پد فارسی) — برای فرمت‌های عددی.
+     * P1-BLOCK-01 (ریشه‌یابی run #199/#201/#205 — شکست a01/a02): پاسخ درستِ «۰» باید
+     * قابل ورود باشد (مثلاً «همه مهره‌ها را جمع کن تا صفر شود» ⇒ ۰). رفتار صحیح:
+     * • خالی + ۰ ⇒ «۰» (صفرِ تنها، پاسخ واقعی است — سرکوبش یعنی کودک نمی‌تواند پاسخ دهد؛
+     *   submit خالی هم بی‌صدا return می‌کرد و هیچ بازخوردی نمی‌آمد)
+     * • «۰» + رقم دیگر ⇒ جایگزینی (رفتار ماشین‌حساب؛ از «۰۵» جلوگیری می‌شود)
+     * • طول ≤ ۶ رقم
+     */
     fun appendDigit(d: Int) {
         val s = _state.value
         if (s.feedback != null) return
         if (s.typedAnswer.length >= 6) return
-        if (d == 0 && s.typedAnswer.isEmpty()) return // صفر ابتدای عدد معنا ندارد
-        _state.value = s.copy(typedAnswer = s.typedAnswer + d.toString())
+        _state.value = when {
+            s.typedAnswer.isEmpty() && d == 0 -> s.copy(typedAnswer = "0")
+            s.typedAnswer == "0" && d != 0 -> s.copy(typedAnswer = d.toString())
+            else -> s.copy(typedAnswer = s.typedAnswer + d.toString())
+        }
     }
 
     fun clearAnswer() {
