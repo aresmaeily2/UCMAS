@@ -1,0 +1,65 @@
+$ git rev-parse HEAD
+exit=0
+c2f41ad2e7b8af4c9e81b42aa779327ea25ebcab
+
+
+$ --porcelain=v1
+exit=0
+
+
+$ -sb
+exit=0
+## feat/ucmas-abacus-mvp...origin/feat/ucmas-abacus-mvp
+
+
+$ --format=%H %h %ad %s --date=iso-strict -5
+exit=0
+c2f41ad2e7b8af4c9e81b42aa779327ea25ebcab c2f41ad 2026-11-01T15:03:48Z p0r2-fix6 (run #155 evidence): abacus scale now CONVERGES by measuring the real content height instead of fitting by formula
+63661a3ef86fb6f60d0dd57c99d38fa4c9a399cd 63661a3 2026-11-01T14:44:31Z p0r2-fix5 (run #153 tree: bead bounds real but content still overflowed the box): unscaled font floors were inflating the abacus content beyond 470*scale
+35e27e26d76325663333ca943aaa60f6ed196227 35e27e2 2026-11-01T14:26:48Z p0r2-fix4 (definitive root from run #151 tree dump): InteractiveAbacusComposable had its OWN internal scale.coerceIn(0.55,1.0) that silently overrode the caller's fit-first scale
+1a32d1a198f108aeb550af6cc76580d2d8c9b576 1a32d1a 2026-11-01T14:09:18Z p0r2-fix3 (run #149 diagnostic landed: actual abacus CD stayed '۰' after both clicks): bead interaction switched to REAL system touch (UiAutomator desc match + input tap at node center) with semantics-click fallback
+c5a0ff65ab5052a5786aea450bd53dadde268323 c5a0ff6 2026-11-01T13:53:53Z p0r2-fix2 (run #147 root — b01 tiny only, 12/13 passed): abacus scale 'fit-first' replaces the 0.42 floor
+
+
+$ git rev-parse main origin/main origin/feat/ucmas-abacus-mvp
+exit=0
+83342ffa2eaa79d33ab3033fb1a6f83014793f5f
+83342ffa2eaa79d33ab3033fb1a6f83014793f5f
+c2f41ad2e7b8af4c9e81b42aa779327ea25ebcab
+
+
+$ -t 15e954a
+exit=128
+fatal: Not a valid object name 15e954a
+
+
+$ -t 93680a3
+exit=128
+fatal: Not a valid object name 93680a3
+
+
+$ list
+exit=0
+
+
+$ --stat 514bb9a..HEAD
+exit=0
+ .../ir/abacus/kids/JourneyInstrumentedTest.kt      |  19 +-
+ .../kotlin/ir/abacus/kids/P0R2InstrumentedTest.kt  | 572 +++++++++++++++++----
+ app/src/main/kotlin/ir/abacus/kids/MainActivity.kt |  27 +-
+ .../kids/ui/abacus/InteractiveAbacusComposable.kt  |  13 +-
+ .../ir/abacus/kids/ui/lesson/LessonScreen.kt       |  38 +-
+ .../ir/abacus/kids/ui/lesson/LessonViewModel.kt    |  25 +-
+ .../kids/ui/physical/PhysicalPracticeScreens.kt    |  94 +++-
+ .../kids/ui/physical/PhysicalPracticeViewModel.kt  |  45 +-
+ app/src/main/res/values/strings.xml                |   7 +
+ .../abacus/kids/domain/exercises/ExerciseBank.kt   |  21 +-
+ .../adaptive/AdaptiveScenarioEvidenceTest.kt       | 277 ++++++++++
+ .../domain/exercises/ExerciseBankEvidenceTest.kt   | 313 +++++++++++
+ .../practice/PhysicalGuidedSequenceGuardTest.kt    | 119 +++++
+ docs/P0R2-ACCEPTANCE.md                            | 111 ++++
+ docs/evidence/adaptive-report.md                   |  49 ++
+ docs/evidence/exercise-bank-report.md              | 132 +++++
+ docs/evidence/exercise-bank-table.csv              |   9 +
+ docs/evidence/physical-guided-l0-sequence.md       |  41 ++
+ 18 files changed, 1779 insertions(+), 133 deletions(-)

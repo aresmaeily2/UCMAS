@@ -1,0 +1,2 @@
+tts_availability_probe: TTS init callback arrived with status=-1 (not SUCCESS); engines=[]; device=sdk_gphone_x86_64 sdk=30
+Note: probe is informational (runs last, cannot fail the build); system-TTS Persian voice quality varies by device — recorded as L-2 limitation.

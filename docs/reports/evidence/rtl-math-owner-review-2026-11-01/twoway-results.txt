@@ -1,0 +1,14 @@
+two-way pixel classification (app ink vs PIL+raqm reference render, same font files as HEAD)
+SHA of evidence screenshots: c2f41ad2e7b8af4c9e81b42aa779327ea25ebcab (CI run #157 device-capture)
+
+line / screen                          corr(RTL-base)  corr(LTR-base)  verdict
+کم کن تا عدد هدف ساخته شود. (q19 L2)      0.479           0.963          LTR  ← bug
+عدد ۳ را در ستون یکان بساز. (q27)          0.365           0.888          LTR  ← bug  (tight crop run)
+عدد ۳ را در ستون یکان بساز. (q27)          0.213           0.444          LTR  (clean-crop rerun, same ordering)
+چرتکه الان ۶ را نشان می‌دهد؛ ۲ (q19 L1)    0.560           0.560          non-discriminative (no sentence-final punct)
+از ۴، ۲ اضافه می‌کنیم و به ۶ می‌رسیم.       0.205           0.233          weak (small text, wraps)
+
+method: PIL 11 + libraqm(HarfBuzz+FriBiDi) rendering the exact stored strings with the exact
+font files committed at HEAD (app/src/main/res/font/{lalezar,vazirmatn_*}.ttf), width-fit
+scaling, best-shift normalized ink correlation. Scripts: scripts/twoway_battery.py,
+scripts/rtl_classifier.py, scripts/pixel_match.py.

@@ -1,0 +1,105 @@
+{
+  "total_count": 5,
+  "artifacts": [
+    {
+      "id": 13004080509,
+      "node_id": "MDg6QXJ0aWZhY3QxMzAwNDA4MDUwOQ==",
+      "name": "device-capture",
+      "size_in_bytes": 2577665,
+      "url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13004080509",
+      "archive_download_url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13004080509/zip",
+      "expired": false,
+      "digest": "sha256:fde8982b6021b30e129963c692add9d19e1548da17d1dbbe82d41eafcff3cf86",
+      "created_at": "2026-10-30T18:43:31Z",
+      "updated_at": "2026-10-30T18:43:31Z",
+      "expires_at": "2027-01-28T18:34:25Z",
+      "workflow_run": {
+        "id": 41108079988,
+        "repository_id": 1437564895,
+        "head_repository_id": 1437564895,
+        "head_branch": "feat/ucmas-abacus-mvp",
+        "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3"
+      }
+    },
+    {
+      "id": 13003071674,
+      "node_id": "MDg6QXJ0aWZhY3QxMzAwMzA3MTY3NA==",
+      "name": "instrumentation-results",
+      "size_in_bytes": 530,
+      "url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13003071674",
+      "archive_download_url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13003071674/zip",
+      "expired": false,
+      "digest": "sha256:6cb595ec94c7e5302fbbb067ccae1072bdb7ca7150cea54cbcb8e8890920708b",
+      "created_at": "2026-10-30T18:43:29Z",
+      "updated_at": "2026-10-30T18:43:29Z",
+      "expires_at": "2027-01-28T18:34:25Z",
+      "workflow_run": {
+        "id": 41108079988,
+        "repository_id": 1437564895,
+        "head_repository_id": 1437564895,
+        "head_branch": "feat/ucmas-abacus-mvp",
+        "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3"
+      }
+    },
+    {
+      "id": 13002836441,
+      "node_id": "MDg6QXJ0aWZhY3QxMzAwMjgzNjQ0MQ==",
+      "name": "app-debug-apk",
+      "size_in_bytes": 8395863,
+      "url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13002836441",
+      "archive_download_url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13002836441/zip",
+      "expired": false,
+      "digest": "sha256:bef0f71cc71299d4ca02efc307ea03e47c20ae3f73aa890cbca33e12b2cb0439",
+      "created_at": "2026-10-30T18:40:44Z",
+      "updated_at": "2026-10-30T18:40:44Z",
+      "expires_at": "2027-01-28T18:34:25Z",
+      "workflow_run": {
+        "id": 41108079988,
+        "repository_id": 1437564895,
+        "head_repository_id": 1437564895,
+        "head_branch": "feat/ucmas-abacus-mvp",
+        "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3"
+      }
+    },
+    {
+      "id": 13002781511,
+      "node_id": "MDg6QXJ0aWZhY3QxMzAwMjc4MTUxMQ==",
+      "name": "test-results",
+      "size_in_bytes": 11835,
+      "url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13002781511",
+      "archive_download_url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13002781511/zip",
+      "expired": false,
+      "digest": "sha256:d3f474252a8b1735cd33e292f0c08245ed79ceedd9dc56536d1a5fccb044859d",
+      "created_at": "2026-10-30T18:40:40Z",
+      "updated_at": "2026-10-30T18:40:40Z",
+      "expires_at": "2027-01-28T18:34:25Z",
+      "workflow_run": {
+        "id": 41108079988,
+        "repository_id": 1437564895,
+        "head_repository_id": 1437564895,
+        "head_branch": "feat/ucmas-abacus-mvp",
+        "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3"
+      }
+    },
+    {
+      "id": 13001997054,
+      "node_id": "MDg6QXJ0aWZhY3QxMzAwMTk5NzA1NA==",
+      "name": "lint-report",
+      "size_in_bytes": 25621,
+      "url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13001997054",
+      "archive_download_url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/artifacts/13001997054/zip",
+      "expired": false,
+      "digest": "sha256:7342075eb5c35e6efa1bfbe6d2a40055c7ee5017932fd13a12749d8b0b892c9e",
+      "created_at": "2026-10-30T18:40:41Z",
+      "updated_at": "2026-10-30T18:40:41Z",
+      "expires_at": "2027-01-28T18:34:25Z",
+      "workflow_run": {
+        "id": 41108079988,
+        "repository_id": 1437564895,
+        "head_repository_id": 1437564895,
+        "head_branch": "feat/ucmas-abacus-mvp",
+        "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3"
+      }
+    }
+  ]
+}

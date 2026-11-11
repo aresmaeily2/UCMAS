@@ -1,0 +1,10 @@
+UCMAS abacus touch-path measurement (emulator)
+run_context=GitHub Actions ubuntu-latest + AVD api-30 x86_64 (NOT a physical reference device)
+iterations=2000 (warmup=200)
+workload=AbacusState.fromNumber + toNumber + AbacusEngine.explainOperationSteps(+7 carry case)
+avg_micros=96.6
+p50_micros=13.0
+p95_micros=20.0
+max_micros=85312.0
+prd_target_ms=100 (per touch on reference device)
+prd_target_micros=100000

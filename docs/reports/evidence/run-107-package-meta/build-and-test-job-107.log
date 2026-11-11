@@ -1,0 +1,681 @@
+﻿2026-10-30T18:34:28.9851638Z Current runner version: '2.338.0'
+2026-10-30T18:34:28.9889060Z ##[group]Runner Image Provisioner
+2026-10-30T18:34:28.9890453Z Hosted Compute Agent
+2026-10-30T18:34:28.9891750Z Version: 20261021.618
+2026-10-30T18:34:28.9892908Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-30T18:34:28.9894382Z Build Date: 2026-10-21T00:45:21Z
+2026-10-30T18:34:28.9895599Z Worker ID: {d71dcc43-7ffa-4d14-9444-edac78376af5}
+2026-10-30T18:34:28.9897201Z Region: westus
+2026-10-30T18:34:28.9898448Z Cloud: Azure
+2026-10-30T18:34:28.9899430Z ##[endgroup]
+2026-10-30T18:34:28.9901716Z ##[group]Operating System
+2026-10-30T18:34:28.9902697Z Ubuntu
+2026-10-30T18:34:28.9903258Z 24.04.5
+2026-10-30T18:34:28.9903890Z LTS
+2026-10-30T18:34:28.9904419Z ##[endgroup]
+2026-10-30T18:34:28.9905449Z ##[group]Runner Image
+2026-10-30T18:34:28.9906736Z Image: ubuntu-24.04
+2026-10-30T18:34:28.9907573Z Version: 20261025.353.1
+2026-10-30T18:34:28.9909041Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-30T18:34:28.9910668Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+2026-10-30T18:34:28.9911681Z ##[endgroup]
+2026-10-30T18:34:28.9912804Z ##[group]GITHUB_TOKEN Permissions
+2026-10-30T18:34:28.9915201Z Contents: write
+2026-10-30T18:34:28.9915846Z Metadata: read
+2026-10-30T18:34:28.9916913Z ##[endgroup]
+2026-10-30T18:34:28.9919153Z Secret source: Actions
+2026-10-30T18:34:28.9920413Z Cache mode: write
+2026-10-30T18:34:28.9921515Z Prepare workflow directory
+2026-10-30T18:34:29.0266694Z Prepare all required actions
+2026-10-30T18:34:29.0315607Z Getting action download info
+2026-10-30T18:34:29.4291951Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-10-30T18:34:29.5486518Z Download action repository 'actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12' (SHA:3a4f6e1af504cf6a31855fa899c6aa5355ba6c12)
+2026-10-30T18:34:29.9831372Z Download action repository 'gradle/actions@d9c87d481d55275bb5441eef3fe0e46805f9ef70' (SHA:d9c87d481d55275bb5441eef3fe0e46805f9ef70)
+2026-10-30T18:34:30.7747786Z Download action repository 'actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1' (SHA:4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1)
+2026-10-30T18:34:31.1509471Z Complete job name: build-and-test
+2026-10-30T18:34:31.2848618Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-10-30T18:34:31.2850361Z with:
+2026-10-30T18:34:31.2851356Z   repository: aresmaeily2/UCMAS
+2026-10-30T18:34:31.2861896Z   token: ***
+2026-10-30T18:34:31.2862704Z   ssh-strict: true
+2026-10-30T18:34:31.2863491Z   ssh-user: git
+2026-10-30T18:34:31.2864295Z   persist-credentials: true
+2026-10-30T18:34:31.2865187Z   clean: true
+2026-10-30T18:34:31.2866250Z   sparse-checkout-cone-mode: true
+2026-10-30T18:34:31.2867266Z   fetch-depth: 1
+2026-10-30T18:34:31.2868914Z   fetch-tags: false
+2026-10-30T18:34:31.2870145Z   show-progress: true
+2026-10-30T18:34:31.2871451Z   lfs: false
+2026-10-30T18:34:31.2872803Z   submodules: false
+2026-10-30T18:34:31.2873919Z   set-safe-directory: true
+2026-10-30T18:34:31.2875242Z ##[endgroup]
+2026-10-30T18:34:31.6113200Z Syncing repository: aresmaeily2/UCMAS
+2026-10-30T18:34:31.6119711Z ##[group]Getting Git version info
+2026-10-30T18:34:31.6121142Z Working directory is '/home/runner/work/UCMAS/UCMAS'
+2026-10-30T18:34:31.6133783Z [command]/usr/bin/git version
+2026-10-30T18:34:31.6337779Z git version 2.56.0
+2026-10-30T18:34:31.6355390Z ##[endgroup]
+2026-10-30T18:34:31.6364401Z Temporarily overriding HOME='/home/runner/work/_temp/558687e6-ef7e-4494-b9c9-afd497aaadec' before making global git config changes
+2026-10-30T18:34:31.6366880Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-30T18:34:31.6369104Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:34:31.6382681Z Deleting the contents of '/home/runner/work/UCMAS/UCMAS'
+2026-10-30T18:34:31.6398719Z ##[group]Initializing the repository
+2026-10-30T18:34:31.6457541Z [command]/usr/bin/git init /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:34:31.6556679Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-30T18:34:31.6581882Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-30T18:34:31.6583293Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-30T18:34:31.6584424Z hint: call:
+2026-10-30T18:34:31.6584961Z hint:
+2026-10-30T18:34:31.6585959Z hint: 	git config --global init.defaultBranch <name>
+2026-10-30T18:34:31.6589323Z hint:
+2026-10-30T18:34:31.6590417Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-30T18:34:31.6616123Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-30T18:34:31.6622421Z hint:
+2026-10-30T18:34:31.6632485Z hint: 	git branch -m <name>
+2026-10-30T18:34:31.6632992Z hint:
+2026-10-30T18:34:31.6634011Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-30T18:34:31.6639226Z Initialized empty Git repository in /home/runner/work/UCMAS/UCMAS/.git/
+2026-10-30T18:34:31.6645613Z [command]/usr/bin/git remote add origin https://github.com/aresmaeily2/UCMAS
+2026-10-30T18:34:31.6731697Z ##[endgroup]
+2026-10-30T18:34:31.6733150Z ##[group]Disabling automatic garbage collection
+2026-10-30T18:34:31.6734710Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-30T18:34:31.6899823Z ##[endgroup]
+2026-10-30T18:34:31.6900955Z ##[group]Setting up auth
+2026-10-30T18:34:31.6901929Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-30T18:34:31.6905288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-30T18:34:31.7523702Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-30T18:34:31.7528074Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-30T18:34:31.7764244Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-30T18:34:31.7823149Z ##[endgroup]
+2026-10-30T18:34:31.7824585Z ##[group]Fetching the repository
+2026-10-30T18:34:31.7838152Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6062ed8c0153b669b299274487346f80b61d04b3:refs/remotes/origin/feat/ucmas-abacus-mvp
+2026-10-30T18:34:32.3469668Z From https://github.com/aresmaeily2/UCMAS
+2026-10-30T18:34:32.3517348Z  * [new ref]         6062ed8c0153b669b299274487346f80b61d04b3 -> origin/feat/ucmas-abacus-mvp
+2026-10-30T18:34:32.3558017Z ##[endgroup]
+2026-10-30T18:34:32.3559173Z ##[group]Determining the checkout info
+2026-10-30T18:34:32.3560377Z ##[endgroup]
+2026-10-30T18:34:32.3561378Z [command]/usr/bin/git sparse-checkout disable
+2026-10-30T18:34:32.3657259Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-30T18:34:32.3713207Z ##[group]Checking out the ref
+2026-10-30T18:34:32.3729147Z [command]/usr/bin/git checkout --progress --force -B feat/ucmas-abacus-mvp refs/remotes/origin/feat/ucmas-abacus-mvp
+2026-10-30T18:34:32.3784784Z Switched to a new branch 'feat/ucmas-abacus-mvp'
+2026-10-30T18:34:32.3807314Z branch 'feat/ucmas-abacus-mvp' set up to track 'origin/feat/ucmas-abacus-mvp'.
+2026-10-30T18:34:32.3834249Z ##[endgroup]
+2026-10-30T18:34:32.3928037Z [command]/usr/bin/git log -1 --format=%H
+2026-10-30T18:34:32.3987468Z 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:34:32.4506404Z ##[group]Run actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12
+2026-10-30T18:34:32.4507283Z with:
+2026-10-30T18:34:32.4507732Z   distribution: temurin
+2026-10-30T18:34:32.4508246Z   java-version: 21
+2026-10-30T18:34:32.4509061Z   java-package: jdk
+2026-10-30T18:34:32.4509563Z   check-latest: false
+2026-10-30T18:34:32.4510047Z   server-id: github
+2026-10-30T18:34:32.4510540Z   server-username: GITHUB_ACTOR
+2026-10-30T18:34:32.4511123Z   server-password: GITHUB_TOKEN
+2026-10-30T18:34:32.4511684Z   overwrite-settings: true
+2026-10-30T18:34:32.4512206Z   job-status: success
+2026-10-30T18:34:32.4523837Z   token: ***
+2026-10-30T18:34:32.4524337Z ##[endgroup]
+2026-10-30T18:34:32.8082461Z ##[group]Installed distributions
+2026-10-30T18:34:32.8153624Z Resolved Java 21.0.13+9 from tool-cache
+2026-10-30T18:34:32.8155041Z Setting Java 21.0.13+9 as the default
+2026-10-30T18:34:32.8167539Z (node:2027) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-30T18:34:32.8169324Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-30T18:34:32.8171783Z Creating toolchains.xml for JDK version 21 from temurin
+2026-10-30T18:34:32.8272050Z Writing to /home/runner/.m2/toolchains.xml
+2026-10-30T18:34:32.8273080Z 
+2026-10-30T18:34:32.8273844Z Java configuration:
+2026-10-30T18:34:32.8274856Z   Distribution: temurin
+2026-10-30T18:34:32.8275720Z   Version: 21.0.13+9
+2026-10-30T18:34:32.8277080Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:34:32.8278129Z 
+2026-10-30T18:34:32.8279101Z ##[endgroup]
+2026-10-30T18:34:32.8303055Z Creating settings.xml with server-id: github
+2026-10-30T18:34:32.8304594Z Writing to /home/runner/.m2/settings.xml
+2026-10-30T18:34:32.8891843Z ##[group]Run gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70
+2026-10-30T18:34:32.8892713Z with:
+2026-10-30T18:34:32.8893112Z   gradle-version: wrapper
+2026-10-30T18:34:32.8893605Z   cache-read-only: false
+2026-10-30T18:34:32.8894112Z   dependency-graph: generate-and-submit
+2026-10-30T18:34:32.8894735Z   dependency-graph-continue-on-failure: true
+2026-10-30T18:34:32.8895330Z   cache-disabled: false
+2026-10-30T18:34:32.8895792Z   cache-write-only: false
+2026-10-30T18:34:32.8896951Z   cache-overwrite-existing: false
+2026-10-30T18:34:32.8897579Z   gradle-home-cache-includes: caches
+notifications
+
+2026-10-30T18:34:32.8898238Z   gradle-home-cache-cleanup: false
+2026-10-30T18:34:32.8898769Z   add-job-summary: always
+2026-10-30T18:34:32.8899276Z   add-job-summary-as-pr-comment: never
+2026-10-30T18:34:32.8899839Z   build-scan-publish: false
+2026-10-30T18:34:32.8900339Z   validate-wrappers: false
+2026-10-30T18:34:32.8900834Z   generate-job-summary: true
+2026-10-30T18:34:32.8901427Z   gradle-home-cache-strict-match: false
+2026-10-30T18:34:32.8901999Z   workflow-job-context: null
+2026-10-30T18:34:32.8907911Z   github-token: ***
+2026-10-30T18:34:32.8908441Z env:
+2026-10-30T18:34:32.8909126Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:34:32.8910197Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:34:32.8911030Z ##[endgroup]
+2026-10-30T18:34:33.1221600Z (node:2043) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-30T18:34:33.1223667Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-30T18:34:33.4910480Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-10-30T18:34:33.4914101Z ##[group]Restore Gradle state from cache
+2026-10-30T18:34:33.6019558Z ##[warning]Failed to restore gradle-home-v1|Linux|build-and-test[5df42585ae8f8da228c604b8b4e8707c]-6062ed8c0153b669b299274487346f80b61d04b3: Error: Cache service responded with 400
+2026-10-30T18:34:33.6087840Z Gradle User Home cache not found. Will initialize empty.
+2026-10-30T18:34:33.6088987Z ##[endgroup]
+2026-10-30T18:34:33.6098072Z Enabling dependency graph generation
+2026-10-30T18:34:33.6251716Z ##[group]Run ./gradlew --version
+2026-10-30T18:34:33.6252081Z [36;1m./gradlew --version[0m
+2026-10-30T18:34:33.6275289Z shell: /usr/bin/bash -e {0}
+2026-10-30T18:34:33.6275556Z env:
+2026-10-30T18:34:33.6275865Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:34:33.6276978Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:34:33.6277413Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:34:33.6301862Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:34:33.6302444Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:34:33.6303246Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:34:33.6304151Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:34:33.6304746Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:34:33.6305290Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:34:33.6306455Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:34:33.6307177Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:34:33.6307810Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:34:33.6308587Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:34:33.6309398Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:34:33.6310297Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:34:33.6311065Z ##[endgroup]
+2026-10-30T18:34:33.8199701Z Downloading https://services.gradle.org/distributions/gradle-8.7-bin.zip
+2026-10-30T18:34:36.2818401Z ............10%.............20%.............30%.............40%............50%.............60%.............70%.............80%.............90%............100%
+2026-10-30T18:34:37.5910288Z 
+2026-10-30T18:34:37.5967271Z Welcome to Gradle 8.7!
+2026-10-30T18:34:37.5986680Z 
+2026-10-30T18:34:37.6006827Z Here are the highlights of this release:
+2026-10-30T18:34:37.6039608Z  - Compiling and testing with Java 22
+2026-10-30T18:34:37.6064215Z  - Cacheable Groovy script compilation
+2026-10-30T18:34:37.6067518Z  - New methods in lazy collection properties
+2026-10-30T18:34:37.6105558Z 
+2026-10-30T18:34:37.6117106Z For more details see https://docs.gradle.org/8.7/release-notes.html
+2026-10-30T18:34:37.6127063Z 
+2026-10-30T18:34:37.6128226Z 
+2026-10-30T18:34:37.6146937Z ------------------------------------------------------------
+2026-10-30T18:34:37.6166603Z Gradle 8.7
+2026-10-30T18:34:37.6186664Z ------------------------------------------------------------
+2026-10-30T18:34:37.6187318Z 
+2026-10-30T18:34:37.6206749Z Build time:   2024-03-22 15:52:46 UTC
+2026-10-30T18:34:37.6216997Z Revision:     650af14d7653aa949fce5e886e685efc9cf97c10
+2026-10-30T18:34:37.6217467Z 
+2026-10-30T18:34:37.6223553Z Kotlin:       1.9.22
+2026-10-30T18:34:37.6224873Z Groovy:       3.0.17
+2026-10-30T18:34:37.6225604Z Ant:          Apache Ant(TM) version 1.10.13 compiled on January 4 2023
+2026-10-30T18:34:37.6226732Z JVM:          21.0.13 (Eclipse Adoptium 21.0.13+9-LTS)
+2026-10-30T18:34:37.6227963Z OS:           Linux 7.0.0-1017-azure amd64
+2026-10-30T18:34:37.6228478Z 
+2026-10-30T18:34:37.6279678Z ##[group]Run ./gradlew :core-domain:test --stacktrace
+2026-10-30T18:34:37.6280384Z [36;1m./gradlew :core-domain:test --stacktrace[0m
+2026-10-30T18:34:37.6309123Z shell: /usr/bin/bash -e {0}
+2026-10-30T18:34:37.6309513Z env:
+2026-10-30T18:34:37.6310023Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:34:37.6310863Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:34:37.6311585Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:34:37.6312110Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:34:37.6312663Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:34:37.6313409Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:34:37.6314270Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:34:37.6314827Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:34:37.6315395Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:34:37.6316771Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:34:37.6317374Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:34:37.6317754Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:34:37.6318187Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:34:37.6318630Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:34:37.6319148Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:34:37.6319587Z ##[endgroup]
+2026-10-30T18:34:38.5787980Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-10-30T18:34:45.5808093Z Generating dependency graph into '/home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test.json'
+2026-10-30T18:34:45.8972912Z Resolving dependency graph plugin 1.3.1 from plugin repository: https://plugins.gradle.org/m2
+2026-10-30T18:36:02.9797530Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-10-30T18:36:07.1799808Z > Task :core-domain:processResources NO-SOURCE
+2026-10-30T18:36:07.1846875Z > Task :core-domain:processTestResources NO-SOURCE
+2026-10-30T18:36:22.7807312Z 
+2026-10-30T18:36:22.7840396Z > Task :core-domain:compileKotlin
+2026-10-30T18:36:22.7844544Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/adaptive/AdaptiveEngine.kt:249:52 Elvis operator (?:) always returns the left operand of non-nullable type Long?
+2026-10-30T18:36:22.7879036Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/curriculum/Curriculum.kt:180:13 Variable 'isAddition' is never used
+2026-10-30T18:36:22.8771630Z 
+2026-10-30T18:36:22.8790248Z > Task :core-domain:compileJava NO-SOURCE
+2026-10-30T18:36:22.8806998Z > Task :core-domain:classes UP-TO-DATE
+2026-10-30T18:36:28.3791309Z 
+2026-10-30T18:36:28.3826981Z > Task :core-domain:compileTestKotlin
+2026-10-30T18:36:28.3847617Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/test/kotlin/ir/abacus/kids/domain/abacus/AbacusEngineTest.kt:141:21 Variable 'state' initializer is redundant
+2026-10-30T18:36:28.4787594Z 
+2026-10-30T18:36:28.4807002Z > Task :core-domain:compileTestJava NO-SOURCE
+2026-10-30T18:36:28.4807820Z > Task :core-domain:testClasses UP-TO-DATE
+2026-10-30T18:36:30.2777207Z > Task :core-domain:test
+2026-10-30T18:36:30.2787305Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+2026-10-30T18:36:30.7776599Z 
+2026-10-30T18:36:30.7797229Z GitHubDependencyGraphRenderer: Wrote dependency snapshot to 
+2026-10-30T18:36:30.7798667Z /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test.json
+2026-10-30T18:36:30.8604387Z 
+2026-10-30T18:36:30.8630842Z BUILD SUCCESSFUL in 1m 53s
+2026-10-30T18:36:30.8641485Z 4 actionable tasks: 4 executed
+2026-10-30T18:36:31.1906422Z ##[group]Run ./gradlew testDebugUnitTest --stacktrace
+2026-10-30T18:36:31.1907088Z [36;1m./gradlew testDebugUnitTest --stacktrace[0m
+2026-10-30T18:36:31.1937260Z shell: /usr/bin/bash -e {0}
+2026-10-30T18:36:31.1937675Z env:
+2026-10-30T18:36:31.1938196Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:36:31.1939081Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:36:31.1939817Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:36:31.1940376Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:36:31.1941125Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:36:31.1941917Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:36:31.1942928Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:36:31.1943519Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:36:31.1944115Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:36:31.1944812Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:36:31.1945501Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:36:31.1946869Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:36:31.1947648Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:36:31.1948395Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:36:31.1949360Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:36:31.1950118Z ##[endgroup]
+2026-10-30T18:36:32.1919750Z Generating dependency graph into '/home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-1.json'
+2026-10-30T18:36:32.1923539Z Resolving dependency graph plugin 1.3.1 from plugin repository: https://plugins.gradle.org/m2
+2026-10-30T18:36:34.0978763Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-10-30T18:36:34.1002257Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+2026-10-30T18:36:34.1048596Z > Task :app:preBuild UP-TO-DATE
+2026-10-30T18:36:34.1086679Z > Task :app:preDebugBuild UP-TO-DATE
+2026-10-30T18:36:34.1882598Z > Task :app:generateDebugBuildConfig
+2026-10-30T18:36:34.1926911Z > Task :core-domain:compileKotlin UP-TO-DATE
+2026-10-30T18:36:34.1966755Z > Task :core-domain:compileJava NO-SOURCE
+2026-10-30T18:36:34.1996751Z > Task :core-domain:processResources NO-SOURCE
+2026-10-30T18:36:34.2002369Z > Task :core-domain:classes UP-TO-DATE
+2026-10-30T18:36:34.2874223Z > Task :core-domain:jar
+2026-10-30T18:36:49.2875421Z > Task :app:generateDebugResValues
+2026-10-30T18:36:49.2919449Z > Task :app:checkDebugAarMetadata
+2026-10-30T18:36:49.3877549Z > Task :app:mapDebugSourceSetPaths
+2026-10-30T18:36:49.3895626Z > Task :app:generateDebugResources
+2026-10-30T18:36:50.7869981Z > Task :app:packageDebugResources
+2026-10-30T18:36:51.7861652Z > Task :app:mergeDebugResources
+2026-10-30T18:36:52.2888297Z > Task :app:createDebugCompatibleScreenManifests
+2026-10-30T18:36:52.2928648Z > Task :app:extractDeepLinksDebug
+2026-10-30T18:36:52.4879824Z > Task :app:parseDebugLocalResources
+2026-10-30T18:36:52.7897048Z > Task :app:processDebugMainManifest
+2026-10-30T18:36:52.8861984Z > Task :app:processDebugManifest
+2026-10-30T18:36:56.5861580Z > Task :app:processDebugManifestForPackage
+2026-10-30T18:36:56.5862371Z > Task :app:javaPreCompileDebug
+2026-10-30T18:36:57.5874831Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-10-30T18:36:57.5914679Z > Task :app:javaPreCompileDebugUnitTest
+2026-10-30T18:36:57.6873668Z > Task :app:mergeDebugShaders
+2026-10-30T18:36:57.6878966Z > Task :app:compileDebugShaders NO-SOURCE
+2026-10-30T18:36:57.6894593Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-10-30T18:36:57.8867226Z > Task :app:mergeDebugAssets
+2026-10-30T18:36:58.0868154Z > Task :app:processDebugResources
+2026-10-30T18:37:05.7873887Z > Task :app:packageDebugUnitTestForUnitTest
+2026-10-30T18:37:05.7917558Z > Task :app:generateDebugUnitTestConfig
+2026-10-30T18:37:09.2887359Z > Task :app:kspDebugKotlin
+2026-10-30T18:37:25.0876738Z 
+2026-10-30T18:37:25.0897514Z > Task :app:compileDebugKotlin
+2026-10-30T18:37:25.0911819Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/audio/LessonAudio.kt:42:23 Parameter 'isCorrect' is never used
+2026-10-30T18:37:25.0930977Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/data/sync/SyncManager.kt:75:23 Variable 'result' is never used
+2026-10-30T18:37:37.5883848Z 
+2026-10-30T18:37:37.5893880Z > Task :app:compileDebugJavaWithJavac
+2026-10-30T18:37:37.5916687Z > Task :app:bundleDebugClassesToCompileJar
+2026-10-30T18:37:37.5917542Z > Task :app:bundleDebugClassesToRuntimeJar
+2026-10-30T18:37:45.3067229Z > Task :app:processDebugJavaRes
+2026-10-30T18:37:46.2867589Z > Task :app:kspDebugUnitTestKotlin
+2026-10-30T18:37:50.4867065Z 
+2026-10-30T18:37:50.4897322Z > Task :app:compileDebugUnitTestKotlin
+2026-10-30T18:37:50.4907770Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/test/kotlin/ir/abacus/kids/data/sync/SyncManagerOutboxTest.kt:71:21 Parameter 'i' is never used, could be renamed to _
+2026-10-30T18:37:50.5890819Z 
+2026-10-30T18:37:50.5917425Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-10-30T18:37:50.5936704Z > Task :app:processDebugUnitTestJavaRes
+2026-10-30T18:38:13.6897269Z > Task :app:testDebugUnitTest
+2026-10-30T18:38:13.6917157Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+2026-10-30T18:38:13.7744972Z 
+2026-10-30T18:38:13.7769462Z GitHubDependencyGraphRenderer: Wrote dependency snapshot to 
+2026-10-30T18:38:13.7790993Z /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-1.json
+2026-10-30T18:38:13.7807667Z 
+2026-10-30T18:38:13.7831341Z BUILD SUCCESSFUL in 1m 42s
+2026-10-30T18:38:13.7837816Z 34 actionable tasks: 33 executed, 1 up-to-date
+2026-10-30T18:38:13.8101926Z ##[group]Run ./gradlew lintDebug --stacktrace
+2026-10-30T18:38:13.8102532Z [36;1m./gradlew lintDebug --stacktrace[0m
+2026-10-30T18:38:13.8177477Z shell: /usr/bin/bash -e {0}
+2026-10-30T18:38:13.8177885Z env:
+2026-10-30T18:38:13.8178403Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:38:13.8179295Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:38:13.8180051Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:38:13.8180602Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:38:13.8181116Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:38:13.8181888Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:38:13.8182776Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:38:13.8183366Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:38:13.8183920Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:38:13.8184630Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:38:13.8185305Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:38:13.8185934Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:38:13.8186985Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:38:13.8187774Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:38:13.8188647Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:38:13.8189380Z ##[endgroup]
+2026-10-30T18:38:14.9069230Z Generating dependency graph into '/home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-2.json'
+2026-10-30T18:38:14.9070654Z Resolving dependency graph plugin 1.3.1 from plugin repository: https://plugins.gradle.org/m2
+2026-10-30T18:38:15.4916847Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+2026-10-30T18:38:15.4942346Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-10-30T18:38:15.5248287Z > Task :app:preBuild UP-TO-DATE
+2026-10-30T18:38:15.5253373Z > Task :app:preDebugBuild UP-TO-DATE
+2026-10-30T18:38:15.5277247Z > Task :app:generateDebugBuildConfig UP-TO-DATE
+2026-10-30T18:38:15.5287318Z > Task :core-domain:compileKotlin UP-TO-DATE
+2026-10-30T18:38:15.5307283Z > Task :core-domain:compileJava NO-SOURCE
+2026-10-30T18:38:15.5327380Z > Task :core-domain:processResources NO-SOURCE
+2026-10-30T18:38:15.5339411Z > Task :core-domain:classes UP-TO-DATE
+2026-10-30T18:38:15.5686998Z > Task :core-domain:jar UP-TO-DATE
+2026-10-30T18:38:15.5727694Z > Task :app:checkDebugAarMetadata UP-TO-DATE
+2026-10-30T18:38:15.5742117Z > Task :app:generateDebugResValues UP-TO-DATE
+2026-10-30T18:38:15.5766673Z > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+2026-10-30T18:38:15.5786705Z > Task :app:generateDebugResources UP-TO-DATE
+2026-10-30T18:38:15.6682480Z > Task :app:mergeDebugResources UP-TO-DATE
+2026-10-30T18:38:15.6717294Z > Task :app:packageDebugResources UP-TO-DATE
+2026-10-30T18:38:15.6739136Z > Task :app:parseDebugLocalResources UP-TO-DATE
+2026-10-30T18:38:15.6756797Z > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+2026-10-30T18:38:15.6764877Z > Task :app:extractDeepLinksDebug UP-TO-DATE
+2026-10-30T18:38:15.6766416Z > Task :app:processDebugMainManifest UP-TO-DATE
+2026-10-30T18:38:15.6767266Z > Task :app:processDebugManifest UP-TO-DATE
+2026-10-30T18:38:15.6768089Z > Task :app:processDebugManifestForPackage UP-TO-DATE
+2026-10-30T18:38:15.6768927Z > Task :app:processDebugResources UP-TO-DATE
+2026-10-30T18:38:15.7677734Z > Task :app:kspDebugKotlin UP-TO-DATE
+2026-10-30T18:38:15.7691121Z > Task :app:compileDebugKotlin UP-TO-DATE
+2026-10-30T18:38:15.7693655Z > Task :app:javaPreCompileDebug UP-TO-DATE
+2026-10-30T18:38:15.7694447Z > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+2026-10-30T18:38:15.7695274Z > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+2026-10-30T18:38:15.7696351Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2026-10-30T18:38:15.7697761Z > Task :app:generateDebugAndroidTestResValues FROM-CACHE
+2026-10-30T18:38:19.9697638Z 
+2026-10-30T18:38:19.9717249Z > Task :app:generateDebugAndroidTestLintModel
+2026-10-30T18:38:19.9737034Z Generating lint files for backported methods only (compile API B)
+2026-10-30T18:38:20.0700838Z 
+2026-10-30T18:38:20.0740617Z > Task :app:extractProguardFiles
+2026-10-30T18:38:20.0765934Z > Task :app:generateDebugLintReportModel
+2026-10-30T18:38:20.0789769Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-10-30T18:38:20.1685332Z > Task :app:generateDebugUnitTestLintModel
+2026-10-30T18:38:43.1694478Z > Task :app:lintAnalyzeDebugAndroidTest
+2026-10-30T18:38:50.1687206Z > Task :app:lintAnalyzeDebug
+2026-10-30T18:38:50.9677152Z > Task :app:lintAnalyzeDebugUnitTest
+2026-10-30T18:39:00.9681838Z 
+2026-10-30T18:39:00.9727112Z > Task :app:lintReportDebug
+2026-10-30T18:39:00.9745891Z Wrote HTML report to file:///home/runner/work/UCMAS/UCMAS/app/build/reports/lint-results-debug.html
+2026-10-30T18:39:00.9782951Z 
+2026-10-30T18:39:00.9806812Z > Task :app:lintDebug
+2026-10-30T18:39:00.9897071Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+2026-10-30T18:39:01.0677906Z 
+2026-10-30T18:39:01.0697760Z GitHubDependencyGraphRenderer: Wrote dependency snapshot to 
+2026-10-30T18:39:01.0707346Z /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-2.json
+2026-10-30T18:39:01.0716935Z 
+2026-10-30T18:39:01.0736790Z BUILD SUCCESSFUL in 47s
+2026-10-30T18:39:01.0751864Z 33 actionable tasks: 11 executed, 1 from cache, 21 up-to-date
+2026-10-30T18:39:01.1784012Z ##[group]Run ./gradlew assembleDebug --stacktrace
+2026-10-30T18:39:01.1784925Z [36;1m./gradlew assembleDebug --stacktrace[0m
+2026-10-30T18:39:01.1884070Z shell: /usr/bin/bash -e {0}
+2026-10-30T18:39:01.1884768Z env:
+2026-10-30T18:39:01.1885469Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:39:01.1886801Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:39:01.1887686Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:39:01.1888338Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:39:01.1889080Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:39:01.1890092Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:39:01.1891159Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:39:01.1958748Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:39:01.1959464Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:39:01.1960147Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:39:01.1960805Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:39:01.1961414Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:39:01.1962122Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:39:01.1962874Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:39:01.1963719Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:39:01.1964411Z ##[endgroup]
+2026-10-30T18:39:02.5331218Z Generating dependency graph into '/home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-3.json'
+2026-10-30T18:39:02.5333804Z Resolving dependency graph plugin 1.3.1 from plugin repository: https://plugins.gradle.org/m2
+2026-10-30T18:39:03.7348006Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-10-30T18:39:03.7348788Z > Task :app:preBuild UP-TO-DATE
+2026-10-30T18:39:03.7349490Z > Task :app:preDebugBuild UP-TO-DATE
+2026-10-30T18:39:03.7378119Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-10-30T18:39:03.7410941Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+2026-10-30T18:39:03.7436925Z > Task :app:generateDebugBuildConfig UP-TO-DATE
+2026-10-30T18:39:03.8279454Z > Task :core-domain:compileKotlin UP-TO-DATE
+2026-10-30T18:39:03.8294406Z > Task :core-domain:compileJava NO-SOURCE
+2026-10-30T18:39:03.8295258Z > Task :core-domain:processResources NO-SOURCE
+2026-10-30T18:39:03.8296296Z > Task :core-domain:classes UP-TO-DATE
+2026-10-30T18:39:03.8297024Z > Task :core-domain:jar UP-TO-DATE
+2026-10-30T18:39:03.9287234Z > Task :app:checkDebugAarMetadata UP-TO-DATE
+2026-10-30T18:39:03.9293872Z > Task :app:generateDebugResValues UP-TO-DATE
+2026-10-30T18:39:03.9295081Z > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+2026-10-30T18:39:03.9327418Z > Task :app:generateDebugResources UP-TO-DATE
+2026-10-30T18:39:03.9343263Z > Task :app:mergeDebugResources UP-TO-DATE
+2026-10-30T18:39:04.0300396Z > Task :app:packageDebugResources UP-TO-DATE
+2026-10-30T18:39:04.0327050Z > Task :app:parseDebugLocalResources UP-TO-DATE
+2026-10-30T18:39:04.0337145Z > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+2026-10-30T18:39:04.0366970Z > Task :app:extractDeepLinksDebug UP-TO-DATE
+2026-10-30T18:39:04.0393695Z > Task :app:processDebugMainManifest UP-TO-DATE
+2026-10-30T18:39:04.0425848Z > Task :app:processDebugManifest UP-TO-DATE
+2026-10-30T18:39:04.0427069Z > Task :app:processDebugManifestForPackage UP-TO-DATE
+2026-10-30T18:39:04.1302748Z > Task :app:processDebugResources UP-TO-DATE
+2026-10-30T18:39:04.2286929Z > Task :app:kspDebugKotlin UP-TO-DATE
+2026-10-30T18:39:04.2287637Z > Task :app:compileDebugKotlin UP-TO-DATE
+2026-10-30T18:39:04.2313545Z > Task :app:javaPreCompileDebug UP-TO-DATE
+2026-10-30T18:39:04.3316664Z > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+2026-10-30T18:39:04.3337013Z > Task :app:mergeDebugShaders UP-TO-DATE
+2026-10-30T18:39:04.3357168Z > Task :app:compileDebugShaders NO-SOURCE
+2026-10-30T18:39:04.3376889Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-10-30T18:39:04.3416826Z > Task :app:mergeDebugAssets UP-TO-DATE
+2026-10-30T18:39:04.3456743Z > Task :app:compressDebugAssets
+2026-10-30T18:39:04.3476672Z > Task :app:desugarDebugFileDependencies
+2026-10-30T18:39:12.2277526Z > Task :app:dexBuilderDebug
+2026-10-30T18:39:42.2268982Z > Task :app:mergeDebugGlobalSynthetics
+2026-10-30T18:40:27.2269724Z > Task :app:processDebugJavaRes UP-TO-DATE
+2026-10-30T18:40:27.8287297Z > Task :app:checkDebugDuplicateClasses
+2026-10-30T18:40:27.9307443Z > Task :app:mergeDebugStartupProfile
+2026-10-30T18:40:28.4277202Z > Task :app:mergeDebugJavaResource
+2026-10-30T18:40:34.6327063Z > Task :app:mergeLibDexDebug
+2026-10-30T18:40:35.1277134Z > Task :app:mergeProjectDexDebug
+2026-10-30T18:40:35.1303505Z > Task :app:mergeDebugJniLibFolders
+2026-10-30T18:40:35.4271422Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2026-10-30T18:40:35.4306685Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2026-10-30T18:40:36.8277250Z > Task :app:mergeExtDexDebug
+2026-10-30T18:40:37.3277226Z > Task :app:validateSigningDebug
+2026-10-30T18:40:37.3316933Z > Task :app:writeDebugAppMetadata
+2026-10-30T18:40:37.3345719Z > Task :app:writeDebugSigningConfigVersions
+2026-10-30T18:40:38.0278031Z > Task :app:packageDebug
+2026-10-30T18:40:38.0278602Z > Task :app:createDebugApkListingFileRedirect
+2026-10-30T18:40:38.0279178Z > Task :app:assembleDebug
+2026-10-30T18:40:38.0287026Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+2026-10-30T18:40:38.1278362Z 
+2026-10-30T18:40:38.1284312Z GitHubDependencyGraphRenderer: Wrote dependency snapshot to 
+2026-10-30T18:40:38.1286512Z /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-3.json
+2026-10-30T18:40:38.1287623Z 
+2026-10-30T18:40:38.1288006Z BUILD SUCCESSFUL in 1m 36s
+2026-10-30T18:40:38.1288753Z 41 actionable tasks: 18 executed, 23 up-to-date
+2026-10-30T18:40:38.1810999Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+2026-10-30T18:40:38.1811699Z with:
+2026-10-30T18:40:38.1811998Z   name: test-results
+2026-10-30T18:40:38.1812377Z   path: **/build/test-results/**/*.xml
+
+2026-10-30T18:40:38.1812827Z   if-no-files-found: warn
+2026-10-30T18:40:38.1813204Z   compression-level: 6
+2026-10-30T18:40:38.1813553Z   overwrite: false
+2026-10-30T18:40:38.1813902Z   include-hidden-files: false
+2026-10-30T18:40:38.1814279Z env:
+2026-10-30T18:40:38.1814755Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:40:38.1815567Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:40:38.1816533Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:40:38.1817070Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:40:38.1817562Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:40:38.1818340Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:40:38.1819179Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:40:38.1819731Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:40:38.1820237Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:40:38.1820891Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:40:38.1821515Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:40:38.1822108Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:40:38.1822841Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:40:38.1823608Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:40:38.1824451Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:40:38.1825146Z ##[endgroup]
+2026-10-30T18:40:38.4916526Z (node:2929) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-30T18:40:38.4937230Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-30T18:40:39.1962259Z With the provided path, there will be 16 files uploaded
+2026-10-30T18:40:39.1990747Z Artifact name is valid!
+2026-10-30T18:40:39.1991821Z Root directory input is valid!
+2026-10-30T18:40:39.5934752Z Beginning upload of artifact content to blob storage
+2026-10-30T18:40:39.6437057Z (node:2929) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-10-30T18:40:39.9280187Z Uploaded bytes 11835
+2026-10-30T18:40:40.0081673Z Finished uploading artifact content to blob storage!
+2026-10-30T18:40:40.0083130Z SHA256 hash of uploaded artifact zip is d3f474252a8b1735cd33e292f0c08245ed79ceedd9dc56536d1a5fccb044859d
+2026-10-30T18:40:40.0084245Z Finalizing artifact upload
+2026-10-30T18:40:40.5141026Z Artifact test-results.zip successfully finalized. Artifact ID 13002781511
+2026-10-30T18:40:40.5142210Z Artifact test-results has been successfully uploaded! Final size is 11835 bytes. Artifact ID is 13002781511
+2026-10-30T18:40:40.5143533Z Artifact download URL: https://github.com/aresmaeily2/UCMAS/actions/runs/41108079988/artifacts/13002781511
+2026-10-30T18:40:40.5311414Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+2026-10-30T18:40:40.5311824Z with:
+2026-10-30T18:40:40.5312010Z   name: lint-report
+2026-10-30T18:40:40.5312409Z   path: app/build/reports/lint-results-debug.html
+app/build/reports/lint-results-debug.xml
+
+2026-10-30T18:40:40.5312868Z   if-no-files-found: warn
+2026-10-30T18:40:40.5313101Z   compression-level: 6
+2026-10-30T18:40:40.5313515Z   overwrite: false
+2026-10-30T18:40:40.5313725Z   include-hidden-files: false
+2026-10-30T18:40:40.5313953Z env:
+2026-10-30T18:40:40.5314239Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:40:40.5314718Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:40:40.5315126Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:40:40.5315432Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:40:40.5315741Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:40:40.5316531Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:40:40.5317032Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:40:40.5317361Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:40:40.5317670Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:40:40.5318059Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:40:40.5318441Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:40:40.5318793Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:40:40.5319219Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:40:40.5319665Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:40:40.5320160Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:40:40.5320570Z ##[endgroup]
+2026-10-30T18:40:40.7117615Z (node:2943) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-30T18:40:40.7119138Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-30T18:40:40.7206713Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-10-30T18:40:40.7210666Z The least common ancestor is /home/runner/work/UCMAS/UCMAS/app/build/reports. This will be the root directory of the artifact
+2026-10-30T18:40:40.7212402Z With the provided path, there will be 2 files uploaded
+2026-10-30T18:40:40.7216329Z Artifact name is valid!
+2026-10-30T18:40:40.7217812Z Root directory input is valid!
+2026-10-30T18:40:41.1551834Z Beginning upload of artifact content to blob storage
+2026-10-30T18:40:41.1835034Z (node:2943) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-10-30T18:40:41.5179585Z Uploaded bytes 25621
+2026-10-30T18:40:41.5965205Z Finished uploading artifact content to blob storage!
+2026-10-30T18:40:41.5967960Z SHA256 hash of uploaded artifact zip is 7342075eb5c35e6efa1bfbe6d2a40055c7ee5017932fd13a12749d8b0b892c9e
+2026-10-30T18:40:41.5970195Z Finalizing artifact upload
+2026-10-30T18:40:42.0659545Z Artifact lint-report.zip successfully finalized. Artifact ID 13001997054
+2026-10-30T18:40:42.0661183Z Artifact lint-report has been successfully uploaded! Final size is 25621 bytes. Artifact ID is 13001997054
+2026-10-30T18:40:42.0665137Z Artifact download URL: https://github.com/aresmaeily2/UCMAS/actions/runs/41108079988/artifacts/13001997054
+2026-10-30T18:40:42.0858887Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+2026-10-30T18:40:42.0859613Z with:
+2026-10-30T18:40:42.0859933Z   name: app-debug-apk
+2026-10-30T18:40:42.0860383Z   path: app/build/outputs/apk/debug/app-debug.apk
+2026-10-30T18:40:42.0860910Z   if-no-files-found: warn
+2026-10-30T18:40:42.0861316Z   compression-level: 6
+2026-10-30T18:40:42.0861688Z   overwrite: false
+2026-10-30T18:40:42.0862056Z   include-hidden-files: false
+2026-10-30T18:40:42.0862467Z env:
+2026-10-30T18:40:42.0862964Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:40:42.0863896Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-10-30T18:40:42.0864642Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-10-30T18:40:42.0865611Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-10-30T18:40:42.0866434Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-10-30T18:40:42.0867284Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-10-30T18:40:42.0868206Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-10-30T18:40:42.0868808Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: true
+2026-10-30T18:40:42.0869371Z   GITHUB_DEPENDENCY_GRAPH_CONTINUE_ON_FAILURE: true
+2026-10-30T18:40:42.0870089Z   GITHUB_DEPENDENCY_GRAPH_JOB_CORRELATOR: android_ci-build-and-test
+2026-10-30T18:40:42.0870764Z   GITHUB_DEPENDENCY_GRAPH_JOB_ID: 41108079988
+2026-10-30T18:40:42.0871403Z   GITHUB_DEPENDENCY_GRAPH_REF: refs/heads/feat/ucmas-abacus-mvp
+2026-10-30T18:40:42.0872215Z   GITHUB_DEPENDENCY_GRAPH_SHA: 6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:40:42.0873030Z   GITHUB_DEPENDENCY_GRAPH_WORKSPACE: /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:40:42.0873943Z   DEPENDENCY_GRAPH_REPORT_DIR: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports
+2026-10-30T18:40:42.0874719Z ##[endgroup]
+2026-10-30T18:40:42.2714620Z (node:2956) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-30T18:40:42.2716400Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-30T18:40:42.2796845Z With the provided path, there will be 1 file uploaded
+2026-10-30T18:40:42.2816767Z Artifact name is valid!
+2026-10-30T18:40:42.2823548Z Root directory input is valid!
+2026-10-30T18:40:42.6858554Z Beginning upload of artifact content to blob storage
+2026-10-30T18:40:42.9813555Z (node:2956) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-10-30T18:40:43.9270815Z Uploaded bytes 8388608
+2026-10-30T18:40:44.0004049Z Uploaded bytes 8395863
+2026-10-30T18:40:44.0782287Z Finished uploading artifact content to blob storage!
+2026-10-30T18:40:44.0783922Z SHA256 hash of uploaded artifact zip is bef0f71cc71299d4ca02efc307ea03e47c20ae3f73aa890cbca33e12b2cb0439
+2026-10-30T18:40:44.0785419Z Finalizing artifact upload
+2026-10-30T18:40:44.6023678Z Artifact app-debug-apk.zip successfully finalized. Artifact ID 13002836441
+2026-10-30T18:40:44.6025156Z Artifact app-debug-apk has been successfully uploaded! Final size is 8395863 bytes. Artifact ID is 13002836441
+2026-10-30T18:40:44.6032474Z Artifact download URL: https://github.com/aresmaeily2/UCMAS/actions/runs/41108079988/artifacts/13002836441
+2026-10-30T18:40:44.6287109Z Post job cleanup.
+2026-10-30T18:40:44.8397251Z In post-action step
+2026-10-30T18:40:44.8398448Z Stopping all Gradle daemons before saving Gradle User Home state
+2026-10-30T18:40:44.8410861Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7
+2026-10-30T18:40:44.8427375Z (node:2969) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-30T18:40:44.8449645Z [command]/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7/bin/gradle --stop
+2026-10-30T18:40:44.8451147Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-30T18:40:46.1867312Z Stopping Daemon(s)
+2026-10-30T18:40:46.1876814Z 1 Daemon stopped
+2026-10-30T18:40:46.2188050Z ##[group]Caching Gradle state
+2026-10-30T18:40:46.2825892Z Caching generated-gradle-jars with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and cache key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee
+2026-10-30T18:40:46.2861478Z Caching wrapper-zips with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and cache key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a
+2026-10-30T18:40:46.3081489Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:46.3148135Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:47.8967261Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0r+TkagAAAAAksUyDB9K/RZ7rhTTnlVgfTEFYMzExMDAwMTE1MDQ5AEVkZ2U=
+2026-10-30T18:40:47.9724211Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0r+TkagAAAABndb0TpaVKRYG+pMEPAfyCTEFYRURHRTE3MTcARWRnZQ==
+2026-10-30T18:40:48.1037196Z Caching dependencies with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and cache key: gradle-dependencies-v1-da228d34044aa017fd5d081c9d54ced5
+2026-10-30T18:40:48.1134073Z Caching instrumented-jars with path '/home/runner/.gradle/caches/jars-*/*/' and cache key: gradle-instrumented-jars-v1-db5e995fd3ba5a6ff7d31d64fefd82b0
+2026-10-30T18:40:48.1657603Z Caching kotlin-dsl with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+2026-10-30T18:40:48.1687308Z /home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and cache key: gradle-kotlin-dsl-v1-1f2ba27987990d360cbc05259b3b1fa1
+2026-10-30T18:40:48.1866788Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:48.2167086Z Caching groovy-dsl with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and cache key: gradle-groovy-dsl-v1-e5584def2175f665181d84d1c62a2135
+2026-10-30T18:40:48.2773970Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:48.2882699Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/jars-*/*/' and key: gradle-instrumented-jars-v1-db5e995fd3ba5a6ff7d31d64fefd82b0: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0sOTkagAAAABFxpFv+1pFS7AYnTVdCsExTEFYRURHRTIwMjEARWRnZQ==
+2026-10-30T18:40:48.3171183Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:48.4248220Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and key: gradle-groovy-dsl-v1-e5584def2175f665181d84d1c62a2135: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0sOTkagAAAAB7w9JpP1OOTqT8aSSRSiNKTEFYMzExMDAwMTExMDMxAEVkZ2U=
+2026-10-30T18:40:48.4370501Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and key: gradle-kotlin-dsl-v1-1f2ba27987990d360cbc05259b3b1fa1: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0sOTkagAAAAA6dX396feXT6YGCPKluBshTEFYMzExMDAwMTEzMDUxAEVkZ2U=
+2026-10-30T18:40:48.9098085Z Caching transforms with path '/home/runner/.gradle/caches/transforms-4/*/
+2026-10-30T18:40:48.9099203Z /home/runner/.gradle/caches/*/transforms/*/' and cache key: gradle-transforms-v1-2999a01eb94797a20da89c412ff8711e
+2026-10-30T18:40:49.0228916Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:49.6146502Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:52.5411958Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and key: gradle-dependencies-v1-da228d34044aa017fd5d081c9d54ced5: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0tOTkagAAAABsB0yVSIfTTZDQOnQq706PTEFYRURHRTE1MDcARWRnZQ==
+2026-10-30T18:40:53.5218598Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/transforms-4/*/
+/home/runner/.gradle/caches/*/transforms/*/' and key: gradle-transforms-v1-2999a01eb94797a20da89c412ff8711e: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0teTkagAAAADu/4eUn45JR6HbUapJ+QHfTEFYMzExMDAwMTE1MDQ3AEVkZ2U=
+2026-10-30T18:40:54.1545840Z Caching Gradle User Home with cache key: gradle-home-v1|Linux|build-and-test[5df42585ae8f8da228c604b8b4e8707c]-6062ed8c0153b669b299274487346f80b61d04b3
+2026-10-30T18:40:54.1677450Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-10-30T18:40:54.4364511Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle' and key: gradle-home-v1|Linux|build-and-test[5df42585ae8f8da228c604b8b4e8707c]-6062ed8c0153b669b299274487346f80b61d04b3: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0tuTkagAAAAB2V/D/PkCbQ4AFHLK/+fuETEFYMzExMDAwMTE0MDM1AEVkZ2U=
+2026-10-30T18:40:54.4370335Z ##[endgroup]
+2026-10-30T18:40:54.4371097Z Generating Job Summary
+2026-10-30T18:40:54.4384836Z Completed post-action step
+2026-10-30T18:40:54.4409394Z Found dependency graph files: /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-1.json, /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-2.json, /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test-3.json, /home/runner/work/UCMAS/UCMAS/dependency-graph-reports/android_ci-build-and-test.json
+2026-10-30T18:40:55.0354307Z ##[notice]Submitted dependency-graph-reports/android_ci-build-and-test-1.json: The snapshot was accepted, but it is not for the default branch. It will not update dependency results for the repository.
+2026-10-30T18:40:55.8915953Z ##[notice]Submitted dependency-graph-reports/android_ci-build-and-test-2.json: The snapshot was accepted, but it is not for the default branch. It will not update dependency results for the repository.
+2026-10-30T18:40:56.3989149Z ##[notice]Submitted dependency-graph-reports/android_ci-build-and-test-3.json: The snapshot was accepted, but it is not for the default branch. It will not update dependency results for the repository.
+2026-10-30T18:40:57.1474995Z ##[notice]Submitted dependency-graph-reports/android_ci-build-and-test.json: The snapshot was accepted, but it is not for the default branch. It will not update dependency results for the repository.
+2026-10-30T18:40:57.1709391Z Post job cleanup.
+2026-10-30T18:40:57.3229940Z (node:3084) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-30T18:40:57.3231666Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-30T18:40:57.3569257Z Post job cleanup.
+2026-10-30T18:40:57.4826820Z [command]/usr/bin/git version
+2026-10-30T18:40:57.4897070Z git version 2.56.0
+2026-10-30T18:40:57.4970057Z Temporarily overriding HOME='/home/runner/work/_temp/0ea4a5eb-f06a-41aa-a32b-7fcf32b71466' before making global git config changes
+2026-10-30T18:40:57.4987230Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-30T18:40:57.5003978Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCMAS/UCMAS
+2026-10-30T18:40:57.5049596Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-30T18:40:57.5102685Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-30T18:40:57.5496566Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-30T18:40:57.5538781Z http.https://github.com/.extraheader
+2026-10-30T18:40:57.5577225Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-10-30T18:40:57.5739325Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-30T18:40:57.6693355Z Cleaning up orphan processes
+2026-10-30T18:40:57.7113610Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12, actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1, gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

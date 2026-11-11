@@ -1,0 +1,428 @@
+{
+ "run_id": 41108079988,
+ "run_number": 107,
+ "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3",
+ "unit_tests": {
+  "app (Robolectric/JVM: `testDebugUnitTest`)": {
+   "total": {
+    "tests": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "classes": 9,
+   "suites": [
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.audio.LessonAudioTest.xml",
+     "suite": "ir.abacus.kids.audio.LessonAudioTest",
+     "tests": 5,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.056
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.AppDatabaseMigrationTest.xml",
+     "suite": "ir.abacus.kids.data.AppDatabaseMigrationTest",
+     "tests": 1,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 7.919
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.AppDatabaseTest.xml",
+     "suite": "ir.abacus.kids.data.AppDatabaseTest",
+     "tests": 7,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.481
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.CurriculumAssetPresenceTest.xml",
+     "suite": "ir.abacus.kids.data.CurriculumAssetPresenceTest",
+     "tests": 1,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.007
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.EntitySerializationRegressionTest.xml",
+     "suite": "ir.abacus.kids.data.EntitySerializationRegressionTest",
+     "tests": 1,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.031
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.LearningRepositoryPrivacyTest.xml",
+     "suite": "ir.abacus.kids.data.LearningRepositoryPrivacyTest",
+     "tests": 4,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.451
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.ParentCredentialStoreTest.xml",
+     "suite": "ir.abacus.kids.data.ParentCredentialStoreTest",
+     "tests": 13,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 7.118
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.ProcessDeathRecoveryTest.xml",
+     "suite": "ir.abacus.kids.data.ProcessDeathRecoveryTest",
+     "tests": 2,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.225
+    },
+    {
+     "file": "app/build/test-results/testDebugUnitTest/TEST-ir.abacus.kids.data.sync.SyncManagerOutboxTest.xml",
+     "suite": "ir.abacus.kids.data.sync.SyncManagerOutboxTest",
+     "tests": 6,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.304
+    }
+   ]
+  },
+  "core-domain (pure JVM: `test`)": {
+   "total": {
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "classes": 7,
+   "suites": [
+    {
+     "file": "core-domain/build/test-results/test/TEST-ir.abacus.kids.domain.abacus.AbacusBoundaryTest.xml",
+     "suite": "ir.abacus.kids.domain.abacus.AbacusBoundaryTest",
+     "tests": 14,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.165
+    },
+    {
+     "file": "core-domain/build/test-results/test/TEST-ir.abacus.kids.domain.abacus.AbacusEngineTest.xml",
+     "suite": "ir.abacus.kids.domain.abacus.AbacusEngineTest",
+     "tests": 9,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.07
+    },
+    {
+     "file": "core-domain/build/test-results/test/TEST-ir.abacus.kids.domain.adaptive.AdaptiveEngineTest.xml",
+     "suite": "ir.abacus.kids.domain.adaptive.AdaptiveEngineTest",
+     "tests": 9,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.03
+    },
+    {
+     "file": "core-domain/build/test-results/test/TEST-ir.abacus.kids.domain.adaptive.ErrorClassifierTest.xml",
+     "suite": "ir.abacus.kids.domain.adaptive.ErrorClassifierTest",
+     "tests": 9,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.006
+    },
+    {
+     "file": "core-domain/build/test-results/test/TEST-ir.abacus.kids.domain.curriculum.CurriculumValidatorTest.xml",
+     "suite": "ir.abacus.kids.domain.curriculum.CurriculumValidatorTest",
+     "tests": 6,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.126
+    },
+    {
+     "file": "core-domain/build/test-results/test/TEST-ir.abacus.kids.domain.report.ParentReportBuilderTest.xml",
+     "suite": "ir.abacus.kids.domain.report.ParentReportBuilderTest",
+     "tests": 5,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.021
+    },
+    {
+     "file": "core-domain/build/test-results/test/TEST-ir.abacus.kids.domain.sync.SyncConflictResolverTest.xml",
+     "suite": "ir.abacus.kids.domain.sync.SyncConflictResolverTest",
+     "tests": 5,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "time_s": 0.006
+    }
+   ]
+  }
+ },
+ "unit_tests_grand": {
+  "tests": 97,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "lint": {
+  "severity_counts": {
+   "Warning": 15,
+   "Information": 1
+  },
+  "total_issues": 16,
+  "issues_by_id": {
+   "OldTargetApi": 1,
+   "GradleDependency": 12,
+   "ModifierParameter": 1,
+   "AutoboxingStateCreation": 1,
+   "MonochromeLauncherIcon": 1
+  },
+  "issues": [
+   {
+    "id": "OldTargetApi",
+    "severity": "Warning",
+    "message": "Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this ve",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.19.1",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.2 is available: 2.11.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.2 is available: 2.11.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.activity:activity-compose than 1.9.0 is available: 1.13.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.work:work-runtime-ktx than 2.9.0 is available: 2.12.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.test:core-ktx than 1.5.0 is available: 1.7.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.test:runner than 1.5.2 is available: 1.7.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "GradleDependency",
+    "severity": "Warning",
+    "message": "A newer version of androidx.test.uiautomator:uiautomator than 2.2.0 is available: 2.4.0",
+    "file": "build.gradle.kts"
+   },
+   {
+    "id": "ModifierParameter",
+    "severity": "Warning",
+    "message": "Modifier parameter should be the first optional parameter",
+    "file": "InteractiveAbacusComposable.kt"
+   },
+   {
+    "id": "AutoboxingStateCreation",
+    "severity": "Information",
+    "message": "Prefer `mutableFloatStateOf` instead of `mutableStateOf`",
+    "file": "SettingsScreen.kt"
+   },
+   {
+    "id": "MonochromeLauncherIcon",
+    "severity": "Warning",
+    "message": "The application adaptive icon is missing a monochrome tag",
+    "file": "ic_launcher.xml"
+   }
+  ]
+ },
+ "apk": {
+  "path": "app-debug.apk",
+  "size_bytes": 8486390,
+  "sha256": "092df533785d9c17522c09c29e8d868fcb01eb5f34531507054645a9413dd2ab"
+ },
+ "device_reports": {
+  "instrumentation-results/device-capture-instrument-stdout.txt": "\nir.abacus.kids.JourneyInstrumentedTest:......\nir.abacus.kids.AbacusTouchPathPerfTest:.\n\nTime: 109.611\n\nOK (7 tests)\n\n\n",
+  "instrumentation-results/device-capture-audio-probe-stdout.txt": "\nir.abacus.kids.AudioAvailabilityInstrumentedTest:.\n\nTime: 0.017\n\nOK (1 test)\n\n\n",
+  "device-capture/device-capture-audio-probe-stdout.txt": "\nir.abacus.kids.AudioAvailabilityInstrumentedTest:.\n\nTime: 0.017\n\nOK (1 test)\n\n\n",
+  "device-capture/reports/abacus_touch_path_emulator.txt": "UCMAS abacus touch-path measurement (emulator)\nrun_context=GitHub Actions ubuntu-latest + AVD api-30 x86_64 (NOT a physical reference device)\niterations=2000 (warmup=200)\nworkload=AbacusState.fromNumber + toNumber + AbacusEngine.explainOperationSteps(+7 carry case)\navg_micros=28.9\np50_micros=9.0\np95_micros=14.0\nmax_micros=5138.0\nprd_target_ms=100 (per touch on reference device)\nprd_target_micros=100000\n",
+  "device-capture/reports/tts_availability.txt": "tts_availability_probe: TTS init callback arrived with status=-1 (not SUCCESS); engines=[]; device=sdk_gphone_x86_64 sdk=30\nNote: probe is informational (runs last, cannot fail the build); system-TTS Persian voice quality varies by device — recorded as L-2 limitation.\n",
+  "device-capture/device-metadata.txt": "google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys\nsdk_gphone_x86_64\n11\n30\nx86_64\nPhysical size: 1080x2340\nPhysical density: 440\n"
+ },
+ "screenshots": {
+  "count": 13,
+  "all_valid_png": true,
+  "duplicates": {},
+  "files": [
+   {
+    "file": "01-onboarding.png",
+    "bytes": 166436,
+    "png_magic": true,
+    "md5": "fc2ee0abce799f58cf4b3015627c4c5c",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.418
+   },
+   {
+    "file": "02-onboarding-filled.png",
+    "bytes": 166880,
+    "png_magic": true,
+    "md5": "df3ee5cf5dc4baaf3e3288efdf8dcefe",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.418
+   },
+   {
+    "file": "03-home.png",
+    "bytes": 87644,
+    "png_magic": true,
+    "md5": "9366dd26902bc78437fc99d3529def10",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.164
+   },
+   {
+    "file": "04-lesson-diagnostic.png",
+    "bytes": 135163,
+    "png_magic": true,
+    "md5": "351fa69f9d4c5a923fa7cf73296ddc1a",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.633
+   },
+   {
+    "file": "05-lesson-error-feedback.png",
+    "bytes": 134910,
+    "png_magic": true,
+    "md5": "b9811f9f355231ea97d098b60c0315e6",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.636
+   },
+   {
+    "file": "08-settings.png",
+    "bytes": 173411,
+    "png_magic": true,
+    "md5": "f28c5984a1b173e8edfdeef726e9d831",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.62
+   },
+   {
+    "file": "09-parent-gate.png",
+    "bytes": 72551,
+    "png_magic": true,
+    "md5": "f042ef117e8828c3be271a7e10e23de7",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.283
+   },
+   {
+    "file": "10-parent-dashboard-report.png",
+    "bytes": 218484,
+    "png_magic": true,
+    "md5": "ac47f2cbabd425f3d05c7982872cb4f1",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.384
+   },
+   {
+    "file": "11-parent-dashboard-data.png",
+    "bytes": 219391,
+    "png_magic": true,
+    "md5": "caf7352cfe50bee9e5e5dab33b70871b",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.385
+   },
+   {
+    "file": "12-export-json-result.png",
+    "bytes": 248211,
+    "png_magic": true,
+    "md5": "ec6c6309d1ffb37cf8a1a7886997a6db",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.409
+   },
+   {
+    "file": "13-parent-gate-wrong-pin.png",
+    "bytes": 107255,
+    "png_magic": true,
+    "md5": "e57be673bfd952384323b528ee267450",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.337
+   },
+   {
+    "file": "14-delete-confirm-dialog.png",
+    "bytes": 176957,
+    "png_magic": true,
+    "md5": "b5d8d858726fd75564f98e3eedc086e5",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.999
+   },
+   {
+    "file": "15-after-delete-onboarding.png",
+    "bytes": 167156,
+    "png_magic": true,
+    "md5": "11e3d2b3107cad590b3fc169455319af",
+    "width": 1080,
+    "height": 2340,
+    "non_white_ratio": 0.418
+   }
+  ]
+ }
+}

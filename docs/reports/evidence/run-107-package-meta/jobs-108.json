@@ -1,0 +1,190 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 124243087306,
+      "run_id": 41108086473,
+      "workflow_name": "Android CI",
+      "head_branch": "feat/ucmas-abacus-mvp",
+      "run_url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/runs/41108086473",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVa9_388AAAAc7XcPyg",
+      "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3",
+      "url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/jobs/124243087306",
+      "html_url": "https://github.com/aresmaeily2/UCMAS/actions/runs/41108086473/job/124243087306",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-10-30T18:34:28Z",
+      "started_at": "2026-10-30T18:34:30Z",
+      "completed_at": "2026-10-30T18:40:46Z",
+      "name": "build-and-test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-10-30T18:34:31Z",
+          "completed_at": "2026-10-30T18:34:33Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-10-30T18:34:33Z",
+          "completed_at": "2026-10-30T18:34:34Z"
+        },
+        {
+          "name": "Set up JDK 21",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-10-30T18:34:34Z",
+          "completed_at": "2026-10-30T18:34:34Z"
+        },
+        {
+          "name": "Setup Gradle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-10-30T18:34:34Z",
+          "completed_at": "2026-10-30T18:34:36Z"
+        },
+        {
+          "name": "Validate wrapper",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-10-30T18:34:36Z",
+          "completed_at": "2026-10-30T18:34:41Z"
+        },
+        {
+          "name": "Domain unit tests (JVM)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-10-30T18:34:41Z",
+          "completed_at": "2026-10-30T18:36:30Z"
+        },
+        {
+          "name": "Android unit tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-10-30T18:36:30Z",
+          "completed_at": "2026-10-30T18:38:00Z"
+        },
+        {
+          "name": "Android Lint (lintDebug)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-10-30T18:38:00Z",
+          "completed_at": "2026-10-30T18:38:45Z"
+        },
+        {
+          "name": "Build debug APK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-10-30T18:38:45Z",
+          "completed_at": "2026-10-30T18:40:16Z"
+        },
+        {
+          "name": "Upload test results",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-10-30T18:40:16Z",
+          "completed_at": "2026-10-30T18:40:18Z"
+        },
+        {
+          "name": "Upload lint report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-10-30T18:40:18Z",
+          "completed_at": "2026-10-30T18:40:19Z"
+        },
+        {
+          "name": "Upload debug APK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-10-30T18:40:19Z",
+          "completed_at": "2026-10-30T18:40:20Z"
+        },
+        {
+          "name": "Post Setup Gradle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-10-30T18:40:20Z",
+          "completed_at": "2026-10-30T18:40:44Z"
+        },
+        {
+          "name": "Post Set up JDK 21",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-10-30T18:40:44Z",
+          "completed_at": "2026-10-30T18:40:44Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-10-30T18:40:44Z",
+          "completed_at": "2026-10-30T18:40:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-10-30T18:40:44Z",
+          "completed_at": "2026-10-30T18:40:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/aresmaeily2/UCMAS/check-runs/124243087306",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000181,
+      "runner_name": "GitHub Actions 1000000181",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 124243089231,
+      "run_id": 41108086473,
+      "workflow_name": "Android CI",
+      "head_branch": "feat/ucmas-abacus-mvp",
+      "run_url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/runs/41108086473",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVa9_388AAAAc7XcXTw",
+      "head_sha": "6062ed8c0153b669b299274487346f80b61d04b3",
+      "url": "https://api.github.com/repos/aresmaeily2/UCMAS/actions/jobs/124243089231",
+      "html_url": "https://github.com/aresmaeily2/UCMAS/actions/runs/41108086473/job/124243089231",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-10-30T18:34:28Z",
+      "started_at": "2026-10-30T18:34:28Z",
+      "completed_at": "2026-10-30T18:34:28Z",
+      "name": "instrumentation",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/aresmaeily2/UCMAS/check-runs/124243089231",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

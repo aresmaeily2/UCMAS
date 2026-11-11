@@ -1,0 +1,34 @@
+### L5-prompt
+stored_logical : ۱۱ − ۴ را روی چرتکه حساب کن.
+LTR_base_visual: ۱۱ − ۴ نک باسح هکترچ یور ار.    [first_glyph=DIGIT ۱ last_glyph=PERIOD]
+RTL_base_visual: .نک باسح هکترچ یور ار ۴ − ۱۱    [first_glyph=PERIOD last_glyph=DIGIT ۱]
+
+### L5-worked-title
+stored_logical : مثال حل‌شده: تفریق ۱۱ − ۴ با قرض‌گیری
+LTR_base_visual: یریگضرق اب ۴ − ۱۱ قیرفت :هدشلح لاثم    [first_glyph=LETTER ی last_glyph=LETTER م]
+RTL_base_visual: یریگضرق اب ۴ − ۱۱ قیرفت :هدشلح لاثم    [first_glyph=LETTER ی last_glyph=LETTER م]
+
+### chain-unspaced
+stored_logical : گام‌ها: ۱۲+۴=۱۶ ← ۱۶−۵=۱۱.
+LTR_base_visual: ۱۱=۵−۱۶ ← ۱۶=۴+۱۲ :اهماگ.    [first_glyph=DIGIT ۱ last_glyph=PERIOD]
+RTL_base_visual: .۱۱=۵−۱۶ ← ۱۶=۴+۱۲ :اهماگ    [first_glyph=PERIOD last_glyph=LETTER گ]
+
+### step-label
+stored_logical : ۶ + ۲ = ۸
+LTR_base_visual: ۶ + ۲ = ۸    [first_glyph=DIGIT ۶ last_glyph=DIGIT ۸]
+RTL_base_visual: ۸ = ۲ + ۶    [first_glyph=DIGIT ۸ last_glyph=DIGIT ۶]
+
+### bank-explanation
+stored_logical : از ۶، ۲ کم می‌کنیم و به ۴ می‌رسیم.
+LTR_base_visual: میسریم ۴ هب و مینکیم مک ۲ ،۶ زا.    [first_glyph=LETTER م last_glyph=PERIOD]
+RTL_base_visual: .میسریم ۴ هب و مینکیم مک ۲ ،۶ زا    [first_glyph=PERIOD last_glyph=LETTER ا]
+
+### build-prompt
+stored_logical : چرتکه الان ۶ را نشان می‌دهد؛ ۲ کم کن تا عدد هدف ساخته شود.
+LTR_base_visual: دوش هتخاس فده ددع ات نک مک ۲ ؛دهدیم ناشن ار ۶ نالا هکترچ.    [first_glyph=LETTER د last_glyph=PERIOD]
+RTL_base_visual: .دوش هتخاس فده ددع ات نک مک ۲ ؛دهدیم ناشن ار ۶ نالا هکترچ    [first_glyph=PERIOD last_glyph=LETTER چ]
+
+### build-question
+stored_logical : عدد ۳ را در ستون یکان بساز.
+LTR_base_visual: زاسب ناکی نوتس رد ار ۳ ددع.    [first_glyph=LETTER ز last_glyph=PERIOD]
+RTL_base_visual: .زاسب ناکی نوتس رد ار ۳ ددع    [first_glyph=PERIOD last_glyph=LETTER ع]
