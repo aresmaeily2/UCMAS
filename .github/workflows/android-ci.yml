@@ -59,6 +59,10 @@ jobs:
 
       - name: Upload test results
         if: always()
+        # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
+        # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
+        # گزارش نهایی صادقانه ثبت می‌شود و هرگز «شاهد سبز» فرض نمی‌شود (QUALITY_GATES §۲).
+        continue-on-error: true
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: test-results
@@ -70,6 +74,10 @@ jobs:
 
       - name: Upload lint report
         if: always()
+        # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
+        # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
+        # گزارش نهایی صادقانه ثبت می‌شود و هرگز «شاهد سبز» فرض نمی‌شود (QUALITY_GATES §۲).
+        continue-on-error: true
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: lint-report
@@ -181,6 +189,10 @@ jobs:
 
       - name: Upload instrumentation results
         if: always()
+        # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
+        # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
+        # گزارش نهایی صادقانه ثبت می‌شود و هرگز «شاهد سبز» فرض نمی‌شود (QUALITY_GATES §۲).
+        continue-on-error: true
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: instrumentation-results
@@ -193,6 +205,10 @@ jobs:
 
       - name: Upload real device screenshots + perf report
         if: always()
+        # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
+        # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
+        # گزارش نهایی صادقانه ثبت می‌شود و هرگز «شاهد سبز» فرض نمی‌شود (QUALITY_GATES §۲).
+        continue-on-error: true
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: device-capture
