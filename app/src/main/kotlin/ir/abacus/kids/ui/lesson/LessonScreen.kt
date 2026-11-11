@@ -338,6 +338,7 @@ fun LessonScreen(
                     fontScale = fontScale,
                     viewModel = viewModel,
                     detailsHeight = detailsHeightDp,
+                    reduceMotion = reduceMotion,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(0.32f, fill = false),
@@ -377,6 +378,7 @@ private fun LessonDetailsArea(
     fontScale: Float,
     viewModel: LessonViewModel,
     detailsHeight: androidx.compose.ui.unit.Dp,
+    reduceMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val spec = LocalUcmasSpec.current
