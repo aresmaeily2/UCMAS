@@ -41,7 +41,7 @@ a8944b96272c402e8754f8698c6aeb3a61930463343989d7a7ac3eb57cabfeda  app/src/main/k
 28c2a59308ebc9504a85c11f9c07a64cbe5e1bb02f831627005a18ecb1b3b39e  app/src/main/kotlin/ir/abacus/kids/ui/design/UcmasIcons.kt
 70d41ec4b4aeb50fc72396165f94342bb39545dcf51b044ea4c8abf069120617  app/src/main/kotlin/ir/abacus/kids/ui/home/HomeScreen.kt
 350af72a3f4055baf3fa0927d1ccf1495b661ea779b420feabe2ac4cebfd06f9  app/src/main/kotlin/ir/abacus/kids/ui/journey/AdventurePathScreen.kt
-a9b858b575b532bf5387a90ae09f957a54dc7f68d0df5c713950477bfc05afcd  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
+88b52d7009c0d60aae3b64a8d1ce285ef3b78b0513a2f22c3dd4e90e8809c7f9  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
 1d6f9f737f7ead0057e48ff071c217892a630671f497f87c90cb7358767156ce  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonViewModel.kt
 768dd364f9967c47c624697c981b7a3167e36398582fb63fa5866d8fa865bb9d  app/src/main/kotlin/ir/abacus/kids/ui/onboarding/OnboardingScreen.kt
 493ea3d2568173f3c8d064503cdd1a4c9350f31cd11e1d01984d6bb1dfefb24c  app/src/main/kotlin/ir/abacus/kids/ui/parent/ParentDashboardScreen.kt
@@ -182,7 +182,7 @@ baf9a0c0ecbeac6b1a6889992cb8f31b0246f220f1bcee4c99922f076e724362  docs/education
 93a06d2b0626dab7ba49d6f794cc0a397c43a39bb15e6fc30d36e2213f8063f1  docs/quality/P0R2-FIX7-RUN157.md
 12621d0bb72da77b556769e7e79839188e2eba39467bc042f9af55962da53039  docs/quality/P1-BLOCK-01-ACCEPTANCE-RECORD.md
 5f71b38c1441217a9f09c979ede9934b62456092a9166e73da490528cad1819e  docs/quality/P1-BLOCK-01-ACCEPTANCE.md
-62e4c2808c29cb64c7b65ddb0e02e36bc512990fe2b42a71f4ac43d00322d3a9  docs/quality/P1-BLOCK-01-FINAL-REPORT.md
+97bb5ad70035480ebcf2009051cfe9794bd1ddb86392bda4023b355dcbc01505  docs/quality/P1-BLOCK-01-FINAL-REPORT.md
 523ac07d07ad714e1fded51bd52b32479bbe51d08eae4bea8ea9fcdef731c25d  docs/quality/P1-BLOCK-01-RESUME-AUDIT.md
 499a7f7febf8f201993e92473979e4c65b5fedcd35f5cd60c668d6668538b5e5  docs/quality/REPOSITORY-FILE-MOVE-MAP.md
 86434296d738eae370c2f66d63fd1de8b56292c9c3d32197266f62881cc9d49c  docs/quality/REPOSITORY-RESTRUCTURE-AUDIT.md
@@ -233,7 +233,7 @@ abfea90953cca7ff6716cd11f2139869ad01ee4953b53edd3306b5384fe156ad  governance/DEC
 3cc5bbf83dfa8f9ad916ab6d75334bfe31978a083c89be93fc461e51a7280748  governance/README.md
 afddef2ca88c8d9435081392c1d071d34dc6be1858c801eda171deab0161a223  governance/STATUS/KNOWN_LIMITATIONS.md
 9cb5abe0cadda3f5c0b117fa25f3ab23a999b566ccb8e17bcf3ef26d5a4515c6  governance/STATUS/RELEASE-READINESS.md
-1b78d6b1f25561368292aeb0b04ef206a5d5f7df1e4aa576989625e80a27bb6e  governance/STATUS/STATUS.md
+5ed0b69da15f907a2079f469fdf9b62a68b97180e280b6ed4fa7025e331069a4  governance/STATUS/STATUS.md
 a618af0412fda6f7cd2a988f0bbf34001b9033549e9237a4057bf3715a9b415b  gradle.properties
 cb0da6751c2b753a16ac168bb354870ebb1e162e9083f116729cec9c781156b8  gradle/wrapper/gradle-wrapper.jar
 712d9bc912d4b0d42b0faf8c6afeed13ae31ced75ca28463b1dfc4ced1a4bc9a  gradle/wrapper/gradle-wrapper.properties
