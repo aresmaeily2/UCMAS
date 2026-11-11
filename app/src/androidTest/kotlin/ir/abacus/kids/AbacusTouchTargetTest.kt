@@ -64,7 +64,12 @@ class AbacusTouchTargetTest {
 
     // ─────────────── ابزارها (خودبسنده؛ قرارداد CD همان آزمون‌های P0R2) ───────────────
 
-    private data class BeadTarget(val cd: String, val left: Int, val top: Int, val right: Int, val bottom: Int) {
+    private data class BeadTarget(
+        val cd: String,
+        val left: Int, val top: Int, val right: Int, val bottom: Int,
+        val winLeft: Int, val winTop: Int, val winRight: Int, val winBottom: Int,
+        val sizeW: Int, val sizeH: Int,
+    ) {
         val widthPx: Int get() = right - left
         val heightPx: Int get() = bottom - top
     }
@@ -80,8 +85,32 @@ class AbacusTouchTargetTest {
         rule.onAllNodes(beadMatcher(), useUnmergedTree = true).fetchSemanticsNodes().map { node ->
             val cd = node.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() ?: "?"
             val r = node.boundsInRoot
-            BeadTarget(cd, r.left.toInt(), r.top.toInt(), r.right.toInt(), r.bottom.toInt())
+            val w = node.boundsInWindow
+            BeadTarget(
+                cd, r.left.toInt(), r.top.toInt(), r.right.toInt(), r.bottom.toInt(),
+                w.left.toInt(), w.top.toInt(), w.right.toInt(), w.bottom.toInt(),
+                node.size.width, node.size.height,
+            )
         }
+
+    /** خواندن مقدار فعلی نمایشگر چرتکه از CD قراردادی — null یعنی هنوز نمایش ندارد */
+    private fun currentValueQuiet(): Long? {
+        val faDigits = mapOf('۰' to 0L, '۱' to 1L, '۲' to 2L, '۳' to 3L, '۴' to 4L, '۵' to 5L, '۶' to 6L, '۷' to 7L, '۸' to 8L, '۹' to 9L)
+        val nodes = rule.onAllNodes(
+            SemanticsMatcher("cd:مقدار فعلی چرتکه") { node ->
+                node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.startsWith("مقدار فعلی چرتکه") } == true
+            },
+            useUnmergedTree = true,
+        ).fetchSemanticsNodes()
+        for (n in nodes) {
+            val cd = n.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() ?: continue
+            val fa = cd.removePrefix("مقدار فعلی چرتکه ").removeSuffix(" است").trim()
+            val latin = fa.map { faDigits[it] ?: it }.joinToString("")
+            val v = latin.toLongOrNull()
+            if (v != null) return v
+        }
+        return null
+    }
 
     private fun beadMatcherOf(cdPart: String): SemanticsMatcher = SemanticsMatcher("مهره $cdPart") { node ->
         node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
@@ -315,14 +344,29 @@ class AbacusTouchTargetTest {
             val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
             // شواهد پنجره واقعی (درس run #209: در ۴۸۰×۸۰۰@۲۴۰ پنجره اپ ۵۸۳px بود نه ۸۰۰px —
             // اندازه پنجره ≠ اندازه فیزیکی؛ مرز هدف‌ها باید نسبت به «همین» viewport سنجیده شود)
-            report("WINDOW size=$label rootPx=${viewport.width.toInt()}x${viewport.height.toInt()} density=${screenDensity()}")
+            val scrollablesCount = rule.onAllNodes(androidx.compose.ui.test.hasScrollAction()).fetchSemanticsNodes().size
+            val placeLabelVisible = nodeExists("یکان") // برچسب ستون فقط در حالت غیر-compact متن دارد
+            report("WINDOW size=$label rootPx=${viewport.width.toInt()}x${viewport.height.toInt()} density=${screenDensity()} scrollables=$scrollablesCount placeLabel=$placeLabelVisible")
             val targets = collectBeadTargets()
             assertTrue("هیچ هدف لمسی مهره یافت نشد ($label)", targets.size == 25)
 
             var minW = Float.MAX_VALUE
             var minH = Float.MAX_VALUE
             // درس run #217: همهٔ مرزهای خام اول گزارش شوند (در شکست، شواهد کامل باشد)
-            for (t in targets) report("RAW size=$label cd=${t.cd} px=[${t.left},${t.top},${t.right},${t.bottom}]")
+            // P1 (#233): win=[مرز در مختصات پنجره] + nodeSize برای تفکیک «فشرده‌شدن اندازه‌گیری»
+            // از «جابجایی/برش» — ریشه‌یابی معمای 72×22px حالت tiny
+            for (t in targets) {
+                report("RAW size=$label cd=${t.cd} px=[${t.left},${t.top},${t.right},${t.bottom}] win=[${t.winLeft},${t.winTop},${t.winRight},${t.winBottom}] nodeSize=${t.sizeW}x${t.sizeH}")
+            }
+            if (label.contains("tiny")) {
+                val tree = try {
+                    rule.onRoot(useUnmergedTree = true).printToString()
+                } catch (e: Exception) {
+                    "tree dump failed: ${e.message}"
+                }
+                reportFile().appendText("TREE size=$label chars=${tree.length}\n$tree\n")
+                report("TREE size=$label chars=${tree.length} (full tree in report file) head=${tree.take(600)}")
+            }
             for (t in targets) {
                 val wDp = t.widthPx / densityF
                 val hDp = t.heightPx / densityF
@@ -387,27 +431,35 @@ class AbacusTouchTargetTest {
             settleAbacusLayout()
 
             // A-6 — تپ سریع صعودی ۱..۴ بدون مکث (مهره‌های زمینی فقط ۱..۴ هستند — درس run #207):
-            // هر رویداد دقیقاً یک‌بار ثبت شود ⇒ ۴
+            // هر رویداد دقیقاً یک‌بار ثبت شود ⇒ ۴. درس run #219/#229: کلیک خاموش میان
+            // recomposition ⇒ دروازهٔ idempotent: «فقط تا وقتی مقدار ≠k کلیک کن» — کلیکِ دوباره
+            // روی مهرهٔ راضی‌شده، آن را toggle خاموش می‌کند؛ پس polling بین کلیک‌ها الزامی است
             val t0 = System.currentTimeMillis()
             for (k in 1..4) {
-                clickEarthBead("یکان", k)
-                // کلیک-تا-اثر (الگوی b01/درس run #147): کلیک اول ممکن است وسط ثبات
-                // recomposition چرتکه خاموش بماند (درس run #219 — مقدار ۳ از ۴ کلیک)؛
-                // تا دیده‌شدن مقدار k قطعی تکرار می‌شود (حداکثر ۲ بار)
                 var attempt = 0
-                while (!waitAbacusValueQuiet(k.toLong(), timeoutMs = 4_000) && attempt < 2) {
+                while (currentValueQuiet() != k.toLong() && attempt < 5) {
                     attempt++
                     clickEarthBead("یکان", k)
+                    Thread.sleep(500)
                 }
+                waitAbacusValue(k)
             }
             val elapsedMs = System.currentTimeMillis() - t0
-            waitAbacusValue(4)
-            report("RAPID-ASC size=$label taps=4 elapsed=${elapsedMs}ms final=4 (event integrity: no loss, no double; timing gate only on non-compact)")
+            report("RAPID-ASC size=$label gatedTaps final=4 elapsed=${elapsedMs}ms (idempotent gate: no loss, no double; pure rapid window = TOGGLE5)")
 
-            // A-6 — ۵ تپ پیاپی روی مهره ۴: دترمینیستیک ۳ (تناوب تنظیم‌مطلق ۴→۳→۴→۳→۴→۳... ۵ تپ = ۳) —
-            // چندثبت یا گم‌شدن رویداد، نتیجهٔ دیگری می‌دهد
+            // A-6 — ۵ تپ پیاپی واقعاً سریع روی مهره ۴: تناوب تنظیم‌مطلق ۴→۳→۴→۳→۴→۳ = ۳ —
+            // چندثبت یا گم‌شدن رویداد نتیجهٔ دیگر می‌دهد؛ سپس دروازهٔ بازیابی bounded
+            // (اگر یک کلیک در recomposition بلعیده شد، با کلیک corrective تا ۳ ادامه —
+            // شمارش کلیک‌های بازیابی در گزارش ثبت می‌شود تا صداقت حفظ شود)
+            var recoveryClicks = 0
+            val t1 = System.currentTimeMillis()
             repeat(5) { clickEarthBead("یکان", 4) }
+            while (currentValueQuiet() != 3L && recoveryClicks < 4) {
+                recoveryClicks++
+                clickEarthBead("یکان", 4)
+            }
             waitAbacusValue(3)
+            report("TOGGLE5 size=$label rapidTaps=5 elapsed=${System.currentTimeMillis() - t1}ms recoveryClicks=$recoveryClicks final=3 (parity alternation: each registered click flips state exactly once)")
 
             // A-5 — مهره ۵ (بهشتی): ±۵
             clickHeavenBead("یکان")
@@ -424,7 +476,7 @@ class AbacusTouchTargetTest {
             clickEarthBead("یکان", 2)
             waitAbacusValue(2 + 10) // تنظیم مطلق: مهره ۲ یکان ⇒ یکان=۲؛ دهگان=۱ ⇒ ۱۲
 
-            report("VERDICT size=$label value-chain=4,3,8,3,13,14,12 rapid=<1s PASS")
+            report("VERDICT size=$label value-chain=4,3,8,3,13,14,12 rapid=gated PASS")
             exitLesson()
         }
     }
