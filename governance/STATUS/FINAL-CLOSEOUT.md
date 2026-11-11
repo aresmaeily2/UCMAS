@@ -55,15 +55,17 @@ Room `4.json` تولیدنشده — پوشش زمان‌اجرا با تست م
 | 5 | `docs/quality/OPEN-ITEMS-REGISTER.md` | Room 4.json + کالیبراسیون + بقیه | ✅ |
 | 6 | `SHA256SUMS.txt` به‌روز | بازتولید + self-verify | ✅ |
 
-## ۶) پذیرش مستقل
+## ۶) پذیرش مستقل (حکم واقعی ثبت‌شده)
 
-- Agent 4 (فنی/CI/امنیت/بازتولیدپذیری): حکم در [`governance/AUDIT/AGENT4-QA-REVIEW.md`](../AUDIT/AGENT4-QA-REVIEW.md) — ضمیمهٔ closeout.
-- Agent 5 (آموزشی/محتوا): حکم در [`governance/AUDIT/AGENT5-EDUCATION-REVIEW.md`](../AUDIT/AGENT5-EDUCATION-REVIEW.md) — ضمیمهٔ closeout.
+- **Agent 4** (فنی/CI/امنیت/بازتولیدپذیری) — حکم: **PASS-WITH-CONCERNS**. ۱۳ یافته: ۱۰ PASS (شامل 18/18 در لاگ att2، t05 در att1، ۷ خطای quota، ۴ گام BUILD SUCCESSFUL، continue-on-error فقط روی ۵ گام آپلود، 257/257 مانیفست، صفر سکرت) + ۳ CONCERN دقت مستندسازی (timestamp شروع‌گام به‌جای خط خطا؛ اختلاط شمار md دو snapshot؛ جایگاه شاهد TOUCH-REPORT F-3) — **هر سه در همان روز اصلاح شد** و ضمیمهٔ حکم در [`governance/AUDIT/AGENT4-QA-REVIEW.md` §۶](../AUDIT/AGENT4-QA-REVIEW.md) ثبت است.
+- **Agent 5** (آموزشی/محتوا) — حکم: **PASS-WITH-CONCERNS**. ۱۲ یافته: ۱۱ PASS (AdaptiveConfig 5/4/2 و ۱/۳/۷/۱۴ در کد، DELAYED_REVIEW_WEAK بدون پاک‌کردن سابقه، requiresComplement ستونی + گارد آزمون، صفر تغییر محتوای درسی در `4140f21`، سیاست «تثبیت‌سازی به‌جای تضعیف»، حفظ رزروهای L-2/L-5/L-14) + ۱ CONCERN اداری (ضمیمهٔ حکم این سند) — با ثبت [ضمیمهٔ §۶ در `governance/AUDIT/AGENT5-EDUCATION-REVIEW.md`](../AUDIT/AGENT5-EDUCATION-REVIEW.md) برطرف شد.
 - Agent 1 (پذیرش نهایی و ثبت تصمیم): بخش ۷ همین سند.
 
 ## ۷) ثبت پذیرش نهایی (Agent 1)
 
 - شرط بستن مأموریت (طبق معیار پذیرش): وضعیت همهٔ موارد باز مشخص ✅ · شواهد قابل‌ردیابی ✅ · وضعیت artifact صادقانه ✅ ·
-  ساختار/لینک‌ها بررسی‌شده ✅ · اسناد حاکمیتی و هش‌ها به‌روز ✅ · Agent 4/5 تأیید ✅.
-- تصمیم: **مأموریت UCMAS-P1 در وضعیت closeout ثبت می‌شود؛ مرحلهٔ بعدی (merge به main، انتشار، پایلوت) گیت مالک است.**
+  ساختار/لینک‌ها بررسی‌شده ✅ · اسناد حاکمیتی و هش‌ها به‌روز ✅ · Agent 4/5 تأیید ✅ (هر دو PASS-WITH-CONCERNS؛
+  نگرانی‌ها دقت‌مستندسازی بودند، در کامیت اصلاحی برطرف شدند و ماهیت شواهد را تغییر ندادند).
+- تصمیم: **مأموریت UCMAS-P1 در وضعیت closeout ثبت و بسته می‌شود؛ مرحلهٔ بعدی (merge به main، انتشار، پایلوت،
+  امضای SME، تولید Room `4.json` روی CI) گیت مالک است.**
 - تاریخ پذیرش: ۲۰۲۶-۱۱-۱۲ · امضای نقش: Agent 1 (مستقل از نویسندهٔ تغییرات).

@@ -76,7 +76,7 @@ Run #266 (pull_request — طبق طراحی workflow فقط `build-and-test`؛ 
 | #265-att1 · instrumentation | Upload instrumentation results | `instrumentation-results` | 18:20:13.3255932 |
 | #265-att1 · instrumentation | Upload real device screenshots + perf report | `device-capture` | 18:20:13.8315882 |
 | #265-att2 · instrumentation | Upload instrumentation results | `instrumentation-results` | 18:38:44.6582041 |
-| #265-att2 · instrumentation | Upload real device screenshots + perf report | `device-capture` | 18:38:44.4832085 |
+| #265-att2 · instrumentation | Upload real device screenshots + perf report | `device-capture` | 18:38:45.0667516 |
 | #266 · build-and-test | Upload test results | `test-results` | 18:11:10.3508104 |
 | #266 · build-and-test | Upload lint report | `lint-report` | 18:11:10.6359962 |
 | #266 · build-and-test | Upload debug APK (via `app-debug-apk`) | `app-debug-apk` | 18:11:10.9442050 |

@@ -14,11 +14,11 @@
 | الزام | وضعیت | شاهد |
 |---|---|---|
 | پوشهٔ مستقل `governance/` | ✅ | `governance/DECISIONS/` (ADR سجل) · `governance/AUDIT/` (۴ سند ممیزی مستقل) · `governance/STATUS/` (۳ سند وضعیت) + `AGENT_ROLES.md` + `QUALITY_GATES.md` + `README.md` |
-| `docs/` با دسته‌های محصول/معماری/آموزش/کیفیت/گزارش | ✅ | `docs/{architecture,curriculum,design,education,product,quality,reports,security,testing}` — ۵۸ فایل ردیابی‌شده |
+| `docs/` با دسته‌های محصول/معماری/آموزش/کیفیت/گزارش | ✅ | `docs/{architecture,curriculum,design,education,product,quality,reports,security,testing}` — ۵۸ فایل در SHA ممیزی‌شدهٔ `2fef487`؛ ۷۱ فایل در HEAD پس از closeout (اسناد جدید closeout) |
 | `SHA256SUMS.txt` در ریشه | ✅ | ۲۵۷ مدخل (همهٔ فایل‌های ردیابی‌شده منهای خود مانیفست) — بازتولید و self-verify در همین closeout |
 | حفظ ساختار استاندارد Android/Gradle | ✅ | `app/` (src/main/kotlin، src/test، src/androidTest/kotlin، res، schemas/) · `core-domain/` · `build.gradle.kts` · `settings.gradle.kts` · `gradle/wrapper/` · `gradlew(.bat)` — هیچ مسیر قراردادی برای «شباهت ظاهری» جابه‌جا نشده |
 | README با درخت واقعی و به‌روز | ✅ | بخش «ساختار مخزن (خلاصه)» با درخت منطبق بر واقعیت + نقشهٔ مستندات با لینک‌های سالم |
-| اعتبار همهٔ لینک‌ها و مسیرهای نسبی | ✅ | اسکریپت ماشینی: ۵۴ فایل md، ۸۴ لینک نسبی، ۰ شکسته (Run ممیزی: 2026-11-12، پس از افزودن اسناد closeout) |
+| اعتبار همهٔ لینک‌ها و مسیرهای نسبی | ✅ | اسکریپت ماشینی روی HEAD پس از closeout: **۶۰ فایل md، ۸۴ لینک نسبی، ۰ شکسته** (Run ممیزی: 2026-11-12). برای مرجع: در SHA ممیزی‌شدهٔ `2fef487` همین بررسی ۵۴ فایل md و ۶۲ لینک / ۰ شکسته بود — دو عدد مربوط به دو snapshot متفاوت‌اند (قبل/بعد از افزودن اسناد closeout) |
 | هیچ فایل حساس/کلید امضا/.env در Git | ✅ | `git ls-files` = ۲۵۸ فایل (پس از closeout)؛ صفر `*.jks|*.keystore|*.pem|*.key|*.apk|*.aab`؛ فقط `.env.example` (بدون مقدار واقعی — الگوی placeholder)؛ `.gitignore` شامل `.env` و `local.properties`؛ لاگ‌های CI متعهدشده با الگوهای توکن اسکن و پاک تأیید شدند |
 
 ## ۳) درخت واقعی ریشه (snapshot ۲۰۲۶-۱۱-۱۲)
