@@ -431,7 +431,7 @@ private fun LessonDetailsArea(
                 headlineFa = feedback.headlineFa,
                 detailFa = feedback.detailFa,
                 fontScale = fontScale,
-                reduceMotion = false,
+                reduceMotion = reduceMotion,
             )
         }
 

@@ -19,7 +19,7 @@ eb156b09596a8e784efbb559d3e5e4364b6488482e1995ba3011832a851a3e49  app/src/androi
 79515a175bb1679a5b5d75e43dff5c2d90b9419a248873b2b4b041dee9e8f7b6  app/src/androidTest/kotlin/ir/abacus/kids/JourneyInstrumentedTest.kt
 2b4c953f673422604d586b77788782b4628d5cfd32a287fbea1c7bf4871ec1b7  app/src/androidTest/kotlin/ir/abacus/kids/P0R2InstrumentedTest.kt
 219d429a364a9417cc26ed94abda3462fcd58671c6517b7c9b8b8905251cc97d  app/src/main/AndroidManifest.xml
-70bd9d0bf631e3cbee4f01cad6526947717b1eeff8323a65e679a20b935d6cc6  app/src/main/assets/curriculum/mvp_curriculum_v1.json
+b13234bd8d0ad3d4602be638bbe40c92ddc36847a1b2844817f16daa46290753  app/src/main/assets/curriculum/mvp_curriculum_v1.json
 163a00870bc07d0c0880d0fca471517d681281ff3988829c3f6a1ccc12ecb510  app/src/main/kotlin/ir/abacus/kids/MainActivity.kt
 f9a54aaeef0e6a569ca1e762b1bb910e6d97b252014b8e89023c375a1b1c7fd6  app/src/main/kotlin/ir/abacus/kids/UcmasApplication.kt
 599c832e7cd007d8c100f6e755e63fa611448bbe117c04b81b79da6a3b1f0465  app/src/main/kotlin/ir/abacus/kids/audio/AndroidSpeechEngine.kt
@@ -41,7 +41,7 @@ a8944b96272c402e8754f8698c6aeb3a61930463343989d7a7ac3eb57cabfeda  app/src/main/k
 28c2a59308ebc9504a85c11f9c07a64cbe5e1bb02f831627005a18ecb1b3b39e  app/src/main/kotlin/ir/abacus/kids/ui/design/UcmasIcons.kt
 70d41ec4b4aeb50fc72396165f94342bb39545dcf51b044ea4c8abf069120617  app/src/main/kotlin/ir/abacus/kids/ui/home/HomeScreen.kt
 350af72a3f4055baf3fa0927d1ccf1495b661ea779b420feabe2ac4cebfd06f9  app/src/main/kotlin/ir/abacus/kids/ui/journey/AdventurePathScreen.kt
-4816a61f7f6e159d0fa95635be57970a14e47e5eb1a389e9759cc5d4e6f6403f  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
+a9b858b575b532bf5387a90ae09f957a54dc7f68d0df5c713950477bfc05afcd  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
 1d6f9f737f7ead0057e48ff071c217892a630671f497f87c90cb7358767156ce  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonViewModel.kt
 768dd364f9967c47c624697c981b7a3167e36398582fb63fa5866d8fa865bb9d  app/src/main/kotlin/ir/abacus/kids/ui/onboarding/OnboardingScreen.kt
 493ea3d2568173f3c8d064503cdd1a4c9350f31cd11e1d01984d6bb1dfefb24c  app/src/main/kotlin/ir/abacus/kids/ui/parent/ParentDashboardScreen.kt
@@ -156,7 +156,7 @@ cbede6a442a3ede66145d20bb7e6c19980758aebf264a43b7c8aefdc12e2717b  core-domain/sr
 7ee2d7fec4157eceea3857be3c33a2628606352e5f5cebb05b6f8a9f76b05adc  core-domain/src/test/kotlin/ir/abacus/kids/domain/adaptive/AdaptivePerformanceTest.kt
 802fe4a4d4c5ef079ba312391c5c89e8f1ba971d2e2e88f1e38d5080b156c5c5  core-domain/src/test/kotlin/ir/abacus/kids/domain/adaptive/AdaptiveScenarioEvidenceTest.kt
 d736d8409be768509a5725c9c95b82225f8ecfa458d2e2eea70772d8f742e71b  core-domain/src/test/kotlin/ir/abacus/kids/domain/adaptive/ErrorClassifierTest.kt
-4f53bd7df65ebddf2a7cc238c87d60c8956bacbac3c40657464e307440e44fe1  core-domain/src/test/kotlin/ir/abacus/kids/domain/curriculum/CurriculumValidatorTest.kt
+50e701b8e461e97b80eea956cf2908373962bc7044f33072614904b324f0f99a  core-domain/src/test/kotlin/ir/abacus/kids/domain/curriculum/CurriculumValidatorTest.kt
 1cde768d47b176aebfd753cb8e19cb5600ac16e9d87fbb2f3bf715211faeafca  core-domain/src/test/kotlin/ir/abacus/kids/domain/exercises/ExerciseBankDiversityTest.kt
 18948daf49cd40bb17c7be7a86bb3757c9c2832a5cdc841fd25c6168f0aafcad  core-domain/src/test/kotlin/ir/abacus/kids/domain/exercises/ExerciseBankEvidenceTest.kt
 7e5e8ab9703633b65703688c97c043d3b2de749e18ed1b8473a4c4fa7034c096  core-domain/src/test/kotlin/ir/abacus/kids/domain/exercises/ExerciseBankGeneratorTest.kt
@@ -174,7 +174,7 @@ ee9a952df8e78a3224e650df0a49d88ba54b68492bdf22f4e6590fc066a473ad  docs/design/02
 83612a1e582c00dedbb760ca78571371bb6ebc6bf0fccce42e4dd242097d1945  docs/design/05-implementation-notes.md
 c0090ddd45cf6456a93a6b36aea2fabb7eb50caabb71b6ec4f523de7c5421ddb  docs/education/EXERCISE-DIVERSITY-AUDIT.md
 0d1312215651173942cb6857e69d0b07a7c5e983eadac3a3794165a422c42e68  docs/education/EXERCISE-GENERATOR-DESIGN.md
-91c69084f18520ef066ec1c0d260b09801dac346ad3bf8f9157daef1412ceae1  docs/education/LESSON-VALIDATION-MATRIX.md
+baf9a0c0ecbeac6b1a6889992cb8f31b0246f220f1bcee4c99922f076e724362  docs/education/LESSON-VALIDATION-MATRIX.md
 5a28a58c46e335ea5618c4c19135756bfa9b57100f8a8265f4e93029229b7cfa  docs/product/BACKLOG-45.md
 2a82a21f0568b622ccc5682ebf813bfda95fcb20c5e1afb70772ecd343aae965  docs/quality/ABACUS-TOUCH-TARGET-AUDIT.md
 43ef75a69fe52659b7622cdd015cb05930e65ae27c42f467634caa4a2d0c0392  docs/quality/CI-QUOTA-CLEANUP-2026-11-11.md
