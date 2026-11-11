@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -214,6 +215,11 @@ private fun AbacusRodColumn(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .width(rodWidth)
+            // P1-BLOCK-01 (t01-tiny ریشه‌یابی RAW #227): سپر اندازه‌گیری — ستون مهره‌ها همیشه
+            // با ارتفاع بی‌کران سنجیده می‌شود تا کف‌های ۴۸dp هرگز با محدودیت ارتفاعی والد
+            // فشرده نشوند (الگوی RAW: بهشتی کامل، زمینی ۱=۲۲px، زمینی ۲..۴=صفر).
+            // سرریز باقیمانده همان تطبیق مستند compact (ناحیه اسکرول‌پذیر) است.
+            .wrapContentHeight(unbounded = true, align = Alignment.Top)
             .background(
                 if (isHighlighted) spec.secondary.copy(alpha = 0.22f) else Color.Transparent,
                 RoundedCornerShape(12.dp),
@@ -231,8 +237,10 @@ private fun AbacusRodColumn(
         }
 
         // بخش مهره بهشتی (ارزش ۵) — اسلات لمس کف‌دار + سفر انیمیشن
+        // سپر اندازه‌گیری (t01-tiny): ارتفاع ثابت اسلات هرگز با max ارتفاع والد clamp نمی‌شود
         Box(
             modifier = Modifier
+                .wrapContentHeight(unbounded = true, align = Alignment.Top)
                 .height(heavenSlotHeight + heavenTravel + (2f * scale).dp)
                 .width(slotWidth),
             contentAlignment = Alignment.TopCenter,
@@ -275,8 +283,11 @@ private fun AbacusRodColumn(
         )
 
         // بخش ۴ مهره زمینی — اسلات‌های پیوسته با گام ≥۴۸dp؛ مهره بصری داخل اسلات خودش سفر می‌کند
+        // سپر اندازه‌گیری (t01-tiny، ریشه RAW #227): بدون این سپر، در یک پاس اندازه‌گیری
+        // bounded، گام‌های ۴۸dp به ۲۲px/صفر فشرده می‌شدند (زمینی ۱=۲۲px، ۲..۴=صفر).
         Box(
             modifier = Modifier
+                .wrapContentHeight(unbounded = true, align = Alignment.Top)
                 .height(earthSlotPitch * 4)
                 .width(slotWidth),
             contentAlignment = Alignment.TopCenter,
@@ -289,7 +300,10 @@ private fun AbacusRodColumn(
             )
 
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    // سپر اندازه‌گیری: گام‌های ۴۸dp همیشه کامل سنجیده می‌شوند (t01-tiny)
+                    .wrapContentHeight(unbounded = true, align = Alignment.Top)
+                    .fillMaxSize(),
                 verticalArrangement = Arrangement.Top,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
