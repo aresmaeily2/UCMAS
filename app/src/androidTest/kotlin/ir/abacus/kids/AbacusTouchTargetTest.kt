@@ -162,8 +162,11 @@ class AbacusTouchTargetTest {
                 try {
                     scrollables[i].performScrollToNode(beadMatcherOf(cdPart))
                     device.waitForIdle(300)
-                } catch (e: Exception) {
-                    // این ناحیه شامل گره نیست
+                } catch (e: Throwable) {
+                    // این ناحیه شامل گره نیست — performScrollToNode «AssertionError» می‌اندازد
+                    // (درس RAW #247: خطای «No node found that matches … in scrollable container»
+                    // روی ناحیهٔ جزئیات که مهره ندارد؛ AssertionError از Exception نیست و با
+                    // catch(Exception) گرفته نمی‌شد — درس #247). حکم نهایی با beadFullyVisible است.
                 }
             }
             if (beadFullyVisible(cdPart)) return true
@@ -172,8 +175,8 @@ class AbacusTouchTargetTest {
                 try {
                     scrollables[i].performTouchInput { swipeUp() }
                     device.waitForIdle(300)
-                } catch (e: Exception) {
-                    // این ناحیه سوایپ پذیرفتنی نداشت
+                } catch (e: Throwable) {
+                    // این ناحیه سوایپ پذیرفتنی نداشت — حکم نهایی با beadFullyVisible است
                 }
             }
         }
