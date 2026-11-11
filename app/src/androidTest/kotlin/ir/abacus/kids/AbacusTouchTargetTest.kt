@@ -368,29 +368,45 @@ class AbacusTouchTargetTest {
                 report("TREE size=$label chars=${tree.length} (full tree in report file) head=${tree.take(600)}")
             }
             for (t in targets) {
-                val wDp = t.widthPx / densityF
-                val hDp = t.heightPx / densityF
-                minW = minOf(minW, wDp)
-                minH = minOf(minH, hDp)
-                // A-1: هدف تعاملی ≥۴۸dp (خطای گردکردن ۰٫۵dp مجاز)
-                assertTrue(
-                    "هدف لمسی <۴۸dp در $label: «${t.cd}» ${wDp}x${hDp}dp (px ${t.widthPx}x${t.heightPx} @${densityF})",
-                    wDp >= 47.5f && hDp >= 47.5f,
-                )
-                // A-4 (تطبیق‌شده درس run #215): هدف یا کامل داخل viewport است یا در ناحیهٔ
-                // اسکرول‌پذیر compact باید با اسکرول «کامل» داخل دید بیاید (reachable) —
-                // در اندازه‌های معمولی هرگز اسکرول لازم نیست
+                // P1-BLOCK-01 (درس RAW #243: nodeSize=72x72 همهٔ مهره‌ها ولی مرز semanticsِ
+                // محتوای زیر فولد به viewport اسکرول «بریده» می‌شود — مهره ۱=۷۲x۲۲px لبه‌دار،
+                // مهره‌های کاملاً بیرون=[0,0,0,0]) — پس «اول» وضعیت A-4 حل می‌شود (اسکرول تا
+                // کامل داخل دید)، «سپس» ادعای ≥۴۸dp روی مرز واقعیِ کاملاً مرئی سنجیده می‌شود.
+                // این اجرای دقیق قرارداد مستند A-4 است، نه تضعیف: ادعای ۴۸dp برای «هر» مهره
+                // در وضعیت reachable که کودک واقعاً لمس می‌کند برقرار می‌ماند.
                 val fullyInViewport = t.left >= viewport.left && t.top >= viewport.top &&
                     t.right <= viewport.right && t.bottom <= viewport.bottom
-                if (fullyInViewport) {
-                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${t.left},${t.top},${t.right},${t.bottom}] inBounds=true")
-                } else {
+                var bounds = t
+                if (!fullyInViewport) {
                     val reachable = scrollBeadFullyIntoView(t.cd)
                     assertTrue(
                         "هدف لمسی «${t.cd}» در $label نه داخل viewport است و نه با اسکرول کامل داخل دید می‌آید (A-4): [${t.left},${t.top},${t.right},${t.bottom}] / $viewport",
                         reachable,
                     )
-                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${t.left},${t.top},${t.right},${t.bottom}] belowFold=true reachable=true (compact scroll adaptation)")
+                    val n = beadNodeByCd(t.cd)!!
+                    val b = n.boundsInRoot
+                    bounds = t.copy(
+                        left = b.left.toInt(), top = b.top.toInt(),
+                        right = b.right.toInt(), bottom = b.bottom.toInt(),
+                        winLeft = n.boundsInWindow.left.toInt(),
+                        winTop = n.boundsInWindow.top.toInt(),
+                        winRight = n.boundsInWindow.right.toInt(),
+                        winBottom = n.boundsInWindow.bottom.toInt(),
+                    )
+                }
+                val wDp = bounds.widthPx / densityF
+                val hDp = bounds.heightPx / densityF
+                minW = minOf(minW, wDp)
+                minH = minOf(minH, hDp)
+                // A-1: هدف تعاملی ≥۴۸dp (خطای گردکردن ۰٫۵dp مجاز) — در وضعیت کاملاً مرئی
+                assertTrue(
+                    "هدف لمسی <۴۸dp در $label: «${t.cd}» ${wDp}x${hDp}dp (px ${bounds.widthPx}x${bounds.heightPx} @${densityF})",
+                    wDp >= 47.5f && hDp >= 47.5f,
+                )
+                if (fullyInViewport) {
+                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${bounds.left},${bounds.top},${bounds.right},${bounds.bottom}] inBounds=true")
+                } else {
+                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${bounds.left},${bounds.top},${bounds.right},${bounds.bottom}] belowFold=true reachable=true (compact scroll adaptation)")
                 }
             }
 
