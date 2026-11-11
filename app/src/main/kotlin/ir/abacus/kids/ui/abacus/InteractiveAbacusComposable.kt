@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -233,7 +235,10 @@ private fun AbacusRodColumn(
         // بخش مهره بهشتی (ارزش ۵) — اسلات لمس کف‌دار + سفر انیمیشن
         Box(
             modifier = Modifier
-                .height(heavenSlotHeight + heavenTravel + (2f * scale).dp)
+                // P1-BLOCK-01 (ریشه‌یابی RAW #231/#241): ارتفاع بخش بهشتی در «هر» پاس اندازه‌گیری
+                // برقرار است — requiredHeight محدودیت والد را نادیده می‌گیرد؛ Modifier.height در پاس
+                // bounded با محدودیت والد coerce می‌شد (الگوی RAW: جمع بخش‌ها ≈ ۱۵۷px ارتفاع weight).
+                .requiredHeight(heavenSlotHeight + heavenTravel + (2f * scale).dp)
                 .width(slotWidth),
             contentAlignment = Alignment.TopCenter,
         ) {
@@ -277,7 +282,11 @@ private fun AbacusRodColumn(
         // بخش ۴ مهره زمینی — اسلات‌های پیوسته با گام ≥۴۸dp؛ مهره بصری داخل اسلات خودش سفر می‌کند
         Box(
             modifier = Modifier
-                .height(earthSlotPitch * 4)
+                // P1-BLOCK-01 (ریشه‌یابی RAW #231/#241 — الگوی ۲۲px/۵۰px/صفر): این بخش در پاس
+                // اندازه‌گیری bounded هرگز فشرده نمی‌شود؛ requiredHeight ارتفاع ثابت ۴×گام را
+                // مستقل از محدودیت والد تضمین می‌کند و سرریزِ باقیمانده همان تطبیق مستند
+                // compact (ناحیه اسکرول‌پذیر) است.
+                .requiredHeight(earthSlotPitch * 4)
                 .width(slotWidth),
             contentAlignment = Alignment.TopCenter,
         ) {
@@ -377,12 +386,15 @@ private fun BeadTouchSlot(
     highlightPaddingEnd: Dp,
 ) {
     val baseColor = if (active) activeColor else idleColor
-    var slotModifier = Modifier
-        .size(width = width, height = height)
-    slotModifier = if (interactive) {
-        slotModifier.clickable(onClickLabel = contentDescription) { onClick() }
+    // P1-BLOCK-01 (ریشه‌یابی RAW #231/#241): اسلات تعاملی در «هر» پاس اندازه‌گیری دقیقاً
+    // عرض×ارتفاع خودش است — requiredSize محدودیت والد را نادیده می‌گیرد؛ Modifier.size در
+    // پاس bounded با محدودیت والد coerce می‌شد (زمینی ۱=۲۲px، ۲=۵۰px، ۳..۴=صفر).
+    // در interactive=false کف ۴۸dp تکلیف نیست (نمایش VISUALIZE — هندسهٔ قدیمی P0).
+    val slotModifier = if (interactive) {
+        Modifier.requiredSize(width = width, height = height)
+            .clickable(onClickLabel = contentDescription) { onClick() }
     } else {
-        slotModifier
+        Modifier.size(width = width, height = height)
     }
     Box(
         modifier = slotModifier.semantics { this.contentDescription = contentDescription },
