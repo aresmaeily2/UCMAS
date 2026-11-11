@@ -7,7 +7,7 @@ import java.util.UUID
 /**
  * مدیریت صف همگام‌سازی مقاوم (SYNC-01 / OFF-01 / FR-10).
  *
- * وضعیت واقعی MVP (طبق ADR-12 در docs/adr/DECISIONS.md) + اصلاح CR-02:
+ * وضعیت واقعی MVP (طبق ADR-12 در governance/DECISIONS/DECISIONS.md) + اصلاح CR-02:
  * - مکانیزم Outbox با کلید یکتای idempotencyKey، شمارنده retry و وضعیت‌ها کامل است.
  * - در MVP هیچ کلاینت شبکه‌ای به سرور واقعی وصل نمی‌شود؛ بنابراین processPendingOutbox
  *   باید با transport=null فراخوانی شود: عملیات در وضعیت PENDING می‌مانند، شمارنده‌ها

@@ -35,13 +35,13 @@
 
 | نام در دستور | فایل معادل در این مخزن | توضیح |
 |---|---|---|
-| `docs/audit/AUDIT.md` | `docs/audit/AUDIT.md` | موجود |
-| `docs/product/STATUS.md` | `docs/product/STATUS.md` | موجود و به‌روز |
+| `docs/audit/AUDIT.md` | `governance/AUDIT/AUDIT.md` | موجود (انتقال به governance/ — ۲۰۲۶-۱۱-۱۱) |
+| `docs/product/STATUS.md` | `governance/STATUS/STATUS.md` | موجود و به‌روز (انتقال به governance/ — ۲۰۲۶-۱۱-۱۱) |
 | `docs/testing/TESTING.md` | `docs/testing/TESTING.md` | همین نسخه جدید |
 | `SECURITY.md` | `docs/security/SECURITY-REVIEW.md` | معادل موجود — برای پرهیز از نسخه متناقض، فایل جدید ساخته نشد |
 | `docs/curriculum/CURRICULUM_REVIEW.md` | `docs/curriculum/CURRICULUM_REVIEW.md` | همین نسخه جدید |
-| `docs/RELEASE_CHECKLIST.md` | `docs/release/RELEASE-READINESS.md` | معادل موجود — فایل جدید ساخته نشد |
-| `docs/product/KNOWN_LIMITATIONS.md` | `docs/product/KNOWN_LIMITATIONS.md` | همین نسخه جدید |
+| `docs/RELEASE_CHECKLIST.md` | `governance/STATUS/RELEASE-READINESS.md` | معادل موجود — فایل جدید ساخته نشد (انتقال به governance/ — ۲۰۲۶-۱۱-۱۱) |
+| `docs/product/KNOWN_LIMITATIONS.md` | `governance/STATUS/KNOWN_LIMITATIONS.md` | همین نسخه جدید (انتقال به governance/ — ۲۰۲۶-۱۱-۱۱) |
 
 ## ۴. توصیه انتشار (خلاصه — جزئیات در RELEASE-READINESS §۸)
 

@@ -13,7 +13,7 @@
 | هیچ آزمون مهم قبلی نشکند | `implemented — b01 plumbing adapted, assertions intact` | a01/a02/e01 ریشه‌یابی و رفع (باگ واقعی صفر) → سبز در #209؛ b01: آداپتشن plumbing با حفظ ادعاها |
 | CI سبز روی تازه‌ترین SHA | **OPEN** | ریشه‌ها مستند: سهمیه artifact حساب (تصمیم مالک) + همگرایی آزمون‌های لمس (run #219) |
 | شواهد تصویری/فنی | `partial — blocked by quota` | گزارش‌های ماشین‌خوان درون‌مخزن موجود؛ آپلود تصاویر تا آزادسازی سهمیه متوقف |
-| Agent 4 و Agent 5 مستقل | `implemented` | `docs/audit/AGENT4-QA-REVIEW.md`، `docs/audit/AGENT5-EDUCATION-REVIEW.md` |
+| Agent 4 و Agent 5 مستقل | `implemented` | `governance/AUDIT/AGENT4-QA-REVIEW.md`، `governance/AUDIT/AGENT5-EDUCATION-REVIEW.md` |
 | Agent 1 پذیرش نهایی | این سجل | — |
 | خطوط قرمز (PR باز، بدون merge/release، بدون پاک‌کردن شواهد) | `preserved` | راستی‌آزمایی API در RESUME-AUDIT و پایان بلوک |
 

@@ -62,3 +62,36 @@
 5. کیس‌سنسitivity: همه مسیرهای جدید lowercase هستند (رفتار Linux CI امن — قاعده ۱۸).
 6. کامیت‌های کوچک تفکیک‌شده (قاعده PART 11): ① docs reorganization + مسیرهای آزمون ② assets/screenshots ③ README/CONTRIBUTING/SECURITY/CHANGELOG/templates ④ سندهای ساختار/حسابرسی.
 7. پس از هر کامیت: `git ls-files` inventory (تعداد باید ثابت بماند جز فایل‌های جدید)، اجرای JVM suite محلی، و در پایان CI کامل روی SHA نهایی.
+
+---
+
+## بازآرایی ۲۰۲۶-۱۱-۱۱ — لایهٔ حاکمیت مستقل `governance/` (الگوی ریاضی‌یار)
+
+پس از سبز شدن instrumentation (run #249 @ `a5dbed3` — ۱۸/۱۸)، لایهٔ حاکمیت مطابق الگوی
+پروژهٔ مرجع ریاضی‌یار (RIAZI-YAR: `governance/` مستقل + ریشهٔ حداقلی) به پوشهٔ مستقل منتقل شد.
+نقشهٔ کامل `old path → new path` این مرحله:
+
+| مسیر قدیم | مسیر جدید |
+|---|---|
+| `docs/adr/DECISIONS.md` | `governance/DECISIONS/DECISIONS.md` |
+| `docs/audit/AUDIT.md` | `governance/AUDIT/AUDIT.md` |
+| `docs/audit/AGENT4-QA-REVIEW.md` | `governance/AUDIT/AGENT4-QA-REVIEW.md` |
+| `docs/audit/AGENT5-EDUCATION-REVIEW.md` | `governance/AUDIT/AGENT5-EDUCATION-REVIEW.md` |
+| `docs/audit/CODE_REVIEW_FINDINGS.md` | `governance/AUDIT/CODE_REVIEW_FINDINGS.md` |
+| `docs/product/STATUS.md` | `governance/STATUS/STATUS.md` |
+| `docs/product/KNOWN_LIMITATIONS.md` | `governance/STATUS/KNOWN_LIMITATIONS.md` |
+| `docs/release/RELEASE-READINESS.md` | `governance/STATUS/RELEASE-READINESS.md` |
+
+فایل‌های جدید این مرحله: `governance/README.md` (راهنمای ناوبری)، `governance/AGENT_ROLES.md`
+(نقش پنج ایجنت مستقل)، `governance/QUALITY_GATES.md` (دروازه‌های کیفیت + خطوط قرمز)،
+`SHA256SUMS.txt` (مانیفست هش واقعی همهٔ فایل‌های ردیابی‌شده در همین کامیت، به‌جز خود فایل).
+
+ارجاع‌های به‌روزشده: `README.md` (لینک‌ها + درخت ساختار + نقشه مستندات)،
+`docs/architecture/REPOSITORY-STRUCTURE.md` (بازنویسی درخت + ناوبری)،
+`governance/STATUS/STATUS.md` (لینک‌های نسبی)، `governance/STATUS/KNOWN_LIMITATIONS.md`
+(جدول معادل‌ها)، `docs/quality/P1-BLOCK-01-ACCEPTANCE-RECORD.md` (مسیر ممیزی‌ها)،
+کامنت‌های `app/build.gradle.kts`، `core-domain/build.gradle.kts` و
+`app/src/main/kotlin/ir/abacus/kids/data/sync/SyncManager.kt` (ارجاع ADR).
+
+دست‌نخورده‌ها (قرارداد): `app/`، `core-domain/`، `gradle*/`، `assets/`، `.github/workflows/`
+— ساختار Gradle و مسیرهای قراردادی اندروید صرفاً برای شباهت ظاهری جابه‌جا نمی‌شود.

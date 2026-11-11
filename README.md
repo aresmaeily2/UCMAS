@@ -2,7 +2,7 @@
 
 اپلیکیشن اندرویدی **فارسی و راست‌چین** برای آموزش مرحله‌ای چرتکه سوروبان (۱:۴) به کودکان ۷ تا ۹ سال، با موتور تطبیقی توضیح‌پذیر، ذخیره‌سازی آفلاین و گزارش والد. پیاده‌سازی MVP واقعی و قابل ساخت بر اساس مستندات PRD/TSD/Learning-Specification.
 
-> **وضعیت (به‌روز ۲۰۲۶-۱۱-۱۰):** بلوک اول P1 (دقت لمس + تنوع تمرین + اعتبارسنجی آموزشی) در جریان است. آخرین CI سبز کامل: runs **#195/#196** روی `cc4f5e2` (۱۳/۱۳ شبیه‌ساز + ۳۸ اسکرین‌شات واقعی). پس از آن، CI روی SHAهای جدید **قرمز** است با دو ریشه مستندشده: (الف) پرشدن سهمیه ذخیره‌سازی artifact حساب GitHub (شکست زیرساختی — مراحل build/test/lint سبز)، (ب) ۳ شکست flaky در instrumentation که شناسایی دقیقشان در run #203 ارتقا یافته است. ژنراتور تمرین بازنویسی شد (۱۴۵ واریانت معنایی، تکرار یکسان ۳۳٫۲٪→۷٫۴٪) و لایه لمس مهره‌ها به کف ۴۸dp رسید. جزئیات: [`docs/quality/P1-BLOCK-01-RESUME-AUDIT.md`](docs/quality/P1-BLOCK-01-RESUME-AUDIT.md). محدودیت‌ها: [`docs/product/KNOWN_LIMITATIONS.md`](docs/product/KNOWN_LIMITATIONS.md).
+> **وضعیت (به‌روز ۲۰۲۶-۱۱-۱۰):** بلوک اول P1 (دقت لمس + تنوع تمرین + اعتبارسنجی آموزشی) در جریان است. آخرین CI سبز کامل: runs **#195/#196** روی `cc4f5e2` (۱۳/۱۳ شبیه‌ساز + ۳۸ اسکرین‌شات واقعی). پس از آن، CI روی SHAهای جدید **قرمز** است با دو ریشه مستندشده: (الف) پرشدن سهمیه ذخیره‌سازی artifact حساب GitHub (شکست زیرساختی — مراحل build/test/lint سبز)، (ب) ۳ شکست flaky در instrumentation که شناسایی دقیقشان در run #203 ارتقا یافته است. ژنراتور تمرین بازنویسی شد (۱۴۵ واریانت معنایی، تکرار یکسان ۳۳٫۲٪→۷٫۴٪) و لایه لمس مهره‌ها به کف ۴۸dp رسید. جزئیات: [`docs/quality/P1-BLOCK-01-RESUME-AUDIT.md`](docs/quality/P1-BLOCK-01-RESUME-AUDIT.md). محدودیت‌ها: [`governance/STATUS/KNOWN_LIMITATIONS.md`](governance/STATUS/KNOWN_LIMITATIONS.md).
 
 ## چه چیزهایی دارد
 
@@ -48,7 +48,7 @@ flowchart TB
     AD --> REPO
 ```
 
-- منطق ریاضی/تطبیقی **Pure Kotlin** و ۱۰۰٪ تست‌پذیر روی JVM (ADR-06 — [`docs/adr/DECISIONS.md`](docs/adr/DECISIONS.md)).
+- منطق ریاضی/تطبیقی **Pure Kotlin** و ۱۰۰٪ تست‌پذیر روی JVM (ADR-06 — [`docs/adr/DECISIONS.md`](governance/DECISIONS/DECISIONS.md)).
 - جریان یک پاسخ: لمس ← موتور ← `ErrorClassifier` ← ثبت تلاش در Room ← `AdaptiveEngine` ← به‌روزرسانی تسلط/مرور.
 - مرز تولید/انتخاب: بانک تمرین قطعی تولید می‌شود؛ انتخاب جلسه توسط موتور تطبیقی انجام می‌شود ([`docs/education/EXERCISE-GENERATOR-DESIGN.md`](docs/education/EXERCISE-GENERATOR-DESIGN.md)).
 
@@ -72,24 +72,28 @@ UCMAS/
 ├── .github/            # CI workflow + قالب‌های issue/PR
 ├── app/                # ماژول اندروید (src، schemas/Room، res)
 ├── core-domain/        # هسته Pure Kotlin + همه آزمون‌های JVM
+├── governance/         # حاکمیت مستقل (الگوی ریاضی‌یار)
+│   ├── DECISIONS/      # سجل تصمیم‌های معماری (ADR)
+│   ├── AUDIT/          # ممیزی‌های مستقل (Agent 4 فنی · Agent 5 آموزشی · ممیزی اولیه)
+│   ├── STATUS/         # وضعیت واقعی · محدودیت‌ها · آمادگی انتشار
+│   ├── AGENT_ROLES.md  # نقش پنج ایجنت مستقل
+│   └── QUALITY_GATES.md # دروازه‌های کیفیت و خطوط قرمز
 ├── assets/
 │   ├── illustrations/  # تصاویر مفهومی ماسکات
 │   ├── reference/      # مجوزهای OFL فونت‌های باندل‌شده
 │   └── screenshots/    # گالری قبل/بعد + برش‌های موضوعی (شواهد واقعی CI)
 ├── docs/
-│   ├── adr/            # سجل تصمیمات معماری
 │   ├── architecture/   # ساختار مخزن و معماری
-│   ├── audit/          # ممیزی‌های مستقل
 │   ├── curriculum/     # بازبینی برنامه درسی
 │   ├── design/         # اسناد طراحی (۵ سند)
 │   ├── education/      # ماتریس درس‌ها، تنوع تمرین، طراحی ژنراتور
-│   ├── product/        # وضعیت، بک‌لاگ، محدودیت‌ها
+│   ├── product/        # بک‌لاگ محصول
 │   ├── quality/        # دروازه‌های پذیرش P0/P1 + حسابرسی بازسازی
-│   ├── release/        # آمادگی انتشار
 │   ├── reports/        # دفتر کار + شواهد ماشینی متعهدشده (evidence/)
 │   ├── security/       # بازبینی امنیت
 │   └── testing/        # راهنما و نتایج آزمون
 ├── app/src/main/assets/curriculum/   # منبع واحد محتوا (runtime)
+├── SHA256SUMS.txt      # مانیفست هش واقعی فایل‌های ردیابی‌شده
 └── README.md · CHANGELOG.md · CONTRIBUTING.md · SECURITY.md
 ```
 
@@ -103,10 +107,11 @@ UCMAS/
 
 | دسته | مسیر |
 |---|---|
-| وضعیت و برنامه | [`docs/product/STATUS.md`](docs/product/STATUS.md) · [`docs/product/BACKLOG-45.md`](docs/product/BACKLOG-45.md) |
+| حاکمیت | [`governance/`](governance/) — نقش‌ها ([`AGENT_ROLES.md`](governance/AGENT_ROLES.md)) · دروازه‌های کیفیت ([`QUALITY_GATES.md`](governance/QUALITY_GATES.md)) |
+| وضعیت و برنامه | [`governance/STATUS/STATUS.md`](governance/STATUS/STATUS.md) · [`docs/product/BACKLOG-45.md`](docs/product/BACKLOG-45.md) |
 | پذیرش و کیفیت | [`docs/quality/P0R2-ACCEPTANCE.md`](docs/quality/P0R2-ACCEPTANCE.md) · [`docs/quality/TRACEABILITY.md`](docs/quality/TRACEABILITY.md) · [`docs/quality/P1-BLOCK-01-ACCEPTANCE.md`](docs/quality/P1-BLOCK-01-ACCEPTANCE.md) |
 | آموزشی | [`docs/education/LESSON-VALIDATION-MATRIX.md`](docs/education/LESSON-VALIDATION-MATRIX.md) · [`docs/education/EXERCISE-DIVERSITY-AUDIT.md`](docs/education/EXERCISE-DIVERSITY-AUDIT.md) · [`docs/education/EXERCISE-GENERATOR-DESIGN.md`](docs/education/EXERCISE-GENERATOR-DESIGN.md) · [`docs/curriculum/CURRICULUM_REVIEW.md`](docs/curriculum/CURRICULUM_REVIEW.md) |
 | طراحی و دارایی‌ها | [`docs/design/`](docs/design/) · [`assets/screenshots/`](assets/screenshots/) · [`assets/illustrations/`](assets/illustrations/) |
-| آزمون و انتشار | [`docs/testing/TESTING.md`](docs/testing/TESTING.md) · [`docs/release/RELEASE-READINESS.md`](docs/release/RELEASE-READINESS.md) |
-| ممیزی و امنیت | [`docs/audit/AUDIT.md`](docs/audit/AUDIT.md) · [`docs/audit/CODE_REVIEW_FINDINGS.md`](docs/audit/CODE_REVIEW_FINDINGS.md) · [`docs/security/SECURITY-REVIEW.md`](docs/security/SECURITY-REVIEW.md) |
-| شواهد و تصمیمات | [`docs/reports/evidence/`](docs/reports/evidence/) · [`docs/adr/DECISIONS.md`](docs/adr/DECISIONS.md) · [`docs/reports/WORKLOG.md`](docs/reports/WORKLOG.md) |
+| آزمون و انتشار | [`docs/testing/TESTING.md`](docs/testing/TESTING.md) · [`governance/STATUS/RELEASE-READINESS.md`](governance/STATUS/RELEASE-READINESS.md) |
+| ممیزی و امنیت | [`governance/AUDIT/AUDIT.md`](governance/AUDIT/AUDIT.md) · [`governance/AUDIT/CODE_REVIEW_FINDINGS.md`](governance/AUDIT/CODE_REVIEW_FINDINGS.md) · [`docs/security/SECURITY-REVIEW.md`](docs/security/SECURITY-REVIEW.md) |
+| شواهد و تصمیمات | [`docs/reports/evidence/`](docs/reports/evidence/) · [`governance/DECISIONS/DECISIONS.md`](governance/DECISIONS/DECISIONS.md) · [`docs/reports/WORKLOG.md`](docs/reports/WORKLOG.md) |
