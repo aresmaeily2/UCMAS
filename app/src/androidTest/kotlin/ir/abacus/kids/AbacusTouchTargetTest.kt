@@ -442,7 +442,7 @@ class AbacusTouchTargetTest {
                     clickEarthBead("یکان", k)
                     Thread.sleep(500)
                 }
-                waitAbacusValue(k)
+                waitAbacusValue(k.toLong())
             }
             val elapsedMs = System.currentTimeMillis() - t0
             report("RAPID-ASC size=$label gatedTaps final=4 elapsed=${elapsedMs}ms (idempotent gate: no loss, no double; pure rapid window = TOGGLE5)")
