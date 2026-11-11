@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "curriculumVersion": "1.0.0-mvp",
+  "curriculumVersion": "1.0.1-mvp",
   "locale": "fa",
   "authorApproval": {
     "status": "PILOT_READY_PENDING_FINAL_SME_SIGN_OFF",
@@ -76,10 +76,10 @@
         ]
       },
       "exercises": [
-        { "itemId": "ex_l1_1", "guided": true, "promptType": "READ_SINGLE", "promptFa": "روی چرتکه عدد ۷ ساخته شده است؛ بشمار و روی چرتکه همان ۷ را نشان بده.", "startNumber": 0, "operand": 7, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 7 },
-        { "itemId": "ex_l1_2", "guided": false, "promptType": "READ_SINGLE", "promptFa": "عدد ۳ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 3, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 3 },
+        { "itemId": "ex_l1_1", "guided": true, "promptType": "BUILD_COUNT", "promptFa": "عدد ۷ را روی چرتکه بساز: مهرهٔ بالایی (۵) و ۴ مهرهٔ پایینی را فعال کن — ۵+۴=۷.", "startNumber": 0, "operand": 7, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 7 },
+        { "itemId": "ex_l1_2", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۳ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 3, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 3 },
         { "itemId": "ex_l1_3", "guided": true, "promptType": "BUILD_COUNT", "promptFa": "عدد ۹ را در ستون یکان بساز.", "startNumber": 0, "operand": 9, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 9 },
-        { "itemId": "ex_l1_4", "guided": false, "promptType": "READ_SINGLE", "promptFa": "عدد ۵ را روی چرتکه نشان بده (فقط مهره بالایی).", "startNumber": 0, "operand": 5, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 5 },
+        { "itemId": "ex_l1_4", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۵ را روی چرتکه نشان بده (فقط مهره بالایی).", "startNumber": 0, "operand": 5, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 5 },
         { "itemId": "ex_l1_5", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۲ را در ستون یکان بساز.", "startNumber": 0, "operand": 2, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 2 }
       ]
     },
@@ -167,7 +167,7 @@
           "ابتدا عدد ۱۱ را روی چرتکه می‌سازیم (۱ در دهگان و ۱ در یکان).",
           "می‌خواهیم ۴ واحد از ستون یکان کم کنیم اما فقط ۱ مهره پایینی فعال است.",
           "۱ واحد از ستون دهگان قرض می‌گیریم: دهگان صفر می‌شود و ۱۰ واحد به ستون یکان اضافه می‌شود.",
-          "حالا در ستون یکان ۱۱ داریم؛ ۴ واحد کم می‌کنیم و عدد ۷ می‌ماند."
+          "چون ۱۰−۴=۶، ستون یکان ۶ واحد اضافه می‌گیرد (نه ۱۱ مهره!): مهرهٔ بالایی را فعال کن (۵) و یک مهرهٔ پایینی دیگر (۱) — حالا یکان ۵+۲=۷ است و جواب تفریق ۷ می‌ماند."
         ]
       },
       "exercises": [

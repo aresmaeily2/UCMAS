@@ -31,7 +31,7 @@ class CurriculumValidatorTest {
         )
         assertEquals(1, curriculum.schemaVersion)
         assertEquals("fa", curriculum.locale)
-        assertEquals("1.0.0-mvp", curriculum.curriculumVersion)
+        assertEquals("1.0.1-mvp", curriculum.curriculumVersion)
     }
 
     @Test
