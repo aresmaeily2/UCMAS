@@ -23,6 +23,7 @@ governance/
 | «وضعیت واقعی الان چیست؟» | [`STATUS/STATUS.md`](STATUS/STATUS.md) |
 | «چه چیزهایی عمداً انجام نشده؟» | [`STATUS/KNOWN_LIMITATIONS.md`](STATUS/KNOWN_LIMITATIONS.md) |
 | «چه کسی چه چیزی را می‌بازبیند؟» | [`AGENT_ROLES.md`](AGENT_ROLES.md) |
+| «کارهای بعدی کدام‌اند؟» | [`docs/product/BACKLOG-45.md`](../docs/product/BACKLOG-45.md) |
 | «قبل از هر ادعایی چه باید ثابت شود؟» | [`QUALITY_GATES.md`](QUALITY_GATES.md) |
 
 ## قاعده نگهداری

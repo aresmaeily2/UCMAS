@@ -48,7 +48,7 @@ flowchart TB
     AD --> REPO
 ```
 
-- منطق ریاضی/تطبیقی **Pure Kotlin** و ۱۰۰٪ تست‌پذیر روی JVM (ADR-06 — [`docs/adr/DECISIONS.md`](governance/DECISIONS/DECISIONS.md)).
+- منطق ریاضی/تطبیقی **Pure Kotlin** و ۱۰۰٪ تست‌پذیر روی JVM (ADR-06 — [`governance/DECISIONS/DECISIONS.md`](governance/DECISIONS/DECISIONS.md)).
 - جریان یک پاسخ: لمس ← موتور ← `ErrorClassifier` ← ثبت تلاش در Room ← `AdaptiveEngine` ← به‌روزرسانی تسلط/مرور.
 - مرز تولید/انتخاب: بانک تمرین قطعی تولید می‌شود؛ انتخاب جلسه توسط موتور تطبیقی انجام می‌شود ([`docs/education/EXERCISE-GENERATOR-DESIGN.md`](docs/education/EXERCISE-GENERATOR-DESIGN.md)).
 

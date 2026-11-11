@@ -27,7 +27,7 @@ UCMAS/
 │   ├── QUALITY_GATES.md                # دروازه‌های کیفیت و خطوط قرمز الزام‌آور
 │   └── README.md                       # راهنمای ناوبری حاکمیت
 ├── docs/
-│   ├── architecture/                   # این سند (+ مرزهای معماری)
+│   ├── architecture/                   # این سند — ساختار، اصول و مرزهای معماری
 │   ├── curriculum/                     # CURRICULUM_REVIEW.md
 │   ├── design/                         # ۵ سند طراحی (متن)
 │   ├── education/                      # ماتریس درس‌ها + تنوع تمرین + طراحی ژنراتور
