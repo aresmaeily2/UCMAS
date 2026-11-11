@@ -12,6 +12,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -122,14 +124,40 @@ class AbacusTouchTargetTest {
     private fun rootBounds() = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
 
     /**
-     * اسکرول همهٔ نواحی اسکرول‌پذیر تا گره هدف (الگوی fix8m) و راستی‌آزمایی «کامل داخل viewport».
+     * «کامل مرئی» به معنای دقیق قرارداد A-4 — درس RAW اجراهای #231/#243/#245:
+     * مرز semanticsِ محتوای زیر فولدِ یک ناحیهٔ اسکرول «بریده» می‌شود؛ بنابراین مقایسه با
+     * مرزِ root دو خطای سیستماتیک می‌سازد:
+     *   ۱) مهرهٔ نیمه‌بریده مرزی «کوچک‌تر از اندازهٔ واقعی نود» دارد ولی چون داخل root است
+     *      «مرئی» خوانده می‌شد ⇒ t01 ادعای ۴۸dp را روی مرز بریده می‌ساخت (#245-small: ۴۸×۳۷dp).
+     *   ۲) مهرهٔ کاملاً بیرون از دید مرز [0,0,0,0] می‌گیرد که در مقایسهٔ root «مرئی» خوانده
+     *      می‌شد ⇒ t02 روی (۰٬۰) کلیک مرده می‌فرستاد و «مقدار نشان داده نشد» (#245-tiny).
+     * پس معیار درست: مرز واقعی = مرز نود (بدون برش) و کاملاً داخل root. این سخت‌گیرانه‌تر
+     * از معیار پیشین است، نه شُل‌تر — قرارداد مستند A-4 را دقیق اجرا می‌کند.
+     */
+    private fun beadFullyVisible(cdPart: String): Boolean {
+        val n = beadNodeByCd(cdPart) ?: return false
+        val r = n.boundsInRoot
+        // مهرهٔ کاملاً بیرون از viewport اسکرول: مرز صفر (الگوی RAW #231/#243) — هرگز «مرئی» نیست
+        if (r.left == 0f && r.top == 0f && r.right == 0f && r.bottom == 0f) return false
+        // مهرهٔ نیمه‌بریده: مرز semantics کوچک‌تر از اندازهٔ واقعی نود است
+        val clipped = (r.width.toInt() < n.size.width - 1) || (r.height.toInt() < n.size.height - 1)
+        if (clipped) return false
+        val vp = rootBounds()
+        return r.left >= vp.left && r.top >= vp.top && r.right <= vp.right && r.bottom <= vp.bottom
+    }
+
+    /**
+     * اسکرول همهٔ نواحی اسکرول‌پذیر تا گره هدف (الگوی fix8m) و راستی‌آزمایی «کامل مرئی»
+     * با معیار [beadFullyVisible] (بدون برش + داخل viewport). پشتیبانِ سوایپ برای حالتی که
+     * performScrollToNode با معیار «تقاطع» متوقف می‌شود ولی مهره هنوز بریده است (درس #245).
      * تطبیق A-4 در compact (درس run #215): پنجرهٔ ‎≈۳۸۹dp هندسهٔ هم‌زمانی کامل را نمی‌دهد؛
      * هدف‌های زیر فولد باید با اسکرول کامل داخل دید بیایند — وگرنه unreachable است.
      */
     private fun scrollBeadFullyIntoView(cdPart: String): Boolean {
         val scrollables = rule.onAllNodes(androidx.compose.ui.test.hasScrollAction())
         val count = scrollables.fetchSemanticsNodes().size
-        for (round in 1..3) {
+        for (round in 1..4) {
+            if (beadFullyVisible(cdPart)) return true
             for (i in 0 until count) {
                 try {
                     scrollables[i].performScrollToNode(beadMatcherOf(cdPart))
@@ -138,19 +166,33 @@ class AbacusTouchTargetTest {
                     // این ناحیه شامل گره نیست
                 }
             }
-            val n = beadNodeByCd(cdPart) ?: return false
-            val b = n.boundsInRoot
-            val vp = rootBounds()
-            if (b.top >= vp.top && b.bottom <= vp.bottom) return true
+            if (beadFullyVisible(cdPart)) return true
+            // پشتیبان: سوایپ عمودی روی هر ناحیهٔ اسکرول‌پذیر — مهرهٔ نیمه‌بریده را کامل داخل دید می‌آورد
+            for (i in 0 until count) {
+                try {
+                    scrollables[i].performTouchInput { swipeUp() }
+                    device.waitForIdle(300)
+                } catch (e: Exception) {
+                    // این ناحیه سوایپ پذیرفتنی نداشت
+                }
+            }
         }
-        return false
+        return beadFullyVisible(cdPart)
     }
 
+    /**
+     * تضمین «کامل مرئی» پیش از کلیک — درس run #143 و #245-tiny: کلیک روی نودی که کامل مرئی
+     * نیست یا مرز صفر دارد، لمسِ مرده می‌سازد و شکست را به شکل گمراه‌کنندهٔ «مقدار نشان نشد»
+     * بیرون می‌کشد. از این پس اگر مهره با اسکرول هم کامل داخل دید نیاید، شکست صریح و
+     * مستندِ A-4 unreachable می‌دهیم — نه کلیک خاموش.
+     */
     private fun ensureBeadVisible(cdPart: String) {
-        val n = beadNodeByCd(cdPart) ?: return
-        val b = n.boundsInRoot
-        val vp = rootBounds()
-        if (!(b.top >= vp.top && b.bottom <= vp.bottom)) scrollBeadFullyIntoView(cdPart)
+        if (beadFullyVisible(cdPart)) return
+        val ok = scrollBeadFullyIntoView(cdPart)
+        assertTrue(
+            "هدف لمسی «$cdPart» پس از اسکرول همهٔ نواحی، کامل داخل دید نیامد (A-4 unreachable) — کلیک صادر نشد",
+            ok,
+        )
     }
 
     /**
@@ -368,19 +410,24 @@ class AbacusTouchTargetTest {
                 report("TREE size=$label chars=${tree.length} (full tree in report file) head=${tree.take(600)}")
             }
             for (t in targets) {
-                // P1-BLOCK-01 (درس RAW #243: nodeSize=72x72 همهٔ مهره‌ها ولی مرز semanticsِ
-                // محتوای زیر فولد به viewport اسکرول «بریده» می‌شود — مهره ۱=۷۲x۲۲px لبه‌دار،
-                // مهره‌های کاملاً بیرون=[0,0,0,0]) — پس «اول» وضعیت A-4 حل می‌شود (اسکرول تا
-                // کامل داخل دید)، «سپس» ادعای ≥۴۸dp روی مرز واقعیِ کاملاً مرئی سنجیده می‌شود.
-                // این اجرای دقیق قرارداد مستند A-4 است، نه تضعیف: ادعای ۴۸dp برای «هر» مهره
-                // در وضعیت reachable که کودک واقعاً لمس می‌کند برقرار می‌ماند.
-                val fullyInViewport = t.left >= viewport.left && t.top >= viewport.top &&
+                // P1-BLOCK-01 (درس RAW #243 و #245): مرز semanticsِ محتوای زیر فولدِ ناحیهٔ
+                // اسکرول «بریده» می‌شود (مهره ۱=۷۲x۲۲px لبه‌دار در #243؛ ۴۸×۳۷dp داخل root در
+                // #245-small) و مهرهٔ کاملاً بیرون=[0,0,0,0] — تشخیص برش فقط با مقایسهٔ مرز
+                // semantics با اندازهٔ واقعی نود ممکن است، نه با مقایسهٔ root.
+                // پس «اول» وضعیت A-4 حل می‌شود (اسکرول تا کامل مرئی)، «سپس» ادعای ≥۴۸dp روی
+                // مرز واقعی سنجیده می‌شود. ادعا سخت‌گیرانه می‌ماند: هر مهره باید در وضعیتی
+                // که کودک واقعاً لمس می‌کند، ۴۸dp کامل را ثابت کند.
+                val clipped = t.widthPx < t.sizeW - 1 || t.heightPx < t.sizeH - 1
+                val insideRoot = t.left >= viewport.left && t.top >= viewport.top &&
                     t.right <= viewport.right && t.bottom <= viewport.bottom
+                val fullyVisible = !clipped && insideRoot
                 var bounds = t
-                if (!fullyInViewport) {
+                if (!fullyVisible) {
                     val reachable = scrollBeadFullyIntoView(t.cd)
                     assertTrue(
-                        "هدف لمسی «${t.cd}» در $label نه داخل viewport است و نه با اسکرول کامل داخل دید می‌آید (A-4): [${t.left},${t.top},${t.right},${t.bottom}] / $viewport",
+                        "هدف لمسی «${t.cd}» در $label نه کامل مرئی است (clipped=$clipped insideRoot=$insideRoot " +
+                            "[${t.left},${t.top},${t.right},${t.bottom}] nodeSize=${t.sizeW}x${t.sizeH}) " +
+                            "و نه با اسکرول کامل داخل دید می‌آید (A-4): viewport=$viewport",
                         reachable,
                     )
                     val n = beadNodeByCd(t.cd)!!
@@ -403,10 +450,10 @@ class AbacusTouchTargetTest {
                     "هدف لمسی <۴۸dp در $label: «${t.cd}» ${wDp}x${hDp}dp (px ${bounds.widthPx}x${bounds.heightPx} @${densityF})",
                     wDp >= 47.5f && hDp >= 47.5f,
                 )
-                if (fullyInViewport) {
+                if (fullyVisible) {
                     report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${bounds.left},${bounds.top},${bounds.right},${bounds.bottom}] inBounds=true")
                 } else {
-                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${bounds.left},${bounds.top},${bounds.right},${bounds.bottom}] belowFold=true reachable=true (compact scroll adaptation)")
+                    report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${bounds.left},${bounds.top},${bounds.right},${bounds.bottom}] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)")
                 }
             }
 
