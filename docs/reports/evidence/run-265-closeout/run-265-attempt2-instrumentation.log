@@ -1,0 +1,879 @@
+﻿2026-11-11T18:24:00.7164411Z Current runner version: '2.338.2'
+2026-11-11T18:24:00.7243286Z ##[group]Runner Image Provisioner
+2026-11-11T18:24:00.7245489Z Hosted Compute Agent
+2026-11-11T18:24:00.7246631Z Version: 20261028.624
+2026-11-11T18:24:00.7247757Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+2026-11-11T18:24:00.7249144Z Build Date: 2026-10-28T21:51:42Z
+2026-11-11T18:24:00.7250343Z Worker ID: {d26cab6b-5b46-4e46-9b67-811734f6daba}
+2026-11-11T18:24:00.7251648Z Region: southcentralus
+2026-11-11T18:24:00.7252989Z Cloud: Azure
+2026-11-11T18:24:00.7253953Z ##[endgroup]
+2026-11-11T18:24:00.7256778Z ##[group]Operating System
+2026-11-11T18:24:00.7257982Z Ubuntu
+2026-11-11T18:24:00.7258848Z 26.04.1
+2026-11-11T18:24:00.7259865Z LTS
+2026-11-11T18:24:00.7260803Z ##[endgroup]
+2026-11-11T18:24:00.7261810Z ##[group]Runner Image
+2026-11-11T18:24:00.7283237Z Image: ubuntu-26.04
+2026-11-11T18:24:00.7284283Z Version: 20261101.186.1
+2026-11-11T18:24:00.7286622Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261101.186/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-11T18:24:00.7289582Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186
+2026-11-11T18:24:00.7291472Z ##[endgroup]
+2026-11-11T18:24:00.7293829Z ##[group]GITHUB_TOKEN Permissions
+2026-11-11T18:24:00.7297004Z Contents: read
+2026-11-11T18:24:00.7297989Z Metadata: read
+2026-11-11T18:24:00.7299122Z ##[endgroup]
+2026-11-11T18:24:00.7302168Z Secret source: Actions
+2026-11-11T18:24:00.7324534Z Cache mode: write
+2026-11-11T18:24:00.7325972Z Prepare workflow directory
+2026-11-11T18:24:00.8003031Z Prepare all required actions
+2026-11-11T18:24:00.8078273Z Getting action download info
+2026-11-11T18:24:01.1923503Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-11T18:24:01.3668456Z Download action repository 'actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12' (SHA:3a4f6e1af504cf6a31855fa899c6aa5355ba6c12)
+2026-11-11T18:24:01.8973888Z Download action repository 'gradle/actions@d9c87d481d55275bb5441eef3fe0e46805f9ef70' (SHA:d9c87d481d55275bb5441eef3fe0e46805f9ef70)
+2026-11-11T18:24:02.6288503Z Download action repository 'ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d' (SHA:a421e43855164a8197daf9d8d40fe71c6996bb0d)
+2026-11-11T18:24:03.0345150Z Download action repository 'actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1' (SHA:4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1)
+2026-11-11T18:24:03.3636820Z Complete job name: instrumentation
+2026-11-11T18:24:03.4569551Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-11T18:24:03.4570311Z with:
+2026-11-11T18:24:03.4570558Z   repository: aresmaeily2/UCMAS
+2026-11-11T18:24:03.4573373Z   token: ***
+2026-11-11T18:24:03.4573591Z   ssh-strict: true
+2026-11-11T18:24:03.4573801Z   ssh-user: git
+2026-11-11T18:24:03.4574029Z   persist-credentials: true
+2026-11-11T18:24:03.4574275Z   clean: true
+2026-11-11T18:24:03.4574499Z   sparse-checkout-cone-mode: true
+2026-11-11T18:24:03.4574795Z   fetch-depth: 1
+2026-11-11T18:24:03.4575014Z   fetch-tags: false
+2026-11-11T18:24:03.4575241Z   show-progress: true
+2026-11-11T18:24:03.4575458Z   lfs: false
+2026-11-11T18:24:03.4575651Z   submodules: false
+2026-11-11T18:24:03.4575879Z   set-safe-directory: true
+2026-11-11T18:24:03.4576383Z ##[endgroup]
+2026-11-11T18:24:03.7751589Z Syncing repository: aresmaeily2/UCMAS
+2026-11-11T18:24:03.7776042Z ##[group]Getting Git version info
+2026-11-11T18:24:03.7776833Z Working directory is '/home/runner/work/UCMAS/UCMAS'
+2026-11-11T18:24:03.7777876Z [command]/usr/bin/git version
+2026-11-11T18:24:03.7895029Z git version 2.56.0
+2026-11-11T18:24:03.8073351Z ##[endgroup]
+2026-11-11T18:24:03.8113893Z Temporarily overriding HOME='/home/runner/work/_temp/33b60836-a088-4b17-a762-ec07c70b5aae' before making global git config changes
+2026-11-11T18:24:03.8115835Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-11T18:24:03.8138968Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCMAS/UCMAS
+2026-11-11T18:24:03.8277707Z Deleting the contents of '/home/runner/work/UCMAS/UCMAS'
+2026-11-11T18:24:03.8295378Z ##[group]Initializing the repository
+2026-11-11T18:24:03.8313953Z [command]/usr/bin/git init /home/runner/work/UCMAS/UCMAS
+2026-11-11T18:24:03.8466324Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-11T18:24:03.8467379Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-11T18:24:03.8468866Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-11T18:24:03.8469519Z hint: call:
+2026-11-11T18:24:03.8470203Z hint:
+2026-11-11T18:24:03.8470697Z hint: 	git config --global init.defaultBranch <name>
+2026-11-11T18:24:03.8471269Z hint:
+2026-11-11T18:24:03.8485460Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-11T18:24:03.8486458Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-11T18:24:03.8487159Z hint:
+2026-11-11T18:24:03.8487549Z hint: 	git branch -m <name>
+2026-11-11T18:24:03.8487980Z hint:
+2026-11-11T18:24:03.8488570Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-11T18:24:03.8498071Z Initialized empty Git repository in /home/runner/work/UCMAS/UCMAS/.git/
+2026-11-11T18:24:03.8501764Z [command]/usr/bin/git remote add origin https://github.com/aresmaeily2/UCMAS
+2026-11-11T18:24:03.8567020Z ##[endgroup]
+2026-11-11T18:24:03.8574820Z ##[group]Disabling automatic garbage collection
+2026-11-11T18:24:03.8577703Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-11T18:24:03.8797055Z ##[endgroup]
+2026-11-11T18:24:03.8798739Z ##[group]Setting up auth
+2026-11-11T18:24:03.8800782Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-11T18:24:03.8804395Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-11T18:24:03.9262488Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-11T18:24:03.9301668Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-11T18:24:03.9774813Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-11T18:24:03.9777164Z ##[endgroup]
+2026-11-11T18:24:03.9778145Z ##[group]Fetching the repository
+2026-11-11T18:24:03.9779741Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2fef487309b84cf6a2d029b9bd81f3d8517df7a0:refs/remotes/origin/feat/ucmas-abacus-mvp
+2026-11-11T18:24:04.8950204Z From https://github.com/aresmaeily2/UCMAS
+2026-11-11T18:24:04.8960291Z  * [new ref]         2fef487309b84cf6a2d029b9bd81f3d8517df7a0 -> origin/feat/ucmas-abacus-mvp
+2026-11-11T18:24:04.8976670Z ##[endgroup]
+2026-11-11T18:24:04.8977733Z ##[group]Determining the checkout info
+2026-11-11T18:24:04.8979410Z ##[endgroup]
+2026-11-11T18:24:04.8980100Z [command]/usr/bin/git sparse-checkout disable
+2026-11-11T18:24:04.8983415Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-11T18:24:04.8986749Z ##[group]Checking out the ref
+2026-11-11T18:24:04.8988558Z [command]/usr/bin/git checkout --progress --force -B feat/ucmas-abacus-mvp refs/remotes/origin/feat/ucmas-abacus-mvp
+2026-11-11T18:24:04.9628745Z Switched to a new branch 'feat/ucmas-abacus-mvp'
+2026-11-11T18:24:04.9630531Z branch 'feat/ucmas-abacus-mvp' set up to track 'origin/feat/ucmas-abacus-mvp'.
+2026-11-11T18:24:04.9638461Z ##[endgroup]
+2026-11-11T18:24:04.9714975Z [command]/usr/bin/git log -1 --format=%H
+2026-11-11T18:24:04.9756595Z 2fef487309b84cf6a2d029b9bd81f3d8517df7a0
+2026-11-11T18:24:05.0092484Z ##[group]Run actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12
+2026-11-11T18:24:05.0093318Z with:
+2026-11-11T18:24:05.0093527Z   distribution: temurin
+2026-11-11T18:24:05.0093751Z   java-version: 21
+2026-11-11T18:24:05.0093965Z   java-package: jdk
+2026-11-11T18:24:05.0094192Z   check-latest: false
+2026-11-11T18:24:05.0094403Z   server-id: github
+2026-11-11T18:24:05.0094619Z   server-username: GITHUB_ACTOR
+2026-11-11T18:24:05.0094874Z   server-password: GITHUB_TOKEN
+2026-11-11T18:24:05.0095121Z   overwrite-settings: true
+2026-11-11T18:24:05.0095352Z   job-status: success
+2026-11-11T18:24:05.0097848Z   token: ***
+2026-11-11T18:24:05.0098061Z ##[endgroup]
+2026-11-11T18:24:05.2182304Z ##[group]Installed distributions
+2026-11-11T18:24:05.2199762Z Resolved Java 21.0.13+9 from tool-cache
+2026-11-11T18:24:05.2201181Z Setting Java 21.0.13+9 as the default
+2026-11-11T18:24:05.2210959Z (node:2167) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-11T18:24:05.2215124Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-11T18:24:05.2216957Z Creating toolchains.xml for JDK version 21 from temurin
+2026-11-11T18:24:05.2298478Z Writing to /home/runner/.m2/toolchains.xml
+2026-11-11T18:24:05.2301548Z 
+2026-11-11T18:24:05.2301765Z Java configuration:
+2026-11-11T18:24:05.2302214Z   Distribution: temurin
+2026-11-11T18:24:05.2302900Z   Version: 21.0.13+9
+2026-11-11T18:24:05.2303531Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:24:05.2304079Z 
+2026-11-11T18:24:05.2304629Z ##[endgroup]
+2026-11-11T18:24:05.2349171Z Creating settings.xml with server-id: github
+2026-11-11T18:24:05.2427657Z Writing to /home/runner/.m2/settings.xml
+2026-11-11T18:24:05.2830778Z ##[group]Run gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70
+2026-11-11T18:24:05.2831516Z with:
+2026-11-11T18:24:05.2831836Z   gradle-version: wrapper
+2026-11-11T18:24:05.2832222Z   cache-read-only: false
+2026-11-11T18:24:05.2832798Z   cache-disabled: false
+2026-11-11T18:24:05.2833217Z   cache-write-only: false
+2026-11-11T18:24:05.2833628Z   cache-overwrite-existing: false
+2026-11-11T18:24:05.2834170Z   gradle-home-cache-includes: caches
+notifications
+
+2026-11-11T18:24:05.2834835Z   gradle-home-cache-cleanup: false
+2026-11-11T18:24:05.2835393Z   add-job-summary: always
+2026-11-11T18:24:05.2835900Z   add-job-summary-as-pr-comment: never
+2026-11-11T18:24:05.2836466Z   dependency-graph: disabled
+2026-11-11T18:24:05.2837034Z   dependency-graph-continue-on-failure: true
+2026-11-11T18:24:05.2837658Z   build-scan-publish: false
+2026-11-11T18:24:05.2838161Z   validate-wrappers: false
+2026-11-11T18:24:05.2838668Z   generate-job-summary: true
+2026-11-11T18:24:05.2839218Z   gradle-home-cache-strict-match: false
+2026-11-11T18:24:05.2839704Z   workflow-job-context: null
+2026-11-11T18:24:05.2844744Z   github-token: ***
+2026-11-11T18:24:05.2845107Z env:
+2026-11-11T18:24:05.2845613Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:24:05.2846485Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:24:05.2847145Z ##[endgroup]
+2026-11-11T18:24:05.4954546Z (node:2179) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-11T18:24:05.4956372Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-11T18:24:05.9245124Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-11-11T18:24:05.9262445Z ##[group]Restore Gradle state from cache
+2026-11-11T18:24:06.0009252Z ##[warning]Failed to restore gradle-home-v1|Linux|instrumentation[5df42585ae8f8da228c604b8b4e8707c]-2fef487309b84cf6a2d029b9bd81f3d8517df7a0: Error: Cache service responded with 400
+2026-11-11T18:24:06.0076200Z Gradle User Home cache not found. Will initialize empty.
+2026-11-11T18:24:06.0077415Z ##[endgroup]
+2026-11-11T18:24:06.0250851Z ##[group]Run sudo chmod 666 /dev/kvm || true
+2026-11-11T18:24:06.0251236Z [36;1msudo chmod 666 /dev/kvm || true[0m
+2026-11-11T18:24:06.0251710Z [36;1mls -la /dev/kvm[0m
+2026-11-11T18:24:06.0303449Z shell: /usr/bin/bash -e {0}
+2026-11-11T18:24:06.0303709Z env:
+2026-11-11T18:24:06.0304015Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:24:06.0304510Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:24:06.0304929Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-11T18:24:06.0305251Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-11T18:24:06.0305549Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-11T18:24:06.0305982Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-11T18:24:06.0306470Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-11T18:24:06.0306793Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-11T18:24:06.0307091Z ##[endgroup]
+2026-11-11T18:24:06.0530291Z crw-rw-rw- 1 root kvm 10, 232 Nov 11 18:22 /dev/kvm
+2026-11-11T18:24:06.0570780Z ##[group]Run ./gradlew assembleDebug assembleDebugAndroidTest --stacktrace
+2026-11-11T18:24:06.0571391Z [36;1m./gradlew assembleDebug assembleDebugAndroidTest --stacktrace[0m
+2026-11-11T18:24:06.0620267Z shell: /usr/bin/bash -e {0}
+2026-11-11T18:24:06.0620516Z env:
+2026-11-11T18:24:06.0620822Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:24:06.0621317Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:24:06.0621741Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-11T18:24:06.0622046Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-11T18:24:06.0622333Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-11T18:24:06.0623026Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-11T18:24:06.0623537Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-11T18:24:06.0623870Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-11T18:24:06.0624185Z ##[endgroup]
+2026-11-11T18:24:06.2449659Z Downloading https://services.gradle.org/distributions/gradle-8.7-bin.zip
+2026-11-11T18:24:08.3344484Z ............10%.............20%.............30%.............40%............50%.............60%.............70%.............80%.............90%............100%
+2026-11-11T18:24:09.8924380Z 
+2026-11-11T18:24:09.8939676Z Welcome to Gradle 8.7!
+2026-11-11T18:24:09.8940176Z 
+2026-11-11T18:24:09.8947563Z Here are the highlights of this release:
+2026-11-11T18:24:09.8951259Z  - Compiling and testing with Java 22
+2026-11-11T18:24:09.8952013Z  - Cacheable Groovy script compilation
+2026-11-11T18:24:09.8961662Z  - New methods in lazy collection properties
+2026-11-11T18:24:09.8965311Z 
+2026-11-11T18:24:09.8966092Z For more details see https://docs.gradle.org/8.7/release-notes.html
+2026-11-11T18:24:09.8967378Z 
+2026-11-11T18:24:10.0952150Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-11-11T18:25:32.1785495Z Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+2026-11-11T18:25:32.7774097Z > Task :app:preBuild UP-TO-DATE
+2026-11-11T18:25:32.9044276Z > Task :app:preDebugBuild UP-TO-DATE
+2026-11-11T18:25:32.9063392Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-11-11T18:25:32.9263914Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-11-11T18:25:32.9265003Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+2026-11-11T18:25:32.9954259Z > Task :app:generateDebugBuildConfig
+2026-11-11T18:25:50.4783479Z > Task :app:checkDebugAarMetadata
+2026-11-11T18:25:50.5783773Z > Task :core-domain:processResources NO-SOURCE
+2026-11-11T18:25:50.5803742Z > Task :app:generateDebugResValues
+2026-11-11T18:25:51.1779402Z > Task :app:mapDebugSourceSetPaths
+2026-11-11T18:25:51.1808761Z > Task :app:generateDebugResources
+2026-11-11T18:25:56.8785281Z > Task :app:mergeDebugResources
+2026-11-11T18:25:57.1780624Z > Task :app:packageDebugResources
+2026-11-11T18:25:58.9783826Z > Task :app:parseDebugLocalResources
+2026-11-11T18:25:58.9803591Z > Task :app:createDebugCompatibleScreenManifests
+2026-11-11T18:25:58.9814079Z > Task :app:extractDeepLinksDebug
+2026-11-11T18:26:00.1763664Z > Task :app:processDebugMainManifest
+2026-11-11T18:26:00.4774235Z > Task :app:processDebugManifest
+2026-11-11T18:26:00.4793607Z > Task :app:processDebugManifestForPackage
+2026-11-11T18:26:02.8783908Z > Task :core-domain:compileKotlin
+2026-11-11T18:26:03.5773665Z > Task :app:processDebugResources
+2026-11-11T18:26:09.4793592Z > Task :app:javaPreCompileDebug
+2026-11-11T18:26:09.5783598Z > Task :app:mergeDebugShaders
+2026-11-11T18:26:09.5806035Z > Task :app:compileDebugShaders NO-SOURCE
+2026-11-11T18:26:09.5857399Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-11-11T18:26:09.8794463Z > Task :app:mergeDebugAssets
+2026-11-11T18:26:09.9813820Z > Task :app:compressDebugAssets
+2026-11-11T18:26:09.9877069Z > Task :app:desugarDebugFileDependencies
+2026-11-11T18:26:13.9793399Z > Task :app:checkDebugDuplicateClasses
+2026-11-11T18:26:13.9823334Z > Task :app:mergeDebugStartupProfile
+2026-11-11T18:26:22.6783121Z 
+2026-11-11T18:26:22.7163753Z > Task :core-domain:compileKotlin
+2026-11-11T18:26:22.7204313Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/adaptive/AdaptiveEngine.kt:262:52 Elvis operator (?:) always returns the left operand of non-nullable type Long?
+2026-11-11T18:26:22.7615053Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/curriculum/Curriculum.kt:180:13 Variable 'isAddition' is never used
+2026-11-11T18:26:22.7633867Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/exercises/ExerciseBank.kt:597:79 Parameter 'level' is never used
+2026-11-11T18:26:22.8025098Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/exercises/ExerciseBank.kt:651:79 Parameter 'level' is never used
+2026-11-11T18:26:43.9792976Z 
+2026-11-11T18:26:43.9823367Z > Task :app:mergeExtDexDebug
+2026-11-11T18:27:30.6773803Z > Task :core-domain:compileJava NO-SOURCE
+2026-11-11T18:27:30.6803136Z > Task :core-domain:classes UP-TO-DATE
+2026-11-11T18:27:30.8775376Z > Task :core-domain:jar
+2026-11-11T18:27:46.3767273Z > Task :app:mergeLibDexDebug
+2026-11-11T18:27:46.3808020Z > Task :app:mergeDebugJniLibFolders
+2026-11-11T18:27:46.6760732Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2026-11-11T18:27:46.6793405Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2026-11-11T18:27:49.3763688Z > Task :app:validateSigningDebug
+2026-11-11T18:27:49.3803113Z > Task :app:writeDebugAppMetadata
+2026-11-11T18:27:49.4765931Z > Task :app:writeDebugSigningConfigVersions
+2026-11-11T18:27:49.4784785Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2026-11-11T18:27:52.7760416Z > Task :app:kspDebugKotlin
+2026-11-11T18:27:52.9759352Z > Task :app:processDebugAndroidTestManifest
+2026-11-11T18:27:53.2781200Z > Task :app:generateDebugAndroidTestBuildConfig
+2026-11-11T18:27:53.3774742Z > Task :app:checkDebugAndroidTestAarMetadata
+2026-11-11T18:27:53.3793515Z > Task :app:generateDebugAndroidTestResValues FROM-CACHE
+2026-11-11T18:27:53.4803702Z > Task :app:mapDebugAndroidTestSourceSetPaths
+2026-11-11T18:27:53.4863199Z > Task :app:generateDebugAndroidTestResources
+2026-11-11T18:27:55.6773694Z > Task :app:mergeDebugAndroidTestResources
+2026-11-11T18:27:57.2803791Z > Task :app:processDebugAndroidTestResources
+2026-11-11T18:27:57.2825780Z > Task :app:javaPreCompileDebugAndroidTest
+2026-11-11T18:27:57.2863190Z > Task :app:mergeDebugAndroidTestShaders
+2026-11-11T18:27:57.2883182Z > Task :app:compileDebugAndroidTestShaders NO-SOURCE
+2026-11-11T18:27:57.2923364Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+2026-11-11T18:27:57.3766709Z > Task :app:mergeDebugAndroidTestAssets
+2026-11-11T18:27:57.4759955Z > Task :app:compressDebugAndroidTestAssets
+2026-11-11T18:27:57.4776353Z > Task :app:desugarDebugAndroidTestFileDependencies FROM-CACHE
+2026-11-11T18:27:58.4773937Z > Task :app:checkDebugAndroidTestDuplicateClasses
+2026-11-11T18:28:14.0802010Z > Task :app:mergeExtDexDebugAndroidTest
+2026-11-11T18:28:14.0843378Z > Task :app:mergeLibDexDebugAndroidTest
+2026-11-11T18:28:14.1777344Z > Task :app:mergeDebugAndroidTestJniLibFolders
+2026-11-11T18:28:14.2803715Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+2026-11-11T18:28:14.2843561Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+2026-11-11T18:28:14.2863241Z > Task :app:validateSigningDebugAndroidTest
+2026-11-11T18:28:14.3763727Z > Task :app:writeDebugAndroidTestSigningConfigVersions
+2026-11-11T18:28:22.9762932Z > Task :app:compileDebugKotlin
+2026-11-11T18:28:37.3762799Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/audio/LessonAudio.kt:42:23 Parameter 'isCorrect' is never used
+2026-11-11T18:28:37.3788142Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/data/sync/SyncManager.kt:75:23 Variable 'result' is never used
+2026-11-11T18:28:37.3806364Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/design/Components.kt:176:9 Variable 'spec' is never used
+2026-11-11T18:28:37.3826664Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt:507:46 Unnecessary safe call on a non-null receiver of type LessonFeedback?
+2026-11-11T18:28:37.3845353Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeScreens.kt:601:35 Unnecessary safe call on a non-null receiver of type PracticeCheckResult?
+2026-11-11T18:28:37.3861160Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeViewModel.kt:373:13 Variable 'phase' is never used
+2026-11-11T18:28:37.3883519Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeViewModel.kt:399:23 Parameter 'reasonFa' is never used
+2026-11-11T18:28:52.4773174Z 
+2026-11-11T18:28:52.4774132Z > Task :app:compileDebugJavaWithJavac
+2026-11-11T18:28:57.2759553Z > Task :app:dexBuilderDebug
+2026-11-11T18:28:57.4783853Z > Task :app:mergeDebugGlobalSynthetics
+2026-11-11T18:28:57.4784914Z > Task :app:processDebugJavaRes
+2026-11-11T18:28:58.7760204Z > Task :app:mergeProjectDexDebug
+2026-11-11T18:28:58.9783753Z > Task :app:bundleDebugClassesToCompileJar
+2026-11-11T18:28:59.1763991Z > Task :app:mergeDebugJavaResource
+2026-11-11T18:29:00.7773689Z > Task :app:kspDebugAndroidTestKotlin
+2026-11-11T18:29:01.9788593Z > Task :app:packageDebug
+2026-11-11T18:29:01.9793278Z > Task :app:createDebugApkListingFileRedirect
+2026-11-11T18:29:01.9813510Z > Task :app:assembleDebug
+2026-11-11T18:29:08.8763776Z > Task :app:compileDebugAndroidTestKotlin
+2026-11-11T18:29:09.6763690Z > Task :app:compileDebugAndroidTestJavaWithJavac
+2026-11-11T18:29:10.0793786Z > Task :app:dexBuilderDebugAndroidTest
+2026-11-11T18:29:10.0833338Z > Task :app:mergeDebugAndroidTestGlobalSynthetics FROM-CACHE
+2026-11-11T18:29:10.0854767Z > Task :app:processDebugAndroidTestJavaRes
+2026-11-11T18:29:10.2763724Z > Task :app:mergeProjectDexDebugAndroidTest
+2026-11-11T18:29:10.3776360Z > Task :app:mergeDebugAndroidTestJavaResource
+2026-11-11T18:29:10.5783204Z > Task :app:packageDebugAndroidTest
+2026-11-11T18:29:10.5813288Z > Task :app:createDebugAndroidTestApkListingFileRedirect
+2026-11-11T18:29:10.5833114Z > Task :app:assembleDebugAndroidTest
+2026-11-11T18:29:10.6769275Z 
+2026-11-11T18:29:10.6778195Z BUILD SUCCESSFUL in 5m 4s
+2026-11-11T18:29:10.6784605Z 71 actionable tasks: 68 executed, 3 from cache
+2026-11-11T18:29:11.0643218Z ##[group]Run ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+2026-11-11T18:29:11.0644064Z with:
+2026-11-11T18:29:11.0644383Z   api-level: 30
+2026-11-11T18:29:11.0644743Z   target: google_apis
+2026-11-11T18:29:11.0645123Z   arch: x86_64
+2026-11-11T18:29:11.0645460Z   profile: pixel_5
+2026-11-11T18:29:11.0645837Z   force-avd-creation: false
+2026-11-11T18:29:11.0646732Z   emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+2026-11-11T18:29:11.0648022Z   disable-animations: true
+2026-11-11T18:29:11.0683535Z   script: ./gradlew installDebug installDebugAndroidTest --stacktrace
+# فاز ۷ (درس run #84/#86): دو فراخوانی مجزا — اول آزمون‌های مسیر اصلی
+# (سفر + کارایی) تا شواهد حیاتی تولید و pull شود؛ آخرِ کار probe صوتی
+# (اطلاعاتی، با timeout شل ۱۸۰ ثانیه) — AudioAvailabilityInstrumentedTest
+# فقط اندازه‌گیری است و گیت کیفیت نیست؛ شکست/گیر آن نباید شواهد مسیر
+# اصلی یا CI را خراب کند (گوینده سیستم روی شبیه‌ساز -noaudio ممکن است
+# init ندهد یا کند باشد — ثبت صادقانه L-2).
+adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest,ir.abacus.kids.AbacusTouchTargetTest,ir.abacus.kids.AbacusTouchNonInteractiveTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
+# fix 19: pull شواهد «قبل از» verdict انجام می‌شود تا در شکستِ آزمون هم شواهد کامل
+# (فایل failure-context با درخت کامل + logcat + اسکرین‌شات‌های ثبت‌شده) آپلود شود (run #72: شواهد از دست رفت)
+mkdir -p ./device-capture
+adb root
+adb wait-for-device
+adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
+adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
+adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
+# p1b1-diag: نسخه کامل stdout در device-capture هم آرشیو شود تا در صورت موفقیت آپلود، همه شواهد در دسترس باشد
+cp ./device-capture-instrument-stdout.txt ./device-capture/instrument-stdout.txt 2>/dev/null || true
+adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
+adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
+adb shell getprop ro.build.version.release >> ./device-capture/device-metadata.txt
+adb shell getprop ro.build.version.sdk >> ./device-capture/device-metadata.txt
+adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
+adb shell wm size >> ./device-capture/device-metadata.txt
+adb shell wm density >> ./device-capture/device-metadata.txt
+find ./device-capture -name '*.png' | wc -l
+# fix 15: در خروجی am instrument -wِ کاملاً موفق فقط «OK (n tests)» می‌آید؛ خط‌های Failures:/Errors: فقط هنگام شکست چاپ می‌شوند (درس run #64 — ۷/۷ پاس ولی verdict سبز نشد)
+# verdict فقط روی آزمون‌های مسیر اصلی است (probe صوتی جداگانه و اطلاعاتی است)
+# p1b1-diag (درس run #199: tail-40 فقط آخرین dump را می‌گیرد و stdout به‌دلیل سهمیه آپلود نمی‌شود؛ درس run #201: قالب خط per-test در am instrument متغیر است؛ درس run #205: خط exception بلافاصله بعد از «Error in» می‌آید) —
+# در شکست: خطوط شناسه‌دار + خطوط declaration استثنا + خطوط پیام assert + origins استک چاپ می‌شود
+grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+# fix 16: اسکرین‌شات تکراری (فریم کهنه takeScreenshot) شواهد را بی‌اعتبار می‌کند (run #66: دو جفت یکسان)
+# fix 17: هر خط در شل جدا اجرا می‌شود (fix 9) — متغیر بین خط‌ها باقی نمی‌ماند؛ verdict باید تک‌خطی و خودبسنده باشد (باطل‌شدن verdict در run #68)
+# p1b1-fix: در صورت تکرار، نام فایل‌های هم‌md5 چاپ می‌شود تا ریشه‌یابی فریم کهنه ممکن باشد (run #197)
+test "$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | wc -l)" -eq 0 && echo "NO_DUPLICATE_SCREENSHOTS" || { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:"; d=$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d); for h in $d; do md5sum ./device-capture/screenshots/*.png | grep "^$h"; done; exit 1; }
+test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
+
+2026-11-11T18:29:11.0719076Z   cores: 2
+2026-11-11T18:29:11.0719437Z   avd-name: test
+2026-11-11T18:29:11.0719799Z   emulator-boot-timeout: 600
+2026-11-11T18:29:11.0720225Z   emulator-port: 5554
+2026-11-11T18:29:11.0720615Z   disable-spellchecker: false
+2026-11-11T18:29:11.0721057Z   disable-linux-hw-accel: auto
+2026-11-11T18:29:11.0721487Z   enable-hw-keyboard: false
+2026-11-11T18:29:11.0721885Z   channel: stable
+2026-11-11T18:29:11.0722213Z env:
+2026-11-11T18:29:11.0723295Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:29:11.0724222Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:29:11.0724977Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-11T18:29:11.0725520Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-11T18:29:11.0726058Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-11T18:29:11.0726847Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-11T18:29:11.0727752Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-11T18:29:11.0728358Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-11T18:29:11.0728820Z ##[endgroup]
+2026-11-11T18:29:11.1894439Z ##[group]Configure emulator
+2026-11-11T18:29:11.1913242Z API level: 30
+2026-11-11T18:29:11.1953061Z System image API level: 30
+2026-11-11T18:29:11.1953560Z target: google_apis
+2026-11-11T18:29:11.1992319Z CPU architecture: x86_64
+2026-11-11T18:29:11.2027900Z Hardware profile: pixel_5
+2026-11-11T18:29:11.2054319Z Cores: 2
+2026-11-11T18:29:11.2099866Z RAM size: 
+2026-11-11T18:29:11.2143139Z Heap size: 
+2026-11-11T18:29:11.2223112Z SD card path or size: 
+2026-11-11T18:29:11.2283253Z Disk size: 
+2026-11-11T18:29:11.2303156Z AVD name: test
+2026-11-11T18:29:11.2343192Z force avd creation: false
+2026-11-11T18:29:11.2363082Z Emulator boot timeout: 600
+2026-11-11T18:29:11.2383204Z emulator port: 5554
+2026-11-11T18:29:11.2423684Z emulator options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+2026-11-11T18:29:11.2443409Z disable animations: true
+2026-11-11T18:29:11.2483098Z disable spellchecker: false
+2026-11-11T18:29:11.2523146Z disable Linux hardware acceleration: false
+2026-11-11T18:29:11.2543136Z enable hardware keyboard: false
+2026-11-11T18:29:11.2563107Z Channel: 0 (stable)
+2026-11-11T18:29:11.2563487Z Script:
+2026-11-11T18:29:11.2563969Z ./gradlew installDebug installDebugAndroidTest --stacktrace
+2026-11-11T18:29:11.2567771Z adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest,ir.abacus.kids.AbacusTouchTargetTest,ir.abacus.kids.AbacusTouchNonInteractiveTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+2026-11-11T18:29:11.2571786Z grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+2026-11-11T18:29:11.2575403Z timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+2026-11-11T18:29:11.2578384Z grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
+2026-11-11T18:29:11.2579376Z mkdir -p ./device-capture
+2026-11-11T18:29:11.2579798Z adb root
+2026-11-11T18:29:11.2580123Z adb wait-for-device
+2026-11-11T18:29:11.2580785Z adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
+2026-11-11T18:29:11.2582023Z adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
+2026-11-11T18:29:11.2604660Z adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+2026-11-11T18:29:11.2605869Z cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
+2026-11-11T18:29:11.2607097Z cp ./device-capture-instrument-stdout.txt ./device-capture/instrument-stdout.txt 2>/dev/null || true
+2026-11-11T18:29:11.2608238Z adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+2026-11-11T18:29:11.2609395Z adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
+2026-11-11T18:29:11.2610345Z adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
+2026-11-11T18:29:11.2611313Z adb shell getprop ro.build.version.release >> ./device-capture/device-metadata.txt
+2026-11-11T18:29:11.2673789Z adb shell getprop ro.build.version.sdk >> ./device-capture/device-metadata.txt
+2026-11-11T18:29:11.2674727Z adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
+2026-11-11T18:29:11.2675525Z adb shell wm size >> ./device-capture/device-metadata.txt
+2026-11-11T18:29:11.2676230Z adb shell wm density >> ./device-capture/device-metadata.txt
+2026-11-11T18:29:11.2676856Z find ./device-capture -name '*.png' | wc -l
+2026-11-11T18:29:11.2710815Z grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-11T18:29:11.2720915Z find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+2026-11-11T18:29:11.2737505Z test "$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | wc -l)" -eq 0 && echo "NO_DUPLICATE_SCREENSHOTS" || { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:"; d=$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d); for h in $d; do md5sum ./device-capture/screenshots/*.png | grep "^$h"; done; exit 1; }
+2026-11-11T18:29:11.2740516Z test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+2026-11-11T18:29:11.2742198Z test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
+2026-11-11T18:29:11.2743498Z Pre emulator launch script:
+2026-11-11T18:29:11.2744326Z ##[endgroup]
+2026-11-11T18:29:11.2744947Z ##[group]Install Android SDK
+2026-11-11T18:29:11.2745524Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2026-11-11T18:29:17.2081316Z Installing latest build tools, platform tools, and platform.
+2026-11-11T18:29:17.2099959Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-30'> /dev/null
+2026-11-11T18:29:25.8622082Z Installing latest emulator.
+2026-11-11T18:29:25.8663831Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2026-11-11T18:29:37.0770817Z Installing system images.
+2026-11-11T18:29:37.0789929Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-30;google_apis;x86_64' --channel=0 > /dev/null
+2026-11-11T18:30:20.9499873Z ##[endgroup]
+2026-11-11T18:30:20.9500686Z ##[group]Create AVD
+2026-11-11T18:30:20.9501153Z Creating AVD.
+2026-11-11T18:30:20.9550194Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-30;google_apis;x86_64' --device 'pixel_5'
+2026-11-11T18:30:22.3566370Z Loading local repository...                                                     
+2026-11-11T18:30:22.5037570Z [=========                              ] 25% Loading local repository...       
+2026-11-11T18:30:22.5039005Z Auto-selecting single ABI x86_64
+2026-11-11T18:30:23.1327927Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+2026-11-11T18:30:23.1347470Z ##[endgroup]
+2026-11-11T18:30:23.1348149Z ##[group]Launch Emulator
+2026-11-11T18:30:23.1348563Z Starting emulator.
+2026-11-11T18:30:23.1364095Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none &
+2026-11-11T18:30:23.1806648Z INFO         | Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+2026-11-11T18:30:23.1808250Z INFO         | Graphics backend: gfxstream
+2026-11-11T18:30:23.1812089Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-30/google_apis/x86_64/
+2026-11-11T18:30:23.4766111Z INFO         | Saving last run QEMU version for the AVD to 2
+2026-11-11T18:30:23.4767294Z WARNING      | Please update the emulator to one that supports the feature(s): Vulkan
+2026-11-11T18:30:23.4768211Z INFO         | Guest GLES Driver: Auto (ext controls)
+2026-11-11T18:30:23.4769124Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+2026-11-11T18:30:23.4770068Z INFO         | Checking system compatibility:
+2026-11-11T18:30:23.4771160Z INFO         |   Checking: hasSufficientDiskSpace
+2026-11-11T18:30:23.4771936Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+2026-11-11T18:30:23.4772908Z INFO         |   Checking: hasSufficientHwGpu
+2026-11-11T18:30:23.4773671Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+2026-11-11T18:30:23.4774433Z INFO         |   Checking: hasSufficientSystem
+2026-11-11T18:30:23.4775311Z INFO         |      Warning: AVD 'test' will run more smoothly with 4 CPU cores (currently using 2)
+2026-11-11T18:30:23.4776370Z USER_WARNING | AVD 'test' will run more smoothly with 4 CPU cores (currently using 2).
+2026-11-11T18:30:23.4777968Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+2026-11-11T18:30:23.4779471Z WARNING      | FeatureControl is requesting a non existing feature.
+2026-11-11T18:30:23.7286864Z ERROR        | Unable to connect to adb daemon on port: 5037
+2026-11-11T18:30:23.7315594Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.2.13.db, detection is enabled for process: 3008
+2026-11-11T18:30:23.7318555Z INFO         | Initializing gfxstream backend
+2026-11-11T18:30:23.7423546Z INFO         | startOpenglesRendererImpl: gpu info
+2026-11-11T18:30:23.7424221Z INFO         | 
+2026-11-11T18:30:23.7432389Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+2026-11-11T18:30:23.7434477Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+2026-11-11T18:30:23.7440370Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+2026-11-11T18:30:23.7441939Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+2026-11-11T18:30:23.7443141Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+2026-11-11T18:30:23.7462219Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+2026-11-11T18:30:23.7589970Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+2026-11-11T18:30:23.7594613Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+2026-11-11T18:30:23.8052358Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+2026-11-11T18:30:23.8269636Z INFO         | SharedLibrary::open for [libX11]
+2026-11-11T18:30:23.8280704Z WARNING      | Could not open libX11.so, try libX11.so.6
+2026-11-11T18:30:23.8281675Z INFO         | SharedLibrary::open for [libX11.so.6]
+2026-11-11T18:30:23.8282314Z INFO         | SharedLibrary::open for [libX11-xcb]
+2026-11-11T18:30:23.8283175Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+2026-11-11T18:30:23.8283897Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+2026-11-11T18:30:23.8428650Z INFO         | Initializing VkEmulation features:
+2026-11-11T18:30:23.8439985Z INFO         |     glInteropSupported: false
+2026-11-11T18:30:23.8441149Z INFO         |     useDeferredCommands: true
+2026-11-11T18:30:23.8441775Z INFO         |     createResourceWithRequirements: true
+2026-11-11T18:30:23.8442402Z INFO         |     useVulkanComposition: false
+2026-11-11T18:30:23.8443566Z INFO         |     useVulkanNativeSwapchain: false
+2026-11-11T18:30:23.8444675Z INFO         |     enable guestRenderDoc: false
+2026-11-11T18:30:23.8445234Z INFO         |     ASTC LDR emulation mode: Gpu
+2026-11-11T18:30:23.8445734Z INFO         |     enable ETC2 emulation: true
+2026-11-11T18:30:23.8446271Z INFO         |     enable Ycbcr emulation: false
+2026-11-11T18:30:23.8446809Z INFO         |     guestVulkanOnly: false
+2026-11-11T18:30:23.8447345Z INFO         |     useDedicatedAllocations: false
+2026-11-11T18:30:23.8447916Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+2026-11-11T18:30:23.8448818Z INFO         |     enableProtectedMemoryEmulation: false
+2026-11-11T18:30:23.8449450Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+2026-11-11T18:30:23.8450234Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+2026-11-11T18:30:23.8451193Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+2026-11-11T18:30:23.8455304Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+2026-11-11T18:30:23.8459037Z INFO         | Graphics Device Extensions N/A
+2026-11-11T18:30:23.8463881Z INFO         | Disabling sparse binding feature support
+2026-11-11T18:30:23.8540069Z INFO         | Userspace boot properties:
+2026-11-11T18:30:23.8543160Z INFO         |   android.bootanim=0
+2026-11-11T18:30:23.8553335Z INFO         |   android.qemud=1
+2026-11-11T18:30:23.8554201Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+2026-11-11T18:30:23.8559403Z INFO         |   androidboot.hardware=ranchu
+2026-11-11T18:30:23.8559993Z INFO         |   androidboot.hardware.vulkan=ranchu
+2026-11-11T18:30:23.8560576Z INFO         |   androidboot.serialno=EMULATOR37X2X13X0
+2026-11-11T18:30:23.8561475Z INFO         |   androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1
+2026-11-11T18:30:23.8562407Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+2026-11-11T18:30:23.8563176Z INFO         |   androidboot.vbmeta.size=6144
+2026-11-11T18:30:23.8563657Z INFO         |   qemu=1
+2026-11-11T18:30:23.8564028Z INFO         |   qemu.avd_name=test
+2026-11-11T18:30:23.8564523Z INFO         |   qemu.camera_hq_edge_processing=0
+2026-11-11T18:30:23.8565031Z INFO         |   qemu.camera_protocol_ver=1
+2026-11-11T18:30:23.8565361Z INFO         |   qemu.dalvik.vm.heapsize=512m
+2026-11-11T18:30:23.8565771Z INFO         |   qemu.encrypt=1
+2026-11-11T18:30:23.8566213Z INFO         |   qemu.gles=1
+2026-11-11T18:30:23.8566654Z INFO         |   qemu.gltransport=pipe
+2026-11-11T18:30:23.8567213Z INFO         |   qemu.gltransport.drawFlushInterval=800
+2026-11-11T18:30:23.8567779Z INFO         |   qemu.hwcodec.avcdec=2
+2026-11-11T18:30:23.8568250Z INFO         |   qemu.hwcodec.hevcdec=2
+2026-11-11T18:30:23.8568728Z INFO         |   qemu.hwcodec.vpxdec=2
+2026-11-11T18:30:23.8569227Z INFO         |   qemu.opengles.version=196608
+2026-11-11T18:30:23.8569845Z INFO         |   qemu.settings.system.screen_off_timeout=2147483647
+2026-11-11T18:30:23.8570451Z INFO         |   qemu.skin=1080x2340
+2026-11-11T18:30:23.8571156Z INFO         |   qemu.uirenderer=skiagl
+2026-11-11T18:30:23.8571660Z INFO         |   qemu.virtiowifi=1
+2026-11-11T18:30:23.8572093Z INFO         |   qemu.vsync=60
+2026-11-11T18:30:23.8843069Z WARNING: cannnot unmap ptr 0x79c54c601000 as it is in the protected range from 0x79c4cc600000 to 0x79c54c800000
+2026-11-11T18:30:23.9299991Z INFO         | Monitoring duration of emulator setup.
+2026-11-11T18:30:25.0166861Z INFO         | Successfully initialized netsim WiFi
+2026-11-11T18:30:25.0234880Z INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
+2026-11-11T18:30:25.0239033Z INFO         | setDisplayActiveConfig: id:0, 1080x2340
+2026-11-11T18:30:25.0239656Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+2026-11-11T18:30:25.0313295Z INFO         | Loading snapshot 'default_boot'...
+2026-11-11T18:30:25.0316469Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-11-11T18:30:25.0514674Z WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+2026-11-11T18:30:25.0523330Z 
+2026-11-11T18:30:25.0523751Z WARNING      | Failed to load snapshot 'default_boot'
+2026-11-11T18:30:25.0534089Z USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+2026-11-11T18:30:25.3892965Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-11-11T18:30:33.1417564Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:33.1453861Z * daemon not running; starting now at tcp:5037
+2026-11-11T18:30:33.2614407Z * daemon started successfully
+2026-11-11T18:30:33.2621417Z adb: device offline
+2026-11-11T18:30:33.2624281Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-11T18:30:35.2679320Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:35.2712812Z adb: device offline
+2026-11-11T18:30:35.2739686Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-11T18:30:37.2773274Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:37.2835372Z adb: device offline
+2026-11-11T18:30:37.2836415Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-11T18:30:39.2902390Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:39.2994217Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-11T18:30:39.2994830Z adb: device offline
+2026-11-11T18:30:41.3084161Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:41.3213842Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-11T18:30:41.3214754Z adb: device offline
+2026-11-11T18:30:43.3248937Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:43.3411218Z 
+2026-11-11T18:30:45.3524077Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:45.3753109Z 
+2026-11-11T18:30:47.3844230Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:47.4413544Z 
+2026-11-11T18:30:49.4488222Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:49.4680270Z 
+2026-11-11T18:30:51.4757963Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:51.5025223Z 
+2026-11-11T18:30:53.5131524Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:53.5409020Z 
+2026-11-11T18:30:55.5570546Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:55.6010398Z 
+2026-11-11T18:30:57.6085461Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:30:57.7373633Z 
+2026-11-11T18:30:59.7474771Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:31:00.0270828Z 
+2026-11-11T18:31:02.0405349Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-11T18:31:02.4154377Z 1
+2026-11-11T18:31:02.4443194Z Emulator booted.
+2026-11-11T18:31:02.4483493Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+2026-11-11T18:31:10.7557748Z Disabling animations.
+2026-11-11T18:31:10.7688081Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global window_animation_scale 0.0
+2026-11-11T18:31:11.3446592Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global transition_animation_scale 0.0
+2026-11-11T18:31:11.5496024Z INFO         | Boot completed in 48306 ms
+2026-11-11T18:31:11.5533365Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+2026-11-11T18:31:11.9894418Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global animator_duration_scale 0.0
+2026-11-11T18:31:12.9585153Z ##[endgroup]
+2026-11-11T18:31:12.9774314Z [command]/usr/bin/sh -c ./gradlew installDebug installDebugAndroidTest --stacktrace
+2026-11-11T18:31:18.2065879Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+2026-11-11T18:31:18.2073244Z > Task :app:preBuild UP-TO-DATE
+2026-11-11T18:31:18.2141711Z > Task :app:preDebugBuild UP-TO-DATE
+2026-11-11T18:31:18.2212839Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-11-11T18:31:18.2967009Z > Task :app:generateDebugBuildConfig UP-TO-DATE
+2026-11-11T18:31:18.3016864Z > Task :core-domain:compileKotlin UP-TO-DATE
+2026-11-11T18:31:18.3063635Z > Task :core-domain:compileJava NO-SOURCE
+2026-11-11T18:31:18.3103182Z > Task :core-domain:processResources NO-SOURCE
+2026-11-11T18:31:18.3143850Z > Task :core-domain:classes UP-TO-DATE
+2026-11-11T18:31:18.3189643Z > Task :core-domain:jar UP-TO-DATE
+2026-11-11T18:31:18.6982124Z > Task :app:checkDebugAarMetadata UP-TO-DATE
+2026-11-11T18:31:18.7003799Z > Task :app:generateDebugResValues UP-TO-DATE
+2026-11-11T18:31:18.7046698Z > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+2026-11-11T18:31:18.7050710Z > Task :app:generateDebugResources UP-TO-DATE
+2026-11-11T18:31:18.8027536Z > Task :app:mergeDebugResources UP-TO-DATE
+2026-11-11T18:31:18.8056762Z > Task :app:packageDebugResources UP-TO-DATE
+2026-11-11T18:31:18.8073298Z > Task :app:parseDebugLocalResources UP-TO-DATE
+2026-11-11T18:31:18.8159263Z > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+2026-11-11T18:31:18.8228775Z > Task :app:extractDeepLinksDebug UP-TO-DATE
+2026-11-11T18:31:18.8293648Z > Task :app:processDebugMainManifest UP-TO-DATE
+2026-11-11T18:31:18.8304955Z > Task :app:processDebugManifest UP-TO-DATE
+2026-11-11T18:31:18.8394376Z > Task :app:processDebugManifestForPackage UP-TO-DATE
+2026-11-11T18:31:18.9975160Z > Task :app:processDebugResources UP-TO-DATE
+2026-11-11T18:31:19.0984186Z > Task :app:kspDebugKotlin UP-TO-DATE
+2026-11-11T18:31:19.2018036Z > Task :app:compileDebugKotlin UP-TO-DATE
+2026-11-11T18:31:19.2074124Z > Task :app:javaPreCompileDebug UP-TO-DATE
+2026-11-11T18:31:19.2113146Z > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+2026-11-11T18:31:19.2136213Z > Task :app:mergeDebugShaders UP-TO-DATE
+2026-11-11T18:31:19.2175743Z > Task :app:compileDebugShaders NO-SOURCE
+2026-11-11T18:31:19.2233213Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-11-11T18:31:19.3011048Z > Task :app:mergeDebugAssets UP-TO-DATE
+2026-11-11T18:31:19.3043397Z > Task :app:compressDebugAssets UP-TO-DATE
+2026-11-11T18:31:19.3098143Z > Task :app:desugarDebugFileDependencies UP-TO-DATE
+2026-11-11T18:31:19.3123231Z > Task :app:dexBuilderDebug UP-TO-DATE
+2026-11-11T18:31:19.3198204Z > Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+2026-11-11T18:31:19.3983985Z > Task :app:processDebugJavaRes UP-TO-DATE
+2026-11-11T18:31:19.4034527Z > Task :app:mergeDebugJavaResource UP-TO-DATE
+2026-11-11T18:31:19.4058120Z > Task :app:checkDebugDuplicateClasses UP-TO-DATE
+2026-11-11T18:31:19.4104611Z > Task :app:mergeDebugStartupProfile UP-TO-DATE
+2026-11-11T18:31:19.4993514Z > Task :app:mergeExtDexDebug UP-TO-DATE
+2026-11-11T18:31:19.5033306Z > Task :app:mergeLibDexDebug UP-TO-DATE
+2026-11-11T18:31:19.5072018Z > Task :app:mergeProjectDexDebug UP-TO-DATE
+2026-11-11T18:31:19.5098648Z > Task :app:mergeDebugJniLibFolders UP-TO-DATE
+2026-11-11T18:31:19.5133149Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2026-11-11T18:31:19.5155512Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2026-11-11T18:31:19.5230031Z > Task :app:validateSigningDebug UP-TO-DATE
+2026-11-11T18:31:19.5258299Z > Task :app:writeDebugAppMetadata UP-TO-DATE
+2026-11-11T18:31:19.5284145Z > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+2026-11-11T18:31:19.5323057Z > Task :app:packageDebug UP-TO-DATE
+2026-11-11T18:31:19.5383240Z > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+2026-11-11T18:31:21.4973034Z 
+2026-11-11T18:31:21.4973793Z > Task :app:installDebug
+2026-11-11T18:31:21.4991281Z [EmulatorConsole]: Failed to start Emulator console for 5554
+2026-11-11T18:31:21.4992493Z Installing APK 'app-debug.apk' on 'emulator-5554 - 11' for :app:debug
+2026-11-11T18:31:26.6973877Z Installed on 1 device.
+2026-11-11T18:31:26.6997910Z 
+2026-11-11T18:31:26.7051882Z > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+2026-11-11T18:31:26.7103210Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2026-11-11T18:31:27.0021700Z > Task :app:processDebugAndroidTestManifest UP-TO-DATE
+2026-11-11T18:31:27.0086037Z > Task :app:generateDebugAndroidTestBuildConfig UP-TO-DATE
+2026-11-11T18:31:27.0123344Z > Task :app:checkDebugAndroidTestAarMetadata UP-TO-DATE
+2026-11-11T18:31:27.0172286Z > Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+2026-11-11T18:31:27.0185179Z > Task :app:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+2026-11-11T18:31:27.0213347Z > Task :app:generateDebugAndroidTestResources UP-TO-DATE
+2026-11-11T18:31:27.0967833Z > Task :app:mergeDebugAndroidTestResources UP-TO-DATE
+2026-11-11T18:31:27.0984025Z > Task :app:processDebugAndroidTestResources UP-TO-DATE
+2026-11-11T18:31:27.2962077Z > Task :app:kspDebugAndroidTestKotlin UP-TO-DATE
+2026-11-11T18:31:27.4024743Z > Task :app:compileDebugAndroidTestKotlin UP-TO-DATE
+2026-11-11T18:31:27.4070722Z > Task :app:javaPreCompileDebugAndroidTest UP-TO-DATE
+2026-11-11T18:31:27.4097284Z > Task :app:compileDebugAndroidTestJavaWithJavac UP-TO-DATE
+2026-11-11T18:31:27.4151420Z > Task :app:mergeDebugAndroidTestShaders UP-TO-DATE
+2026-11-11T18:31:27.4213519Z > Task :app:compileDebugAndroidTestShaders NO-SOURCE
+2026-11-11T18:31:27.4263209Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+2026-11-11T18:31:27.4323997Z > Task :app:mergeDebugAndroidTestAssets UP-TO-DATE
+2026-11-11T18:31:27.4342739Z > Task :app:compressDebugAndroidTestAssets UP-TO-DATE
+2026-11-11T18:31:27.4372073Z > Task :app:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+2026-11-11T18:31:27.4413774Z > Task :app:dexBuilderDebugAndroidTest UP-TO-DATE
+2026-11-11T18:31:27.4977116Z > Task :app:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+2026-11-11T18:31:27.5024234Z > Task :app:processDebugAndroidTestJavaRes UP-TO-DATE
+2026-11-11T18:31:27.5063271Z > Task :app:mergeDebugAndroidTestJavaResource UP-TO-DATE
+2026-11-11T18:31:27.5064414Z > Task :app:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+2026-11-11T18:31:27.5105389Z > Task :app:mergeExtDexDebugAndroidTest UP-TO-DATE
+2026-11-11T18:31:27.5143671Z > Task :app:mergeLibDexDebugAndroidTest UP-TO-DATE
+2026-11-11T18:31:27.5178022Z > Task :app:mergeProjectDexDebugAndroidTest UP-TO-DATE
+2026-11-11T18:31:27.5213434Z > Task :app:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+2026-11-11T18:31:27.5233047Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+2026-11-11T18:31:27.5273301Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+2026-11-11T18:31:27.5293299Z > Task :app:validateSigningDebugAndroidTest UP-TO-DATE
+2026-11-11T18:31:27.5313361Z > Task :app:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+2026-11-11T18:31:27.5353274Z > Task :app:packageDebugAndroidTest UP-TO-DATE
+2026-11-11T18:31:27.5374093Z > Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+2026-11-11T18:31:29.4973783Z 
+2026-11-11T18:31:29.5005049Z > Task :app:installDebugAndroidTest
+2026-11-11T18:31:29.5024101Z Installing APK 'app-debug-androidTest.apk' on 'emulator-5554 - 11' for :app:debug-androidTest
+2026-11-11T18:31:39.7958533Z Installed on 1 device.
+2026-11-11T18:31:39.8013176Z 
+2026-11-11T18:31:39.8073260Z BUILD SUCCESSFUL in 26s
+2026-11-11T18:31:39.8093235Z 73 actionable tasks: 4 executed, 69 up-to-date
+2026-11-11T18:31:40.2497404Z [command]/usr/bin/sh -c adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest,ir.abacus.kids.AbacusTouchTargetTest,ir.abacus.kids.AbacusTouchNonInteractiveTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+2026-11-11T18:38:18.1998143Z Time: 389.01
+2026-11-11T18:38:18.2033081Z 
+2026-11-11T18:38:18.2073375Z OK (18 tests)
+2026-11-11T18:38:18.2102820Z 
+2026-11-11T18:38:18.2148429Z 
+2026-11-11T18:38:18.2183630Z [command]/usr/bin/sh -c grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+2026-11-11T18:38:18.2203462Z OK (18 tests)
+2026-11-11T18:38:18.2266022Z [command]/usr/bin/sh -c timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+2026-11-11T18:38:20.6206795Z Time: 0.008
+2026-11-11T18:38:20.6207284Z 
+2026-11-11T18:38:20.6207571Z OK (1 test)
+2026-11-11T18:38:20.6207864Z 
+2026-11-11T18:38:20.6208000Z 
+2026-11-11T18:38:20.6236255Z [command]/usr/bin/sh -c grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
+2026-11-11T18:38:20.6265330Z OK (1 test)
+2026-11-11T18:38:20.6297494Z [command]/usr/bin/sh -c mkdir -p ./device-capture
+2026-11-11T18:38:20.6373314Z [command]/usr/bin/sh -c adb root
+2026-11-11T18:38:20.6432497Z restarting adbd as root
+2026-11-11T18:38:21.9515961Z [command]/usr/bin/sh -c adb wait-for-device
+2026-11-11T18:38:21.9586610Z [command]/usr/bin/sh -c adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
+2026-11-11T18:38:21.9762299Z total 40
+2026-11-11T18:38:21.9767116Z drwxrwx--x 5 u0_a167 u0_a167 4096 2026-11-11 18:34 .
+2026-11-11T18:38:21.9768137Z drwx------ 9 u0_a167 u0_a167 4096 2026-11-11 18:32 ..
+2026-11-11T18:38:21.9768935Z drwx------ 2 u0_a167 u0_a167 4096 2026-11-11 18:34 exports
+2026-11-11T18:38:21.9769623Z drwx------ 2 u0_a167 u0_a167 4096 2026-11-11 18:38 reports
+2026-11-11T18:38:21.9770342Z drwx------ 2 u0_a167 u0_a167 4096 2026-11-11 18:37 screenshots
+2026-11-11T18:38:21.9795835Z [command]/usr/bin/sh -c adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
+2026-11-11T18:38:22.2079343Z /data/data/ir.abacus.kids/files/screenshots/: 42 files pulled, 0 skipped. 43.6 MB/s (10144356 bytes in 0.222s)
+2026-11-11T18:38:22.2122249Z [command]/usr/bin/sh -c adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+2026-11-11T18:38:22.3499789Z /data/data/ir.abacus.kids/files/reports/: 3 files pulled, 0 skipped. 0.4 MB/s (47824 bytes in 0.127s)
+2026-11-11T18:38:22.3534584Z [command]/usr/bin/sh -c cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
+2026-11-11T18:38:22.3606319Z [command]/usr/bin/sh -c cp ./device-capture-instrument-stdout.txt ./device-capture/instrument-stdout.txt 2>/dev/null || true
+2026-11-11T18:38:22.3663476Z [command]/usr/bin/sh -c adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+2026-11-11T18:38:22.9104035Z [command]/usr/bin/sh -c adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
+2026-11-11T18:38:22.9239400Z [command]/usr/bin/sh -c adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
+2026-11-11T18:38:22.9364121Z [command]/usr/bin/sh -c adb shell getprop ro.build.version.release >> ./device-capture/device-metadata.txt
+2026-11-11T18:38:22.9485842Z [command]/usr/bin/sh -c adb shell getprop ro.build.version.sdk >> ./device-capture/device-metadata.txt
+2026-11-11T18:38:22.9623950Z [command]/usr/bin/sh -c adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
+2026-11-11T18:38:22.9746790Z [command]/usr/bin/sh -c adb shell wm size >> ./device-capture/device-metadata.txt
+2026-11-11T18:38:22.9917559Z [command]/usr/bin/sh -c adb shell wm density >> ./device-capture/device-metadata.txt
+2026-11-11T18:38:23.0094794Z [command]/usr/bin/sh -c find ./device-capture -name '*.png' | wc -l
+2026-11-11T18:38:23.0169153Z 42
+2026-11-11T18:38:23.0202347Z [command]/usr/bin/sh -c grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-11T18:38:23.0239898Z INSTRUMENTATION_TESTS_OK
+2026-11-11T18:38:23.0263613Z [command]/usr/bin/sh -c find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+2026-11-11T18:38:23.0361603Z SCREENSHOTS_OK (>=10)
+2026-11-11T18:38:23.0387093Z [command]/usr/bin/sh -c test "$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | wc -l)" -eq 0 && echo "NO_DUPLICATE_SCREENSHOTS" || { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:"; d=$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d); for h in $d; do md5sum ./device-capture/screenshots/*.png | grep "^$h"; done; exit 1; }
+2026-11-11T18:38:23.0720072Z NO_DUPLICATE_SCREENSHOTS
+2026-11-11T18:38:23.0743508Z [command]/usr/bin/sh -c test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+2026-11-11T18:38:23.0765303Z PERF_REPORT_OK
+2026-11-11T18:38:23.0793259Z [command]/usr/bin/sh -c test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
+2026-11-11T18:38:23.0810571Z AUDIO_PROBE_REPORT_OK
+2026-11-11T18:38:23.0814721Z ##[group]Terminate Emulator
+2026-11-11T18:38:23.0830862Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+2026-11-11T18:38:23.0873322Z OK: killing emulator, bye bye
+2026-11-11T18:38:23.0893207Z OK
+2026-11-11T18:38:23.0915649Z INFO         | Wait for emulator (pid 3008) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+2026-11-11T18:38:23.0923076Z 
+2026-11-11T18:38:23.0923774Z ##[endgroup]
+2026-11-11T18:38:43.9234928Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+2026-11-11T18:38:43.9238432Z with:
+2026-11-11T18:38:43.9238792Z   name: instrumentation-results
+2026-11-11T18:38:43.9239641Z   path: app/build/outputs/androidTest-results/**/*.xml
+device-capture-instrument-stdout.txt
+device-capture-audio-probe-stdout.txt
+
+2026-11-11T18:38:43.9240560Z   if-no-files-found: warn
+2026-11-11T18:38:43.9242846Z   retention-days: 14
+2026-11-11T18:38:43.9243209Z   compression-level: 6
+2026-11-11T18:38:43.9243691Z   overwrite: false
+2026-11-11T18:38:43.9244042Z   include-hidden-files: false
+2026-11-11T18:38:43.9244492Z env:
+2026-11-11T18:38:43.9245401Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:38:43.9246111Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:38:43.9246790Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-11T18:38:44.2268850Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-11T18:38:44.2275436Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-11T18:38:44.2282927Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-11T18:38:44.2287203Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-11T18:38:44.2287689Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-11T18:38:44.2288137Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2026-11-11T18:38:44.2290550Z ##[endgroup]
+2026-11-11T18:38:44.4694145Z (node:3690) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-11T18:38:44.4696324Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-11T18:38:44.4816702Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-11T18:38:44.4832085Z The least common ancestor is /home/runner/work/UCMAS/UCMAS. This will be the root directory of the artifact
+2026-11-11T18:38:44.4835517Z With the provided path, there will be 2 files uploaded
+2026-11-11T18:38:44.4836439Z Artifact name is valid!
+2026-11-11T18:38:44.4836870Z Root directory input is valid!
+2026-11-11T18:38:44.6582041Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+More info on storage limits: https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions#calculating-minute-and-storage-spending
+2026-11-11T18:38:44.6723465Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+2026-11-11T18:38:44.6723933Z with:
+2026-11-11T18:38:44.6724135Z   name: device-capture
+2026-11-11T18:38:44.6724376Z   path: device-capture/**/*
+
+2026-11-11T18:38:44.6724627Z   if-no-files-found: error
+2026-11-11T18:38:44.6724866Z   retention-days: 14
+2026-11-11T18:38:44.6725074Z   compression-level: 6
+2026-11-11T18:38:44.6725283Z   overwrite: false
+2026-11-11T18:38:44.6725494Z   include-hidden-files: false
+2026-11-11T18:38:44.6725722Z env:
+2026-11-11T18:38:44.6726018Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:38:44.6726508Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-11T18:38:44.6726928Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-11T18:38:44.6727238Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-11T18:38:44.6727533Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-11T18:38:44.6728012Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-11T18:38:44.6728504Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-11T18:38:44.6728833Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-11T18:38:44.6729125Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2026-11-11T18:38:44.6729396Z ##[endgroup]
+2026-11-11T18:38:44.8512243Z (node:3702) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-11T18:38:44.8519808Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-11T18:38:44.9488322Z With the provided path, there will be 49 files uploaded
+2026-11-11T18:38:44.9507060Z Artifact name is valid!
+2026-11-11T18:38:44.9511999Z Root directory input is valid!
+2026-11-11T18:38:45.0667516Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+More info on storage limits: https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions#calculating-minute-and-storage-spending
+2026-11-11T18:38:45.0937409Z Post job cleanup.
+2026-11-11T18:38:45.3064562Z In post-action step
+2026-11-11T18:38:45.3084454Z Stopping all Gradle daemons before saving Gradle User Home state
+2026-11-11T18:38:45.3098684Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7
+2026-11-11T18:38:45.3105769Z (node:3715) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-11T18:38:45.3107778Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-11T18:38:45.3118674Z [command]/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7/bin/gradle --stop
+2026-11-11T18:38:46.9114229Z Stopping Daemon(s)
+2026-11-11T18:38:47.5453957Z 1 Daemon stopped
+2026-11-11T18:38:47.5720977Z ##[group]Caching Gradle state
+2026-11-11T18:38:47.6484281Z Caching generated-gradle-jars with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and cache key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee
+2026-11-11T18:38:47.6549823Z Caching wrapper-zips with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and cache key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a
+2026-11-11T18:38:47.7027739Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:47.7081383Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:49.6940099Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0Obb0agAAAACaD7Kd0F6bT5KyHtAhqqk8U04xRURHRTE3MTgARWRnZQ==
+2026-11-11T18:38:49.9614433Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0Obb0agAAAABAqeiJaF8BT4aqRRF896UnU04xRURHRTE2MTcARWRnZQ==
+2026-11-11T18:38:50.0148664Z Caching dependencies with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and cache key: gradle-dependencies-v1-7e32b50b3b7ae4046ac7bcb2c2f40288
+2026-11-11T18:38:50.0234935Z Caching instrumented-jars with path '/home/runner/.gradle/caches/jars-*/*/' and cache key: gradle-instrumented-jars-v1-2b1406f03e5d68e4f5786f9c71d76e99
+2026-11-11T18:38:50.0593175Z Caching kotlin-dsl with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+2026-11-11T18:38:50.0595066Z /home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and cache key: gradle-kotlin-dsl-v1-59bf07861d87d1e815f1f18ec785c84b
+2026-11-11T18:38:50.0640995Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:50.0986225Z Caching groovy-dsl with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and cache key: gradle-groovy-dsl-v1-571862c491b3f8e35c2103eb590b4c52
+2026-11-11T18:38:50.1576251Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/jars-*/*/' and key: gradle-instrumented-jars-v1-2b1406f03e5d68e4f5786f9c71d76e99: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0Orb0agAAAAB+cL0abdt3QLSi2JHaB1q1U04xRURHRTI5MTMARWRnZQ==
+2026-11-11T18:38:50.1616819Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:50.1874128Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:50.2769800Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and key: gradle-groovy-dsl-v1-571862c491b3f8e35c2103eb590b4c52: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0Orb0agAAAAB2dU/JTMGDTI8t+dINV94iU04xRURHRTE3MTAARWRnZQ==
+2026-11-11T18:38:50.6235428Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and key: gradle-kotlin-dsl-v1-59bf07861d87d1e815f1f18ec785c84b: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0Orb0agAAAABbHObIHmWdR6eQ72VmDXRUU04xRURHRTIxMjEARWRnZQ==
+2026-11-11T18:38:50.9576815Z Caching transforms with path '/home/runner/.gradle/caches/transforms-4/*/
+2026-11-11T18:38:50.9578464Z /home/runner/.gradle/caches/*/transforms/*/' and cache key: gradle-transforms-v1-9683312f75f6678660321c1ab85b751a
+2026-11-11T18:38:50.9687621Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:52.2954959Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:52.4938978Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and key: gradle-dependencies-v1-7e32b50b3b7ae4046ac7bcb2c2f40288: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0PLb0agAAAADjHmnVjRMJRbxvsCjjTnwDU04xRURHRTMwMTUARWRnZQ==
+2026-11-11T18:38:55.4949458Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/transforms-4/*/
+/home/runner/.gradle/caches/*/transforms/*/' and key: gradle-transforms-v1-9683312f75f6678660321c1ab85b751a: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0P7b0agAAAAC3NdgzdgstQ5+2U2L5k413U04xRURHRTE2MDgARWRnZQ==
+2026-11-11T18:38:56.2225711Z Caching Gradle User Home with cache key: gradle-home-v1|Linux|instrumentation[5df42585ae8f8da228c604b8b4e8707c]-2fef487309b84cf6a2d029b9bd81f3d8517df7a0
+2026-11-11T18:38:56.2447969Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-11T18:38:56.7670050Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle' and key: gradle-home-v1|Linux|instrumentation[5df42585ae8f8da228c604b8b4e8707c]-2fef487309b84cf6a2d029b9bd81f3d8517df7a0: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0QLb0agAAAACfiE3S9KvIQakp1f2pVJNMU04xRURHRTE5MTMARWRnZQ==
+2026-11-11T18:38:56.7694206Z ##[endgroup]
+2026-11-11T18:38:56.7694983Z Generating Job Summary
+2026-11-11T18:38:56.7741701Z Completed post-action step
+2026-11-11T18:38:56.8079741Z Post job cleanup.
+2026-11-11T18:38:56.9786894Z (node:3831) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-11T18:38:56.9788440Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-11T18:38:57.0314734Z Post job cleanup.
+2026-11-11T18:38:57.1803273Z [command]/usr/bin/git version
+2026-11-11T18:38:57.1905367Z git version 2.56.0
+2026-11-11T18:38:57.2004503Z Temporarily overriding HOME='/home/runner/work/_temp/41c7bd61-8570-43df-a080-e27b41fa6bb4' before making global git config changes
+2026-11-11T18:38:57.2063811Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-11T18:38:57.2064894Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCMAS/UCMAS
+2026-11-11T18:38:57.2083557Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-11T18:38:57.2168788Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-11T18:38:57.2814718Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-11T18:38:57.2858278Z http.https://github.com/.extraheader
+2026-11-11T18:38:57.2908461Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-11T18:38:57.2954605Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-11T18:38:57.3484162Z Cleaning up orphan processes
+2026-11-11T18:38:57.3959096Z Terminate orphan process: pid (3087) (adb)
+2026-11-11T18:38:57.4109443Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12, actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1, gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

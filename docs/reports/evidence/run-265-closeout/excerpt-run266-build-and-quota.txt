@@ -1,0 +1,27 @@
+2026-11-11T18:07:12.3437105Z > Task :core-domain:testClasses UP-TO-DATE
+2026-11-11T18:07:14.6387727Z > Task :core-domain:test
+2026-11-11T18:07:14.6392608Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:07:15.0378875Z 
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:09:03.7537161Z > Task :app:testDebugUnitTest
+2026-11-11T18:09:03.7554611Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+2026-11-11T18:09:03.8293192Z 
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:10:01.1832491Z > Task :app:lintDebug
+2026-11-11T18:10:01.1867480Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+2026-11-11T18:10:01.2676960Z 
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:11:09.5367214Z > Task :app:assembleDebug
+2026-11-11T18:11:09.5371373Z Constructing renderer: org.gradle.github.dependencygraph.GitHubDependencyGraphRenderer
+2026-11-11T18:11:09.5408150Z 
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:11:10.3508104Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+2026-11-11T18:11:10.3701759Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:11:10.6359962Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+2026-11-11T18:11:10.6615100Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:11:10.9442050Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+2026-11-11T18:11:10.9665418Z Post job cleanup.
+    ────────────────────────────────────────────────────────────

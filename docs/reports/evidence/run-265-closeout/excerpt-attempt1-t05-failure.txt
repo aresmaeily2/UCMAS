@@ -1,0 +1,92 @@
+2026-11-11T18:10:42.1893298Z adb shell wm density >> ./device-capture/device-metadata.txt
+2026-11-11T18:10:42.1893860Z find ./device-capture -name '*.png' | wc -l
+2026-11-11T18:10:42.1914172Z grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-11T18:10:42.1924437Z find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+2026-11-11T18:10:42.1928204Z test "$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | wc -l)" -eq 0 && echo "NO_DUPLICATE_SCREENSHOTS" || { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:"; d=$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d); for h in $d; do md5sum ./device-capture/screenshots/*.png | grep "^$h"; done; exit 1; }
+2026-11-11T18:10:42.1954142Z test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+2026-11-11T18:10:42.1956194Z test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
+2026-11-11T18:10:42.1957450Z Pre emulator launch script:
+2026-11-11T18:10:42.1958383Z ##[endgroup]
+2026-11-11T18:10:42.1959066Z ##[group]Install Android SDK
+2026-11-11T18:10:42.1981035Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2026-11-11T18:10:47.4796589Z Installing latest build tools, platform tools, and platform.
+2026-11-11T18:10:47.4816720Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-30'> /dev/null
+2026-11-11T18:10:56.1508804Z Installing latest emulator.
+2026-11-11T18:10:56.1528443Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2026-11-11T18:11:07.1736679Z Installing system images.
+2026-11-11T18:11:07.1757684Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-30;google_apis;x86_64' --channel=0 > /dev/null
+2026-11-11T18:11:54.4354186Z ##[endgroup]
+2026-11-11T18:11:54.4357819Z ##[group]Create AVD
+2026-11-11T18:11:54.4358077Z Creating AVD.
+2026-11-11T18:11:54.4382857Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-30;google_apis;x86_64' --device 'pixel_5'
+2026-11-11T18:11:55.8102287Z Loading local repository...                                                     
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:19:48.5310781Z 
+2026-11-11T18:19:48.5368536Z FAILURES!!!
+2026-11-11T18:19:48.5371774Z Tests run: 18,  Failures: 1
+2026-11-11T18:19:48.5419076Z 
+2026-11-11T18:19:48.5480731Z 
+2026-11-11T18:19:48.5540980Z [command]/usr/bin/sh -c grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+2026-11-11T18:19:48.5612827Z FAILURES!!!
+2026-11-11T18:19:48.5688667Z [command]/usr/bin/sh -c timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+2026-11-11T18:19:49.9861523Z Time: 0.03
+2026-11-11T18:19:49.9887054Z 
+2026-11-11T18:19:49.9911942Z OK (1 test)
+2026-11-11T18:19:49.9930563Z 
+2026-11-11T18:19:49.9936686Z 
+2026-11-11T18:19:50.0012651Z [command]/usr/bin/sh -c grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
+2026-11-11T18:19:50.0111579Z OK (1 test)
+2026-11-11T18:19:50.0161155Z [command]/usr/bin/sh -c mkdir -p ./device-capture
+2026-11-11T18:19:50.0306340Z [command]/usr/bin/sh -c adb root
+2026-11-11T18:19:50.0372898Z restarting adbd as root
+2026-11-11T18:19:51.3471106Z [command]/usr/bin/sh -c adb wait-for-device
+2026-11-11T18:19:51.3565252Z [command]/usr/bin/sh -c adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
+2026-11-11T18:19:51.3846853Z total 40
+2026-11-11T18:19:51.3852777Z drwxrwx--x 5 u0_a167 u0_a167 4096 2026-11-11 18:16 .
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:19:52.3221934Z [command]/usr/bin/sh -c find ./device-capture -name '*.png' | wc -l
+2026-11-11T18:19:52.3291914Z 41
+2026-11-11T18:19:52.3323202Z [command]/usr/bin/sh -c grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-11T18:19:52.3351034Z INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:
+2026-11-11T18:19:52.3390919Z 3:Error in t05_parentGateRejectsWrongPin(ir.abacus.kids.JourneyInstrumentedTest):
+2026-11-11T18:19:52.3399233Z — exception declaration + assert message lines:
+2026-11-11T18:19:52.3437002Z 4:java.lang.AssertionError: متن یافت نشد: برای ورود، پین را وارد کنید.
+2026-11-11T18:19:52.3438743Z 49:java.lang.AssertionError: متن یافت نشد: برای ورود، پین را وارد کنید.
+2026-11-11T18:19:52.3445209Z — context around each Error in (message lines):
+2026-11-11T18:19:52.3482608Z 3: Error in t05_parentGateRejectsWrongPin(ir.abacus.kids.JourneyInstrumentedTest):
+2026-11-11T18:19:52.3484502Z 4: java.lang.AssertionError: متن یافت نشد: برای ورود، پین را وارد کنید.
+2026-11-11T18:19:52.3487379Z 5: --- درخت UI (۱۵۰۰ نویسه اول) ---
+2026-11-11T18:19:52.3487844Z 6: Printing with useUnmergedTree = 'true'
+2026-11-11T18:19:52.3493285Z — machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):
+2026-11-11T18:19:52.3533114Z 11-11 18:18:10.062  3262  3583 I System.out: TOUCH-REPORT: RUN abacus-touch-target-geometry density=2.75
+2026-11-11T18:19:52.3536452Z 11-11 18:18:11.396  3262  3583 I System.out: TOUCH-REPORT: WINDOW size=base-1080x2340@440 rootPx=1080x2063 density=2.75 scrollables=1 placeLabel=true
+2026-11-11T18:19:52.3539228Z 11-11 18:18:11.400  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال px=[782,836,914,968] win=[782,981,914,1113] nodeSize=132x132
+2026-11-11T18:19:52.3543446Z 11-11 18:18:11.400  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال px=[782,1040,914,1173] win=[782,1185,914,1318] nodeSize=132x133
+2026-11-11T18:19:52.3546108Z 11-11 18:18:11.400  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال px=[782,1173,914,1306] win=[782,1318,914,1451] nodeSize=132x133
+2026-11-11T18:19:52.3548733Z 11-11 18:18:11.401  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال px=[782,1306,914,1439] win=[782,1451,914,1584] nodeSize=132x133
+2026-11-11T18:19:52.3551706Z 11-11 18:18:11.401  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال px=[782,1439,914,1572] win=[782,1584,914,1717] nodeSize=132x133
+2026-11-11T18:19:52.3554120Z 11-11 18:18:11.401  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال px=[628,836,760,968] win=[628,981,760,1113] nodeSize=132x132
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:19:52.3291914Z 41
+2026-11-11T18:19:52.3323202Z [command]/usr/bin/sh -c grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-11T18:19:52.3351034Z INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:
+2026-11-11T18:19:52.3390919Z 3:Error in t05_parentGateRejectsWrongPin(ir.abacus.kids.JourneyInstrumentedTest):
+2026-11-11T18:19:52.3399233Z — exception declaration + assert message lines:
+2026-11-11T18:19:52.3437002Z 4:java.lang.AssertionError: متن یافت نشد: برای ورود، پین را وارد کنید.
+2026-11-11T18:19:52.3438743Z 49:java.lang.AssertionError: متن یافت نشد: برای ورود، پین را وارد کنید.
+2026-11-11T18:19:52.3445209Z — context around each Error in (message lines):
+2026-11-11T18:19:52.3482608Z 3: Error in t05_parentGateRejectsWrongPin(ir.abacus.kids.JourneyInstrumentedTest):
+2026-11-11T18:19:52.3484502Z 4: java.lang.AssertionError: متن یافت نشد: برای ورود، پین را وارد کنید.
+2026-11-11T18:19:52.3487379Z 5: --- درخت UI (۱۵۰۰ نویسه اول) ---
+2026-11-11T18:19:52.3487844Z 6: Printing with useUnmergedTree = 'true'
+2026-11-11T18:19:52.3493285Z — machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):
+2026-11-11T18:19:52.3533114Z 11-11 18:18:10.062  3262  3583 I System.out: TOUCH-REPORT: RUN abacus-touch-target-geometry density=2.75
+2026-11-11T18:19:52.3536452Z 11-11 18:18:11.396  3262  3583 I System.out: TOUCH-REPORT: WINDOW size=base-1080x2340@440 rootPx=1080x2063 density=2.75 scrollables=1 placeLabel=true
+2026-11-11T18:19:52.3539228Z 11-11 18:18:11.400  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال px=[782,836,914,968] win=[782,981,914,1113] nodeSize=132x132
+2026-11-11T18:19:52.3543446Z 11-11 18:18:11.400  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال px=[782,1040,914,1173] win=[782,1185,914,1318] nodeSize=132x133
+2026-11-11T18:19:52.3546108Z 11-11 18:18:11.400  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال px=[782,1173,914,1306] win=[782,1318,914,1451] nodeSize=132x133
+2026-11-11T18:19:52.3548733Z 11-11 18:18:11.401  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال px=[782,1306,914,1439] win=[782,1451,914,1584] nodeSize=132x133
+2026-11-11T18:19:52.3551706Z 11-11 18:18:11.401  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال px=[782,1439,914,1572] win=[782,1584,914,1717] nodeSize=132x133
+2026-11-11T18:19:52.3554120Z 11-11 18:18:11.401  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال px=[628,836,760,968] win=[628,981,760,1113] nodeSize=132x132
+2026-11-11T18:19:52.3556693Z 11-11 18:18:11.401  3262  3583 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۱، غیرفعال px=[628,1040,760,1173] win=[628,1185,760,1318] nodeSize=132x133
+    ────────────────────────────────────────────────────────────

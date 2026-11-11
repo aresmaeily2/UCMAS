@@ -4,7 +4,24 @@
 
 ## [Unreleased] — شاخه `feat/ucmas-abacus-mvp` (PR #2 باز)
 
-### بلوک اول P1 — P1-BLOCK-01 (در جریان، ۲۰۲۶-۱۱-۱۰)
+### UCMAS-P1-CLOSEOUT (۲۰۲۶-۱۱-۱۲)
+
+#### Added
+- شواهد متنی متعهدشدهٔ CI: بستهٔ `docs/reports/evidence/run-265-closeout/` — لاگ کامل attempt 1 (قرمز flaky) و attempt 2 (سبز `OK (18 tests)`) از Run #265 روی `2fef487` + لاگ build-and-test Run #266 + لاگ Run #263 (شواهد flaky خانوادهٔ P0R2) + ۴ گزیدهٔ متمرکز + هش SHA256؛ انطباق بایت‌به‌بایت با دانلود تازهٔ API گیت‌هاب تأیید شد.
+- `docs/testing/FINAL-CI-EVIDENCE.md` — حکم ۱۸/۱۸ از لاگ اصلی، وضعیت مستقل هر دو Job، ۷ رخداد خطای صریح quota، اثر `continue-on-error`، و تفکیک سه‌گانهٔ الزامی (تست موفق ≠ CI موفق ≠ artifact ذخیره‌شده).
+- `docs/testing/FLAKY-TEST-REGISTER.md` — ثبت‌نام flaky با قاعدهٔ «کد یکسان، سبز و قرمز»: F-1 (t05 تک‌رخداد)، F-2 (خانوادهٔ a01/a02/d01/e01)، F-3 (t01/t02 هندسی — FIXED)؛ به‌همراه رخدادهای غیر-flaky (#251 کرش تک‌رخداد، #253 رگرسیون کامپایل).
+- `docs/quality/OPEN-ITEMS-REGISTER.md` — تعیین تکلیف موارد باز: Room `4.json` (BLOCKED — تولید نیازمند build واقعی؛ پوشش زمان‌اجرا با تست مهاجرت CI)، یادداشت‌های کالیبراسیون (ACCEPTED RISK — L-13/PILOT-01)، flaky (ACCEPTED RISK/FIXED)، خلاصهٔ موارد مالکیتی.
+- `governance/STATUS/FINAL-CLOSEOUT.md` + `governance/AUDIT/FINAL-REPOSITORY-AUDIT.md` — بستن مأموریت با پذیرش مستقل.
+
+#### Verified
+- CI نهایی: Run #265 (push، `2fef487`) — هر دو Job موفق؛ instrumentation ۱۸/۱۸ + ۴۲ اسکرین‌شات واقعی بدون تکرار md5 + گزارش کارایی + پروب صوت اطلاعاتی. Run #266 (pull_request، همان SHA) — build-and-test موفق (`:core-domain:test`، `:app:testDebugUnitTest`، `:app:lintDebug`، `:app:assembleDebug`).
+- ساختار: ممیزی ماشینی ۵۴ فایل Markdown / ۶۲ لینک نسبی — صفر شکسته؛ ۲۴۳ فایل ردیابی‌شده — صفر فایل حساس (کلید/keystore/.env/APK)؛ مانیفست `SHA256SUMS.txt` بازتولید و self-verify شد.
+
+#### Known issues (صادقانه)
+- آرتیفکت‌های Runهای #265/#266 ذخیره نشدند (۵ گام آپلود با پیام صریح `Artifact storage quota has been hit` شکست خوردند)؛ جبران: لاگ‌ها و گزیده‌های حکم متعهدشده در ریپو با هش.
+- Room schema export نسخهٔ ۴ (`app/schemas/.../4.json`) هنوز تولید/کامیت نشده — مهاجرت‌های ۱→۴ زمان‌اجرا در CI با Robolectric سبز هستند.
+
+### بلوک اول P1 — P1-BLOCK-01 (۲۰۲۶-۱۱-۱۰ تا ۲۰۲۶-۱۱-۱۱)
 
 #### Added
 - لایه لمس مستقل مهره‌ها با کف ۴۸dp (تفکیک اندازه بصری/تعاملی، بدون هم‌پوشانی، حالت غیرتعاملی بدون هدف مرده) — `6dac25e`.

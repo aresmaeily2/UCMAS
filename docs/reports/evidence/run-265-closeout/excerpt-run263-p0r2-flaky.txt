@@ -1,0 +1,38 @@
+2026-11-11T18:09:34.9455208Z adb shell wm density >> ./device-capture/device-metadata.txt
+2026-11-11T18:09:34.9456614Z find ./device-capture -name '*.png' | wc -l
+2026-11-11T18:09:34.9468871Z grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-11T18:09:34.9479948Z find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+2026-11-11T18:09:34.9483684Z test "$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | wc -l)" -eq 0 && echo "NO_DUPLICATE_SCREENSHOTS" || { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:"; d=$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d); for h in $d; do md5sum ./device-capture/screenshots/*.png | grep "^$h"; done; exit 1; }
+2026-11-11T18:09:34.9487091Z test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+2026-11-11T18:09:34.9489516Z test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
+2026-11-11T18:09:34.9490952Z Pre emulator launch script:
+2026-11-11T18:09:34.9491936Z ##[endgroup]
+2026-11-11T18:09:34.9492911Z ##[group]Install Android SDK
+2026-11-11T18:09:34.9517646Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2026-11-11T18:09:42.9812077Z Installing latest build tools, platform tools, and platform.
+2026-11-11T18:09:42.9834046Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-30'> /dev/null
+2026-11-11T18:09:51.7155404Z Installing latest emulator.
+2026-11-11T18:09:51.7207378Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2026-11-11T18:10:02.7619085Z Installing system images.
+2026-11-11T18:10:02.7636939Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-30;google_apis;x86_64' --channel=0 > /dev/null
+2026-11-11T18:10:32.8843980Z ##[endgroup]
+    ────────────────────────────────────────────────────────────
+2026-11-11T18:19:34.1801632Z [command]/usr/bin/sh -c find ./device-capture -name '*.png' | wc -l
+2026-11-11T18:19:34.1862968Z 28
+2026-11-11T18:19:34.1895653Z [command]/usr/bin/sh -c grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-11T18:19:34.1932048Z INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:
+2026-11-11T18:19:34.1969487Z 5:Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T18:19:34.1971259Z 86:Error in a02_physicalPractice_earlyExitSavesPartialSession(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T18:19:34.1973041Z 167:Error in d01_adventurePath_currentNodeAndRealLessonStart(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T18:19:34.1974724Z 245:Error in e01_journeyProgressAfterRealLessonCompletion_withBadges(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T18:19:34.1996074Z — exception declaration + assert message lines:
+2026-11-11T18:19:34.2017728Z 6:java.lang.AssertionError: متن یافت نشد: آفرین! درست بود
+2026-11-11T18:19:34.2019313Z 87:java.lang.AssertionError: متن یافت نشد: آفرین! درست بود
+2026-11-11T18:19:34.2020410Z 168:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 3 تلاش اثر نکرد
+2026-11-11T18:19:34.2021554Z 246:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 3 تلاش اثر نکرد
+2026-11-11T18:19:34.2022720Z 329:java.lang.AssertionError: متن یافت نشد: آفرین! درست بود
+2026-11-11T18:19:34.2024328Z 409:java.lang.AssertionError: متن یافت نشد: آفرین! درست بود
+2026-11-11T18:19:34.2025667Z 489:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 3 تلاش اثر نکرد
+2026-11-11T18:19:34.2027076Z 566:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 3 تلاش اثر نکرد
+2026-11-11T18:19:34.2028139Z — context around each Error in (message lines):
+    ────────────────────────────────────────────────────────────
