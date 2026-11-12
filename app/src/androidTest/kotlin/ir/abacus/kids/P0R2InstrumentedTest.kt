@@ -80,7 +80,8 @@ class P0R2InstrumentedTest {
         "screenshots",
     ).also { it.mkdirs() }
 
-    /** اسکرین‌شات پایدارشده (تفاوت با مرجع + ثبات دو فریم) */
+    /** اسکرین‌شات پایدارشده (تفاوت با مرجع + ثبات دو فریم + تازگی در برابر تاریخچهٔ md5 سوییته —
+     *  درس run #277-att2: فریم کهنه با لحظهٔ متفاوتِ قبلی می‌تواند md5 یکسان بدهد) */
     private fun screenshot(name: String) {
         val file = File(screenshotDir(), "$name.png")
         val reference = lastScreenshot
@@ -89,10 +90,12 @@ class P0R2InstrumentedTest {
             assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
             val bytes = file.readBytes()
             val differs = reference?.let { !bytes.contentEquals(it.readBytes()) } ?: true
-            if (differs && prev != null && bytes.contentEquals(prev)) break
+            val fresh = ScreenshotHistory.md5Of(bytes) !in ScreenshotHistory.seen
+            if (differs && fresh && prev != null && bytes.contentEquals(prev)) break
             prev = bytes
             Thread.sleep(700)
         }
+        ScreenshotHistory.record(file.readBytes())
         lastScreenshot = file
     }
 

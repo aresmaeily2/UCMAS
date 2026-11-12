@@ -68,11 +68,14 @@ class JourneyInstrumentedTest {
         val file = File(dir, "$name.png")
         val reference = lastScreenshot
         var prev: ByteArray? = null
+        // پایدارسازی v3 (درس run #277-att2): پذیرش فریم فقط اگر md5 آن در تاریخچهٔ سوییته نباشد —
+        // فریم کهنه‌ای که با لحظهٔ دیگری یکسان است را رد می‌کند و تا رندر تازه صبر می‌کند
         for (attempt in 1..20) {
             assertTrue("اسکرین‌شات $name گرفته نشد", device.takeScreenshot(file))
             val bytes = file.readBytes()
             val differsFromReference = reference?.let { !bytes.contentEquals(it.readBytes()) } ?: true
-            if (differsFromReference && prev != null && bytes.contentEquals(prev)) break
+            val fresh = ScreenshotHistory.md5Of(bytes) !in ScreenshotHistory.seen
+            if (differsFromReference && fresh && prev != null && bytes.contentEquals(prev)) break
             prev = bytes
             Thread.sleep(700)
         }
@@ -97,6 +100,7 @@ class JourneyInstrumentedTest {
                 Thread.sleep(700)
             }
         }
+        ScreenshotHistory.record(file.readBytes())
         lastScreenshot = file
     }
 
