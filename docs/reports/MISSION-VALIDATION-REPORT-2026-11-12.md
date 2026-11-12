@@ -294,8 +294,11 @@ Runهای #291 (push) و #292 (pull_request) و هر دو re-run بعدی در *
 
 * README (خط وضعیت)، CHANGELOG، `governance/STATUS/STATUS.md`، `FLAKY-TEST-REGISTER`
   به‌روزرسانی شدند تا «CI قرمز است» منسوخ‌شده جایگزینِ وضعیت واقعی شود.
-* این گزارش + بستهٔ شواهد متعهد شدند (commit `c62f4e7` + commit تکمیلی ثبت زیرساخت)؛ مانیفست ریشهٔ `SHA256SUMS.txt` (۲۷۶ فایل ردیابی‌شده،
-  به‌جز خود مانیفست) پس از همهٔ تغییرات بازتولید و با `sha256sum -c` self-verify شد (OK).
+* این گزارش + بستهٔ شواهد متعهد شدند در سه commit فقط-docs این مأموریت: `c62f4e7`
+  (گزارش + بستهٔ شواهد + README/CHANGELOG/STATUS/FLAKY-REGISTER + مانیفست)، `8d2e4ed`
+  (ثبت رخداد زیرساختی #291/#292) و `a759c78` (ماتریس معیارهای پذیرش ۱۳گانه). مانیفست
+  ریشهٔ `SHA256SUMS.txt` (۲۹۰ فایل ردیابی‌شده، به‌جز خود مانیفست) پس از همهٔ تغییرات
+  بازتولید و با `sha256sum -c` self-verify شد (OK).
 * ممیزی لینک‌های نسبی Markdown (روی همین درخت متعهدشده): **۱۰۰+ لینک، صفر شکسته** (در هر commit با اسکریپت ممیزی کنترل شد)؛ ممیزی
   فایل حساس: صفر فایل حساس (`.env.example` فقط placeholder).
 * حسابرسی‌های مستقل: [`governance/AUDIT/FINAL-REPOSITORY-AUDIT.md`](../../governance/AUDIT/FINAL-REPOSITORY-AUDIT.md) (ساختار) · این گزارش (اعتبارسنجی رفتاری).
