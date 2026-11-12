@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -234,34 +235,70 @@ class P0R2InstrumentedTest {
         rule.onAllNodes(matcher)[0].performClick()
     }
 
-    /** متنِ نمایش ورودی پاسخ (CD «ورودی پاسخ تمرین فیزیکی») از مسیر UiAutomator.
-     *  چرا این مسیر؟ متن در فرزند نود CD است و تطبیق متنی ساده با متن کلیدهای
-     *  کی‌پد (ارقام تکی فارسی) تصادم دارد — خواندن نود CD و فرزندش بدون تصادم است. */
-    private fun answerDisplayTextViaUi(): String? {
-        for (o in device.findObjects(By.desc("ورودی پاسخ تمرین فیزیکی"))) {
-            for (c in o.children) c.text?.let { return it }
-            o.text?.let { return it }
-        }
-        return null
+    /** متنِ نمایش ورودی پاسخ (CD «ورودی پاسخ تمرین فیزیکی») — خواندن از درخت semantics کامپوز
+     *  (همگام با recomposition). درس run #273 (SUBMIT-TRACE: received=88/999): اسنپ‌شات
+     *  UiAutomator چند ثانیه از state عقب می‌ماند؛ خواندنِ کهنه باعث «کلیک مجدد» و ثبت
+     *  دوبرابرِ رقم شد. متن در فرزند نود CD است — تطبیق متنی ساده با متن کلیدهای کی‌پد
+     *  (ارقام تکی فارسی) تصادم دارد؛ خواندن نود CD و فرزندش بدون تصادم است. */
+    private fun answerDisplayTextCompose(): String? = try {
+        val cd = rule.onAllNodes(
+            hasContentDescription("ورودی پاسخ تمرین فیزیکی"),
+            useUnmergedTree = true,
+        ).fetchSemanticsNodes().firstOrNull() ?: return null
+        cd.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.takeIf { it.isNotEmpty() }
+            ?: cd.children.firstNotNullOfOrNull { child ->
+                child.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.takeIf { it.isNotEmpty() }
+            }
+    } catch (e: Exception) {
+        null
     }
 
-    /** کلیک رقم + راستی‌آزمایی ثبت‌شدن در نمایش ورودی (پایدارسازی F-2 — شواهد run #269 att1/att4:
-     *  کلیک رقمیِ بی‌اثر → پاسخ ناقص ثبت می‌شد و کارت «آفرین! درست بود» هرگز ظاهر نمی‌شد).
-     *  در ننشستن کلید، همان کلید دوباره لمس می‌شود (تا ۳ تلاش)؛ ادعای نهایی آزمون دست‌نخورده است —
-     *  فقط اثبات می‌کنیم ورودی واقعاً وارد شده، قبل از آنکه دربارهٔ بازخورد داوری کنیم. */
-    private fun clickDigitVerified(d: Int, expectedDisplayLatin: String) {
-        val expected = expectedDisplayLatin.toPersianDigits()
-        repeat(3) { attempt ->
-            clickDigit(d)
-            val deadline = System.currentTimeMillis() + 6_000
-            while (System.currentTimeMillis() < deadline) {
-                val shown = answerDisplayTextViaUi()
-                if (shown != null && shown == expected) return
+    /** تایپ پاسخ رقم‌به‌رقم با راستی‌آزماییِ نمایش ورودی و بازیابیِ «پاک‌کردن + تایپ مجدد».
+     *  (پایدارسازی F-2 — شواهد run #269 att1/att4 و #271-att1/#273-att1)
+     *  قواعد (هر سه برای حذف خطر ثبت دوبرابرِ رقم — درس SUBMIT-TRACE received=88/999):
+     *  ۱) هر رقم فقط یک بار کلیک می‌شود — هیچ کلیک مجددی در میانهٔ ارقام نیست؛
+     *  ۲) راستی‌آزمایی فقط با خواندن تازهٔ semantics (نه اسنپ‌شات کهنهٔ UiAutomator)؛
+     *  ۳) اگر نمایش با انتظار هم‌خوان نشد، کل ورودی «پاک‌کردن» و از نو تایپ می‌شود (تا ۳ گذار) —
+     *     بازتایپ از حالت خالی یکتاست و خطر انباشت رقم ندارد. هیچ ادعای آزمون حذف/تضعیف نمی‌شود. */
+    private fun typeAnswerWithVerification(answer: Long) {
+        val expectedFull = answer.toString().toPersianDigits()
+        val placeholder = "پاسخت را اینجا بنویس…"
+        var pass = 1
+        while (pass <= 3) {
+            var accumulated = ""
+            var mismatch = false
+            for (c in answer.toString()) {
+                clickDigit(Character.getNumericValue(c))
+                accumulated += c
+                val expectedNow = accumulated.toPersianDigits()
+                val deadline = System.currentTimeMillis() + 12_000
+                var ok = false
+                while (System.currentTimeMillis() < deadline) {
+                    val shown = answerDisplayTextCompose()
+                    if (shown != null && shown == expectedNow) { ok = true; break }
+                    Thread.sleep(300)
+                }
+                if (!ok) { mismatch = true; break }
+            }
+            if (!mismatch) {
+                val deadline = System.currentTimeMillis() + 8_000
+                while (System.currentTimeMillis() < deadline) {
+                    if (answerDisplayTextCompose() == expectedFull) return
+                    Thread.sleep(300)
+                }
+                mismatch = true
+            }
+            println("TYPE-PASS: نمایش ورودی با انتظار ($expectedFull) هم‌خوان نشد — پاک‌کردن و تایپ مجدد (pass $pass/3)")
+            scrollToTextAndClick("پاک‌کردن")
+            val clearDeadline = System.currentTimeMillis() + 8_000
+            while (System.currentTimeMillis() < clearDeadline) {
+                val shown = answerDisplayTextCompose()
+                if (shown == null || shown == placeholder) break
                 Thread.sleep(300)
             }
-            println("DIGIT-RETRY: کلید $d در نمایش ورودی ثبت نشد — تلاش ${attempt + 1}/3")
+            pass++
         }
-        failWithTreeDump("کلید $d پس از ۳ تلاش در نمایش ورودی (=$expected) ثبت نشد")
+        failWithTreeDump("پاسخ $expectedFull پس از ۳ گذارِ تایپ در نمایش ورودی ثبت نشد")
     }
 
     /** اسکرول قطعی (الگوی fix-21، ارتقای run #177: جست‌وجو در همهٔ نواحی اسکرول) تا نود متن‌دار داخل دید بیاید، بعد اثبات مرکز-در-دید و کلیک */
@@ -481,7 +518,7 @@ class P0R2InstrumentedTest {
      *
      *  پایدارسازی F-2 (شواهد run #269 att1/att4): دو نقطهٔ شکننده این جریان بود —
      *  (۱) کلیک رقمیِ بی‌اثر (بدون راستی‌آزمایی نمایش ورودی) و (۲) لمس تکیِ «بررسی پاسخ»
-     *  (بدون اثبات اثر). الان: هر رقم با نمایش ورودی راستی‌آزمایی می‌شود (clickDigitVerified)
+     *  (بدون اثبات اثر). الان: کل ورودی با نمایش، رقم‌به‌رقم راستی‌آزمایی و در صورت ناهم‌خوانی پاک‌وتایپ‌مجدد می‌شود (typeAnswerWithVerification)
      *  و «بررسی پاسخ» تا ظاهرشدن کارت بازخورد دوباره لمس می‌شود (تا ۳ تلاش). اگر با ارقام
      *  راستی‌آزمایی‌شده بازخوردِ ناهم‌خوان بیاید، شکستِ صادقانه با درخت UI ثبت می‌شود —
      *  هیچ ادعا یا انتظاری حذف/کوتاه نشده؛ فقط صبر و اثباتِ اثر اضافه شده است. */
@@ -496,11 +533,7 @@ class P0R2InstrumentedTest {
             device.waitForIdle(600)
         }
         scrollSettleAssertVisible(hasText("پاک‌کردن"), "کی‌پد عددی", requireFull = false)
-        var typed = ""
-        for (c in answer.toString()) {
-            clickDigitVerified(Character.getNumericValue(c), typed + c)
-            typed += c
-        }
+        typeAnswerWithVerification(answer)
         // ثبت پاسخ — کلیک تا اثر (الگوی b01): کارت بازخورد باید ظاهر شود
         scrollToTextAndClick("بررسی پاسخ")
         var fb = waitAnyOf("آفرین! درست بود", "اشکالی ندارد، بیا با هم نگاه کنیم", timeoutMs = 12_000)
@@ -512,8 +545,8 @@ class P0R2InstrumentedTest {
             submitAttempt++
         }
         if (fb == null) failWithTreeDump("پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)")
-        if (expectCorrect && fb != "آفرین! درست بود") failWithTreeDump("بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی ($typed)")
-        if (!expectCorrect && fb != "اشکالی ندارد، بیا با هم نگاه کنیم") failWithTreeDump("بازخورد «درست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی ($typed)")
+        if (expectCorrect && fb != "آفرین! درست بود") failWithTreeDump("بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی ($answer)")
+        if (!expectCorrect && fb != "اشکالی ندارد، بیا با هم نگاه کنیم") failWithTreeDump("بازخورد «درست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی ($answer)")
         if (expectCorrect) waitText("آفرین! درست بود") else waitText("اشکالی ندارد، بیا با هم نگاه کنیم")
     }
 
