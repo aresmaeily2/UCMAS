@@ -22,6 +22,7 @@
 | #251 | `fed7250` | `INSTRUMENTATION_RESULT: shortMsg=Process crashed.` میانهٔ سوییته؛ آرتیفکت به‌دلیل quota در دسترس نیست | کرش فرایند اپ (محیط/حافظه شبیه‌ساز) — re-run همان SHA هرگز انجام نشد | `ACCEPTED RISK` — تک‌رخداد؛ در صورت تکرار: اضافه‌کردن `adb shell dumpsys meminfo` به شواهد |
 | #253 | `9d37345` | `:app:compileDebugKotlin FAILED` | **رگرسیون کامپایل واقعی** — CI درست کار کرد و باگ را گرفت | `FIXED` — در `2f33dd1` (همان روز) رفع شد |
 | #275-att1 | `85a9d7d` | `:app:compileDebugAndroidTestKotlin FAILED` — `Returns are not allowed for functions with expression body` | **خطای کامپایل آزمونِ تازه** (v2) — CI درست کار کرد؛ در `100aacd` رفع شد | `FIXED` |
+| #291 (att1..3) و #292 (att1..2) — push و pull_request روی `c62f4e7` (فقط docs) | `c62f4e7` | شکست **راه‌اندازی** هر دو جاب در ~۲ ثانیه با ۰ گام و بدون لاگ (`404 BlobNotFound`) — ۶ شکست پیوستهٔ راه‌اندازی در ~۱۰ دقیقه؛ آخرین جاب موفق قبل از آن #290 در ۱۰:۰۴ | **زیرساختی، نه آزمون/کامپایل/flaky** — محتمل: اتمام سهمیهٔ دقیقهٔ ماهانهٔ Actions حساب (مخزن خصوصی)؛ تشخیص قطعی نیازمند دسترسی billing مالک. کد `c62f4e7` بایت‌به‌بایت همان `861f593` است (commit docs — صفر فایل غیر `.md/.txt/.log`) پس شواهد کد از #287/#289/#290 معتبر می‌ماند | `BLOCKED (زیرساخت حساب)` — پس از رفع سهمیه توسط مالک: re-run همان runها (`rerun-failed-jobs`)؛ جزئیات: `../reports/MISSION-VALIDATION-REPORT-2026-11-12.md` §۱۶ |
 
 ## ۳) جمع‌بندی آماری (۱۲ اجرای سوییتهٔ ۱۸تایی از #265 تا #277 — همه روی کد اپِ ثابت از `a5dbed3` به بعد)
 
