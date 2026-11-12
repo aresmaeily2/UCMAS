@@ -28,7 +28,7 @@
 `excerpt-run273-submit-trace-smoking-gun.txt` · `excerpt-run277-terminal-degradation.txt`
 
 > Run #273-att1 (`3b945b6`) لاگش در همین بسته نیست — گزیدهٔ متمرکز آن (SUBMIT-TRACE) شواهد
-> تعیین‌کننده را کامل نشان می‌دهد؛ لاگ کامل در [`LOCAL-EVIDENCE-MANIFEST`](../../LOCAL-EVIDENCE-MANIFEST-2026-11-11.md)
+> تعیین‌کننده را کامل نشان می‌دهد؛ لاگ کامل در [`LOCAL-EVIDENCE-MANIFEST`](../LOCAL-EVIDENCE-MANIFEST-2026-11-11.md)
 > مسیر محلی `work/run273-att1-logs/` ثبت است.
 
 ## ۲) خط زمانی و جمع‌بندی فنی (همهٔ اجراها روی کد اپِ ثابت)
