@@ -214,6 +214,8 @@ class PhysicalPracticeViewModel(
         val s = _state.value
         val phase = s.phase as? PhysicalPhase.Active ?: return
         if (s.feedback == null || s.feedback.isCorrect) return
+        // RETRY-TRACE (پایدارسازی F-2): اثبات ماشینی اجراشدن تلاش‌دوباره در لاگ CI
+        println("RETRY-TRACE: question=${phase.question.id} clearedTyped=${s.typedAnswer}")
         _state.value = s.copy(
             typedAnswer = "",
             feedback = null,
@@ -282,6 +284,10 @@ class PhysicalPracticeViewModel(
         val phase = s.phase as? PhysicalPhase.Active ?: return
         if (s.feedback != null) return
         val question = phase.question
+        // SUBMIT-TRACE (پایدارسازی F-2، شواهد run #271-att1): ردپای ماشینی ورودی واقعی
+        // ثبت‌شده در VM — برای خوانا‌شدن ریشهٔ ناهم‌خوانی بازخورد/ورودی در لاگ CI.
+        // فقط تشخیصی است؛ هیچ تغییر رفتاری ندارد (همان الگوی TOUCH-REPORT در آزمون‌ها).
+        println("SUBMIT-TRACE: received=$typed question=${question.id} expected=${question.expectedNumber} stateTyped=${s.typedAnswer}")
         val result = PhysicalPracticeEngine.checkTypedAnswer(question, typed)
         val responseTimeMs = System.currentTimeMillis() - questionStartedAtMs
 
