@@ -194,8 +194,17 @@ class JourneyInstrumentedTest {
         device.waitForIdle(1_000)
     }
 
-    /** تایپ در فیلد + بستن قطعی IME — کیبورد باز، مختصات کلیک‌های بعدی را جابه‌جا می‌کند (شکست run #60). */
+    /** تایپ در فیلد + بستن قطعی IME — کیبورد باز، مختصات کلیک‌های بعدی را جابه‌جا می‌کند (شکست run #60).
+     *
+     *  پایدارسازی F-1 (شواهد run #269 att2/att3 — رخداد دوم/سوم flaky): نشانگر گیت والدین
+     *  دیده شده بود ولی فیلد «پین» هنوز در درخت semantics نبود و performTextInput بلافاصله
+     *  با «Failed to perform text input» شکست خورد. پیش از تایپ، وجود فیلد تا ۱۵ ثانیه صبر
+     *  می‌شود (پنجرهٔ اضافه — هیچ ادعایی حذف/تضعیف نمی‌شود)؛ در نبود فیلد، درخت UI + logcat
+     *  در failure-context ثبت می‌شود تا ریشه قابل‌خواندن بماند. */
     private fun typeAndCloseKeyboard(text: String, value: String) {
+        if (!waitUntilNode(text, timeoutMs = 15_000)) {
+            failWithTreeDump("فیلد «$text» پیش از تایپ یافت نشد (۱۵ ثانیه صبر شد — شکل F-1)")
+        }
         rule.onNodeWithText(text).performTextInput(value)
         closeKeyboard()
     }
@@ -400,10 +409,10 @@ class JourneyInstrumentedTest {
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("بخش والدین"))
         rule.onNodeWithText("بخش والدین").performClick()
         waitText("برای ورود، پین را وارد کنید.")
-        rule.onNodeWithText("پین").performTextInput("9999")
-        closeKeyboard()
-        rule.onNodeWithText("پاسخ").performTextInput(solveAdultChallenge())
-        closeKeyboard()
+        // پایدارسازی F-1: همان مسیر harden‌شدهٔ typeAndCloseKeyboard (پنجرهٔ وجود فیلد) —
+        // رفتار قبلی (تایپ + بستن IME) عیناً حفظ می‌شود
+        typeAndCloseKeyboard("پین", "9999")
+        typeAndCloseKeyboard("پاسخ", solveAdultChallenge())
         rule.onNodeWithText("ورود").performClick()
         waitText("پین نادرست است.")
         screenshot("13-parent-gate-wrong-pin")

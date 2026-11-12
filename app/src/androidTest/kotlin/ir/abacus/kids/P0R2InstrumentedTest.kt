@@ -234,6 +234,36 @@ class P0R2InstrumentedTest {
         rule.onAllNodes(matcher)[0].performClick()
     }
 
+    /** متنِ نمایش ورودی پاسخ (CD «ورودی پاسخ تمرین فیزیکی») از مسیر UiAutomator.
+     *  چرا این مسیر؟ متن در فرزند نود CD است و تطبیق متنی ساده با متن کلیدهای
+     *  کی‌پد (ارقام تکی فارسی) تصادم دارد — خواندن نود CD و فرزندش بدون تصادم است. */
+    private fun answerDisplayTextViaUi(): String? {
+        for (o in device.findObjects(By.desc("ورودی پاسخ تمرین فیزیکی"))) {
+            for (c in o.children) c.text?.let { return it }
+            o.text?.let { return it }
+        }
+        return null
+    }
+
+    /** کلیک رقم + راستی‌آزمایی ثبت‌شدن در نمایش ورودی (پایدارسازی F-2 — شواهد run #269 att1/att4:
+     *  کلیک رقمیِ بی‌اثر → پاسخ ناقص ثبت می‌شد و کارت «آفرین! درست بود» هرگز ظاهر نمی‌شد).
+     *  در ننشستن کلید، همان کلید دوباره لمس می‌شود (تا ۳ تلاش)؛ ادعای نهایی آزمون دست‌نخورده است —
+     *  فقط اثبات می‌کنیم ورودی واقعاً وارد شده، قبل از آنکه دربارهٔ بازخورد داوری کنیم. */
+    private fun clickDigitVerified(d: Int, expectedDisplayLatin: String) {
+        val expected = expectedDisplayLatin.toPersianDigits()
+        repeat(3) { attempt ->
+            clickDigit(d)
+            val deadline = System.currentTimeMillis() + 6_000
+            while (System.currentTimeMillis() < deadline) {
+                val shown = answerDisplayTextViaUi()
+                if (shown != null && shown == expected) return
+                Thread.sleep(300)
+            }
+            println("DIGIT-RETRY: کلید $d در نمایش ورودی ثبت نشد — تلاش ${attempt + 1}/3")
+        }
+        failWithTreeDump("کلید $d پس از ۳ تلاش در نمایش ورودی (=$expected) ثبت نشد")
+    }
+
     /** اسکرول قطعی (الگوی fix-21، ارتقای run #177: جست‌وجو در همهٔ نواحی اسکرول) تا نود متن‌دار داخل دید بیاید، بعد اثبات مرکز-در-دید و کلیک */
     private fun scrollToTextAndClick(text: String) {
         scrollToNodeAnyContainer(hasText(text), text)
@@ -263,7 +293,7 @@ class P0R2InstrumentedTest {
      * (کلیک semantics منفرد روی دکمهٔ مسیر در خانه در runs #179..#187 حتی با
      * مرکز در دید بی‌اثر ماند — لمس واقعی سیستم معیار تجربهٔ کودک است.)
      */
-    private fun clickTextUntil(text: String, attempts: Int = 3, verify: () -> Boolean) {
+    private fun clickTextUntil(text: String, attempts: Int = 5, verify: () -> Boolean) {
         repeat(attempts) { i ->
             scrollToNodeAnyContainer(hasText(text), text)
             device.waitForIdle(600)
@@ -273,13 +303,19 @@ class P0R2InstrumentedTest {
                 if (bb.width() <= 0 || bb.height() <= 0) continue
                 device.executeShellCommand("input tap ${bb.centerX()} ${bb.centerY()}")
                 device.waitForIdle(700)
-                if (verify()) return
+                // پایدارسازی F-2 (run #269 att1/att4): اثر لمس با پنجرهٔ کوتاه سنجیده می‌شود
+                // (رویداد ورودی شبیه‌ساز گاهی با تأخیر می‌نشیند) — پنجرهٔ اضافه است، نه تغییر ادعا
+                val vDeadline = System.currentTimeMillis() + 4_000
+                while (System.currentTimeMillis() < vDeadline) {
+                    if (verify()) return
+                    Thread.sleep(300)
+                }
             }
             val nodes = rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
             val target = nodes.firstOrNull { it.config.getOrNull(SemanticsActions.OnClick) != null }
             if (target != null) {
                 rule.onAllNodesWithText(text, useUnmergedTree = true)[nodes.indexOf(target)].performClick()
-                val deadline = System.currentTimeMillis() + 3_000
+                val deadline = System.currentTimeMillis() + 6_000
                 while (System.currentTimeMillis() < deadline) {
                     if (verify()) return
                     Thread.sleep(300)
@@ -441,10 +477,17 @@ class P0R2InstrumentedTest {
         waitText("میز کار چرتکه")
     }
 
-    /** پاسخ عددی + بررسی + انتظار بازخورد */
+    /** پاسخ عددی + بررسی + انتظار بازخورد.
+     *
+     *  پایدارسازی F-2 (شواهد run #269 att1/att4): دو نقطهٔ شکننده این جریان بود —
+     *  (۱) کلیک رقمیِ بی‌اثر (بدون راستی‌آزمایی نمایش ورودی) و (۲) لمس تکیِ «بررسی پاسخ»
+     *  (بدون اثبات اثر). الان: هر رقم با نمایش ورودی راستی‌آزمایی می‌شود (clickDigitVerified)
+     *  و «بررسی پاسخ» تا ظاهرشدن کارت بازخورد دوباره لمس می‌شود (تا ۳ تلاش). اگر با ارقام
+     *  راستی‌آزمایی‌شده بازخوردِ ناهم‌خوان بیاید، شکستِ صادقانه با درخت UI ثبت می‌شود —
+     *  هیچ ادعا یا انتظاری حذف/کوتاه نشده؛ فقط صبر و اثباتِ اثر اضافه شده است. */
     private fun submitPhysicalAnswer(answer: Long, expectCorrect: Boolean) {
         // درس run #173 (dump واقعی): پنجرهٔ اپ ۱۵۲۳px بود نه ۲۳۴۰ — IME باز مانده و
-        // پنجره را کوتاه کرده بود؛ کیپد بیرون از دید و کلیک‌های semantics خاموش
+        // پنجره را کوتاه کرده بود؛ کی‌پد بیرون از دید و کلیک‌های semantics خاموش
         // می‌مانند (درس run #143).
         // درس run #175: ESC وقتی IME باز نیست = BACK است و از صفحه خارج می‌شود —
         // بستن IME فقط وقتی واقعاً باز است (mInputShown).
@@ -453,9 +496,24 @@ class P0R2InstrumentedTest {
             device.waitForIdle(600)
         }
         scrollSettleAssertVisible(hasText("پاک‌کردن"), "کی‌پد عددی", requireFull = false)
-        val digits = answer.toString()
-        for (c in digits) clickDigit(Character.getNumericValue(c))
+        var typed = ""
+        for (c in answer.toString()) {
+            clickDigitVerified(Character.getNumericValue(c), typed + c)
+            typed += c
+        }
+        // ثبت پاسخ — کلیک تا اثر (الگوی b01): کارت بازخورد باید ظاهر شود
         scrollToTextAndClick("بررسی پاسخ")
+        var fb = waitAnyOf("آفرین! درست بود", "اشکالی ندارد، بیا با هم نگاه کنیم", timeoutMs = 12_000)
+        var submitAttempt = 1
+        while (fb == null && submitAttempt < 3) {
+            println("SUBMIT-RETRY: «بررسی پاسخ» بی‌اثر ماند — تلاش ${submitAttempt + 1}/3")
+            scrollToTextAndClick("بررسی پاسخ")
+            fb = waitAnyOf("آفرین! درست بود", "اشکالی ندارد، بیا با هم نگاه کنیم", timeoutMs = 12_000)
+            submitAttempt++
+        }
+        if (fb == null) failWithTreeDump("پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)")
+        if (expectCorrect && fb != "آفرین! درست بود") failWithTreeDump("بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی ($typed)")
+        if (!expectCorrect && fb != "اشکالی ندارد، بیا با هم نگاه کنیم") failWithTreeDump("بازخورد «درست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی ($typed)")
         if (expectCorrect) waitText("آفرین! درست بود") else waitText("اشکالی ندارد، بیا با هم نگاه کنیم")
     }
 
