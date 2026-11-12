@@ -1,0 +1,43 @@
+# independent gate re-verification (grep on raw job logs downloaded 2026-11-12 09:1x UTC)
+# run -> SHA : 279=02ab1a6  281=565a17d  283=900b0c5  285=c2aa8f2  287=861f593 (final)
+
+Run #279 (job 130998361466):
+  INSTRUMENTATION_TESTS_OK: 4 occurrence(s)
+  SCREENSHOTS_OK (>=10): 4 occurrence(s)
+  NO_DUPLICATE_SCREENSHOTS: 4 occurrence(s)
+  PERF_REPORT_OK: 4 occurrence(s)
+  AUDIO_PROBE_REPORT_OK: 4 occurrence(s)
+  OK (18 tests): 2 occurrence(s)
+
+Run #281 (job 131005087825):
+  INSTRUMENTATION_TESTS_OK: 4 occurrence(s)
+  SCREENSHOTS_OK (>=10): 4 occurrence(s)
+  NO_DUPLICATE_SCREENSHOTS: 4 occurrence(s)
+  PERF_REPORT_OK: 4 occurrence(s)
+  AUDIO_PROBE_REPORT_OK: 4 occurrence(s)
+  OK (18 tests): 2 occurrence(s)
+
+Run #283 (job 131005747724):
+  INSTRUMENTATION_TESTS_OK: 4 occurrence(s)
+  SCREENSHOTS_OK (>=10): 4 occurrence(s)
+  NO_DUPLICATE_SCREENSHOTS: 4 occurrence(s)
+  PERF_REPORT_OK: 4 occurrence(s)
+  AUDIO_PROBE_REPORT_OK: 4 occurrence(s)
+  OK (18 tests): 2 occurrence(s)
+
+Run #285 (job 131005988334):
+  INSTRUMENTATION_TESTS_OK: 4 occurrence(s)
+  SCREENSHOTS_OK (>=10): 4 occurrence(s)
+  NO_DUPLICATE_SCREENSHOTS: 4 occurrence(s)
+  PERF_REPORT_OK: 4 occurrence(s)
+  AUDIO_PROBE_REPORT_OK: 4 occurrence(s)
+  OK (18 tests): 2 occurrence(s)
+
+Run #287 (job 131013588673):
+  INSTRUMENTATION_TESTS_OK: 4 occurrence(s)
+  SCREENSHOTS_OK (>=10): 4 occurrence(s)
+  NO_DUPLICATE_SCREENSHOTS: 4 occurrence(s)
+  PERF_REPORT_OK: 4 occurrence(s)
+  AUDIO_PROBE_REPORT_OK: 4 occurrence(s)
+  OK (18 tests): 2 occurrence(s)
+

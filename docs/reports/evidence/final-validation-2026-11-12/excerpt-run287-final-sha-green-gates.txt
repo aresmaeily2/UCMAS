@@ -1,0 +1,10 @@
+# excerpt from GitHub Actions raw job log (job id 131013588673)
+# each [Ln] marks an occurrence of a searched marker; timestamps verbatim
+
+[L713] OK (18 tests)
+[L717] OK (18 tests)
+[L754] INSTRUMENTATION_TESTS_OK
+[L756] SCREENSHOTS_OK (>=10)
+[L758] NO_DUPLICATE_SCREENSHOTS
+[L760] PERF_REPORT_OK
+[L762] AUDIO_PROBE_REPORT_OK

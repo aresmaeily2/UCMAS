@@ -1,0 +1,28 @@
+# excerpt from GitHub Actions raw job log (job id 131094507867)
+# each [Ln] marks an occurrence of a searched marker; timestamps verbatim
+
+[L717] 2026-11-12T09:47:42.7850981Z OK (1 test)
+[L721] 2026-11-12T09:47:42.7913786Z OK (1 test)
+[L750] 2026-11-12T09:47:44.9953685Z INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:
+[L751] 2026-11-12T09:47:44.9976843Z 5:Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+[L752] 2026-11-12T09:47:44.9978889Z 84:Error in a02_physicalPractice_earlyExitSavesPartialSession(ir.abacus.kids.P0R2InstrumentedTest):
+[L753] 2026-11-12T09:47:44.9981987Z 163:Error in d01_adventurePath_currentNodeAndRealLessonStart(ir.abacus.kids.P0R2InstrumentedTest):
+[L754] 2026-11-12T09:47:45.0003592Z 241:Error in e01_journeyProgressAfterRealLessonCompletion_withBadges(ir.abacus.kids.P0R2InstrumentedTest):
+[L756] 2026-11-12T09:47:45.0013919Z 6:java.lang.AssertionError: پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)
+[L757] 2026-11-12T09:47:45.0015132Z 85:java.lang.AssertionError: پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)
+[L758] 2026-11-12T09:47:45.0016341Z 164:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 5 تلاش اثر نکرد
+[L759] 2026-11-12T09:47:45.0020457Z 242:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 5 تلاش اثر نکرد
+[L760] 2026-11-12T09:47:45.0021681Z 325:java.lang.AssertionError: پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)
+[L761] 2026-11-12T09:47:45.0023059Z 403:java.lang.AssertionError: پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)
+[L762] 2026-11-12T09:47:45.0024642Z 481:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 5 تلاش اثر نکرد
+[L763] 2026-11-12T09:47:45.0025829Z 558:java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 5 تلاش اثر نکرد
+[L765] 2026-11-12T09:47:45.0066009Z 5: Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+[L766] 2026-11-12T09:47:45.0069012Z 6: java.lang.AssertionError: پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)
+[L769] 2026-11-12T09:47:45.0072218Z 84: Error in a02_physicalPractice_earlyExitSavesPartialSession(ir.abacus.kids.P0R2InstrumentedTest):
+[L770] 2026-11-12T09:47:45.0074098Z 85: java.lang.AssertionError: پس از «بررسی پاسخ» هیچ بازخوردی ظاهر نشد (۳ تلاش)
+[L773] 2026-11-12T09:47:45.0077001Z 163: Error in d01_adventurePath_currentNodeAndRealLessonStart(ir.abacus.kids.P0R2InstrumentedTest):
+[L774] 2026-11-12T09:47:45.0078549Z 164: java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 5 تلاش اثر نکرد
+[L777] 2026-11-12T09:47:45.0082735Z 241: Error in e01_journeyProgressAfterRealLessonCompletion_withBadges(ir.abacus.kids.P0R2InstrumentedTest):
+[L778] 2026-11-12T09:47:45.0084620Z 242: java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 5 تلاش اثر نکرد
+[L834] 2026-11-12T09:47:45.0255365Z 11-12 09:45:55.487  2774  3586 I System.out: TOUCH-REPORT: VERDICT size=base-1080x2340@440 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS
+[L886] 2026-11-12T09:47:45.0462518Z 11-12 09:46:03.090  2774  3586 I System.out: TOUCH-REPORT: VERDICT size=small-720x1280@320 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS

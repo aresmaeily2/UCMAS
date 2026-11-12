@@ -1,0 +1,13 @@
+# exact upload-failure evidence — Run #287 (861f593) both jobs
+# GitHub converts each failed upload step to step-conclusion "success" via continue-on-error;
+# the ##[error] lines below prove the uploads actually failed (artifact storage quota).
+
+## job build-and-test
+[L537] ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+[L574] ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+[L607] ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+
+## job instrumentation
+[L800] ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+[L828] ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+

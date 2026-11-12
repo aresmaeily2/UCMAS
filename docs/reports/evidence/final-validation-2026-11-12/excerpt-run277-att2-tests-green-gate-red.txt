@@ -1,0 +1,7 @@
+# excerpt from GitHub Actions raw job log (job id 130991379762)
+# each [Ln] marks an occurrence of a searched marker; timestamps verbatim
+
+[L778] OK (18 tests)
+[L782] OK (18 tests)
+[L821] SCREENSHOTS_OK (>=10)
+[L823] DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:

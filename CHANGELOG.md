@@ -4,6 +4,17 @@
 
 ## [Unreleased] — شاخه `feat/ucmas-abacus-mvp` (PR #2 باز)
 
+### اعتبارسنجی نهایی مأموریت اصلاح/اعتبارسنجی (۲۰۲۶-۱۱-۱۲)
+
+#### Verified
+- رفع و راستی‌آزمایی خطای کامپایل `#275` (`P0R2InstrumentedTest.kt:247:50 Returns are not allowed…`) در `100aacd` — کامپایل androidTest و کل مجموعهٔ ۱۸تایی از `#279` به بعد در **پنج اجرای متوالی سبز attempt 1** (#279 `02ab1a6` · #281 `565a17d` · #283 `900b0c5` · #285 `c2aa8f2` · #287 `861f593` — SHA نهایی)؛ راستی‌آزمایی مستقل گیت‌ها با grep روی لاگ خام هر اجرا در [`docs/reports/evidence/final-validation-2026-11-12/`](docs/reports/evidence/final-validation-2026-11-12/README.md).
+- اثبات «تست‌ها رفتار واقعی اپ را می‌سنجند»: SUBMIT-TRACE `received==stateTyped` (#273) ناهم‌خوانی بازخورد/ورودی را به اسنپ‌شات کهنهٔ UiAutomator و کلیک مضاعفِ تست نسبت داد؛ رفع در تست (`85a9d7d`/`100aacd` خواندن تازهٔ semantics + پاک‌کردن/تایپ مجدد یکتا)، بدون حذف/تضعیف assertion (۶۸→۶۸ ثابت، صفر @Ignore).
+- README/STATUS/گزارش مأموریت به‌روز شد: [`docs/reports/MISSION-VALIDATION-REPORT-2026-11-12.md`](docs/reports/MISSION-VALIDATION-REPORT-2026-11-12.md) — تفکیک سه‌گانهٔ تست/CI/artifact و معیارهای پذیرش ۱۳گانه.
+
+#### Known issues (صادقانه)
+- آرتیفکت‌های #279…#287 ذخیره نشدند — در هر اجرا ۵ گام آپلود با پیام صریح `Artifact storage quota has been hit` شکست خوردند؛ `continue-on-error` فقط روی گام‌های آپلود است و step-conclusion «success» آن گام‌ها «موفقیت آپلود» نیست (شفاف‌سازی در گزارش مأموریت §۱۱). شواهد تست در لاگ‌ها و بستهٔ متعهدشدهٔ بالا با هش نگه‌داری می‌شود.
+- تگ `v0.1.0-mvp-audit` و Release هم‌نام (مورخ ۲۰۲۶-۱۰-۲۹) میراث پیش از این مأموریت‌اند؛ در این مأموریت هیچ Release/Tag جدیدی ساخته نشد و آن‌ها دست‌نخورده ماندند.
+
 ### UCMAS-P1-CLOSEOUT (۲۰۲۶-۱۱-۱۲)
 
 #### Added
