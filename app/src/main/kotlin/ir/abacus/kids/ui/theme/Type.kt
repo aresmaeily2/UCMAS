@@ -55,3 +55,36 @@ fun ucmasTypography(fontScale: Float): Typography {
         labelSmall = TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Medium, fontSize = s(11), lineHeight = s(16)),
     )
 }
+
+/**
+ * استایل‌های نام‌دار عددی و ریاضی UCMAS (بند ۱٫۳ مأموریت P0-VISUAL-TRANSFORMATION):
+ * «عدد قهرمان» و محتوای ریاضی همیشه با لاله‌زار و فاصله خط راحت نمایش داده می‌شوند
+ * تا در همهٔ صفحه‌ها (چرتکه/سؤال/آمار/زمان‌سنج) یک شخصیت واحد داشته باشند.
+ * جای هر الگوی پراکندهٔ `fontFamily = Lalezar, fontSize = …sp` این توکن‌ها خوانده می‌شود.
+ */
+object UcmasNumericType {
+
+    /** عدد نمایشی بزرگ (نمایشگر مقدار چرتکه، سؤال عددی، زمان‌سنج) */
+    fun display(fontScale: Float, baseSp: Int = 26): TextStyle = TextStyle(
+        fontFamily = Lalezar,
+        fontWeight = FontWeight.Normal,
+        fontSize = (baseSp * fontScale).sp,
+        lineHeight = (baseSp * 1.3f * fontScale).sp,
+    )
+
+    /** عدد متوسط (چیپ آمار، رقم ستون چرتکه، نشان) */
+    fun stat(fontScale: Float, baseSp: Int = 18): TextStyle = TextStyle(
+        fontFamily = Lalezar,
+        fontWeight = FontWeight.Normal,
+        fontSize = (baseSp * fontScale).sp,
+        lineHeight = (baseSp * 1.25f * fontScale).sp,
+    )
+
+    /** عبارت یا محتوای ریاضی داخل متن (چالش والد، گام‌های محاسباتی) */
+    fun math(fontScale: Float, baseSp: Int = 20): TextStyle = TextStyle(
+        fontFamily = Lalezar,
+        fontWeight = FontWeight.Normal,
+        fontSize = (baseSp * fontScale).sp,
+        lineHeight = (baseSp * 1.4f * fontScale).sp,
+    )
+}

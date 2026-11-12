@@ -1,10 +1,13 @@
 package ir.abacus.kids.ui.abacus
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,9 +30,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -267,6 +272,7 @@ private fun AbacusRodColumn(
                     highlightPaddingTop = (5 * scale).dp,
                     highlightPaddingStart = (8 * scale).dp,
                     highlightPaddingEnd = (22 * scale).dp,
+                    reduceMotion = reduceMotion,
                 )
             }
         }
@@ -338,6 +344,7 @@ private fun AbacusRodColumn(
                         highlightPaddingTop = (5 * scale).dp,
                         highlightPaddingStart = (8 * scale).dp,
                         highlightPaddingEnd = (22 * scale).dp,
+                        reduceMotion = reduceMotion,
                     )
                 }
             }
@@ -384,15 +391,30 @@ private fun BeadTouchSlot(
     highlightPaddingTop: Dp,
     highlightPaddingStart: Dp,
     highlightPaddingEnd: Dp,
+    reduceMotion: Boolean = false,
 ) {
     val baseColor = if (active) activeColor else idleColor
+    // PHASE 3 (P0-VISUAL-TRANSFORMATION): بازخورد بصری فوری لمس مهره — فشرده‌شدن لطیف
+    // «فقط مهرهٔ بصری»؛ هندسه اسلات لمس (requiredSize) و semantics بیتغییر می‌مانند
+    // (قرارداد آزمون‌های RAW/TOUCH-REPORT حفظ می‌شود)؛ با کاهش حرکت snap است.
+    val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val beadScale by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (pressed) 0.92f else 1f,
+        animationSpec = if (reduceMotion) snap() else UcmasMotion.quick(),
+        label = "beadPress",
+    )
     // P1-BLOCK-01 (ریشه‌یابی RAW #231/#241): اسلات تعاملی در «هر» پاس اندازه‌گیری دقیقاً
     // عرض×ارتفاع خودش است — requiredSize محدودیت والد را نادیده می‌گیرد؛ Modifier.size در
     // پاس bounded با محدودیت والد coerce می‌شد (زمینی ۱=۲۲px، ۲=۵۰px، ۳..۴=صفر).
     // در interactive=false کف ۴۸dp تکلیف نیست (نمایش VISUALIZE — هندسهٔ قدیمی P0).
     val slotModifier = if (interactive) {
         Modifier.requiredSize(width = width, height = height)
-            .clickable(onClickLabel = contentDescription) { onClick() }
+            .clickable(
+                interactionSource = interaction,
+                indication = null, // بازخورد لمس = فشرده‌شدن مهره؛ ripple عمومی حذف (شخصیت بصری)
+                onClickLabel = contentDescription,
+            ) { onClick() }
     } else {
         Modifier.size(width = width, height = height)
     }
@@ -404,6 +426,7 @@ private fun BeadTouchSlot(
         Box(
             modifier = Modifier
                 .offset(y = beadOffset)
+                .scale(beadScale)
                 .padding(vertical = (2 * scale).dp)
                 .size(width = (54 * scale).dp, height = (44 * scale).dp)
                 .shadow(3.dp, CircleShape, clip = false)

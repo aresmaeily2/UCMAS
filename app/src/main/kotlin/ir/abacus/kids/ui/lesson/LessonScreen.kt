@@ -44,6 +44,7 @@ import ir.abacus.kids.ui.design.UcmasCard
 import ir.abacus.kids.ui.design.UcmasGhostButton
 import ir.abacus.kids.ui.design.UcmasGradientButton
 import ir.abacus.kids.ui.design.UcmasIcons
+import ir.abacus.kids.ui.design.UcmasDimens
 import ir.abacus.kids.ui.design.UcmasProgressTrack
 import ir.abacus.kids.ui.abacus.AbacusFitArea
 import ir.abacus.kids.ui.abacus.InteractiveAbacusComposable
@@ -515,14 +516,41 @@ private fun LessonDetailsArea(
                 )
             }
             state.lastDecision?.let { decision ->
-                Text(
-                    text = stringResource(R.string.lesson_next_step_reason, decision.reasonCode.explanationFa),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = spec.textSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
+                // PHASE 3 (P0-VISUAL-TRANSFORMATION — B-07): نوع یادگیریِ این پاسخ
+                // ساختارمند نمایش داده می‌شود؛ دامنه از قبل نوع خطا را طبقه‌بندی
+                // می‌کند (AdaptiveReasonCode) — UI آن را به‌صورت پنل شفاف کودک‌دوست
+                // نشان می‌دهد تا «چه اتفاقی افتاده و چرا» واضح باشد.
+                Surface(
+                    color = spec.primarySoft,
+                    shape = RoundedCornerShape(UcmasDimens.radiusMd),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp),
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            androidx.compose.material3.Icon(
+                                imageVector = UcmasIcons.Sparkle,
+                                contentDescription = null,
+                                tint = spec.primary,
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.feedback_error_type_label),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = spec.primary,
+                            )
+                        }
+                        Text(
+                            text = decision.reasonCode.explanationFa,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = spec.textSecondary,
+                            modifier = Modifier.padding(top = 3.dp),
+                        )
+                    }
+                }
             }
         }
 

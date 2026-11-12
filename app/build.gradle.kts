@@ -52,6 +52,16 @@ android {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
         }
+        // P0-VISUAL-TRANSFORMATION (محیط اجرا، نه رفتار تست): Robolectric هنگام اجرا
+        // android-all را از Maven Central می‌گیرد؛ در sandbox محدودشده (HTTP 429) با
+        // پرچم‌های اختیاری -P مسیر محلی و mirror می‌دهیم. بدون پرچم (CI) رفتار پیش‌فرض
+        // دست‌نخورده می‌ماند؛ صحت آرتیفکت با SHA1 توسط خود Robolectric راستی‌آزمایی می‌شود.
+        unitTests.all { test ->
+            val roboLocal = project.findProperty("robolectricLocalRepo") as String?
+            val roboMirror = project.findProperty("robolectricRepoUrl") as String?
+            if (roboLocal != null) test.systemProperty("maven.repo.local", roboLocal)
+            if (roboMirror != null) test.systemProperty("robolectric.dependency.repo.url", roboMirror)
+        }
     }
 
     packaging {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- P0-VISUAL-TRANSFORMATION (B-03 RTL): per-app language برای API 33+ —
+     اپ تک‌زبانهٔ فارسی است و این فایل همان را به سیستم اعلام می‌کند. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="fa" />
+</locale-config>

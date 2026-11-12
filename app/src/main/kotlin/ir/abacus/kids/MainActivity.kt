@@ -1,8 +1,10 @@
 package ir.abacus.kids
 
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -44,6 +46,7 @@ import ir.abacus.kids.ui.physical.PhysicalPracticeRoute
 import ir.abacus.kids.ui.physical.PhysicalPracticeViewModel
 import ir.abacus.kids.ui.settings.SettingsScreen
 import ir.abacus.kids.ui.theme.LocalUcmasSpec
+import ir.abacus.kids.ui.theme.UcmasMotion
 import ir.abacus.kids.ui.theme.UcmasTheme
 import ir.abacus.kids.ui.theme.themeById
 import kotlinx.coroutines.Dispatchers
@@ -105,6 +108,19 @@ private fun UcmasAppRoot(repository: LearningRepository) {
     // تم و مقیاس متن از پروفایل واقعی کودک؛ پیش از لود، تم پیش‌فرض برند
     val themeSpec = themeById(profile?.themeId)
     val fontScale = profile?.fontScale ?: 1.0f
+
+    // PHASE 4 (P0-VISUAL-TRANSFORMATION): گذر صفحه‌ها فقط وقتی حرکت دارد که
+    // ۱) کودک «کاهش حرکت» نداشته باشد و ۲) مقیاس انیمیتور سیستم صفر نباشد
+    // (دسترس‌پذیری سیستم‌سطح؛ بند ۱۰ مأموریت: Reduced Motion قربانی زیبایی نمی‌شود).
+    val systemMotionScale = remember(profile?.reduceMotion) {
+        Settings.Global.getFloat(
+            context.contentResolver,
+            Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f,
+        )
+    }
+    val animateScreenTransitions = !(profile?.reduceMotion ?: false) && systemMotionScale > 0f
+
     UcmasTheme(themeSpec = themeSpec, fontScale = fontScale) {
         AmbientRoot(reduceMotion = profile?.reduceMotion ?: false) {
             when {
@@ -119,7 +135,11 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                     }
                 }
 
-                else -> when (screen) {
+                else -> ScreenCrossfade(
+                    screen = screen,
+                    animate = animateScreenTransitions,
+                ) { currentScreen ->
+                    when (currentScreen) {
                     Screen.Home -> profile?.let {
                         HomeScreen(
                             profile = it,
@@ -253,7 +273,29 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                         )
                     }
                 }
+                }
             }
+        }
+    }
+}
+
+/**
+ * گذر صفحه‌های اصلی (PHASE 4 — Page Transitions): Crossfade استاندارد توکن‌محور؛
+ * با کاهش حرکت (پروفایل یا سیستم) snap می‌شود تا هیچ حرکتی اجرا نشود.
+ */
+@Composable
+private fun ScreenCrossfade(
+    screen: Screen,
+    animate: Boolean,
+    content: @Composable (Screen) -> Unit,
+) {
+    Crossfade(
+        targetState = screen,
+        animationSpec = if (animate) UcmasMotion.standard() else androidx.compose.animation.core.snap(),
+        label = "screenTransition",
+    ) { currentScreen ->
+        androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxSize()) {
+            content(currentScreen)
         }
     }
 }
@@ -276,13 +318,24 @@ private fun AmbientRoot(
 @Composable
 private fun BrandedSplash() {
     val spec = LocalUcmasSpec.current
-    val transition = rememberInfiniteTransition(label = "splash")
-    val breathe by transition.animateFloat(
-        initialValue = 0.92f,
-        targetValue = 1.06f,
-        animationSpec = infiniteRepeatable(tween(900), androidx.compose.animation.core.RepeatMode.Reverse),
-        label = "breathe",
-    )
+    val context = androidx.compose.ui.platform.LocalContext.current
+    // PHASE 4: نبض هاله اسپلش هم تابع مقیاس انیمیتور سیستم است — اگر کاربر
+    // حرکت سیستم را خاموش کرده باشد، هاله ثابت می‌ماند (بند ۱۰ مأموریت)
+    val systemMotionScale = remember {
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+    }
+    val breathe = if (systemMotionScale > 0f) {
+        val transition = rememberInfiniteTransition(label = "splash")
+        val value by transition.animateFloat(
+            initialValue = 0.92f,
+            targetValue = 1.06f,
+            animationSpec = infiniteRepeatable(tween(900), androidx.compose.animation.core.RepeatMode.Reverse),
+            label = "breathe",
+        )
+        value
+    } else {
+        1.0f
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()

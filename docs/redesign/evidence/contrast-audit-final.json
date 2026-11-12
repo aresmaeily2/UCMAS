@@ -1,0 +1,481 @@
+{
+ "report": {
+  "WonderGardenTheme": [
+   {
+    "pair": "textPrimary on bgBottom (body text)",
+    "fg": "24352A",
+    "bg": "FDF4DC",
+    "ratio": 11.84,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on surface (cards)",
+    "fg": "24352A",
+    "bg": "FFFFFF",
+    "ratio": 12.98,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on surface (secondary)",
+    "fg": "5A6B5E",
+    "bg": "FFFFFF",
+    "ratio": 5.68,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on primarySoft (soft cards)",
+    "fg": "24352A",
+    "bg": "DCF3E5",
+    "ratio": 11.12,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on primary (main button)",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onError on error",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onSuccess on success",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onWarning on warning",
+    "fg": "3D2A05",
+    "bg": "B9791D",
+    "ratio": 3.8,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "success on successSoft (feedback headline)",
+    "fg": "1F9D61",
+    "bg": "E2F6EC",
+    "ratio": 3.08,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "error on errorSoft (error banner)",
+    "fg": "D64550",
+    "bg": "FCE9EA",
+    "ratio": 3.73,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "warning on warningSoft",
+    "fg": "B9791D",
+    "bg": "FDF3DF",
+    "ratio": 3.28,
+    "target": 3.0,
+    "status": "PASS"
+   }
+  ],
+  "DreamySkyTheme": [
+   {
+    "pair": "textPrimary on bgBottom (body text)",
+    "fg": "25304A",
+    "bg": "F3EDFF",
+    "ratio": 11.48,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on surface (cards)",
+    "fg": "25304A",
+    "bg": "FFFFFF",
+    "ratio": 13.12,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on surface (secondary)",
+    "fg": "5A6580",
+    "bg": "FFFFFF",
+    "ratio": 5.82,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on primarySoft (soft cards)",
+    "fg": "25304A",
+    "bg": "E0E9FF",
+    "ratio": 10.79,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on primary (main button)",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onError on error",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onSuccess on success",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onWarning on warning",
+    "fg": "3D2A05",
+    "bg": "BD761E",
+    "ratio": 3.77,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "success on successSoft (feedback headline)",
+    "fg": "2C9C7C",
+    "bg": "E0F5EF",
+    "ratio": 3.0,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "error on errorSoft (error banner)",
+    "fg": "D64560",
+    "bg": "FCE9ED",
+    "ratio": 3.69,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "warning on warningSoft",
+    "fg": "BD761E",
+    "bg": "FDF3DF",
+    "ratio": 3.3,
+    "target": 3.0,
+    "status": "PASS"
+   }
+  ],
+  "MagicalUniverseTheme": [
+   {
+    "pair": "textPrimary on bgBottom (body text)",
+    "fg": "EEF0FF",
+    "bg": "1D1B3E",
+    "ratio": 14.5,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on surface (cards)",
+    "fg": "EEF0FF",
+    "bg": "232349",
+    "ratio": 13.17,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on surface (secondary)",
+    "fg": "B8BDE0",
+    "bg": "232349",
+    "ratio": 8.09,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on primarySoft (soft cards)",
+    "fg": "EEF0FF",
+    "bg": "1E4A45",
+    "ratio": 8.74,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on primary (main button)",
+    "fg": "06251F",
+    "bg": "57D9C6",
+    "ratio": 9.4,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onError on error",
+    "fg": "3A0A12",
+    "bg": "FF7B8A",
+    "ratio": 6.86,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onSuccess on success",
+    "fg": "06251A",
+    "bg": "5ADFA5",
+    "ratio": 9.74,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onWarning on warning",
+    "fg": "2E2106",
+    "bg": "F4C95D",
+    "ratio": 10.0,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "success on successSoft (feedback headline)",
+    "fg": "5ADFA5",
+    "bg": "1D4A38",
+    "ratio": 6.0,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "error on errorSoft (error banner)",
+    "fg": "FF7B8A",
+    "bg": "4A2530",
+    "ratio": 5.29,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "warning on warningSoft",
+    "fg": "F4C95D",
+    "bg": "4A3D1C",
+    "ratio": 6.76,
+    "target": 3.0,
+    "status": "PASS"
+   }
+  ],
+  "CreativeStudioTheme": [
+   {
+    "pair": "textPrimary on bgBottom (body text)",
+    "fg": "3B2B26",
+    "bg": "FDEFF6",
+    "ratio": 12.09,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on surface (cards)",
+    "fg": "3B2B26",
+    "bg": "FFFFFF",
+    "ratio": 13.47,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on surface (secondary)",
+    "fg": "75635C",
+    "bg": "FFFFFF",
+    "ratio": 5.68,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on primarySoft (soft cards)",
+    "fg": "3B2B26",
+    "bg": "FDE2DC",
+    "ratio": 10.96,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on primary (main button)",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onError on error",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onSuccess on success",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onWarning on warning",
+    "fg": "3D2A05",
+    "bg": "B67A1B",
+    "ratio": 3.78,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "success on successSoft (feedback headline)",
+    "fg": "2C9C6E",
+    "bg": "E1F5EC",
+    "ratio": 3.03,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "error on errorSoft (error banner)",
+    "fg": "D64550",
+    "bg": "FCE9EA",
+    "ratio": 3.73,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "warning on warningSoft",
+    "fg": "B67A1B",
+    "bg": "FDF3DF",
+    "ratio": 3.29,
+    "target": 3.0,
+    "status": "PASS"
+   }
+  ],
+  "PremiumNatureTheme": [
+   {
+    "pair": "textPrimary on bgBottom (body text)",
+    "fg": "26322D",
+    "bg": "E8F0EE",
+    "ratio": 11.5,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on surface (cards)",
+    "fg": "26322D",
+    "bg": "FCFDF9",
+    "ratio": 13.04,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on surface (secondary)",
+    "fg": "57665F",
+    "bg": "FCFDF9",
+    "ratio": 5.92,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on primarySoft (soft cards)",
+    "fg": "26322D",
+    "bg": "DCEBE7",
+    "ratio": 10.83,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on primary (main button)",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onError on error",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onSuccess on success",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onWarning on warning",
+    "fg": "332505",
+    "bg": "A57B36",
+    "ratio": 3.9,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "success on successSoft (feedback headline)",
+    "fg": "39755B",
+    "bg": "DFEEE6",
+    "ratio": 4.53,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "error on errorSoft (error banner)",
+    "fg": "B8534E",
+    "bg": "F7E8E6",
+    "ratio": 4.02,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "warning on warningSoft",
+    "fg": "A57B36",
+    "bg": "F5EEDF",
+    "ratio": 3.31,
+    "target": 3.0,
+    "status": "PASS"
+   }
+  ],
+  "HighContrastTheme": [
+   {
+    "pair": "textPrimary on bgBottom (body text)",
+    "fg": "000000",
+    "bg": "FFFFFF",
+    "ratio": 21.0,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on surface (cards)",
+    "fg": "000000",
+    "bg": "FFFFFF",
+    "ratio": 21.0,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on surface (secondary)",
+    "fg": "2B2B2B",
+    "bg": "FFFFFF",
+    "ratio": 14.16,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "textPrimary on primarySoft (soft cards)",
+    "fg": "000000",
+    "bg": "DCE9FF",
+    "ratio": 17.14,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on primary (main button)",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onError on error",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onSuccess on success",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "onWarning on warning",
+    "status": "MISSING_TOKEN"
+   },
+   {
+    "pair": "success on successSoft (feedback headline)",
+    "fg": "0B6B3A",
+    "bg": "E2F3E9",
+    "ratio": 5.74,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "error on errorSoft (error banner)",
+    "fg": "B4232F",
+    "bg": "FAE5E7",
+    "ratio": 5.41,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "warning on warningSoft",
+    "fg": "8A5A00",
+    "bg": "F7ECD4",
+    "ratio": 5.05,
+    "target": 3.0,
+    "status": "PASS"
+   }
+  ]
+ },
+ "all_pass": true
+}

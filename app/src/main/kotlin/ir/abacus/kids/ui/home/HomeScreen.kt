@@ -40,6 +40,7 @@ import ir.abacus.kids.ui.design.UcmasCard
 import ir.abacus.kids.ui.design.UcmasGhostButton
 import ir.abacus.kids.ui.design.UcmasGradientButton
 import ir.abacus.kids.ui.design.UcmasIcons
+import ir.abacus.kids.ui.design.UcmasIconButton
 import ir.abacus.kids.ui.design.UcmasProgressTrack
 import ir.abacus.kids.ui.design.BadgeChip
 import ir.abacus.kids.domain.model.MasteryStatus
@@ -111,6 +112,20 @@ fun HomeScreen(
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
+            // PHASE 2 (P0-VISUAL-TRANSFORMATION): ناوبری سریع هدر — تنظیمات/والد با هدف
+            // لمس ۴۸dp همیشه در دسترس (علاوه بر دکمه‌های Ghost پایین صفحه)
+            UcmasIconButton(
+                icon = UcmasIcons.Settings,
+                contentDescription = stringResource(R.string.home_open_settings_cd),
+                onClick = onOpenSettings,
+                tint = spec.textSecondary,
+            )
+            UcmasIconButton(
+                icon = UcmasIcons.Shield,
+                contentDescription = stringResource(R.string.home_open_parent_cd),
+                onClick = onOpenParentSection,
+                tint = spec.textSecondary,
+            )
         }
 
         Spacer(modifier = Modifier.height(18.dp))
@@ -194,12 +209,14 @@ fun HomeScreen(
                     value = (summary!!.totalAttempts).toPersianDigits(),
                     label = stringResource(R.string.home_stat_attempts),
                     modifier = Modifier.weight(1f),
+                    fontScale = profile.fontScale,
                 )
                 StatChip(
                     icon = UcmasIcons.Check,
                     value = (summary!!.correctAttempts).toPersianDigits(),
                     label = stringResource(R.string.home_stat_correct),
                     modifier = Modifier.weight(1f),
+                    fontScale = profile.fontScale,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -210,6 +227,7 @@ fun HomeScreen(
                     label = stringResource(R.string.home_stat_streak),
                     modifier = Modifier.weight(1f),
                     tint = spec.secondary,
+                    fontScale = profile.fontScale,
                 )
                 StatChip(
                     icon = UcmasIcons.Calendar,
@@ -217,6 +235,7 @@ fun HomeScreen(
                     label = stringResource(R.string.home_stat_days7),
                     modifier = Modifier.weight(1f),
                     tint = spec.secondary,
+                    fontScale = profile.fontScale,
                 )
             }
         }

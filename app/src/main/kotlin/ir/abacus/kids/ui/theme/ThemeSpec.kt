@@ -109,7 +109,8 @@ val WonderGardenTheme = UcmasThemeSpec(
     error = Color(0xFFD64550),
     onError = Color.White,
     errorSoft = Color(0xFFFCE9EA),
-    warning = Color(0xFFDD9226),
+    // P0-VISUAL-TRANSFORMATION (WCAG audit): کنتراست هشدار روی warningSoft از 2.32 به 3.28 رسید
+    warning = Color(0xFFB9791D),
     onWarning = Color(0xFF3D2A05),
     warningSoft = Color(0xFFFDF3DF),
     abacusFrame = Color(0xFF8A5A38),
@@ -164,7 +165,8 @@ val DreamySkyTheme = UcmasThemeSpec(
     error = Color(0xFFD64560),
     onError = Color.White,
     errorSoft = Color(0xFFFCE9ED),
-    warning = Color(0xFFDE8F2E),
+    // P0-VISUAL-TRANSFORMATION (WCAG audit): کنتراست هشدار روی warningSoft از 2.36 به 3.30 رسید
+    warning = Color(0xFFBD761E),
     onWarning = Color(0xFF3D2A05),
     warningSoft = Color(0xFFFDF3DF),
     abacusFrame = Color(0xFF5E6F9E),
@@ -274,7 +276,8 @@ val CreativeStudioTheme = UcmasThemeSpec(
     error = Color(0xFFD64550),
     onError = Color.White,
     errorSoft = Color(0xFFFCE9EA),
-    warning = Color(0xFFE09A2C),
+    // P0-VISUAL-TRANSFORMATION (WCAG audit): کنتراست هشدار روی warningSoft از 2.16 به 3.29 رسید
+    warning = Color(0xFFB67A1B),
     onWarning = Color(0xFF3D2A05),
     warningSoft = Color(0xFFFDF3DF),
     abacusFrame = Color(0xFF9C4A38),
@@ -329,7 +332,8 @@ val PremiumNatureTheme = UcmasThemeSpec(
     error = Color(0xFFB8534E),
     onError = Color.White,
     errorSoft = Color(0xFFF7E8E6),
-    warning = Color(0xFFB98A3D),
+    // P0-VISUAL-TRANSFORMATION (WCAG audit): کنتراست هشدار روی warningSoft از 2.69 به 3.31 رسید
+    warning = Color(0xFFA57B36),
     onWarning = Color(0xFF332505),
     warningSoft = Color(0xFFF5EEDF),
     abacusFrame = Color(0xFF7D6B4F),

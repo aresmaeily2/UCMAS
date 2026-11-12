@@ -60,18 +60,18 @@ fun UcmasCard(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surface,
     borderColor: Color? = null,
-    elevation: Dp = 3.dp,
+    elevation: Dp = UcmasDimens.elevationMd,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val spec = LocalUcmasSpec.current
     Card(
         modifier = modifier.shadow(
             elevation = elevation,
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(UcmasDimens.radiusXl),
             ambientColor = Color(0x33203A2A),
             spotColor = Color(0x26203A2A),
         ),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(UcmasDimens.radiusXl),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = if (borderColor != null) BorderStroke(1.5.dp, borderColor) else BorderStroke(1.dp, spec.surfaceBorder),
         content = content,
@@ -87,7 +87,7 @@ fun SoftCard(
 ) {
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(UcmasDimens.radiusLg),
         colors = CardDefaults.cardColors(containerColor = color),
         content = content,
     )
@@ -110,7 +110,7 @@ fun UcmasGradientButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    height: Dp = 58.dp,
+    height: Dp = UcmasDimens.buttonHeightLg,
     gradient: Brush? = null,
     fontSizeSp: Int = 17,
 ) {
@@ -131,7 +131,7 @@ fun UcmasGradientButton(
             onClick = onClick,
             enabled = enabled,
             interactionSource = interaction,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(UcmasDimens.radiusLg),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Transparent,
@@ -169,7 +169,7 @@ fun UcmasGhostButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    height: Dp = 52.dp,
+    height: Dp = UcmasDimens.buttonHeightMd,
     contentColor: Color = MaterialTheme.colorScheme.primary,
     fontSizeSp: Int = 15,
 ) {
@@ -184,7 +184,7 @@ fun UcmasGhostButton(
     OutlinedButton(
         onClick = onClick,
         interactionSource = interaction,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(UcmasDimens.radiusMd),
         border = BorderStroke(1.6.dp, contentColor.copy(alpha = 0.55f)),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = contentColor),
         modifier = modifier
@@ -201,7 +201,7 @@ fun UcmasGhostButton(
 
 // ────────────────────────────── نشانگرها و چیپ‌ها ──────────────────────────────
 
-/** چیپ آمار با آیکون و عدد نمایشی */
+/** چیپ آمار با آیکون و عدد نمایشی — عدد قهرمان با استایل نام‌دار و مقیاس فونت کودک */
 @Composable
 fun StatChip(
     icon: ImageVector,
@@ -209,12 +209,13 @@ fun StatChip(
     label: String,
     modifier: Modifier = Modifier,
     tint: Color = MaterialTheme.colorScheme.primary,
+    fontScale: Float = 1f,
 ) {
     val spec = LocalUcmasSpec.current
     Row(
         modifier = modifier
-            .background(spec.primarySoft, RoundedCornerShape(16.dp))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .background(spec.primarySoft, RoundedCornerShape(UcmasDimens.radiusMd))
+            .padding(horizontal = UcmasDimens.spaceMd, vertical = UcmasDimens.spaceSm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.material3.Icon(
@@ -223,15 +224,13 @@ fun StatChip(
             tint = tint,
             modifier = Modifier.size(18.dp),
         )
-        Spacer(modifier = Modifier.width(6.dp))
+        Spacer(modifier = Modifier.width(UcmasDimens.spaceXs))
         Text(
             text = value,
-            style = MaterialTheme.typography.titleMedium,
+            style = ir.abacus.kids.ui.theme.UcmasNumericType.stat(fontScale, 18),
             color = spec.textPrimary,
-            fontFamily = Lalezar,
-            fontSize = 18.sp,
         )
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(UcmasDimens.space2xs))
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,
@@ -262,8 +261,8 @@ fun BadgeChip(
     val fg = if (earned) spec.textPrimary else spec.textFaint
     Row(
         modifier = modifier
-            .background(bg, RoundedCornerShape(14.dp))
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .background(bg, RoundedCornerShape(UcmasDimens.radiusSm))
+            .padding(horizontal = UcmasDimens.spaceXl / 2, vertical = UcmasDimens.space2xs + 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.material3.Icon(
@@ -289,7 +288,7 @@ fun BadgeChip(
 fun UcmasProgressTrack(
     fraction: Float,
     modifier: Modifier = Modifier,
-    height: Dp = 10.dp,
+    height: Dp = UcmasDimens.progressHeight,
 ) {
     val spec = LocalUcmasSpec.current
     val animated by animateFloatAsState(
@@ -338,7 +337,7 @@ fun UcmasSwitchRow(
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .background(spec.primarySoft, RoundedCornerShape(12.dp)),
+                    .background(spec.primarySoft, RoundedCornerShape(UcmasDimens.radiusSm)),
                 contentAlignment = Alignment.Center,
             ) {
                 androidx.compose.material3.Icon(
@@ -387,7 +386,7 @@ fun UcmasTextField(
         singleLine = singleLine,
         visualTransformation = visualTransformation,
         keyboardOptions = keyboardOptions,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(UcmasDimens.radiusMd),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = spec.primary,
             unfocusedBorderColor = spec.surfaceBorder,

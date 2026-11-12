@@ -1,0 +1,180 @@
+/home/z/my-project/ucmas-repo/app/src/main/AndroidManifest.xml:11: Warning: Attribute localeConfig is only used in API level 33 and higher (current min is 24) [UnusedAttribute]
+        android:localeConfig="@xml/locales_config"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:76: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.19.1 [GradleDependency]
+    arg("room.schemaLocation", "$projectDir/schemas")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:77: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.2 is available: 2.11.0 [GradleDependency]
+}
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:78: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.2 is available: 2.11.0 [GradleDependency]
+
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:79: Warning: A newer version of androidx.activity:activity-compose than 1.9.0 is available: 1.13.0 [GradleDependency]
+dependencies {
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:85: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
+
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:86: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
+    implementation("androidx.core:core-ktx:1.13.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:87: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.2")
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:90: Warning: A newer version of androidx.work:work-runtime-ktx than 2.9.0 is available: 2.12.0 [GradleDependency]
+    implementation("androidx.compose.ui:ui")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:99: Warning: A newer version of androidx.test:core-ktx than 1.5.0 is available: 1.7.0 [GradleDependency]
+    // Resilient local outbox processing (server binding postponed; see governance/DECISIONS/DECISIONS.md ADR-12)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:100: Warning: A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0 [GradleDependency]
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:101: Warning: A newer version of androidx.test:runner than 1.5.2 is available: 1.7.0 [GradleDependency]
+
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/build.gradle.kts:108: Warning: A newer version of androidx.test.uiautomator:uiautomator than 2.2.0 is available: 2.4.1 [GradleDependency]
+    testImplementation("org.robolectric:robolectric:4.12.2")
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/z/my-project/ucmas-repo/app/src/main/kotlin/ir/abacus/kids/ui/abacus/InteractiveAbacusComposable.kt:111: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+    modifier: Modifier = Modifier,
+    ~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/kotlin/ir/abacus/kids/ui/design/Mascot.kt:43: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+    modifier: Modifier = Modifier,
+    ~~~~~~~~
+
+   Explanation for issues of type "ModifierParameter":
+   The first (or only) Modifier parameter in a Composable function should
+   follow the following rules:
+   - Be named modifier
+   - Have a type of Modifier
+   - Either have no default value, or have a default value of Modifier
+   - If optional, be the first optional parameter in the parameter list
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.ui
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/z/my-project/ucmas-repo/app/src/main/kotlin/ir/abacus/kids/ui/abacus/AbacusFitArea.kt:71: Information: Prefer mutableFloatStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+        var scale by remember(maxWidth, maxHeight) { mutableStateOf(1f) }
+                                                     ~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/kotlin/ir/abacus/kids/ui/abacus/AbacusFitArea.kt:72: Information: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+        var steps by remember(maxWidth, maxHeight) { mutableStateOf(0) }
+                                                     ~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/kotlin/ir/abacus/kids/ui/abacus/AbacusFitArea.kt:74: Information: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+        var lastMeasuredH by remember(maxWidth, maxHeight) { mutableStateOf(Int.MIN_VALUE) }
+                                                             ~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/kotlin/ir/abacus/kids/ui/settings/SettingsScreen.kt:73: Information: Prefer mutableFloatStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    var fontScale by remember { mutableStateOf(profile.fontScale) }
+                                ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AutoboxingStateCreation":
+   Calling mutableStateOf<T>() when T is either backed by a primitive type on
+   the JVM or is a value class results in a state implementation that requires
+   all state values to be boxed. This usually causes an additional allocation
+   for each state write, and adds some additional work to auto-unbox values
+   when reading the value of the state. Instead, prefer to use a specialized
+   primitive state implementation for Int, Long, Float, and Double when the
+   state does not need to track null values and does not override the default
+   SnapshotMutationPolicy. See mutableIntStateOf(), mutableLongStateOf(),
+   mutableFloatStateOf(), and mutableDoubleStateOf() for more information.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.runtime
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:155: Warning: The resource R.string.physical_listen_again appears to be unused [UnusedResources]
+    <string name="physical_listen_again">بشنو دوباره</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:156: Warning: The resource R.string.physical_voice_unavailable appears to be unused [UnusedResources]
+    <string name="physical_voice_unavailable">گوینده در دسترس نیست؛ صورت نوشتاری سؤال را استفاده کن.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:159: Warning: The resource R.string.physical_correct_value_prompt appears to be unused [UnusedResources]
+    <string name="physical_correct_value_prompt">عدد درست را بنویس:</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:170: Warning: The resource R.string.physical_summary_top_error appears to be unused [UnusedResources]
+    <string name="physical_summary_top_error">خطای پرتکرار: %1$s</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:173: Warning: The resource R.string.physical_exit_confirm appears to be unused [UnusedResources]
+    <string name="physical_exit_confirm">خروج از تمرین؟ نتیجه تا همین‌جا ذخیره می‌شود.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:174: Warning: The resource R.string.physical_exit_yes appears to be unused [UnusedResources]
+    <string name="physical_exit_yes">بله، خروج</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:175: Warning: The resource R.string.physical_exit_no appears to be unused [UnusedResources]
+    <string name="physical_exit_no">ادامه تمرین</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:199: Warning: The resource R.string.state_loading_generic appears to be unused [UnusedResources]
+    <string name="state_loading_generic">کمی صبر کن؛ داریم آماده می‌کنیم…</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:200: Warning: The resource R.string.state_empty_generic appears to be unused [UnusedResources]
+    <string name="state_empty_generic">هنوز چیزی برای نمایش این‌جا نیست</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:201: Warning: The resource R.string.state_empty_hint appears to be unused [UnusedResources]
+    <string name="state_empty_hint">با شروع اولین تمرین، این قسمت زندگی می‌شود!</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:202: Warning: The resource R.string.state_error_generic appears to be unused [UnusedResources]
+    <string name="state_error_generic">موقعیت ناخواسته‌ای پیش آمد؛ اشکالی ندارد.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/my-project/ucmas-repo/app/src/main/res/values/strings.xml:204: Warning: The resource R.string.common_got_it appears to be unused [UnusedResources]
+    <string name="common_got_it">متوجه شدم</string>
+            ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/home/z/my-project/ucmas-repo/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+
+   Explanation for issues of type "MonochromeLauncherIcon":
+   If android:roundIcon and android:icon are both in your manifest, you must
+   either remove the reference to android:roundIcon if it is not needed; or,
+   supply the monochrome icon in the drawable defined by the android:roundIcon
+   and android:icon attribute.
+
+   For example, if android:roundIcon and android:icon are both in the
+   manifest, a launcher might choose to use android:roundIcon over
+   android:icon to display the adaptive app icon. Therefore, your themed
+   application iconwill not show if your monochrome attribute is not also
+   specified in android:roundIcon.
+
+0 errors, 28 warnings

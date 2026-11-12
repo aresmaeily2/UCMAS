@@ -194,4 +194,15 @@
     <string name="journey_node_mastered">مسلط شدی! با مرور فاصله‌دار تازه می‌ماند</string>
     <string name="journey_node_review_due">زمان مرور این ایستگاه رسیده</string>
     <string name="journey_start_here">از همین‌جا شروع کن</string>
+
+    <!-- ===== P0-VISUAL-TRANSFORMATION: حالت‌های مشترک و اجزای جدید ===== -->
+    <string name="state_loading_generic">کمی صبر کن؛ داریم آماده می‌کنیم…</string>
+    <string name="state_empty_generic">هنوز چیزی برای نمایش این‌جا نیست</string>
+    <string name="state_empty_hint">با شروع اولین تمرین، این قسمت زندگی می‌شود!</string>
+    <string name="state_error_generic">موقعیت ناخواسته‌ای پیش آمد؛ اشکالی ندارد.</string>
+    <string name="state_error_retry">تلاش دوباره</string>
+    <string name="common_got_it">متوجه شدم</string>
+    <string name="home_open_settings_cd">رفتن به تنظیمات</string>
+    <string name="home_open_parent_cd">رفتن به بخش والدین</string>
+    <string name="feedback_error_type_label">نوع یادگیری این پاسخ</string>
 </resources>

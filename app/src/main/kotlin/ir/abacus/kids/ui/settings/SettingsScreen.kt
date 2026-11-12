@@ -30,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -166,22 +168,25 @@ fun SettingsScreen(
                         1.25f to stringResource(R.string.settings_font_xlarge),
                     ).forEach { (scale, label) ->
                         val isSelected = fontScale == scale
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .weight(1f)
-                                .background(
-                                    if (isSelected) spec.primarySoft else spec.surfaceHigh,
-                                    RoundedCornerShape(14.dp),
-                                )
-                                .border(
-                                    2.dp,
-                                    if (isSelected) spec.primary else spec.surfaceBorder,
-                                    RoundedCornerShape(14.dp),
-                                )
-                                .clickable { fontScale = scale; isSaved = false }
-                                .padding(vertical = 10.dp),
-                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .background(
+                                        if (isSelected) spec.primarySoft else spec.surfaceHigh,
+                                        RoundedCornerShape(14.dp),
+                                    )
+                                    .border(
+                                        2.dp,
+                                        if (isSelected) spec.primary else spec.surfaceBorder,
+                                        RoundedCornerShape(14.dp),
+                                    )
+                                    // PHASE 5 (B-09): حالت انتخاب روی گره لمس‌پذیر همان کارت
+                                    // منتشر می‌شود تا TalkBack وضعیت را اعلام کند
+                                    .clickable { fontScale = scale; isSaved = false }
+                                    .semantics { selected = isSelected }
+                                    .padding(vertical = 10.dp),
+                            ) {
                             Text(
                                 "آ",
                                 fontSize = (18f * scale).sp,
@@ -231,6 +236,7 @@ fun SettingsScreen(
                                         RoundedCornerShape(16.dp),
                                     )
                                     .clickable { selectedThemeId = theme.id; isSaved = false }
+                                    .semantics { selected = isSelected }
                                     .padding(8.dp),
                             ) {
                                 ThemePreviewBackground(
