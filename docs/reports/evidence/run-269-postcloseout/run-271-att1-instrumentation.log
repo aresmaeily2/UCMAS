@@ -1,0 +1,1065 @@
+﻿2026-11-12T04:04:29.8513765Z Current runner version: '2.338.2'
+2026-11-12T04:04:29.8536182Z ##[group]Runner Image Provisioner
+2026-11-12T04:04:29.8537115Z Hosted Compute Agent
+2026-11-12T04:04:29.8537484Z Version: 20261028.624
+2026-11-12T04:04:29.8537902Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+2026-11-12T04:04:29.8538387Z Build Date: 2026-10-28T21:51:42Z
+2026-11-12T04:04:29.8538801Z Worker ID: {128ed067-7e4f-436c-9193-e4bb14f2d7a5}
+2026-11-12T04:04:29.8539269Z Region: centralus
+2026-11-12T04:04:29.8539618Z Cloud: Azure
+2026-11-12T04:04:29.8539958Z ##[endgroup]
+2026-11-12T04:04:29.8541355Z ##[group]Operating System
+2026-11-12T04:04:29.8541761Z Ubuntu
+2026-11-12T04:04:29.8542143Z 26.04.1
+2026-11-12T04:04:29.8542462Z LTS
+2026-11-12T04:04:29.8542776Z ##[endgroup]
+2026-11-12T04:04:29.8543211Z ##[group]Runner Image
+2026-11-12T04:04:29.8543593Z Image: ubuntu-26.04
+2026-11-12T04:04:29.8543969Z Version: 20261101.186.1
+2026-11-12T04:04:29.8544808Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261101.186/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-12T04:04:29.8545762Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186
+2026-11-12T04:04:29.8546333Z ##[endgroup]
+2026-11-12T04:04:29.8547060Z ##[group]GITHUB_TOKEN Permissions
+2026-11-12T04:04:29.8548639Z Contents: read
+2026-11-12T04:04:29.8549029Z Metadata: read
+2026-11-12T04:04:29.8549451Z ##[endgroup]
+2026-11-12T04:04:29.8551248Z Secret source: Actions
+2026-11-12T04:04:29.8551882Z Cache mode: write
+2026-11-12T04:04:29.8552551Z Prepare workflow directory
+2026-11-12T04:04:29.8831663Z Prepare all required actions
+2026-11-12T04:04:29.8865668Z Getting action download info
+2026-11-12T04:04:30.1282720Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-12T04:04:30.2982433Z Download action repository 'actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12' (SHA:3a4f6e1af504cf6a31855fa899c6aa5355ba6c12)
+2026-11-12T04:04:30.8587386Z Download action repository 'gradle/actions@d9c87d481d55275bb5441eef3fe0e46805f9ef70' (SHA:d9c87d481d55275bb5441eef3fe0e46805f9ef70)
+2026-11-12T04:04:31.9853949Z Download action repository 'ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d' (SHA:a421e43855164a8197daf9d8d40fe71c6996bb0d)
+2026-11-12T04:04:32.3534277Z Download action repository 'actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1' (SHA:4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1)
+2026-11-12T04:04:32.9591923Z Complete job name: instrumentation
+2026-11-12T04:04:33.0260013Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-12T04:04:33.0260439Z with:
+2026-11-12T04:04:33.0260597Z   repository: aresmaeily2/UCMAS
+2026-11-12T04:04:33.0262562Z   token: ***
+2026-11-12T04:04:33.0262699Z   ssh-strict: true
+2026-11-12T04:04:33.0262837Z   ssh-user: git
+2026-11-12T04:04:33.0262977Z   persist-credentials: true
+2026-11-12T04:04:33.0263129Z   clean: true
+2026-11-12T04:04:33.0263283Z   sparse-checkout-cone-mode: true
+2026-11-12T04:04:33.0263483Z   fetch-depth: 1
+2026-11-12T04:04:33.0263635Z   fetch-tags: false
+2026-11-12T04:04:33.0263773Z   show-progress: true
+2026-11-12T04:04:33.0263932Z   lfs: false
+2026-11-12T04:04:33.0264074Z   submodules: false
+2026-11-12T04:04:33.0264215Z   set-safe-directory: true
+2026-11-12T04:04:33.0264580Z ##[endgroup]
+2026-11-12T04:04:33.2945046Z Syncing repository: aresmaeily2/UCMAS
+2026-11-12T04:04:33.2946369Z ##[group]Getting Git version info
+2026-11-12T04:04:33.2946809Z Working directory is '/home/runner/work/UCMAS/UCMAS'
+2026-11-12T04:04:33.2947301Z [command]/usr/bin/git version
+2026-11-12T04:04:33.3001137Z git version 2.56.0
+2026-11-12T04:04:33.3053340Z ##[endgroup]
+2026-11-12T04:04:33.3079129Z Temporarily overriding HOME='/home/runner/work/_temp/ea8c1e13-43db-4e0f-8343-38167cfaa757' before making global git config changes
+2026-11-12T04:04:33.3079790Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-12T04:04:33.3080344Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCMAS/UCMAS
+2026-11-12T04:04:33.3154675Z Deleting the contents of '/home/runner/work/UCMAS/UCMAS'
+2026-11-12T04:04:33.3156105Z ##[group]Initializing the repository
+2026-11-12T04:04:33.3156612Z [command]/usr/bin/git init /home/runner/work/UCMAS/UCMAS
+2026-11-12T04:04:33.3289421Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-12T04:04:33.3313305Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-12T04:04:33.3321846Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-12T04:04:33.3331264Z hint: call:
+2026-11-12T04:04:33.3331873Z hint:
+2026-11-12T04:04:33.3332500Z hint: 	git config --global init.defaultBranch <name>
+2026-11-12T04:04:33.3332994Z hint:
+2026-11-12T04:04:33.3333493Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-12T04:04:33.3334129Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-12T04:04:33.3334708Z hint:
+2026-11-12T04:04:33.3335063Z hint: 	git branch -m <name>
+2026-11-12T04:04:33.3335433Z hint:
+2026-11-12T04:04:33.3335954Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-12T04:04:33.3336922Z Initialized empty Git repository in /home/runner/work/UCMAS/UCMAS/.git/
+2026-11-12T04:04:33.3356426Z [command]/usr/bin/git remote add origin https://github.com/aresmaeily2/UCMAS
+2026-11-12T04:04:33.3418179Z ##[endgroup]
+2026-11-12T04:04:33.3418891Z ##[group]Disabling automatic garbage collection
+2026-11-12T04:04:33.3419666Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-12T04:04:33.3503508Z ##[endgroup]
+2026-11-12T04:04:33.3504179Z ##[group]Setting up auth
+2026-11-12T04:04:33.3504962Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-12T04:04:33.3577498Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-12T04:04:33.4048263Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-12T04:04:33.4081371Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-12T04:04:33.4347773Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-12T04:04:33.4412009Z ##[endgroup]
+2026-11-12T04:04:33.4413038Z ##[group]Fetching the repository
+2026-11-12T04:04:33.4418200Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3b945b68c7db449c8635f601a56ec0127c4f4daf:refs/remotes/origin/feat/ucmas-abacus-mvp
+2026-11-12T04:04:34.6593265Z From https://github.com/aresmaeily2/UCMAS
+2026-11-12T04:04:34.6653870Z  * [new ref]         3b945b68c7db449c8635f601a56ec0127c4f4daf -> origin/feat/ucmas-abacus-mvp
+2026-11-12T04:04:34.6658412Z ##[endgroup]
+2026-11-12T04:04:34.6660362Z ##[group]Determining the checkout info
+2026-11-12T04:04:34.6661661Z ##[endgroup]
+2026-11-12T04:04:34.6661899Z [command]/usr/bin/git sparse-checkout disable
+2026-11-12T04:04:34.6799045Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-12T04:04:34.7585680Z ##[group]Checking out the ref
+2026-11-12T04:04:34.7587274Z [command]/usr/bin/git checkout --progress --force -B feat/ucmas-abacus-mvp refs/remotes/origin/feat/ucmas-abacus-mvp
+2026-11-12T04:04:34.7986061Z Switched to a new branch 'feat/ucmas-abacus-mvp'
+2026-11-12T04:04:34.7990458Z branch 'feat/ucmas-abacus-mvp' set up to track 'origin/feat/ucmas-abacus-mvp'.
+2026-11-12T04:04:34.8004626Z ##[endgroup]
+2026-11-12T04:04:34.8051770Z [command]/usr/bin/git log -1 --format=%H
+2026-11-12T04:04:34.8091995Z 3b945b68c7db449c8635f601a56ec0127c4f4daf
+2026-11-12T04:04:34.8514952Z ##[group]Run actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12
+2026-11-12T04:04:34.8515405Z with:
+2026-11-12T04:04:34.8515541Z   distribution: temurin
+2026-11-12T04:04:34.8515689Z   java-version: 21
+2026-11-12T04:04:34.8515826Z   java-package: jdk
+2026-11-12T04:04:34.8515975Z   check-latest: false
+2026-11-12T04:04:34.8516114Z   server-id: github
+2026-11-12T04:04:34.8516255Z   server-username: GITHUB_ACTOR
+2026-11-12T04:04:34.8516421Z   server-password: GITHUB_TOKEN
+2026-11-12T04:04:34.8516605Z   overwrite-settings: true
+2026-11-12T04:04:34.8516757Z   job-status: success
+2026-11-12T04:04:34.8518340Z   token: ***
+2026-11-12T04:04:34.8518478Z ##[endgroup]
+2026-11-12T04:04:34.9953843Z ##[group]Installed distributions
+2026-11-12T04:04:35.0050117Z (node:2053) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-12T04:04:35.0051380Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-12T04:04:35.0052135Z Resolved Java 21.0.13+9 from tool-cache
+2026-11-12T04:04:35.0082093Z Setting Java 21.0.13+9 as the default
+2026-11-12T04:04:35.0082814Z Creating toolchains.xml for JDK version 21 from temurin
+2026-11-12T04:04:35.0105475Z Writing to /home/runner/.m2/toolchains.xml
+2026-11-12T04:04:35.0106043Z 
+2026-11-12T04:04:35.0106590Z Java configuration:
+2026-11-12T04:04:35.0108586Z   Distribution: temurin
+2026-11-12T04:04:35.0108826Z   Version: 21.0.13+9
+2026-11-12T04:04:35.0109130Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:04:35.0109384Z 
+2026-11-12T04:04:35.0109874Z ##[endgroup]
+2026-11-12T04:04:35.0147779Z Creating settings.xml with server-id: github
+2026-11-12T04:04:35.0148551Z Writing to /home/runner/.m2/settings.xml
+2026-11-12T04:04:35.0599977Z ##[group]Run gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70
+2026-11-12T04:04:35.0600262Z with:
+2026-11-12T04:04:35.0600408Z   gradle-version: wrapper
+2026-11-12T04:04:35.0600563Z   cache-read-only: false
+2026-11-12T04:04:35.0600712Z   cache-disabled: false
+2026-11-12T04:04:35.0601168Z   cache-write-only: false
+2026-11-12T04:04:35.0601354Z   cache-overwrite-existing: false
+2026-11-12T04:04:35.0601554Z   gradle-home-cache-includes: caches
+notifications
+
+2026-11-12T04:04:35.0601769Z   gradle-home-cache-cleanup: false
+2026-11-12T04:04:35.0601948Z   add-job-summary: always
+2026-11-12T04:04:35.0602113Z   add-job-summary-as-pr-comment: never
+2026-11-12T04:04:35.0602293Z   dependency-graph: disabled
+2026-11-12T04:04:35.0602473Z   dependency-graph-continue-on-failure: true
+2026-11-12T04:04:35.0602663Z   build-scan-publish: false
+2026-11-12T04:04:35.0602826Z   validate-wrappers: false
+2026-11-12T04:04:35.0602984Z   generate-job-summary: true
+2026-11-12T04:04:35.0603209Z   gradle-home-cache-strict-match: false
+2026-11-12T04:04:35.0603392Z   workflow-job-context: null
+2026-11-12T04:04:35.0604977Z   github-token: ***
+2026-11-12T04:04:35.0605111Z env:
+2026-11-12T04:04:35.0605303Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:04:35.0605602Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:04:35.0605828Z ##[endgroup]
+2026-11-12T04:04:35.3033854Z (node:2065) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-12T04:04:35.3039258Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-12T04:04:39.5922326Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-11-12T04:04:39.5923402Z ##[group]Restore Gradle state from cache
+2026-11-12T04:04:39.6987045Z ##[warning]Failed to restore gradle-home-v1|Linux|instrumentation[5df42585ae8f8da228c604b8b4e8707c]-3b945b68c7db449c8635f601a56ec0127c4f4daf: Error: Cache service responded with 400
+2026-11-12T04:04:39.7024473Z Gradle User Home cache not found. Will initialize empty.
+2026-11-12T04:04:39.7025263Z ##[endgroup]
+2026-11-12T04:04:39.7169103Z ##[group]Run sudo chmod 666 /dev/kvm || true
+2026-11-12T04:04:39.7169402Z [36;1msudo chmod 666 /dev/kvm || true[0m
+2026-11-12T04:04:39.7169764Z [36;1mls -la /dev/kvm[0m
+2026-11-12T04:04:39.7217793Z shell: /usr/bin/bash -e {0}
+2026-11-12T04:04:39.7217995Z env:
+2026-11-12T04:04:39.7218210Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:04:39.7218507Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:04:39.7218767Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-12T04:04:39.7218964Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-12T04:04:39.7219150Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-12T04:04:39.7219418Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-12T04:04:39.7219710Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-12T04:04:39.7219914Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-12T04:04:39.7220149Z ##[endgroup]
+2026-11-12T04:04:39.7435784Z crw-rw-rw- 1 root kvm 10, 232 Nov 12 04:04 /dev/kvm
+2026-11-12T04:04:39.7473325Z ##[group]Run ./gradlew assembleDebug assembleDebugAndroidTest --stacktrace
+2026-11-12T04:04:39.7473715Z [36;1m./gradlew assembleDebug assembleDebugAndroidTest --stacktrace[0m
+2026-11-12T04:04:39.7517239Z shell: /usr/bin/bash -e {0}
+2026-11-12T04:04:39.7517413Z env:
+2026-11-12T04:04:39.7517612Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:04:39.7517906Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:04:39.7518163Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-12T04:04:39.7518364Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-12T04:04:39.7518553Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-12T04:04:39.7518822Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-12T04:04:39.7519116Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-12T04:04:39.7519317Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-12T04:04:39.7519539Z ##[endgroup]
+2026-11-12T04:04:40.6633368Z Downloading https://services.gradle.org/distributions/gradle-8.7-bin.zip
+2026-11-12T04:04:44.9033061Z ............10%.............20%.............30%.............40%............50%.............60%.............70%.............80%.............90%............100%
+2026-11-12T04:04:46.4486900Z 
+2026-11-12T04:04:46.4513226Z Welcome to Gradle 8.7!
+2026-11-12T04:04:46.4513474Z 
+2026-11-12T04:04:46.4513605Z Here are the highlights of this release:
+2026-11-12T04:04:46.4513949Z  - Compiling and testing with Java 22
+2026-11-12T04:04:46.4514276Z  - Cacheable Groovy script compilation
+2026-11-12T04:04:46.4514590Z  - New methods in lazy collection properties
+2026-11-12T04:04:46.4514795Z 
+2026-11-12T04:04:46.4515002Z For more details see https://docs.gradle.org/8.7/release-notes.html
+2026-11-12T04:04:46.4515290Z 
+2026-11-12T04:04:46.8543641Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-11-12T04:06:01.4503196Z Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+2026-11-12T04:06:01.9568199Z > Task :app:preBuild UP-TO-DATE
+2026-11-12T04:06:01.9592002Z > Task :app:preDebugBuild UP-TO-DATE
+2026-11-12T04:06:02.0502737Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-11-12T04:06:02.0521137Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-11-12T04:06:02.0541369Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+2026-11-12T04:06:02.1477742Z > Task :app:generateDebugBuildConfig
+2026-11-12T04:06:28.4551061Z 
+2026-11-12T04:06:28.4570409Z > Task :core-domain:compileKotlin
+2026-11-12T04:06:28.4604633Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/adaptive/AdaptiveEngine.kt:262:52 Elvis operator (?:) always returns the left operand of non-nullable type Long?
+2026-11-12T04:06:28.4644720Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/curriculum/Curriculum.kt:180:13 Variable 'isAddition' is never used
+2026-11-12T04:06:28.4668003Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/exercises/ExerciseBank.kt:597:79 Parameter 'level' is never used
+2026-11-12T04:06:28.4684245Z w: file:///home/runner/work/UCMAS/UCMAS/core-domain/src/main/kotlin/ir/abacus/kids/domain/exercises/ExerciseBank.kt:651:79 Parameter 'level' is never used
+2026-11-12T04:06:28.5501031Z 
+2026-11-12T04:06:28.5517139Z > Task :core-domain:compileJava NO-SOURCE
+2026-11-12T04:06:28.5517647Z > Task :core-domain:processResources NO-SOURCE
+2026-11-12T04:06:28.5518144Z > Task :core-domain:classes UP-TO-DATE
+2026-11-12T04:06:28.5537267Z > Task :core-domain:jar
+2026-11-12T04:06:30.3503808Z > Task :app:checkDebugAarMetadata
+2026-11-12T04:06:30.3541515Z > Task :app:generateDebugResValues
+2026-11-12T04:06:30.7482098Z > Task :app:mapDebugSourceSetPaths
+2026-11-12T04:06:30.7522589Z > Task :app:generateDebugResources
+2026-11-12T04:06:33.7491280Z > Task :app:packageDebugResources
+2026-11-12T04:06:33.7511675Z > Task :app:mergeDebugResources
+2026-11-12T04:06:36.7524053Z > Task :app:createDebugCompatibleScreenManifests
+2026-11-12T04:06:36.7582097Z > Task :app:extractDeepLinksDebug
+2026-11-12T04:06:36.9487927Z > Task :app:parseDebugLocalResources
+2026-11-12T04:06:37.1477759Z > Task :app:processDebugMainManifest
+2026-11-12T04:06:37.2491292Z > Task :app:processDebugManifest
+2026-11-12T04:06:41.1482558Z > Task :app:processDebugManifestForPackage
+2026-11-12T04:06:41.1484707Z > Task :app:javaPreCompileDebug
+2026-11-12T04:06:42.4485083Z > Task :app:mergeDebugShaders
+2026-11-12T04:06:42.4501970Z > Task :app:compileDebugShaders NO-SOURCE
+2026-11-12T04:06:42.4521677Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-11-12T04:06:42.5511956Z > Task :app:mergeDebugAssets
+2026-11-12T04:06:42.6490091Z > Task :app:compressDebugAssets
+2026-11-12T04:06:42.6522108Z > Task :app:desugarDebugFileDependencies
+2026-11-12T04:06:44.0503062Z > Task :app:processDebugResources
+2026-11-12T04:06:44.1502474Z > Task :app:checkDebugDuplicateClasses
+2026-11-12T04:06:48.7490783Z > Task :app:mergeDebugStartupProfile
+2026-11-12T04:06:55.9492014Z > Task :app:kspDebugKotlin
+2026-11-12T04:07:18.7492002Z > Task :app:mergeExtDexDebug
+2026-11-12T04:07:47.2534539Z > Task :app:mergeLibDexDebug
+2026-11-12T04:07:47.2583745Z > Task :app:mergeDebugJniLibFolders
+2026-11-12T04:07:47.8488471Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2026-11-12T04:07:47.8501857Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2026-11-12T04:07:50.3502038Z > Task :app:validateSigningDebug
+2026-11-12T04:07:50.3535447Z > Task :app:writeDebugAppMetadata
+2026-11-12T04:07:50.4481998Z > Task :app:writeDebugSigningConfigVersions
+2026-11-12T04:07:50.4561933Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2026-11-12T04:07:57.1485156Z > Task :app:processDebugAndroidTestManifest
+2026-11-12T04:07:57.2478743Z > Task :app:generateDebugAndroidTestBuildConfig
+2026-11-12T04:07:57.2522046Z > Task :app:checkDebugAndroidTestAarMetadata
+2026-11-12T04:07:57.3482052Z > Task :app:generateDebugAndroidTestResValues FROM-CACHE
+2026-11-12T04:07:57.4485526Z > Task :app:mapDebugAndroidTestSourceSetPaths
+2026-11-12T04:07:57.5482033Z > Task :app:generateDebugAndroidTestResources
+2026-11-12T04:07:59.3492263Z > Task :app:mergeDebugAndroidTestResources
+2026-11-12T04:07:59.9522150Z > Task :app:processDebugAndroidTestResources
+2026-11-12T04:07:59.9543228Z > Task :app:javaPreCompileDebugAndroidTest
+2026-11-12T04:07:59.9585004Z > Task :app:mergeDebugAndroidTestShaders
+2026-11-12T04:07:59.9603204Z > Task :app:compileDebugAndroidTestShaders NO-SOURCE
+2026-11-12T04:07:59.9643108Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+2026-11-12T04:08:00.1478751Z > Task :app:mergeDebugAndroidTestAssets
+2026-11-12T04:08:00.1522071Z > Task :app:compressDebugAndroidTestAssets
+2026-11-12T04:08:00.1532041Z > Task :app:desugarDebugAndroidTestFileDependencies FROM-CACHE
+2026-11-12T04:08:01.1487866Z > Task :app:checkDebugAndroidTestDuplicateClasses
+2026-11-12T04:08:09.8492166Z > Task :app:compileDebugKotlin
+2026-11-12T04:08:14.9477991Z > Task :app:mergeExtDexDebugAndroidTest
+2026-11-12T04:08:14.9522629Z > Task :app:mergeLibDexDebugAndroidTest
+2026-11-12T04:08:14.9609908Z > Task :app:mergeDebugAndroidTestJniLibFolders
+2026-11-12T04:08:15.1492012Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+2026-11-12T04:08:15.1496745Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+2026-11-12T04:08:15.2485425Z > Task :app:validateSigningDebugAndroidTest
+2026-11-12T04:08:15.2511875Z > Task :app:writeDebugAndroidTestSigningConfigVersions
+2026-11-12T04:08:26.1486956Z 
+2026-11-12T04:08:26.1530945Z > Task :app:compileDebugKotlin
+2026-11-12T04:08:26.1531704Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/audio/LessonAudio.kt:42:23 Parameter 'isCorrect' is never used
+2026-11-12T04:08:26.1552835Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/data/sync/SyncManager.kt:75:23 Variable 'result' is never used
+2026-11-12T04:08:26.1571070Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/design/Components.kt:176:9 Variable 'spec' is never used
+2026-11-12T04:08:26.1591850Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt:507:46 Unnecessary safe call on a non-null receiver of type LessonFeedback?
+2026-11-12T04:08:26.1593447Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeScreens.kt:601:35 Unnecessary safe call on a non-null receiver of type PracticeCheckResult?
+2026-11-12T04:08:26.1611311Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeViewModel.kt:373:13 Variable 'phase' is never used
+2026-11-12T04:08:26.1631951Z w: file:///home/runner/work/UCMAS/UCMAS/app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeViewModel.kt:399:23 Parameter 'reasonFa' is never used
+2026-11-12T04:08:38.4487289Z 
+2026-11-12T04:08:38.4513650Z > Task :app:compileDebugJavaWithJavac
+2026-11-12T04:08:41.6482271Z > Task :app:dexBuilderDebug
+2026-11-12T04:08:41.7487558Z > Task :app:mergeDebugGlobalSynthetics
+2026-11-12T04:08:41.7533668Z > Task :app:processDebugJavaRes
+2026-11-12T04:08:42.5492176Z > Task :app:mergeProjectDexDebug
+2026-11-12T04:08:42.7494809Z > Task :app:bundleDebugClassesToCompileJar
+2026-11-12T04:08:42.9477193Z > Task :app:mergeDebugJavaResource
+2026-11-12T04:08:45.0479940Z > Task :app:packageDebug
+2026-11-12T04:08:45.0512032Z > Task :app:createDebugApkListingFileRedirect
+2026-11-12T04:08:45.0551711Z > Task :app:assembleDebug
+2026-11-12T04:08:45.1477947Z > Task :app:kspDebugAndroidTestKotlin
+2026-11-12T04:08:52.5482070Z > Task :app:compileDebugAndroidTestKotlin
+2026-11-12T04:08:53.0480770Z > Task :app:compileDebugAndroidTestJavaWithJavac
+2026-11-12T04:08:53.3477008Z > Task :app:dexBuilderDebugAndroidTest
+2026-11-12T04:08:53.4492154Z > Task :app:mergeDebugAndroidTestGlobalSynthetics FROM-CACHE
+2026-11-12T04:08:53.4531808Z > Task :app:processDebugAndroidTestJavaRes
+2026-11-12T04:08:53.5515066Z > Task :app:mergeProjectDexDebugAndroidTest
+2026-11-12T04:08:53.5536890Z > Task :app:mergeDebugAndroidTestJavaResource
+2026-11-12T04:08:53.6492160Z > Task :app:packageDebugAndroidTest
+2026-11-12T04:08:53.6502756Z > Task :app:createDebugAndroidTestApkListingFileRedirect
+2026-11-12T04:08:53.6521510Z > Task :app:assembleDebugAndroidTest
+2026-11-12T04:08:53.8246120Z 
+2026-11-12T04:08:53.8264722Z BUILD SUCCESSFUL in 4m 13s
+2026-11-12T04:08:53.8291842Z 71 actionable tasks: 68 executed, 3 from cache
+2026-11-12T04:08:54.1744197Z ##[group]Run ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+2026-11-12T04:08:54.1744620Z with:
+2026-11-12T04:08:54.1744808Z   api-level: 30
+2026-11-12T04:08:54.1745007Z   target: google_apis
+2026-11-12T04:08:54.1745205Z   arch: x86_64
+2026-11-12T04:08:54.1745396Z   profile: pixel_5
+2026-11-12T04:08:54.1745604Z   force-avd-creation: false
+2026-11-12T04:08:54.1746091Z   emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+2026-11-12T04:08:54.1746838Z   disable-animations: true
+2026-11-12T04:08:54.1765621Z   script: ./gradlew installDebug installDebugAndroidTest --stacktrace
+# فاز ۷ (درس run #84/#86): دو فراخوانی مجزا — اول آزمون‌های مسیر اصلی
+# (سفر + کارایی) تا شواهد حیاتی تولید و pull شود؛ آخرِ کار probe صوتی
+# (اطلاعاتی، با timeout شل ۱۸۰ ثانیه) — AudioAvailabilityInstrumentedTest
+# فقط اندازه‌گیری است و گیت کیفیت نیست؛ شکست/گیر آن نباید شواهد مسیر
+# اصلی یا CI را خراب کند (گوینده سیستم روی شبیه‌ساز -noaudio ممکن است
+# init ندهد یا کند باشد — ثبت صادقانه L-2).
+adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest,ir.abacus.kids.AbacusTouchTargetTest,ir.abacus.kids.AbacusTouchNonInteractiveTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
+# fix 19: pull شواهد «قبل از» verdict انجام می‌شود تا در شکستِ آزمون هم شواهد کامل
+# (فایل failure-context با درخت کامل + logcat + اسکرین‌شات‌های ثبت‌شده) آپلود شود (run #72: شواهد از دست رفت)
+mkdir -p ./device-capture
+adb root
+adb wait-for-device
+adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
+adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
+adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
+# p1b1-diag: نسخه کامل stdout در device-capture هم آرشیو شود تا در صورت موفقیت آپلود، همه شواهد در دسترس باشد
+cp ./device-capture-instrument-stdout.txt ./device-capture/instrument-stdout.txt 2>/dev/null || true
+adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
+adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
+adb shell getprop ro.build.version.release >> ./device-capture/device-metadata.txt
+adb shell getprop ro.build.version.sdk >> ./device-capture/device-metadata.txt
+adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
+adb shell wm size >> ./device-capture/device-metadata.txt
+adb shell wm density >> ./device-capture/device-metadata.txt
+find ./device-capture -name '*.png' | wc -l
+# fix 15: در خروجی am instrument -wِ کاملاً موفق فقط «OK (n tests)» می‌آید؛ خط‌های Failures:/Errors: فقط هنگام شکست چاپ می‌شوند (درس run #64 — ۷/۷ پاس ولی verdict سبز نشد)
+# verdict فقط روی آزمون‌های مسیر اصلی است (probe صوتی جداگانه و اطلاعاتی است)
+# p1b1-diag (درس run #199: tail-40 فقط آخرین dump را می‌گیرد و stdout به‌دلیل سهمیه آپلود نمی‌شود؛ درس run #201: قالب خط per-test در am instrument متغیر است؛ درس run #205: خط exception بلافاصله بعد از «Error in» می‌آید) —
+# در شکست: خطوط شناسه‌دار + خطوط declaration استثنا + خطوط پیام assert + origins استک چاپ می‌شود
+grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+# fix 16: اسکرین‌شات تکراری (فریم کهنه takeScreenshot) شواهد را بی‌اعتبار می‌کند (run #66: دو جفت یکسان)
+# fix 17: هر خط در شل جدا اجرا می‌شود (fix 9) — متغیر بین خط‌ها باقی نمی‌ماند؛ verdict باید تک‌خطی و خودبسنده باشد (باطل‌شدن verdict در run #68)
+# p1b1-fix: در صورت تکرار، نام فایل‌های هم‌md5 چاپ می‌شود تا ریشه‌یابی فریم کهنه ممکن باشد (run #197)
+test "$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | wc -l)" -eq 0 && echo "NO_DUPLICATE_SCREENSHOTS" || { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:"; d=$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d); for h in $d; do md5sum ./device-capture/screenshots/*.png | grep "^$h"; done; exit 1; }
+test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
+
+2026-11-12T04:08:54.1784265Z   cores: 2
+2026-11-12T04:08:54.1784481Z   avd-name: test
+2026-11-12T04:08:54.1784710Z   emulator-boot-timeout: 600
+2026-11-12T04:08:54.1784966Z   emulator-port: 5554
+2026-11-12T04:08:54.1785205Z   disable-spellchecker: false
+2026-11-12T04:08:54.1785474Z   disable-linux-hw-accel: auto
+2026-11-12T04:08:54.1785745Z   enable-hw-keyboard: false
+2026-11-12T04:08:54.1785993Z   channel: stable
+2026-11-12T04:08:54.1786207Z env:
+2026-11-12T04:08:54.1786515Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:08:54.1787031Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:08:54.1787456Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-12T04:08:54.1787773Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-12T04:08:54.1788082Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-12T04:08:54.1788537Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-12T04:08:54.1789035Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-12T04:08:54.1789382Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-12T04:08:54.1789658Z ##[endgroup]
+2026-11-12T04:08:54.2771197Z ##[group]Configure emulator
+2026-11-12T04:08:54.2822556Z API level: 30
+2026-11-12T04:08:54.2867490Z System image API level: 30
+2026-11-12T04:08:54.2878528Z target: google_apis
+2026-11-12T04:08:54.2914640Z CPU architecture: x86_64
+2026-11-12T04:08:54.2935545Z Hardware profile: pixel_5
+2026-11-12T04:08:54.2966595Z Cores: 2
+2026-11-12T04:08:54.3017018Z RAM size: 
+2026-11-12T04:08:54.3377033Z Heap size: 
+2026-11-12T04:08:54.3391704Z SD card path or size: 
+2026-11-12T04:08:54.3421954Z Disk size: 
+2026-11-12T04:08:54.3457525Z AVD name: test
+2026-11-12T04:08:54.3481854Z force avd creation: false
+2026-11-12T04:08:54.3490512Z Emulator boot timeout: 600
+2026-11-12T04:08:54.3511732Z emulator port: 5554
+2026-11-12T04:08:54.3531754Z emulator options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+2026-11-12T04:08:54.3533056Z disable animations: true
+2026-11-12T04:08:54.3551797Z disable spellchecker: false
+2026-11-12T04:08:54.3574692Z disable Linux hardware acceleration: false
+2026-11-12T04:08:54.3611749Z enable hardware keyboard: false
+2026-11-12T04:08:54.3612272Z Channel: 0 (stable)
+2026-11-12T04:08:54.3688248Z Script:
+2026-11-12T04:08:54.3703088Z ./gradlew installDebug installDebugAndroidTest --stacktrace
+2026-11-12T04:08:54.3722828Z adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest,ir.abacus.kids.AbacusTouchTargetTest,ir.abacus.kids.AbacusTouchNonInteractiveTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+2026-11-12T04:08:54.3774401Z grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+2026-11-12T04:08:54.3813253Z timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+2026-11-12T04:08:54.3815167Z grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
+2026-11-12T04:08:54.3831552Z mkdir -p ./device-capture
+2026-11-12T04:08:54.3851457Z adb root
+2026-11-12T04:08:54.3871419Z adb wait-for-device
+2026-11-12T04:08:54.3872239Z adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
+2026-11-12T04:08:54.3895968Z adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
+2026-11-12T04:08:54.3911622Z adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+2026-11-12T04:08:54.3971711Z cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
+2026-11-12T04:08:54.3992014Z cp ./device-capture-instrument-stdout.txt ./device-capture/instrument-stdout.txt 2>/dev/null || true
+2026-11-12T04:08:54.3992891Z adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+2026-11-12T04:08:54.4011530Z adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
+2026-11-12T04:08:54.4031697Z adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
+2026-11-12T04:08:54.4051225Z adb shell getprop ro.build.version.release >> ./device-capture/device-metadata.txt
+2026-11-12T04:08:54.4061726Z adb shell getprop ro.build.version.sdk >> ./device-capture/device-metadata.txt
+2026-11-12T04:08:54.4081513Z adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
+2026-11-12T04:08:54.4101483Z adb shell wm size >> ./device-capture/device-metadata.txt
+2026-11-12T04:08:54.4121380Z adb shell wm density >> ./device-capture/device-metadata.txt
+2026-11-12T04:08:54.4122103Z find ./device-capture -name '*.png' | wc -l
+2026-11-12T04:08:54.4147793Z grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-12T04:08:54.4174921Z find ./device-capture -name '*.png' | wc -l | xargs test 10 -le && echo "SCREENSHOTS_OK (>=10)" || { echo "SCREENSHOTS_MISSING — job must fail so evidence stays honest"; exit 1; }
+2026-11-12T04:08:54.4192625Z test "$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d | wc -l)" -eq 0 && echo "NO_DUPLICATE_SCREENSHOTS" || { echo "DUPLICATE_SCREENSHOTS — stale-frame evidence not honest; duplicate files:"; d=$(md5sum ./device-capture/screenshots/*.png | awk '{print $1}' | sort | uniq -d); for h in $d; do md5sum ./device-capture/screenshots/*.png | grep "^$h"; done; exit 1; }
+2026-11-12T04:08:54.4194594Z test -f ./device-capture/reports/abacus_touch_path_emulator.txt && echo "PERF_REPORT_OK" || { echo "PERF_REPORT_MISSING"; exit 1; }
+2026-11-12T04:08:54.4211938Z test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
+2026-11-12T04:08:54.4231420Z Pre emulator launch script:
+2026-11-12T04:08:54.4251970Z ##[endgroup]
+2026-11-12T04:08:54.4271756Z ##[group]Install Android SDK
+2026-11-12T04:08:54.4272431Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2026-11-12T04:09:03.5513703Z Installing latest build tools, platform tools, and platform.
+2026-11-12T04:09:03.5523814Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-30'> /dev/null
+2026-11-12T04:09:10.3823089Z Installing latest emulator.
+2026-11-12T04:09:10.3837649Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2026-11-12T04:09:25.5447629Z Installing system images.
+2026-11-12T04:09:25.5457483Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-30;google_apis;x86_64' --channel=0 > /dev/null
+2026-11-12T04:10:17.5978791Z ##[endgroup]
+2026-11-12T04:10:17.5982219Z ##[group]Create AVD
+2026-11-12T04:10:17.5984432Z Creating AVD.
+2026-11-12T04:10:17.6022211Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-30;google_apis;x86_64' --device 'pixel_5'
+2026-11-12T04:10:18.5666193Z Loading local repository...                                                     
+2026-11-12T04:10:18.6328487Z [=========                              ] 25% Loading local repository...       
+2026-11-12T04:10:18.6331826Z Auto-selecting single ABI x86_64
+2026-11-12T04:10:19.1227580Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+2026-11-12T04:10:19.1246053Z ##[endgroup]
+2026-11-12T04:10:19.1246506Z ##[group]Launch Emulator
+2026-11-12T04:10:19.1253944Z Starting emulator.
+2026-11-12T04:10:19.1263340Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none &
+2026-11-12T04:10:19.1732016Z INFO         | Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+2026-11-12T04:10:19.1735020Z INFO         | Graphics backend: gfxstream
+2026-11-12T04:10:19.1735919Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-30/google_apis/x86_64/
+2026-11-12T04:10:19.5141192Z INFO         | Saving last run QEMU version for the AVD to 2
+2026-11-12T04:10:19.5151651Z WARNING      | Please update the emulator to one that supports the feature(s): Vulkan
+2026-11-12T04:10:19.5152166Z INFO         | Guest GLES Driver: Auto (ext controls)
+2026-11-12T04:10:19.5152760Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+2026-11-12T04:10:19.5153352Z INFO         | Checking system compatibility:
+2026-11-12T04:10:19.5154092Z INFO         |   Checking: hasSufficientDiskSpace
+2026-11-12T04:10:19.5154552Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+2026-11-12T04:10:19.5154994Z INFO         |   Checking: hasSufficientHwGpu
+2026-11-12T04:10:19.5155428Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+2026-11-12T04:10:19.5155882Z INFO         |   Checking: hasSufficientSystem
+2026-11-12T04:10:19.5156408Z INFO         |      Warning: AVD 'test' will run more smoothly with 4 CPU cores (currently using 2)
+2026-11-12T04:10:19.5157015Z USER_WARNING | AVD 'test' will run more smoothly with 4 CPU cores (currently using 2).
+2026-11-12T04:10:19.5157887Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+2026-11-12T04:10:19.5158714Z WARNING      | FeatureControl is requesting a non existing feature.
+2026-11-12T04:10:20.7292412Z ERROR        | Unable to connect to adb daemon on port: 5037
+2026-11-12T04:10:20.7297255Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.2.13.db, detection is enabled for process: 2956
+2026-11-12T04:10:20.7298094Z INFO         | Initializing gfxstream backend
+2026-11-12T04:10:20.7405736Z INFO         | startOpenglesRendererImpl: gpu info
+2026-11-12T04:10:20.7406046Z INFO         | 
+2026-11-12T04:10:20.7413732Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+2026-11-12T04:10:20.7415273Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+2026-11-12T04:10:20.7436148Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+2026-11-12T04:10:20.7437353Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+2026-11-12T04:10:20.7438227Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+2026-11-12T04:10:20.7457180Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+2026-11-12T04:10:20.7588866Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+2026-11-12T04:10:20.7589428Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+2026-11-12T04:10:20.7973064Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+2026-11-12T04:10:20.8200693Z INFO         | SharedLibrary::open for [libX11]
+2026-11-12T04:10:20.8205856Z WARNING      | Could not open libX11.so, try libX11.so.6
+2026-11-12T04:10:20.8206221Z INFO         | SharedLibrary::open for [libX11.so.6]
+2026-11-12T04:10:20.8206561Z INFO         | SharedLibrary::open for [libX11-xcb]
+2026-11-12T04:10:20.8206932Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+2026-11-12T04:10:20.8207306Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+2026-11-12T04:10:20.8331735Z INFO         | Initializing VkEmulation features:
+2026-11-12T04:10:20.8332240Z INFO         |     glInteropSupported: false
+2026-11-12T04:10:20.8332697Z INFO         |     useDeferredCommands: true
+2026-11-12T04:10:20.8333174Z INFO         |     createResourceWithRequirements: true
+2026-11-12T04:10:20.8333633Z INFO         |     useVulkanComposition: false
+2026-11-12T04:10:20.8334065Z INFO         |     useVulkanNativeSwapchain: false
+2026-11-12T04:10:20.8334873Z INFO         |     enable guestRenderDoc: false
+2026-11-12T04:10:20.8335306Z INFO         |     ASTC LDR emulation mode: Gpu
+2026-11-12T04:10:20.8335734Z INFO         |     enable ETC2 emulation: true
+2026-11-12T04:10:20.8336159Z INFO         |     enable Ycbcr emulation: false
+2026-11-12T04:10:20.8336576Z INFO         |     guestVulkanOnly: false
+2026-11-12T04:10:20.8336994Z INFO         |     useDedicatedAllocations: false
+2026-11-12T04:10:20.8337432Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+2026-11-12T04:10:20.8338068Z INFO         |     enableProtectedMemoryEmulation: false
+2026-11-12T04:10:20.8340809Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+2026-11-12T04:10:20.8341490Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+2026-11-12T04:10:20.8341955Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+2026-11-12T04:10:20.8343154Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+2026-11-12T04:10:20.8345132Z INFO         | Graphics Device Extensions N/A
+2026-11-12T04:10:20.8347938Z INFO         | Disabling sparse binding feature support
+2026-11-12T04:10:20.8415982Z INFO         | Userspace boot properties:
+2026-11-12T04:10:20.8416474Z INFO         |   android.bootanim=0
+2026-11-12T04:10:20.8416896Z INFO         |   android.qemud=1
+2026-11-12T04:10:20.8417495Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+2026-11-12T04:10:20.8418044Z INFO         |   androidboot.hardware=ranchu
+2026-11-12T04:10:20.8418483Z INFO         |   androidboot.hardware.vulkan=ranchu
+2026-11-12T04:10:20.8418930Z INFO         |   androidboot.serialno=EMULATOR37X2X13X0
+2026-11-12T04:10:20.8419547Z INFO         |   androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1
+2026-11-12T04:10:20.8420156Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+2026-11-12T04:10:20.8420596Z INFO         |   androidboot.vbmeta.size=6144
+2026-11-12T04:10:20.8421234Z INFO         |   qemu=1
+2026-11-12T04:10:20.8421586Z INFO         |   qemu.avd_name=test
+2026-11-12T04:10:20.8421983Z INFO         |   qemu.camera_hq_edge_processing=0
+2026-11-12T04:10:20.8422411Z INFO         |   qemu.camera_protocol_ver=1
+2026-11-12T04:10:20.8422834Z INFO         |   qemu.dalvik.vm.heapsize=512m
+2026-11-12T04:10:20.8423244Z INFO         |   qemu.encrypt=1
+2026-11-12T04:10:20.8423608Z INFO         |   qemu.gles=1
+2026-11-12T04:10:20.8423948Z INFO         |   qemu.gltransport=pipe
+2026-11-12T04:10:20.8424259Z INFO         |   qemu.gltransport.drawFlushInterval=800
+2026-11-12T04:10:20.8424569Z INFO         |   qemu.hwcodec.avcdec=2
+2026-11-12T04:10:20.8424849Z INFO         |   qemu.hwcodec.hevcdec=2
+2026-11-12T04:10:20.8425191Z INFO         |   qemu.hwcodec.vpxdec=2
+2026-11-12T04:10:20.8425577Z INFO         |   qemu.opengles.version=196608
+2026-11-12T04:10:20.8426037Z INFO         |   qemu.settings.system.screen_off_timeout=2147483647
+2026-11-12T04:10:20.8426467Z INFO         |   qemu.skin=1080x2340
+2026-11-12T04:10:20.8427011Z INFO         |   qemu.uirenderer=skiagl
+2026-11-12T04:10:20.8427439Z INFO         |   qemu.virtiowifi=1
+2026-11-12T04:10:20.8427813Z INFO         |   qemu.vsync=60
+2026-11-12T04:10:20.8676876Z WARNING: cannnot unmap ptr 0x7d36d9001000 as it is in the protected range from 0x7d3659000000 to 0x7d36d9200000
+2026-11-12T04:10:20.9582729Z INFO         | Monitoring duration of emulator setup.
+2026-11-12T04:10:22.0170208Z INFO         | Successfully initialized netsim WiFi
+2026-11-12T04:10:22.0204771Z INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 
+2026-11-12T04:10:22.0205945Z INFO         | setDisplayActiveConfig: id:0, 1080x2340
+2026-11-12T04:10:22.0206561Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+2026-11-12T04:10:22.0259302Z INFO         | Loading snapshot 'default_boot'...
+2026-11-12T04:10:22.0292029Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-11-12T04:10:22.0469744Z WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+2026-11-12T04:10:22.0470810Z 
+2026-11-12T04:10:22.0491622Z WARNING      | Failed to load snapshot 'default_boot'
+2026-11-12T04:10:22.0492556Z USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+2026-11-12T04:10:22.3605238Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-11-12T04:10:29.1352089Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:29.1391954Z * daemon not running; starting now at tcp:5037
+2026-11-12T04:10:29.6257948Z * daemon started successfully
+2026-11-12T04:10:29.6264460Z adb: device offline
+2026-11-12T04:10:29.6268640Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-12T04:10:31.6282454Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:31.6311929Z adb: device offline
+2026-11-12T04:10:31.6316074Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-12T04:10:33.6380253Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:33.6430808Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-12T04:10:33.6431759Z adb: device offline
+2026-11-12T04:10:35.6497301Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:35.6569401Z adb: device offline
+2026-11-12T04:10:35.6588676Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-12T04:10:37.6631205Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:37.6751412Z 
+2026-11-12T04:10:39.6783074Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:39.7147080Z 
+2026-11-12T04:10:41.7185086Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:41.7333595Z 
+2026-11-12T04:10:43.7372268Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:43.7578436Z 
+2026-11-12T04:10:45.7643024Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:45.8003835Z 
+2026-11-12T04:10:47.8042693Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:47.9292810Z 
+2026-11-12T04:10:49.9392398Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:50.0372813Z 
+2026-11-12T04:10:52.0554405Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:52.2817039Z 
+2026-11-12T04:10:54.2943019Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:54.5174232Z 
+2026-11-12T04:10:56.5262552Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-12T04:10:56.9868008Z 1
+2026-11-12T04:10:56.9928905Z Emulator booted.
+2026-11-12T04:10:57.0022193Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+2026-11-12T04:11:07.3981582Z INFO         | Boot completed in 48160 ms
+2026-11-12T04:11:07.4011652Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+2026-11-12T04:11:10.9853102Z Disabling animations.
+2026-11-12T04:11:10.9968753Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global window_animation_scale 0.0
+2026-11-12T04:11:11.3722650Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global transition_animation_scale 0.0
+2026-11-12T04:11:11.6379203Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global animator_duration_scale 0.0
+2026-11-12T04:11:11.7117845Z ##[endgroup]
+2026-11-12T04:11:11.7161927Z [command]/usr/bin/sh -c ./gradlew installDebug installDebugAndroidTest --stacktrace
+2026-11-12T04:11:15.8778406Z > Task :app:checkKotlinGradlePluginConfigurationErrors
+2026-11-12T04:11:15.8855118Z > Task :app:preBuild UP-TO-DATE
+2026-11-12T04:11:15.8914472Z > Task :core-domain:checkKotlinGradlePluginConfigurationErrors
+2026-11-12T04:11:15.8971406Z > Task :app:preDebugBuild UP-TO-DATE
+2026-11-12T04:11:15.9051460Z > Task :app:generateDebugBuildConfig UP-TO-DATE
+2026-11-12T04:11:16.0797082Z > Task :core-domain:compileKotlin UP-TO-DATE
+2026-11-12T04:11:16.0850999Z > Task :core-domain:compileJava NO-SOURCE
+2026-11-12T04:11:16.0874385Z > Task :core-domain:processResources NO-SOURCE
+2026-11-12T04:11:16.0911514Z > Task :core-domain:classes UP-TO-DATE
+2026-11-12T04:11:16.0972753Z > Task :core-domain:jar UP-TO-DATE
+2026-11-12T04:11:16.2822057Z > Task :app:checkDebugAarMetadata UP-TO-DATE
+2026-11-12T04:11:16.2861578Z > Task :app:generateDebugResValues UP-TO-DATE
+2026-11-12T04:11:16.3802006Z > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+2026-11-12T04:11:16.3822405Z > Task :app:generateDebugResources UP-TO-DATE
+2026-11-12T04:11:16.3922122Z > Task :app:mergeDebugResources UP-TO-DATE
+2026-11-12T04:11:16.3941158Z > Task :app:packageDebugResources UP-TO-DATE
+2026-11-12T04:11:16.3982219Z > Task :app:parseDebugLocalResources UP-TO-DATE
+2026-11-12T04:11:16.4061501Z > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+2026-11-12T04:11:16.4805013Z > Task :app:extractDeepLinksDebug UP-TO-DATE
+2026-11-12T04:11:16.4861613Z > Task :app:processDebugMainManifest UP-TO-DATE
+2026-11-12T04:11:16.4881947Z > Task :app:processDebugManifest UP-TO-DATE
+2026-11-12T04:11:16.4941595Z > Task :app:processDebugManifestForPackage UP-TO-DATE
+2026-11-12T04:11:16.6791981Z > Task :app:processDebugResources UP-TO-DATE
+2026-11-12T04:11:16.8782387Z > Task :app:kspDebugKotlin UP-TO-DATE
+2026-11-12T04:11:16.8849298Z > Task :app:compileDebugKotlin UP-TO-DATE
+2026-11-12T04:11:16.8921891Z > Task :app:javaPreCompileDebug UP-TO-DATE
+2026-11-12T04:11:16.9812389Z > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+2026-11-12T04:11:16.9871671Z > Task :app:mergeDebugShaders UP-TO-DATE
+2026-11-12T04:11:16.9922226Z > Task :app:compileDebugShaders NO-SOURCE
+2026-11-12T04:11:16.9971774Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-11-12T04:11:16.9991505Z > Task :app:mergeDebugAssets UP-TO-DATE
+2026-11-12T04:11:17.0071731Z > Task :app:compressDebugAssets UP-TO-DATE
+2026-11-12T04:11:17.0141845Z > Task :app:desugarDebugFileDependencies UP-TO-DATE
+2026-11-12T04:11:17.0190164Z > Task :app:dexBuilderDebug UP-TO-DATE
+2026-11-12T04:11:17.0222698Z > Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+2026-11-12T04:11:17.0793822Z > Task :app:processDebugJavaRes UP-TO-DATE
+2026-11-12T04:11:17.0812947Z > Task :app:mergeDebugJavaResource UP-TO-DATE
+2026-11-12T04:11:17.0901359Z > Task :app:checkDebugDuplicateClasses UP-TO-DATE
+2026-11-12T04:11:17.0952221Z > Task :app:mergeDebugStartupProfile UP-TO-DATE
+2026-11-12T04:11:17.1805151Z > Task :app:mergeExtDexDebug UP-TO-DATE
+2026-11-12T04:11:17.1853959Z > Task :app:mergeLibDexDebug UP-TO-DATE
+2026-11-12T04:11:17.1904231Z > Task :app:mergeProjectDexDebug UP-TO-DATE
+2026-11-12T04:11:17.1942343Z > Task :app:mergeDebugJniLibFolders UP-TO-DATE
+2026-11-12T04:11:17.1972514Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2026-11-12T04:11:17.2017847Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2026-11-12T04:11:17.2041389Z > Task :app:validateSigningDebug UP-TO-DATE
+2026-11-12T04:11:17.2092305Z > Task :app:writeDebugAppMetadata UP-TO-DATE
+2026-11-12T04:11:17.2111610Z > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+2026-11-12T04:11:17.2185395Z > Task :app:packageDebug UP-TO-DATE
+2026-11-12T04:11:17.2211489Z > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+2026-11-12T04:11:19.1761999Z 
+2026-11-12T04:11:19.1802361Z > Task :app:installDebug
+2026-11-12T04:11:19.1813777Z [EmulatorConsole]: Failed to start Emulator console for 5554
+2026-11-12T04:11:19.1869408Z Installing APK 'app-debug.apk' on 'emulator-5554 - 11' for :app:debug
+2026-11-12T04:11:25.0763325Z Installed on 1 device.
+2026-11-12T04:11:25.0831156Z 
+2026-11-12T04:11:25.0861950Z > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+2026-11-12T04:11:25.0921728Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2026-11-12T04:11:25.1762042Z > Task :app:processDebugAndroidTestManifest UP-TO-DATE
+2026-11-12T04:11:25.1801783Z > Task :app:generateDebugAndroidTestBuildConfig UP-TO-DATE
+2026-11-12T04:11:25.1873022Z > Task :app:checkDebugAndroidTestAarMetadata UP-TO-DATE
+2026-11-12T04:11:25.2796731Z > Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+2026-11-12T04:11:25.2861753Z > Task :app:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+2026-11-12T04:11:25.2921564Z > Task :app:generateDebugAndroidTestResources UP-TO-DATE
+2026-11-12T04:11:25.2961478Z > Task :app:mergeDebugAndroidTestResources UP-TO-DATE
+2026-11-12T04:11:25.3001412Z > Task :app:processDebugAndroidTestResources UP-TO-DATE
+2026-11-12T04:11:25.5766222Z > Task :app:kspDebugAndroidTestKotlin UP-TO-DATE
+2026-11-12T04:11:25.5791684Z > Task :app:compileDebugAndroidTestKotlin UP-TO-DATE
+2026-11-12T04:11:25.5881984Z > Task :app:javaPreCompileDebugAndroidTest UP-TO-DATE
+2026-11-12T04:11:25.5921579Z > Task :app:compileDebugAndroidTestJavaWithJavac UP-TO-DATE
+2026-11-12T04:11:25.6011553Z > Task :app:mergeDebugAndroidTestShaders UP-TO-DATE
+2026-11-12T04:11:25.6091715Z > Task :app:compileDebugAndroidTestShaders NO-SOURCE
+2026-11-12T04:11:25.6143684Z > Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+2026-11-12T04:11:25.6191723Z > Task :app:mergeDebugAndroidTestAssets UP-TO-DATE
+2026-11-12T04:11:25.6211268Z > Task :app:compressDebugAndroidTestAssets UP-TO-DATE
+2026-11-12T04:11:25.6261966Z > Task :app:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+2026-11-12T04:11:25.6341576Z > Task :app:dexBuilderDebugAndroidTest UP-TO-DATE
+2026-11-12T04:11:25.6812019Z > Task :app:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+2026-11-12T04:11:25.6862782Z > Task :app:processDebugAndroidTestJavaRes UP-TO-DATE
+2026-11-12T04:11:25.6891392Z > Task :app:mergeDebugAndroidTestJavaResource UP-TO-DATE
+2026-11-12T04:11:25.6963461Z > Task :app:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+2026-11-12T04:11:25.6991424Z > Task :app:mergeExtDexDebugAndroidTest UP-TO-DATE
+2026-11-12T04:11:25.7031388Z > Task :app:mergeLibDexDebugAndroidTest UP-TO-DATE
+2026-11-12T04:11:25.7047148Z > Task :app:mergeProjectDexDebugAndroidTest UP-TO-DATE
+2026-11-12T04:11:25.7101424Z > Task :app:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+2026-11-12T04:11:25.7121312Z > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+2026-11-12T04:11:25.7141347Z > Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+2026-11-12T04:11:25.7792489Z > Task :app:validateSigningDebugAndroidTest UP-TO-DATE
+2026-11-12T04:11:25.7852102Z > Task :app:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+2026-11-12T04:11:25.7911935Z > Task :app:packageDebugAndroidTest UP-TO-DATE
+2026-11-12T04:11:25.7959216Z > Task :app:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+2026-11-12T04:11:27.7745049Z 
+2026-11-12T04:11:27.7763075Z > Task :app:installDebugAndroidTest
+2026-11-12T04:11:27.7782318Z Installing APK 'app-debug-androidTest.apk' on 'emulator-5554 - 11' for :app:debug-androidTest
+2026-11-12T04:11:28.1804604Z Installed on 1 device.
+2026-11-12T04:11:28.1841393Z 
+2026-11-12T04:11:28.1881838Z BUILD SUCCESSFUL in 16s
+2026-11-12T04:11:28.1922260Z 73 actionable tasks: 4 executed, 69 up-to-date
+2026-11-12T04:11:28.6143918Z [command]/usr/bin/sh -c adb shell am instrument -w -e class ir.abacus.kids.JourneyInstrumentedTest,ir.abacus.kids.AbacusTouchPathPerfTest,ir.abacus.kids.P0R2InstrumentedTest,ir.abacus.kids.AbacusTouchTargetTest,ir.abacus.kids.AbacusTouchNonInteractiveTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-instrument-stdout.txt 2>&1; tail -5 ./device-capture-instrument-stdout.txt
+2026-11-12T04:17:09.5441463Z 
+2026-11-12T04:17:09.5462070Z FAILURES!!!
+2026-11-12T04:17:09.5521456Z Tests run: 18,  Failures: 1
+2026-11-12T04:17:09.5572773Z 
+2026-11-12T04:17:09.5581378Z 
+2026-11-12T04:17:09.5612749Z [command]/usr/bin/sh -c grep -E "OK \(|FAILURES" ./device-capture-instrument-stdout.txt || echo "no verdict lines found"
+2026-11-12T04:17:09.5672076Z FAILURES!!!
+2026-11-12T04:17:09.5723639Z [command]/usr/bin/sh -c timeout 180 adb shell am instrument -w -e class ir.abacus.kids.AudioAvailabilityInstrumentedTest ir.abacus.kids.test/androidx.test.runner.AndroidJUnitRunner > ./device-capture-audio-probe-stdout.txt 2>&1; tail -5 ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: timed out or failed (informational, recorded honestly — L-2)"
+2026-11-12T04:17:10.5134551Z Time: 0.005
+2026-11-12T04:17:10.5135291Z 
+2026-11-12T04:17:10.5135745Z OK (1 test)
+2026-11-12T04:17:10.5135990Z 
+2026-11-12T04:17:10.5136109Z 
+2026-11-12T04:17:10.5161864Z [command]/usr/bin/sh -c grep -E "OK \(|FAILURES" ./device-capture-audio-probe-stdout.txt || echo "AUDIO_PROBE: no verdict (informational)"
+2026-11-12T04:17:10.5196083Z OK (1 test)
+2026-11-12T04:17:10.5209321Z [command]/usr/bin/sh -c mkdir -p ./device-capture
+2026-11-12T04:17:10.5267343Z [command]/usr/bin/sh -c adb root
+2026-11-12T04:17:10.5315192Z restarting adbd as root
+2026-11-12T04:17:11.8392369Z [command]/usr/bin/sh -c adb wait-for-device
+2026-11-12T04:17:11.8523222Z [command]/usr/bin/sh -c adb shell ls -la /data/data/ir.abacus.kids/files || echo "DIAGNOSTIC: app files dir missing"
+2026-11-12T04:17:11.8804741Z total 40
+2026-11-12T04:17:11.8805055Z drwxrwx--x 5 u0_a167 u0_a167 4096 2026-11-12 04:13 .
+2026-11-12T04:17:11.8805372Z drwx------ 9 u0_a167 u0_a167 4096 2026-11-12 04:12 ..
+2026-11-12T04:17:11.8805686Z drwx------ 2 u0_a167 u0_a167 4096 2026-11-12 04:13 exports
+2026-11-12T04:17:11.8806039Z drwx------ 2 u0_a167 u0_a167 4096 2026-11-12 04:17 reports
+2026-11-12T04:17:11.8806359Z drwx------ 2 u0_a167 u0_a167 4096 2026-11-12 04:16 screenshots
+2026-11-12T04:17:11.8822310Z [command]/usr/bin/sh -c adb pull /data/data/ir.abacus.kids/files/screenshots ./device-capture/ || echo "WARN: root pull screenshots failed"
+2026-11-12T04:17:11.9884054Z /data/data/ir.abacus.kids/files/screenshots/: 40 files pulled, 0 skipped. 91.3 MB/s (9745663 bytes in 0.102s)
+2026-11-12T04:17:11.9907273Z [command]/usr/bin/sh -c adb pull /data/data/ir.abacus.kids/files/reports ./device-capture/ || echo "WARN: root pull reports failed"
+2026-11-12T04:17:12.1194309Z /data/data/ir.abacus.kids/files/reports/: 3 files pulled, 0 skipped. 0.4 MB/s (47819 bytes in 0.123s)
+2026-11-12T04:17:12.1229977Z [command]/usr/bin/sh -c cp ./device-capture-audio-probe-stdout.txt ./device-capture/ 2>/dev/null || true
+2026-11-12T04:17:12.1284637Z [command]/usr/bin/sh -c cp ./device-capture-instrument-stdout.txt ./device-capture/instrument-stdout.txt 2>/dev/null || true
+2026-11-12T04:17:12.1320415Z [command]/usr/bin/sh -c adb logcat -d > ./device-capture/logcat-full.txt 2>&1 || echo "logcat failed"
+2026-11-12T04:17:12.3336224Z [command]/usr/bin/sh -c adb shell getprop ro.build.fingerprint >> ./device-capture/device-metadata.txt
+2026-11-12T04:17:12.3448061Z [command]/usr/bin/sh -c adb shell getprop ro.product.model >> ./device-capture/device-metadata.txt
+2026-11-12T04:17:12.3544988Z [command]/usr/bin/sh -c adb shell getprop ro.build.version.release >> ./device-capture/device-metadata.txt
+2026-11-12T04:17:12.3638550Z [command]/usr/bin/sh -c adb shell getprop ro.build.version.sdk >> ./device-capture/device-metadata.txt
+2026-11-12T04:17:12.3738326Z [command]/usr/bin/sh -c adb shell getprop ro.product.cpu.abi >> ./device-capture/device-metadata.txt
+2026-11-12T04:17:12.3827572Z [command]/usr/bin/sh -c adb shell wm size >> ./device-capture/device-metadata.txt
+2026-11-12T04:17:12.3958729Z [command]/usr/bin/sh -c adb shell wm density >> ./device-capture/device-metadata.txt
+2026-11-12T04:17:12.4102931Z [command]/usr/bin/sh -c find ./device-capture -name '*.png' | wc -l
+2026-11-12T04:17:12.4158686Z 40
+2026-11-12T04:17:12.4181865Z [command]/usr/bin/sh -c grep -qE "OK \([0-9]+ tests?\)" ./device-capture-instrument-stdout.txt && ! grep -q "FAILURES!!!" ./device-capture-instrument-stdout.txt && echo "INSTRUMENTATION_TESTS_OK" || { echo "INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:"; grep -nE "FAILED|Error in |^ir\.abacus\.[A-Za-z]+Test" ./device-capture-instrument-stdout.txt | head -40; echo "— exception declaration + assert message lines:"; grep -nE "^(junit|java|kotlin|androidx)\.[a-zA-Z0-9_.]*(Error|Exception)|AssertionFailedError|IllegalStateException" ./device-capture-instrument-stdout.txt | head -20; echo "— context around each Error in (message lines):"; awk '/Error in /{print NR": "$0; for(i=1;i<=3;i++){getline; print NR": "$0}}' ./device-capture-instrument-stdout.txt | head -60; echo "— machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):"; grep -h "TOUCH-REPORT" ./device-capture/logcat-full.txt ./device-capture-instrument-stdout.txt 2>/dev/null | head -150; echo "— stack origins:"; grep -nE "at ir\.abacus\.kids\.[A-Za-z0-9_]+\.[a-z][A-Za-z0-9_]+\(" ./device-capture-instrument-stdout.txt | head -16; echo "— stdout line count:"; wc -l < ./device-capture-instrument-stdout.txt; echo "— tail of output:"; tail -25 ./device-capture-instrument-stdout.txt; exit 1; }
+2026-11-12T04:17:12.4208752Z INSTRUMENTATION_TESTS_FAILED — failing-test identifier lines:
+2026-11-12T04:17:12.4237919Z 5:Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T04:17:12.4251971Z — exception declaration + assert message lines:
+2026-11-12T04:17:12.4268275Z 6:java.lang.AssertionError: بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی (8)
+2026-11-12T04:17:12.4269026Z 85:java.lang.AssertionError: بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی (8)
+2026-11-12T04:17:12.4277431Z — context around each Error in (message lines):
+2026-11-12T04:17:12.4301018Z 5: Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T04:17:12.4302162Z 6: java.lang.AssertionError: بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی (8)
+2026-11-12T04:17:12.4302922Z 7: --- درخت UI (۴۰۰۰ نویسه اول) ---
+2026-11-12T04:17:12.4303340Z 8: Printing with useUnmergedTree = 'true'
+2026-11-12T04:17:12.4322139Z — machine-readable touch reports (RAW/WINDOW — test println goes to logcat, not instrument stdout — run #223 lesson):
+2026-11-12T04:17:12.4338144Z 11-12 04:15:53.004  3123  3558 I System.out: TOUCH-REPORT: RUN abacus-touch-target-geometry density=2.75
+2026-11-12T04:17:12.4338952Z 11-12 04:15:54.188  3123  3558 I System.out: TOUCH-REPORT: WINDOW size=base-1080x2340@440 rootPx=1080x2063 density=2.75 scrollables=1 placeLabel=true
+2026-11-12T04:17:12.4340160Z 11-12 04:15:54.190  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال px=[782,836,914,968] win=[782,981,914,1113] nodeSize=132x132
+2026-11-12T04:17:12.4341951Z 11-12 04:15:54.190  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال px=[782,1040,914,1173] win=[782,1185,914,1318] nodeSize=132x133
+2026-11-12T04:17:12.4343127Z 11-12 04:15:54.190  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال px=[782,1173,914,1306] win=[782,1318,914,1451] nodeSize=132x133
+2026-11-12T04:17:12.4344383Z 11-12 04:15:54.190  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال px=[782,1306,914,1439] win=[782,1451,914,1584] nodeSize=132x133
+2026-11-12T04:17:12.4345579Z 11-12 04:15:54.190  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال px=[782,1439,914,1572] win=[782,1584,914,1717] nodeSize=132x133
+2026-11-12T04:17:12.4346744Z 11-12 04:15:54.190  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال px=[628,836,760,968] win=[628,981,760,1113] nodeSize=132x132
+2026-11-12T04:17:12.4347900Z 11-12 04:15:54.190  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۱، غیرفعال px=[628,1040,760,1173] win=[628,1185,760,1318] nodeSize=132x133
+2026-11-12T04:17:12.4349073Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۲، غیرفعال px=[628,1173,760,1306] win=[628,1318,760,1451] nodeSize=132x133
+2026-11-12T04:17:12.4350200Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۳، غیرفعال px=[628,1306,760,1439] win=[628,1451,760,1584] nodeSize=132x133
+2026-11-12T04:17:12.4351691Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۴، غیرفعال px=[628,1439,760,1572] win=[628,1584,760,1717] nodeSize=132x133
+2026-11-12T04:17:12.4352997Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون صدگان، مهره ۵، وضعیت: غیرفعال px=[474,836,606,968] win=[474,981,606,1113] nodeSize=132x132
+2026-11-12T04:17:12.4354132Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۱، غیرفعال px=[474,1040,606,1173] win=[474,1185,606,1318] nodeSize=132x133
+2026-11-12T04:17:12.4355447Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۲، غیرفعال px=[474,1173,606,1306] win=[474,1318,606,1451] nodeSize=132x133
+2026-11-12T04:17:12.4356616Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۳، غیرفعال px=[474,1306,606,1439] win=[474,1451,606,1584] nodeSize=132x133
+2026-11-12T04:17:12.4357771Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۴، غیرفعال px=[474,1439,606,1572] win=[474,1584,606,1717] nodeSize=132x133
+2026-11-12T04:17:12.4358951Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون هزارگان، مهره ۵، وضعیت: غیرفعال px=[320,836,452,968] win=[320,981,452,1113] nodeSize=132x132
+2026-11-12T04:17:12.4360438Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۱، غیرفعال px=[320,1040,452,1173] win=[320,1185,452,1318] nodeSize=132x133
+2026-11-12T04:17:12.4361980Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۲، غیرفعال px=[320,1173,452,1306] win=[320,1318,452,1451] nodeSize=132x133
+2026-11-12T04:17:12.4363185Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۳، غیرفعال px=[320,1306,452,1439] win=[320,1451,452,1584] nodeSize=132x133
+2026-11-12T04:17:12.4364505Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۴، غیرفعال px=[320,1439,452,1572] win=[320,1584,452,1717] nodeSize=132x133
+2026-11-12T04:17:12.4365642Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره ۵، وضعیت: غیرفعال px=[166,836,298,968] win=[166,981,298,1113] nodeSize=132x132
+2026-11-12T04:17:12.4366820Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۱، غیرفعال px=[166,1040,298,1173] win=[166,1185,298,1318] nodeSize=132x133
+2026-11-12T04:17:12.4367981Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۲، غیرفعال px=[166,1173,298,1306] win=[166,1318,298,1451] nodeSize=132x133
+2026-11-12T04:17:12.4369203Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۳، غیرفعال px=[166,1306,298,1439] win=[166,1451,298,1584] nodeSize=132x133
+2026-11-12T04:17:12.4370383Z 11-12 04:15:54.191  3123  3558 I System.out: TOUCH-REPORT: RAW size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۴، غیرفعال px=[166,1439,298,1572] win=[166,1584,298,1717] nodeSize=132x133
+2026-11-12T04:17:12.4371760Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[782,836,914,968] inBounds=true
+2026-11-12T04:17:12.4372834Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.4 px=[782,1040,914,1173] inBounds=true
+2026-11-12T04:17:12.4374124Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.4 px=[782,1173,914,1306] inBounds=true
+2026-11-12T04:17:12.4375189Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.4 px=[782,1306,914,1439] inBounds=true
+2026-11-12T04:17:12.4376344Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.4 px=[782,1439,914,1572] inBounds=true
+2026-11-12T04:17:12.4377598Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[628,836,760,968] inBounds=true
+2026-11-12T04:17:12.4378695Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.4 px=[628,1040,760,1173] inBounds=true
+2026-11-12T04:17:12.4379783Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.4 px=[628,1173,760,1306] inBounds=true
+2026-11-12T04:17:12.4381157Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.4 px=[628,1306,760,1439] inBounds=true
+2026-11-12T04:17:12.4382222Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون دهگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.4 px=[628,1439,760,1572] inBounds=true
+2026-11-12T04:17:12.4383323Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون صدگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[474,836,606,968] inBounds=true
+2026-11-12T04:17:12.4384406Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.4 px=[474,1040,606,1173] inBounds=true
+2026-11-12T04:17:12.4385493Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.4 px=[474,1173,606,1306] inBounds=true
+2026-11-12T04:17:12.4386762Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.4 px=[474,1306,606,1439] inBounds=true
+2026-11-12T04:17:12.4387861Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون صدگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.4 px=[474,1439,606,1572] inBounds=true
+2026-11-12T04:17:12.4388959Z 11-12 04:15:54.192  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون هزارگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[320,836,452,968] inBounds=true
+2026-11-12T04:17:12.4390055Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.4 px=[320,1040,452,1173] inBounds=true
+2026-11-12T04:17:12.4391298Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.4 px=[320,1173,452,1306] inBounds=true
+2026-11-12T04:17:12.4392377Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.4 px=[320,1306,452,1439] inBounds=true
+2026-11-12T04:17:12.4394729Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون هزارگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.4 px=[320,1439,452,1572] inBounds=true
+2026-11-12T04:17:12.4395855Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[166,836,298,968] inBounds=true
+2026-11-12T04:17:12.4396962Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.4 px=[166,1040,298,1173] inBounds=true
+2026-11-12T04:17:12.4398067Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.4 px=[166,1173,298,1306] inBounds=true
+2026-11-12T04:17:12.4399185Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.4 px=[166,1306,298,1439] inBounds=true
+2026-11-12T04:17:12.4400319Z 11-12 04:15:54.193  3123  3558 I System.out: TOUCH-REPORT: BEAD size=base-1080x2340@440 cd=ستون ده‌هزارگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.4 px=[166,1439,298,1572] inBounds=true
+2026-11-12T04:17:12.4401651Z 11-12 04:15:54.194  3123  3558 I System.out: TOUCH-REPORT: VERDICT size=base-1080x2340@440 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS
+2026-11-12T04:17:12.4402628Z 11-12 04:15:58.444  3123  3558 I System.out: TOUCH-REPORT: WINDOW size=small-720x1280@320 rootPx=720x1039 density=2.0 scrollables=2 placeLabel=false
+2026-11-12T04:17:12.4403757Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال px=[536,391,632,487] win=[536,536,632,632] nodeSize=96x96
+2026-11-12T04:17:12.4405027Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال px=[536,506,632,602] win=[536,651,632,747] nodeSize=96x96
+2026-11-12T04:17:12.4406364Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال px=[536,602,632,698] win=[536,747,632,843] nodeSize=96x96
+2026-11-12T04:17:12.4412036Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال px=[536,698,632,794] win=[536,843,632,939] nodeSize=96x96
+2026-11-12T04:17:12.4415179Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال px=[536,794,632,868] win=[536,939,632,1013] nodeSize=96x96
+2026-11-12T04:17:12.4416432Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال px=[424,391,520,487] win=[424,536,520,632] nodeSize=96x96
+2026-11-12T04:17:12.4417600Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۱، غیرفعال px=[424,506,520,602] win=[424,651,520,747] nodeSize=96x96
+2026-11-12T04:17:12.4418760Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۲، غیرفعال px=[424,602,520,698] win=[424,747,520,843] nodeSize=96x96
+2026-11-12T04:17:12.4419883Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۳، غیرفعال px=[424,698,520,794] win=[424,843,520,939] nodeSize=96x96
+2026-11-12T04:17:12.4421143Z 11-12 04:15:58.447  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۴، غیرفعال px=[424,794,520,868] win=[424,939,520,1013] nodeSize=96x96
+2026-11-12T04:17:12.4422271Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون صدگان، مهره ۵، وضعیت: غیرفعال px=[312,391,408,487] win=[312,536,408,632] nodeSize=96x96
+2026-11-12T04:17:12.4423388Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۱، غیرفعال px=[312,506,408,602] win=[312,651,408,747] nodeSize=96x96
+2026-11-12T04:17:12.4424757Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۲، غیرفعال px=[312,602,408,698] win=[312,747,408,843] nodeSize=96x96
+2026-11-12T04:17:12.4425921Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۳، غیرفعال px=[312,698,408,794] win=[312,843,408,939] nodeSize=96x96
+2026-11-12T04:17:12.4427031Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۴، غیرفعال px=[312,794,408,868] win=[312,939,408,1013] nodeSize=96x96
+2026-11-12T04:17:12.4428261Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون هزارگان، مهره ۵، وضعیت: غیرفعال px=[200,391,296,487] win=[200,536,296,632] nodeSize=96x96
+2026-11-12T04:17:12.4429367Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۱، غیرفعال px=[200,506,296,602] win=[200,651,296,747] nodeSize=96x96
+2026-11-12T04:17:12.4430576Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۲، غیرفعال px=[200,602,296,698] win=[200,747,296,843] nodeSize=96x96
+2026-11-12T04:17:12.4431833Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۳، غیرفعال px=[200,698,296,794] win=[200,843,296,939] nodeSize=96x96
+2026-11-12T04:17:12.4432944Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۴، غیرفعال px=[200,794,296,868] win=[200,939,296,1013] nodeSize=96x96
+2026-11-12T04:17:12.4434076Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره ۵، وضعیت: غیرفعال px=[88,391,184,487] win=[88,536,184,632] nodeSize=96x96
+2026-11-12T04:17:12.4435412Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۱، غیرفعال px=[88,506,184,602] win=[88,651,184,747] nodeSize=96x96
+2026-11-12T04:17:12.4436622Z 11-12 04:15:58.448  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۲، غیرفعال px=[88,602,184,698] win=[88,747,184,843] nodeSize=96x96
+2026-11-12T04:17:12.4438605Z 11-12 04:15:58.449  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۳، غیرفعال px=[88,698,184,794] win=[88,843,184,939] nodeSize=96x96
+2026-11-12T04:17:12.4439749Z 11-12 04:15:58.449  3123  3558 I System.out: TOUCH-REPORT: RAW size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۴، غیرفعال px=[88,794,184,868] win=[88,939,184,1013] nodeSize=96x96
+2026-11-12T04:17:12.4441002Z 11-12 04:15:58.449  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[536,391,632,487] inBounds=true
+2026-11-12T04:17:12.4442106Z 11-12 04:15:58.449  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[536,506,632,602] inBounds=true
+2026-11-12T04:17:12.4443131Z 11-12 04:15:58.449  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[536,602,632,698] inBounds=true
+2026-11-12T04:17:12.4444135Z 11-12 04:15:58.449  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[536,698,632,794] inBounds=true
+2026-11-12T04:17:12.4445397Z 11-12 04:15:58.522  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[536,772,632,868] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4446702Z 11-12 04:15:58.522  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[424,391,520,487] inBounds=true
+2026-11-12T04:17:12.4447964Z 11-12 04:15:58.522  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[424,506,520,602] inBounds=true
+2026-11-12T04:17:12.4449066Z 11-12 04:15:58.522  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[424,602,520,698] inBounds=true
+2026-11-12T04:17:12.4450166Z 11-12 04:15:58.522  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[424,698,520,794] inBounds=true
+2026-11-12T04:17:12.4451918Z 11-12 04:15:58.535  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون دهگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[424,772,520,868] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4453195Z 11-12 04:15:58.536  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون صدگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[312,391,408,487] inBounds=true
+2026-11-12T04:17:12.4454295Z 11-12 04:15:58.536  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[312,506,408,602] inBounds=true
+2026-11-12T04:17:12.4455403Z 11-12 04:15:58.536  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[312,602,408,698] inBounds=true
+2026-11-12T04:17:12.4456510Z 11-12 04:15:58.536  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[312,698,408,794] inBounds=true
+2026-11-12T04:17:12.4457850Z 11-12 04:15:58.539  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون صدگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[312,772,408,868] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4459231Z 11-12 04:15:58.539  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون هزارگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[200,391,296,487] inBounds=true
+2026-11-12T04:17:12.4460320Z 11-12 04:15:58.539  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[200,506,296,602] inBounds=true
+2026-11-12T04:17:12.4461553Z 11-12 04:15:58.540  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[200,602,296,698] inBounds=true
+2026-11-12T04:17:12.4462650Z 11-12 04:15:58.540  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[200,698,296,794] inBounds=true
+2026-11-12T04:17:12.4464021Z 11-12 04:15:58.546  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون هزارگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[200,772,296,868] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4465389Z 11-12 04:15:58.546  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[88,391,184,487] inBounds=true
+2026-11-12T04:17:12.4466523Z 11-12 04:15:58.546  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[88,506,184,602] inBounds=true
+2026-11-12T04:17:12.4467598Z 11-12 04:15:58.546  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[88,602,184,698] inBounds=true
+2026-11-12T04:17:12.4468805Z 11-12 04:15:58.546  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[88,698,184,794] inBounds=true
+2026-11-12T04:17:12.4470112Z 11-12 04:15:58.551  3123  3558 I System.out: TOUCH-REPORT: BEAD size=small-720x1280@320 cd=ستون ده‌هزارگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[88,772,184,868] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4471389Z 11-12 04:15:58.552  3123  3558 I System.out: TOUCH-REPORT: VERDICT size=small-720x1280@320 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS
+2026-11-12T04:17:12.4472346Z 11-12 04:16:07.394  3123  3558 I System.out: TOUCH-REPORT: WINDOW size=tiny-480x800@240 rootPx=480x583 density=1.5 scrollables=2 placeLabel=false
+2026-11-12T04:17:12.4474715Z 11-12 04:16:07.398  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال px=[372,426,444,498] win=[372,571,444,643] nodeSize=72x72
+2026-11-12T04:17:12.4475839Z 11-12 04:16:07.398  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال px=[372,512,444,534] win=[372,657,444,679] nodeSize=72x72
+2026-11-12T04:17:12.4476886Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4477907Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4478892Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4479962Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال px=[288,426,360,498] win=[288,571,360,643] nodeSize=72x72
+2026-11-12T04:17:12.4481238Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۱، غیرفعال px=[288,512,360,534] win=[288,657,360,679] nodeSize=72x72
+2026-11-12T04:17:12.4482397Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۲، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4483449Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۳، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4484556Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۴، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4488522Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون صدگان، مهره ۵، وضعیت: غیرفعال px=[204,426,276,498] win=[204,571,276,643] nodeSize=72x72
+2026-11-12T04:17:12.4489635Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۱، غیرفعال px=[204,512,276,534] win=[204,657,276,679] nodeSize=72x72
+2026-11-12T04:17:12.4490715Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۲، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4492067Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۳، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4493091Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۴، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4501969Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون هزارگان، مهره ۵، وضعیت: غیرفعال px=[120,426,192,498] win=[120,571,192,643] nodeSize=72x72
+2026-11-12T04:17:12.4503346Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون هزارگان، مهره زمینی شماره ۱، غیرفعال px=[120,512,192,534] win=[120,657,192,679] nodeSize=72x72
+2026-11-12T04:17:12.4504481Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون هزارگان، مهره زمینی شماره ۲، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4505441Z 11-12 04:16:07.399  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون هزارگان، مهره زمینی شماره ۳، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4506392Z 11-12 04:16:07.400  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون هزارگان، مهره زمینی شماره ۴، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4507371Z 11-12 04:16:07.400  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون ده‌هزارگان، مهره ۵، وضعیت: غیرفعال px=[36,426,108,498] win=[36,571,108,643] nodeSize=72x72
+2026-11-12T04:17:12.4508427Z 11-12 04:16:07.400  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون ده‌هزارگان، مهره زمینی شماره ۱، غیرفعال px=[36,512,108,534] win=[36,657,108,679] nodeSize=72x72
+2026-11-12T04:17:12.4509415Z 11-12 04:16:07.400  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون ده‌هزارگان، مهره زمینی شماره ۲، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4510384Z 11-12 04:16:07.400  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون ده‌هزارگان، مهره زمینی شماره ۳، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4511621Z 11-12 04:16:07.400  3123  3558 I System.out: TOUCH-REPORT: RAW size=tiny-480x800@240 cd=ستون ده‌هزارگان، مهره زمینی شماره ۴، غیرفعال px=[0,0,0,0] win=[0,0,0,0] nodeSize=72x72
+2026-11-12T04:17:12.4512522Z 11-12 04:16:07.409  3123  3558 I System.out: TOUCH-REPORT: TREE size=tiny-480x800@240 chars=9792 (full tree in report file) head=Printing with useUnmergedTree = 'true'
+2026-11-12T04:17:12.4513532Z 11-12 04:16:07.409  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون یکان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[372,426,444,498] inBounds=true
+2026-11-12T04:17:12.4514760Z 11-12 04:16:07.453  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[372,462,444,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4516221Z 11-12 04:16:07.527  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[372,462,444,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4517532Z 11-12 04:16:07.583  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[372,462,444,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4519253Z 11-12 04:16:07.680  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون یکان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[372,462,444,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4520435Z 11-12 04:16:07.680  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون دهگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[288,426,360,498] inBounds=true
+2026-11-12T04:17:12.4522039Z 11-12 04:16:07.733  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[288,411,360,483] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4523357Z 11-12 04:16:07.777  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[288,462,360,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4524659Z 11-12 04:16:07.817  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[288,462,360,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4525962Z 11-12 04:16:07.862  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون دهگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[288,462,360,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4527088Z 11-12 04:16:07.866  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون صدگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[204,426,276,498] inBounds=true
+2026-11-12T04:17:12.4528238Z 11-12 04:16:07.911  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[204,411,276,483] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4529536Z 11-12 04:16:07.954  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[204,462,276,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4531385Z 11-12 04:16:08.029  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۳، غیرفعال dp=48.0x48.0 px=[204,462,276,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4532745Z 11-12 04:16:08.074  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون صدگان، مهره زمینی شماره ۴، غیرفعال dp=48.0x48.0 px=[204,462,276,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4533861Z 11-12 04:16:08.075  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون هزارگان، مهره ۵، وضعیت: غیرفعال dp=48.0x48.0 px=[120,426,192,498] inBounds=true
+2026-11-12T04:17:12.4535006Z 11-12 04:16:08.123  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون هزارگان، مهره زمینی شماره ۱، غیرفعال dp=48.0x48.0 px=[120,411,192,483] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4536365Z 11-12 04:16:08.158  3123  3558 I System.out: TOUCH-REPORT: BEAD size=tiny-480x800@240 cd=ستون هزارگان، مهره زمینی شماره ۲، غیرفعال dp=48.0x48.0 px=[120,462,192,534] wasClippedOrOffscreen=true reachable=true (compact scroll adaptation)
+2026-11-12T04:17:12.4537144Z — stack origins:
+2026-11-12T04:17:12.4537829Z 75:	at ir.abacus.kids.P0R2InstrumentedTest.failWithTreeDump(P0R2InstrumentedTest.kt:222)
+2026-11-12T04:17:12.4538504Z 76:	at ir.abacus.kids.P0R2InstrumentedTest.submitPhysicalAnswer(P0R2InstrumentedTest.kt:515)
+2026-11-12T04:17:12.4539274Z 77:	at ir.abacus.kids.P0R2InstrumentedTest.a01_physicalPractice_fullJourneyWithRetryPauseResume(P0R2InstrumentedTest.kt:550)
+2026-11-12T04:17:12.4540023Z 154:	at ir.abacus.kids.P0R2InstrumentedTest.failWithTreeDump(P0R2InstrumentedTest.kt:222)
+2026-11-12T04:17:12.4540783Z 155:	at ir.abacus.kids.P0R2InstrumentedTest.submitPhysicalAnswer(P0R2InstrumentedTest.kt:515)
+2026-11-12T04:17:12.4541912Z 156:	at ir.abacus.kids.P0R2InstrumentedTest.a01_physicalPractice_fullJourneyWithRetryPauseResume(P0R2InstrumentedTest.kt:550)
+2026-11-12T04:17:12.4542540Z — stdout line count:
+2026-11-12T04:17:12.4542832Z 161
+2026-11-12T04:17:12.4543128Z — tail of output:
+2026-11-12T04:17:12.4543492Z  |  |-Node #2674 at (l=39.0, t=999.0, r=1041.0, b=999.0)px
+2026-11-12T04:17:12.4543882Z  |  | IsTraversalGroup = 'true'
+2026-11-12T04:17:12.4544251Z  |  |  |-Node #2679 at (l=426.0, t=1038.0, r=655.0, b=1038.0)px
+2026-11-12T04:17:12.4544669Z  |  |  | Text = '[میز کار چرتکه]'
+2026-11-12T04:17:12.4545188Z  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+2026-11-12T04:17:12.4545754Z  |  |  |-Node #2680 at (l=78.0, t=1049.0, r=1002.0, b=1049.0)px
+2026-11-12T04:17:12.4546368Z  |  |    Text = '[چرتکه‌ات را اینجا بگذار و روی آن حساب کن؛ بعد پاسخ را در اپ بنویس.]'
+2026-11-12T04:17:12.4547052Z  |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+2026-11-12T04:17:12.4547746Z  |  |-Node #2804 at (l=39.0, t=1021.0, r=1041.0, b=1338.0)px
+2026-11-12T04:17:12.4548312Z  |    IsTraversalGroup = 'true'
+2026-11-12T04:17:12.4548738Z  |     |-Node #2810 at (l=210.0, t=1054.0, r=862.0, b=1135.0)px
+2026-11-12T04:17:12.4549314Z  |     | Text = '[اشکالی ندارد، بیا با هم نگاه کنیم]'
+2026-11-12T04:17:12.4549929Z  |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+2026-11-12T04:17:12.4550580Z  |     |-Node #2811 at (l=210.0, t=1135.0, r=1008.0, b=1249.0)px
+2026-11-12T04:17:12.4551345Z  |     | Text = '[اشکالی ندارد! بیا یک بار دیگر با آرامش مهره‌ها را تنظیم کنیم.]'
+2026-11-12T04:17:12.4551993Z  |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+2026-11-12T04:17:12.4552647Z  |     |-Node #2812 at (l=210.0, t=1249.0, r=501.0,
+2026-11-12T04:17:12.4621389Z 	at ir.abacus.kids.P0R2InstrumentedTest.failWithTreeDump(P0R2InstrumentedTest.kt:222)
+2026-11-12T04:17:12.4623008Z 	at ir.abacus.kids.P0R2InstrumentedTest.submitPhysicalAnswer(P0R2InstrumentedTest.kt:515)
+2026-11-12T04:17:12.4623780Z 	at ir.abacus.kids.P0R2InstrumentedTest.a01_physicalPractice_fullJourneyWithRetryPauseResume(P0R2InstrumentedTest.kt:550)
+2026-11-12T04:17:12.4624294Z 
+2026-11-12T04:17:12.4624479Z FAILURES!!!
+2026-11-12T04:17:12.4624768Z Tests run: 18,  Failures: 1
+2026-11-12T04:17:12.4625077Z 
+2026-11-12T04:17:12.4625632Z 
+2026-11-12T04:17:12.4629832Z ##[error]The process '/usr/bin/sh' failed with exit code 1
+2026-11-12T04:17:12.4636682Z ##[group]Terminate Emulator
+2026-11-12T04:17:12.4637156Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+2026-11-12T04:17:12.4637627Z OK: killing emulator, bye bye
+2026-11-12T04:17:12.4637950Z OK
+2026-11-12T04:17:12.4638677Z INFO         | Wait for emulator (pid 2956) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+2026-11-12T04:17:12.4639779Z 
+2026-11-12T04:17:12.4640106Z ##[endgroup]
+2026-11-12T04:17:33.0244932Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+2026-11-12T04:17:33.0252119Z with:
+2026-11-12T04:17:33.0254617Z   name: instrumentation-results
+2026-11-12T04:17:33.0256907Z   path: app/build/outputs/androidTest-results/**/*.xml
+device-capture-instrument-stdout.txt
+device-capture-audio-probe-stdout.txt
+
+2026-11-12T04:17:33.0257637Z   if-no-files-found: warn
+2026-11-12T04:17:33.0259726Z   retention-days: 14
+2026-11-12T04:17:33.0261941Z   compression-level: 6
+2026-11-12T04:17:33.0264074Z   overwrite: false
+2026-11-12T04:17:33.0264290Z   include-hidden-files: false
+2026-11-12T04:17:33.0266408Z env:
+2026-11-12T04:17:33.0268530Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:17:33.0271048Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:17:33.0273490Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-12T04:17:33.0273758Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-12T04:17:33.0278010Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-12T04:17:33.0278369Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-12T04:17:33.0281146Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-12T04:17:33.0284108Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-12T04:17:33.0286131Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2026-11-12T04:17:33.0286384Z ##[endgroup]
+2026-11-12T04:17:33.1825528Z (node:3619) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-12T04:17:33.1826643Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-12T04:17:33.1882217Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-12T04:17:33.1899485Z The least common ancestor is /home/runner/work/UCMAS/UCMAS. This will be the root directory of the artifact
+2026-11-12T04:17:33.1901641Z With the provided path, there will be 2 files uploaded
+2026-11-12T04:17:33.1902596Z Artifact name is valid!
+2026-11-12T04:17:33.1902839Z Root directory input is valid!
+2026-11-12T04:17:33.3358469Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+More info on storage limits: https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions#calculating-minute-and-storage-spending
+2026-11-12T04:17:33.3618439Z ##[group]Run actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+2026-11-12T04:17:33.3618854Z with:
+2026-11-12T04:17:33.3619065Z   name: device-capture
+2026-11-12T04:17:33.3619317Z   path: device-capture/**/*
+
+2026-11-12T04:17:33.3619555Z   if-no-files-found: error
+2026-11-12T04:17:33.3621480Z   retention-days: 14
+2026-11-12T04:17:33.3621631Z   compression-level: 6
+2026-11-12T04:17:33.3621777Z   overwrite: false
+2026-11-12T04:17:33.3621924Z   include-hidden-files: false
+2026-11-12T04:17:33.3625723Z env:
+2026-11-12T04:17:33.3628496Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:17:33.3631075Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-9/x64
+2026-11-12T04:17:33.3633251Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-12T04:17:33.3634943Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-12T04:17:33.3635632Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-12T04:17:33.3639457Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-12T04:17:33.3641534Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-12T04:17:33.3642027Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-12T04:17:33.3644052Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2026-11-12T04:17:33.3646577Z ##[endgroup]
+2026-11-12T04:17:33.4955346Z (node:3634) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-12T04:17:33.4958706Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-12T04:17:33.5308991Z With the provided path, there will be 47 files uploaded
+2026-11-12T04:17:33.5311645Z Artifact name is valid!
+2026-11-12T04:17:33.5313696Z Root directory input is valid!
+2026-11-12T04:17:33.6288340Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+More info on storage limits: https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions#calculating-minute-and-storage-spending
+2026-11-12T04:17:33.6735408Z Post job cleanup.
+2026-11-12T04:17:33.8514800Z In post-action step
+2026-11-12T04:17:33.8526507Z Stopping all Gradle daemons before saving Gradle User Home state
+2026-11-12T04:17:33.8530019Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7
+2026-11-12T04:17:33.8537566Z (node:3646) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-12T04:17:33.8544177Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-12T04:17:33.8544990Z [command]/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7/bin/gradle --stop
+2026-11-12T04:17:35.1520002Z Stopping Daemon(s)
+2026-11-12T04:17:35.5876342Z 1 Daemon stopped
+2026-11-12T04:17:35.6076817Z ##[group]Caching Gradle state
+2026-11-12T04:17:35.6587864Z Caching generated-gradle-jars with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and cache key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee
+2026-11-12T04:17:35.8171152Z Caching wrapper-zips with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and cache key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a
+2026-11-12T04:17:35.8189743Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:35.8194952Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:36.9462201Z Caching dependencies with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and cache key: gradle-dependencies-v1-7e32b50b3b7ae4046ac7bcb2c2f40288
+2026-11-12T04:17:37.0003569Z Caching instrumented-jars with path '/home/runner/.gradle/caches/jars-*/*/' and cache key: gradle-instrumented-jars-v1-2b1406f03e5d68e4f5786f9c71d76e99
+2026-11-12T04:17:37.0236983Z Caching kotlin-dsl with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+2026-11-12T04:17:37.0259934Z /home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and cache key: gradle-kotlin-dsl-v1-59bf07861d87d1e815f1f18ec785c84b
+2026-11-12T04:17:37.0654754Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:37.0902407Z Caching groovy-dsl with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and cache key: gradle-groovy-dsl-v1-571862c491b3f8e35c2103eb590b4c52
+2026-11-12T04:17:37.0937167Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>04T31agAAAAA1HeP940JERqvyMHZU+Hr6Q0gxQUEyMDMwODE0MDUyAEVkZ2U=
+2026-11-12T04:17:37.1390492Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:37.1476299Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/jars-*/*/' and key: gradle-instrumented-jars-v1-2b1406f03e5d68e4f5786f9c71d76e99: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>04T31agAAAABuKYnIQ0ELQLwSOhAkpr05TVNQMzExMDAwMTA1MDQ3AEVkZ2U=
+2026-11-12T04:17:37.1644016Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:37.1902090Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>04T31agAAAAAUhDTjzFkGQJsefx8TG24NQ0gxQUEyMDMwODEzMDU0AEVkZ2U=
+2026-11-12T04:17:37.2517022Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and key: gradle-groovy-dsl-v1-571862c491b3f8e35c2103eb590b4c52: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>04T31agAAAACzO07zVb4RRI+scxsiN2cUTVNQMzExMDAwMTAyMDQ5AEVkZ2U=
+2026-11-12T04:17:37.4603391Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:37.4923230Z Caching transforms with path '/home/runner/.gradle/caches/transforms-4/*/
+2026-11-12T04:17:37.4924269Z /home/runner/.gradle/caches/*/transforms/*/' and cache key: gradle-transforms-v1-8e2528206e9e53e779aff52926a31d58
+2026-11-12T04:17:37.5247995Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and key: gradle-kotlin-dsl-v1-59bf07861d87d1e815f1f18ec785c84b: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>04T31agAAAAD5Es3K2RszSIuZQp5O2s+lTVNQMzExMDAwMTA0MDE3AEVkZ2U=
+2026-11-12T04:17:37.9860034Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:39.2530755Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and key: gradle-dependencies-v1-7e32b50b3b7ae4046ac7bcb2c2f40288: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>04z31agAAAABlt9YRewVcT4fJInvkVOnxTVNQMzExMDAwMTA1MDI5AEVkZ2U=
+2026-11-12T04:17:41.5114487Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/transforms-4/*/
+/home/runner/.gradle/caches/*/transforms/*/' and key: gradle-transforms-v1-8e2528206e9e53e779aff52926a31d58: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>05T31agAAAAAQ4+TBh4X2S55/UhjXv2MbQ0gxQUEyMDMwODE0MDI1AEVkZ2U=
+2026-11-12T04:17:42.3626389Z Caching Gradle User Home with cache key: gradle-home-v1|Linux|instrumentation[5df42585ae8f8da228c604b8b4e8707c]-3b945b68c7db449c8635f601a56ec0127c4f4daf
+2026-11-12T04:17:42.3901847Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/UCMAS/UCMAS --files-from manifest.txt --use-compress-program zstdmt
+2026-11-12T04:17:42.7962418Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle' and key: gradle-home-v1|Linux|instrumentation[5df42585ae8f8da228c604b8b4e8707c]-3b945b68c7db449c8635f601a56ec0127c4f4daf: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>05j31agAAAABTNJ2z8+SnRpDgFMUbfDCZQ0gxQUEyMDMwODE0MDM0AEVkZ2U=
+2026-11-12T04:17:42.7966036Z ##[endgroup]
+2026-11-12T04:17:42.7966492Z Generating Job Summary
+2026-11-12T04:17:42.7980343Z Completed post-action step
+2026-11-12T04:17:42.8191674Z Post job cleanup.
+2026-11-12T04:17:42.9267782Z (node:3760) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-12T04:17:42.9268840Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-12T04:17:42.9550629Z Post job cleanup.
+2026-11-12T04:17:43.0440054Z [command]/usr/bin/git version
+2026-11-12T04:17:43.0481821Z git version 2.56.0
+2026-11-12T04:17:43.0582056Z Temporarily overriding HOME='/home/runner/work/_temp/2014d0ba-a964-4aba-9e8f-a1716c754ffa' before making global git config changes
+2026-11-12T04:17:43.0583766Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-12T04:17:43.0604386Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCMAS/UCMAS
+2026-11-12T04:17:43.0697847Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-12T04:17:43.0745386Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-12T04:17:43.1284868Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-12T04:17:43.1325997Z http.https://github.com/.extraheader
+2026-11-12T04:17:43.1334121Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-12T04:17:43.1375788Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-12T04:17:43.1940377Z Cleaning up orphan processes
+2026-11-12T04:17:43.2318776Z Terminate orphan process: pid (3032) (adb)
+2026-11-12T04:17:43.2424893Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12, actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1, gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

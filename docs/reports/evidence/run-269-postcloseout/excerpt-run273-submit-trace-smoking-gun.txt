@@ -1,0 +1,14 @@
+# گزیدهٔ متمرکز — Run #273 attempt 1 (SHA 3b945b6) — ریشه‌یابی قطعی با SUBMIT-TRACE (کامیت b7c1efa)
+# نمایش ورودی تأییدشده بود ولی VM مقدار دیگری دریافت کرده بود: ارقامِ دوبرابرثبت‌شده
+# فقط خطوط واقعی CI
+
+710:2026-11-12T04:41:42.8462964Z Tests run: 18,  Failures: 1
+2026-11-12T04:41:47.5546096Z 11-12 04:37:54.105  3003  3269 I System.out: DIGIT-RETRY: کلید 0 در نمایش ورودی ثبت نشد — تلاش 1/3
+2026-11-12T04:41:47.5548125Z 11-12 04:37:54.490  3003  3003 I System.out: SUBMIT-TRACE: received=0 question=bank_L0_BM_030 expected=0 stateTyped=0
+2026-11-12T04:41:47.5549297Z 11-12 04:38:03.740  3003  3269 I System.out: DIGIT-RETRY: کلید 9 در نمایش ورودی ثبت نشد — تلاش 1/3
+2026-11-12T04:41:47.5551510Z 11-12 04:38:04.631  3003  3003 I System.out: SUBMIT-TRACE: received=999 question=bank_L0_BM_043 expected=8 stateTyped=999
+2026-11-12T04:41:47.5552503Z 11-12 04:38:07.291  3003  3003 I System.out: RETRY-TRACE: question=bank_L0_BM_043 clearedTyped=999
+2026-11-12T04:41:47.5553454Z 11-12 04:38:15.994  3003  3269 I System.out: DIGIT-RETRY: کلید 8 در نمایش ورودی ثبت نشد — تلاش 1/3
+2026-11-12T04:41:47.5554328Z 11-12 04:38:16.606  3003  3003 I System.out: SUBMIT-TRACE: received=88 question=bank_L0_BM_043 expected=8 stateTyped=88
+2026-11-12T04:41:47.5555957Z 11-12 04:38:28.293  3003  3269 I System.out: DIGIT-RETRY: کلید 0 در نمایش ورودی ثبت نشد — تلاش 1/3
+2026-11-12T04:41:47.5560586Z 11-12 04:38:28.703  3003  3003 I System.out: SUBMIT-TRACE: received=0 question=bank_L0_BM_030 expected=0 stateTyped=0

@@ -1,0 +1,17 @@
+# گزیدهٔ متمرکز — Run #271 attempt 1 (2026-11-12، 04:04→04:17 UTC، SHA 3b945b6 — کامیت پایدارسازی آزمون‌ها)
+# ۱۷/۱۸ سبز — فقط a01 در مسیر «تلاش دوباره» — و این‌بار تشخیصِ تازه، خودِ ناهم‌خوانی را نام‌گذاری کرد:
+# نمایش ورودی «۸» راستی‌آزمایی‌شده بود ولی بازخورد «نادرست» آمد (خطای قبلاً نامرئی زیر شکل قدیمی flaky)
+# فقط خطوط خروجی واقعی CI با timestamp اصلی
+
+702:2026-11-12T04:17:09.5521456Z Tests run: 18,  Failures: 1
+936:2026-11-12T04:17:12.4624768Z Tests run: 18,  Failures: 1
+— شکست:
+2026-11-12T04:17:12.4237919Z 5:Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T04:17:12.4268275Z 6:java.lang.AssertionError: بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی (8)
+2026-11-12T04:17:12.4269026Z 85:java.lang.AssertionError: بازخورد «نادرست» با وجود ارقامِ راستی‌آزمایی‌شده در نمایش ورودی (8)
+— استک (نقطهٔ دقیق):
+2026-11-12T04:17:12.4537829Z 75:	at ir.abacus.kids.P0R2InstrumentedTest.failWithTreeDump(P0R2InstrumentedTest.kt:222)
+2026-11-12T04:17:12.4538504Z 76:	at ir.abacus.kids.P0R2InstrumentedTest.submitPhysicalAnswer(P0R2InstrumentedTest.kt:515)
+2026-11-12T04:17:12.4539274Z 77:	at ir.abacus.kids.P0R2InstrumentedTest.a01_physicalPractice_fullJourneyWithRetryPauseResume(P0R2InstrumentedTest.kt:550)
+— image runner این اجرا (نکتهٔ محیطی):
+2026-11-12T04:04:29.8545762Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186

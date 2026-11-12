@@ -1,0 +1,26 @@
+# گزیدهٔ متمرکز — Run #269 attempt 4 (2026-11-12، 03:28→03:47 UTC، SHA 378e7d2)
+# خانوادهٔ F-2: همان ۴ شکست دسته‌ای att1 — تأیید الگوی flaky در بازهٔ زمانی دیگر
+# فقط خطوط خروجی واقعی CI با timestamp اصلی
+
+2026-11-12T03:42:18.4191097Z Tests run: 18,  Failures: 4
+2026-11-12T03:42:22.8242908Z 5:Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T03:42:22.8254374Z 86:Error in a02_physicalPractice_earlyExitSavesPartialSession(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T03:42:22.8271623Z 167:Error in d01_adventurePath_currentNodeAndRealLessonStart(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T03:42:22.8291542Z 245:Error in e01_journeyProgressAfterRealLessonCompletion_withBadges(ir.abacus.kids.P0R2InstrumentedTest):
+— پیام‌های assertion:
+2026-11-12T03:42:22.8586394Z 5: Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T03:42:22.8594158Z 6: java.lang.AssertionError: متن یافت نشد: آفرین! درست بود
+2026-11-12T03:42:22.8594645Z 7: --- درخت UI (۴۰۰۰ نویسه اول) ---
+2026-11-12T03:42:22.8595000Z 8: Printing with useUnmergedTree = 'true'
+2026-11-12T03:42:22.8597764Z 167: Error in d01_adventurePath_currentNodeAndRealLessonStart(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-12T03:42:22.8598591Z 168: java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 3 تلاش اثر نکرد
+2026-11-12T03:42:22.8599108Z 169: --- درخت UI (۴۰۰۰ نویسه اول) ---
+2026-11-12T03:42:22.8599545Z 170: Printing with useUnmergedTree = 'true'
+— شاهد سلامت گیت هندسی F-3 (VERDICT):
+2026-11-12T03:42:22.8971007Z 11-12 03:40:48.626  3289  3644 I System.out: TOUCH-REPORT: VERDICT size=base-1080x2340@440 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS
+2026-11-12T03:42:22.9171366Z 11-12 03:40:53.783  3289  3644 I System.out: TOUCH-REPORT: VERDICT size=small-720x1280@320 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS
+— محیط ثابت (اثبات بی‌تغییربودن runner/emulator):
+2026-11-12T03:28:56.1625269Z Version: 20261028.624
+2026-11-12T03:34:35.8931667Z INFO         | Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+— quota:
+2026-11-12T03:42:43.6506471Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.

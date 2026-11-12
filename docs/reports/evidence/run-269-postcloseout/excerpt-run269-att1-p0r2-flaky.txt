@@ -1,0 +1,32 @@
+# گزیدهٔ متمرکز — Run #269 attempt 1 (push، SHA 378e7d2، 21:13→21:30 UTC)
+# خانوادهٔ F-2 (P0R2): ۴ شکست دسته‌ای a01/a02/d01/e01 — دقیقاً الگوی ثبت‌شده در FLAKY-TEST-REGISTER
+# فقط خطوط خروجی واقعی CI با timestamp اصلی
+
+2026-11-11T21:29:34.5805342Z FAILURES!!!
+2026-11-11T21:29:34.5821458Z Tests run: 18,  Failures: 4
+— شناسهٔ آزمون‌های شکست‌خورده:
+2026-11-11T21:29:38.2303126Z 5:Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T21:29:38.2304485Z 86:Error in a02_physicalPractice_earlyExitSavesPartialSession(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T21:29:38.2336744Z 167:Error in d01_adventurePath_currentNodeAndRealLessonStart(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T21:29:38.2367418Z 245:Error in e01_journeyProgressAfterRealLessonCompletion_withBadges(ir.abacus.kids.P0R2InstrumentedTest):
+— پیام‌های assertion (خام):
+2026-11-11T21:29:38.2671140Z 5: Error in a01_physicalPractice_fullJourneyWithRetryPauseResume(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T21:29:38.2673396Z 6: java.lang.AssertionError: متن یافت نشد: آفرین! درست بود
+2026-11-11T21:29:38.2684344Z 7: --- درخت UI (۴۰۰۰ نویسه اول) ---
+2026-11-11T21:29:38.2685042Z 8: Printing with useUnmergedTree = 'true'
+2026-11-11T21:29:38.2686427Z 86: Error in a02_physicalPractice_earlyExitSavesPartialSession(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T21:29:38.2702788Z 87: java.lang.AssertionError: متن یافت نشد: آفرین! درست بود
+2026-11-11T21:29:38.2705516Z 88: --- درخت UI (۴۰۰۰ نویسه اول) ---
+2026-11-11T21:29:38.2711482Z 89: Printing with useUnmergedTree = 'true'
+2026-11-11T21:29:38.2713748Z 167: Error in d01_adventurePath_currentNodeAndRealLessonStart(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T21:29:38.2718420Z 168: java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 3 تلاش اثر نکرد
+2026-11-11T21:29:38.2719277Z 169: --- درخت UI (۴۰۰۰ نویسه اول) ---
+2026-11-11T21:29:38.2719870Z 170: Printing with useUnmergedTree = 'true'
+2026-11-11T21:29:38.2720900Z 245: Error in e01_journeyProgressAfterRealLessonCompletion_withBadges(ir.abacus.kids.P0R2InstrumentedTest):
+2026-11-11T21:29:38.2722416Z 246: java.lang.AssertionError: کلیک «مسیر ماجراجویی» پس از 3 تلاش اثر نکرد
+— شاهد سلامت گیت هندسی F-3 در همان لاگ (TOUCH-REPORT VERDICT صفحات base/small):
+837:2026-11-11T21:29:38.3202986Z 11-11 21:27:45.292  3359  3697 I System.out: TOUCH-REPORT: VERDICT size=base-1080x2340@440 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS
+889:2026-11-11T21:29:38.3419443Z 11-11 21:27:52.410  3359  3697 I System.out: TOUCH-REPORT: VERDICT size=small-720x1280@320 beads=25 minW=48.0dp minH=48.0dp overlap=none inBounds=all clickable=25 PASS
+— آپلود (۲ خطای quota در همین attempt):
+1018:2026-11-11T21:29:59.2039062Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+1046:2026-11-11T21:29:59.6760421Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.

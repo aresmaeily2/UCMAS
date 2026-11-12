@@ -1,0 +1,29 @@
+# گزیدهٔ متمرکز — Run #269 attempt 2 (21:33→21:45 UTC) و attempt 3 (21:53→22:06 UTC) — push، SHA 378e7d2
+# شکست flaky t05 (خانوادهٔ F-1 — رخداد دوم و سوم) با شکل جدید assertion: performTextInput به‌جای waitText
+# فقط خطوط خروجی واقعی CI با timestamp اصلی
+
+## ATT2 (21:44:47):
+716:2026-11-11T21:44:47.9402190Z Tests run: 18,  Failures: 1
+950:2026-11-11T21:44:52.3494066Z Tests run: 18,  Failures: 1
+2026-11-11T21:44:52.1819833Z 3:Error in t05_parentGateRejectsWrongPin(ir.abacus.kids.JourneyInstrumentedTest):
+2026-11-11T21:44:52.1832081Z — exception declaration + assert message lines:
+2026-11-11T21:44:52.1841811Z 4:java.lang.AssertionError: Failed to perform text input.
+919:2026-11-11T21:44:52.3458695Z 13:	at ir.abacus.kids.JourneyInstrumentedTest.typeAndCloseKeyboard(JourneyInstrumentedTest.kt:199)
+920:2026-11-11T21:44:52.3459715Z 14:	at ir.abacus.kids.JourneyInstrumentedTest.openParentDashboard(JourneyInstrumentedTest.kt:354)
+921:2026-11-11T21:44:52.3460708Z 15:	at ir.abacus.kids.JourneyInstrumentedTest.t05_parentGateRejectsWrongPin(JourneyInstrumentedTest.kt:397)
+922:2026-11-11T21:44:52.3461962Z 34:	at ir.abacus.kids.JourneyInstrumentedTest.typeAndCloseKeyboard(JourneyInstrumentedTest.kt:199)
+
+## ATT3 (22:05:38):
+694:2026-11-11T22:05:38.0533950Z Tests run: 18,  Failures: 1
+928:2026-11-11T22:05:41.1150701Z Tests run: 18,  Failures: 1
+2026-11-11T22:05:41.0782896Z 3:Error in t05_parentGateRejectsWrongPin(ir.abacus.kids.JourneyInstrumentedTest):
+2026-11-11T22:05:41.0787036Z — exception declaration + assert message lines:
+2026-11-11T22:05:41.0817228Z 4:java.lang.AssertionError: Failed to perform text input.
+897:2026-11-11T22:05:41.1136591Z 13:	at ir.abacus.kids.JourneyInstrumentedTest.typeAndCloseKeyboard(JourneyInstrumentedTest.kt:199)
+898:2026-11-11T22:05:41.1137208Z 14:	at ir.abacus.kids.JourneyInstrumentedTest.openParentDashboard(JourneyInstrumentedTest.kt:354)
+899:2026-11-11T22:05:41.1137848Z 15:	at ir.abacus.kids.JourneyInstrumentedTest.t05_parentGateRejectsWrongPin(JourneyInstrumentedTest.kt:397)
+900:2026-11-11T22:05:41.1138477Z 34:	at ir.abacus.kids.JourneyInstrumentedTest.typeAndCloseKeyboard(JourneyInstrumentedTest.kt:199)
+
+## خطای quota در هر دو attempt (۲ رخداد در هر لاگ):
+2026-11-11T21:45:13.4869220Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+2026-11-11T22:06:02.0468409Z ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
