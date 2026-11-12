@@ -240,7 +240,8 @@ class P0R2InstrumentedTest {
      *  UiAutomator چند ثانیه از state عقب می‌ماند؛ خواندنِ کهنه باعث «کلیک مجدد» و ثبت
      *  دوبرابرِ رقم شد. متن در فرزند نود CD است — تطبیق متنی ساده با متن کلیدهای کی‌پد
      *  (ارقام تکی فارسی) تصادم دارد؛ خواندن نود CD و فرزندش بدون تصادم است. */
-    private fun answerDisplayTextCompose(): String? = try {
+    private fun answerDisplayTextCompose(): String? {
+    return try {
         val cd = rule.onAllNodes(
             hasContentDescription("ورودی پاسخ تمرین فیزیکی"),
             useUnmergedTree = true,
@@ -252,6 +253,7 @@ class P0R2InstrumentedTest {
     } catch (e: Exception) {
         null
     }
+}
 
     /** تایپ پاسخ رقم‌به‌رقم با راستی‌آزماییِ نمایش ورودی و بازیابیِ «پاک‌کردن + تایپ مجدد».
      *  (پایدارسازی F-2 — شواهد run #269 att1/att4 و #271-att1/#273-att1)
