@@ -1,4 +1,9 @@
 {
+ "measured": 90,
+ "passed": 90,
+ "failed": 0,
+ "missing_token": 0,
+ "all_measured_pass": true,
  "report": {
   "WonderGardenTheme": [
    {
@@ -26,6 +31,14 @@
     "status": "PASS"
    },
    {
+    "pair": "textFaint on surface (hints/version)",
+    "fg": "68736A",
+    "bg": "FFFFFF",
+    "ratio": 4.94,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
     "pair": "textPrimary on primarySoft (soft cards)",
     "fg": "24352A",
     "bg": "DCF3E5",
@@ -34,16 +47,44 @@
     "status": "PASS"
    },
    {
-    "pair": "onPrimary on primary (main button)",
-    "status": "MISSING_TOKEN"
+    "pair": "onPrimary on primary (main button, 17sp bold = large)",
+    "fg": "FFFFFF",
+    "bg": "2B9259",
+    "ratio": 3.92,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on secondary (gradient button far end)",
+    "fg": "FFFFFF",
+    "bg": "D07C34",
+    "ratio": 3.17,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "secondary on surface (earned badge tint, non-text 1.4.11)",
+    "fg": "D07C34",
+    "bg": "FFFFFF",
+    "ratio": 3.17,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onError on error",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "D64550",
+    "ratio": 4.35,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onSuccess on success",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "1F9D61",
+    "ratio": 3.47,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onWarning on warning",
@@ -54,7 +95,7 @@
     "status": "PASS"
    },
    {
-    "pair": "success on successSoft (feedback headline)",
+    "pair": "success on successSoft (feedback headline, bold)",
     "fg": "1F9D61",
     "bg": "E2F6EC",
     "ratio": 3.08,
@@ -75,6 +116,14 @@
     "bg": "FDF3DF",
     "ratio": 3.28,
     "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on bgBottom",
+    "fg": "5A6B5E",
+    "bg": "FDF4DC",
+    "ratio": 5.18,
+    "target": 4.5,
     "status": "PASS"
    }
   ],
@@ -104,6 +153,14 @@
     "status": "PASS"
    },
    {
+    "pair": "textFaint on surface (hints/version)",
+    "fg": "6F7688",
+    "bg": "FFFFFF",
+    "ratio": 4.54,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
     "pair": "textPrimary on primarySoft (soft cards)",
     "fg": "25304A",
     "bg": "E0E9FF",
@@ -112,16 +169,44 @@
     "status": "PASS"
    },
    {
-    "pair": "onPrimary on primary (main button)",
-    "status": "MISSING_TOKEN"
+    "pair": "onPrimary on primary (main button, 17sp bold = large)",
+    "fg": "FFFFFF",
+    "bg": "4D7DF2",
+    "ratio": 3.8,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on secondary (gradient button far end)",
+    "fg": "FFFFFF",
+    "bg": "9A7BF0",
+    "ratio": 3.25,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "secondary on surface (earned badge tint, non-text 1.4.11)",
+    "fg": "9A7BF0",
+    "bg": "FFFFFF",
+    "ratio": 3.25,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onError on error",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "D64560",
+    "ratio": 4.3,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onSuccess on success",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "2C9C7C",
+    "ratio": 3.41,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onWarning on warning",
@@ -132,7 +217,7 @@
     "status": "PASS"
    },
    {
-    "pair": "success on successSoft (feedback headline)",
+    "pair": "success on successSoft (feedback headline, bold)",
     "fg": "2C9C7C",
     "bg": "E0F5EF",
     "ratio": 3.0,
@@ -153,6 +238,14 @@
     "bg": "FDF3DF",
     "ratio": 3.3,
     "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on bgBottom",
+    "fg": "5A6580",
+    "bg": "F3EDFF",
+    "ratio": 5.09,
+    "target": 4.5,
     "status": "PASS"
    }
   ],
@@ -182,6 +275,14 @@
     "status": "PASS"
    },
    {
+    "pair": "textFaint on surface (hints/version)",
+    "fg": "898EB8",
+    "bg": "232349",
+    "ratio": 4.7,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
     "pair": "textPrimary on primarySoft (soft cards)",
     "fg": "EEF0FF",
     "bg": "1E4A45",
@@ -190,10 +291,26 @@
     "status": "PASS"
    },
    {
-    "pair": "onPrimary on primary (main button)",
+    "pair": "onPrimary on primary (main button, 17sp bold = large)",
     "fg": "06251F",
     "bg": "57D9C6",
     "ratio": 9.4,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on secondary (gradient button far end)",
+    "fg": "06251F",
+    "bg": "F4C95D",
+    "ratio": 10.34,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "secondary on surface (earned badge tint, non-text 1.4.11)",
+    "fg": "F4C95D",
+    "bg": "232349",
+    "ratio": 9.49,
     "target": 3.0,
     "status": "PASS"
    },
@@ -222,7 +339,7 @@
     "status": "PASS"
    },
    {
-    "pair": "success on successSoft (feedback headline)",
+    "pair": "success on successSoft (feedback headline, bold)",
     "fg": "5ADFA5",
     "bg": "1D4A38",
     "ratio": 6.0,
@@ -243,6 +360,14 @@
     "bg": "4A3D1C",
     "ratio": 6.76,
     "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on bgBottom",
+    "fg": "B8BDE0",
+    "bg": "1D1B3E",
+    "ratio": 8.91,
+    "target": 4.5,
     "status": "PASS"
    }
   ],
@@ -272,6 +397,14 @@
     "status": "PASS"
    },
    {
+    "pair": "textFaint on surface (hints/version)",
+    "fg": "83736E",
+    "bg": "FFFFFF",
+    "ratio": 4.52,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
     "pair": "textPrimary on primarySoft (soft cards)",
     "fg": "3B2B26",
     "bg": "FDE2DC",
@@ -280,16 +413,44 @@
     "status": "PASS"
    },
    {
-    "pair": "onPrimary on primary (main button)",
-    "status": "MISSING_TOKEN"
+    "pair": "onPrimary on primary (main button, 17sp bold = large)",
+    "fg": "FFFFFF",
+    "bg": "E0503A",
+    "ratio": 3.9,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on secondary (gradient button far end)",
+    "fg": "FFFFFF",
+    "bg": "1EA49C",
+    "ratio": 3.07,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "secondary on surface (earned badge tint, non-text 1.4.11)",
+    "fg": "1EA49C",
+    "bg": "FFFFFF",
+    "ratio": 3.07,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onError on error",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "D64550",
+    "ratio": 4.35,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onSuccess on success",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "2C9C6E",
+    "ratio": 3.45,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onWarning on warning",
@@ -300,7 +461,7 @@
     "status": "PASS"
    },
    {
-    "pair": "success on successSoft (feedback headline)",
+    "pair": "success on successSoft (feedback headline, bold)",
     "fg": "2C9C6E",
     "bg": "E1F5EC",
     "ratio": 3.03,
@@ -321,6 +482,14 @@
     "bg": "FDF3DF",
     "ratio": 3.29,
     "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on bgBottom",
+    "fg": "75635C",
+    "bg": "FDEFF6",
+    "ratio": 5.1,
+    "target": 4.5,
     "status": "PASS"
    }
   ],
@@ -350,6 +519,14 @@
     "status": "PASS"
    },
    {
+    "pair": "textFaint on surface (hints/version)",
+    "fg": "69756F",
+    "bg": "FCFDF9",
+    "ratio": 4.7,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
     "pair": "textPrimary on primarySoft (soft cards)",
     "fg": "26322D",
     "bg": "DCEBE7",
@@ -358,16 +535,44 @@
     "status": "PASS"
    },
    {
-    "pair": "onPrimary on primary (main button)",
-    "status": "MISSING_TOKEN"
+    "pair": "onPrimary on primary (main button, 17sp bold = large)",
+    "fg": "FFFFFF",
+    "bg": "39756B",
+    "ratio": 5.34,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on secondary (gradient button far end)",
+    "fg": "FFFFFF",
+    "bg": "859656",
+    "ratio": 3.23,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "secondary on surface (earned badge tint, non-text 1.4.11)",
+    "fg": "859656",
+    "bg": "FCFDF9",
+    "ratio": 3.17,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onError on error",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "B8534E",
+    "ratio": 4.79,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onSuccess on success",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "39755B",
+    "ratio": 5.43,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onWarning on warning",
@@ -378,7 +583,7 @@
     "status": "PASS"
    },
    {
-    "pair": "success on successSoft (feedback headline)",
+    "pair": "success on successSoft (feedback headline, bold)",
     "fg": "39755B",
     "bg": "DFEEE6",
     "ratio": 4.53,
@@ -399,6 +604,14 @@
     "bg": "F5EEDF",
     "ratio": 3.31,
     "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on bgBottom",
+    "fg": "57665F",
+    "bg": "E8F0EE",
+    "ratio": 5.22,
+    "target": 4.5,
     "status": "PASS"
    }
   ],
@@ -428,6 +641,14 @@
     "status": "PASS"
    },
    {
+    "pair": "textFaint on surface (hints/version)",
+    "fg": "444444",
+    "bg": "FFFFFF",
+    "ratio": 9.74,
+    "target": 4.5,
+    "status": "PASS"
+   },
+   {
     "pair": "textPrimary on primarySoft (soft cards)",
     "fg": "000000",
     "bg": "DCE9FF",
@@ -436,23 +657,55 @@
     "status": "PASS"
    },
    {
-    "pair": "onPrimary on primary (main button)",
-    "status": "MISSING_TOKEN"
+    "pair": "onPrimary on primary (main button, 17sp bold = large)",
+    "fg": "FFFFFF",
+    "bg": "0B5CC4",
+    "ratio": 6.28,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "onPrimary on secondary (gradient button far end)",
+    "fg": "FFFFFF",
+    "bg": "0B7A4B",
+    "ratio": 5.39,
+    "target": 3.0,
+    "status": "PASS"
+   },
+   {
+    "pair": "secondary on surface (earned badge tint, non-text 1.4.11)",
+    "fg": "0B7A4B",
+    "bg": "FFFFFF",
+    "ratio": 5.39,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onError on error",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "B4232F",
+    "ratio": 6.52,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onSuccess on success",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "0B6B3A",
+    "ratio": 6.61,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
     "pair": "onWarning on warning",
-    "status": "MISSING_TOKEN"
+    "fg": "FFFFFF",
+    "bg": "8A5A00",
+    "ratio": 5.93,
+    "target": 3.0,
+    "status": "PASS"
    },
    {
-    "pair": "success on successSoft (feedback headline)",
+    "pair": "success on successSoft (feedback headline, bold)",
     "fg": "0B6B3A",
     "bg": "E2F3E9",
     "ratio": 5.74,
@@ -474,8 +727,15 @@
     "ratio": 5.05,
     "target": 3.0,
     "status": "PASS"
+   },
+   {
+    "pair": "textSecondary on bgBottom",
+    "fg": "2B2B2B",
+    "bg": "FFFFFF",
+    "ratio": 14.16,
+    "target": 4.5,
+    "status": "PASS"
    }
   ]
- },
- "all_pass": true
+ }
 }

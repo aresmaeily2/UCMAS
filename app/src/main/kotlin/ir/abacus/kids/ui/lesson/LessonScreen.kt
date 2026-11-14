@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +25,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,6 +46,7 @@ import ir.abacus.kids.ui.design.MascotMood
 import ir.abacus.kids.ui.design.MohrehMascot
 import ir.abacus.kids.ui.design.SoftCard
 import ir.abacus.kids.ui.design.UcmasCard
+import ir.abacus.kids.ui.design.UcmasDialog
 import ir.abacus.kids.ui.design.UcmasGhostButton
 import ir.abacus.kids.ui.design.UcmasGradientButton
 import ir.abacus.kids.ui.design.UcmasIcons
@@ -94,6 +100,11 @@ fun LessonScreen(
     // فعال می‌شود: برچسب پیشرفت داخل چیپ سربرگ می‌رود، ناحیه جزئیات جمع‌تر می‌شود
     // و چرتکه حالت فشرده می‌گیرد — تا سؤال + مقدار فعلی + چرتکه هم‌زمان کامل در
     // دید بمانند و کف ۴۸dp همهٔ مهره‌ها برقرار بماند (A-7 ماتریس پذیرش).
+    // P0.2 §8 (U4): خروج ناخواسته از درس بی‌تأیید نیست — دکمهٔ «پایان جلسه» و Back
+    // هر دو دیالوگ تأیید می‌آورند (UcmasDialog)؛ نتیجه تا همین‌جا ذخیره می‌شود.
+    var showExitConfirm by remember { mutableStateOf(false) }
+    BackHandler { showExitConfirm = true }
+
     androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         // P1-BLOCK-01 (ریشه‌یابی RAW #231/#243 — شکست t02 در small): آستانهٔ ۵۰۰dp ناحیهٔ
         // مرزیِ سرریز می‌ساخت: در ~۶۰۰dp ارتفاع (۷۲۰×۱۲۸۰@۳۲۰)، ناحیهٔ وزنی چرتکه ‎≈۳۵۰dp
@@ -174,23 +185,26 @@ fun LessonScreen(
                             )
                         }
                     }
+                    // P0.2 §8 (U1): هدف لمس ≥48dp + (U4) تأیید خروج با UcmasDialog
                     Surface(
-                        onClick = onExit,
+                        onClick = { showExitConfirm = true },
                         shape = RoundedCornerShape(14.dp),
                         color = Color.Transparent,
                         border = androidx.compose.foundation.BorderStroke(1.4.dp, spec.textFaint.copy(alpha = 0.5f)),
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            modifier = Modifier
+                                .padding(horizontal = 14.dp)
+                                .heightIn(min = 48.dp),
                         ) {
                             androidx.compose.material3.Icon(
                                 imageVector = UcmasIcons.Close,
                                 contentDescription = null,
                                 tint = spec.textSecondary,
-                                modifier = Modifier.size(14.dp),
+                                modifier = Modifier.size(18.dp),
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = stringResource(R.string.lesson_end_session),
                                 style = MaterialTheme.typography.labelMedium,
@@ -366,6 +380,20 @@ fun LessonScreen(
             )
         }
         }
+
+        // P0.2 §8 (U4): تأیید خروج — اجزای استاندارد سیستم طراحی + رشته‌های موجود
+        if (showExitConfirm) {
+            UcmasDialog(
+                title = stringResource(R.string.lesson_end_session),
+                body = stringResource(R.string.physical_exit_confirm),
+                onConfirm = onExit,
+                onDismiss = { showExitConfirm = false },
+                confirmText = stringResource(R.string.physical_exit_yes),
+                dismissText = stringResource(R.string.physical_exit_no),
+                icon = UcmasIcons.Close,
+                isDestructive = true,
+            )
+        }
     }
 }
 
@@ -520,6 +548,9 @@ private fun LessonDetailsArea(
                 // ساختارمند نمایش داده می‌شود؛ دامنه از قبل نوع خطا را طبقه‌بندی
                 // می‌کند (AdaptiveReasonCode) — UI آن را به‌صورت پنل شفاف کودک‌دوست
                 // نشان می‌دهد تا «چه اتفاقی افتاده و چرا» واضح باشد.
+                // P0.2 §8 (U2): این پنل «نوع خطا» است — فقط پس از پاسخ نادرست معنا
+                // دارد؛ پس از پاسخ درست نمایش داده نمی‌شد تا پیام آموزشی قاطی نشود.
+                if (state.feedback?.isCorrect != true) {
                 Surface(
                     color = spec.primarySoft,
                     shape = RoundedCornerShape(UcmasDimens.radiusMd),
@@ -550,6 +581,7 @@ private fun LessonDetailsArea(
                             modifier = Modifier.padding(top = 3.dp),
                         )
                     }
+                }
                 }
             }
         }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.exercises.ExerciseBankDiversityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.272">
+  <properties/>
+  <testcase name="B3 - structural repetition (same variantId, different numbers) is counted and reported honestly" classname="ir.abacus.kids.domain.exercises.ExerciseBankDiversityTest" time="0.133"/>
+  <testcase name="B4 - every skill spans at least three difficulty levels within 1 to 5" classname="ir.abacus.kids.domain.exercises.ExerciseBankDiversityTest" time="0.042"/>
+  <testcase name="B3 - global exact-duplicate ratio stays within acceptance guardrail" classname="ir.abacus.kids.domain.exercises.ExerciseBankDiversityTest" time="0.011"/>
+  <testcase name="B3 - no single lesson exceeds per-lesson exact-duplicate guardrail" classname="ir.abacus.kids.domain.exercises.ExerciseBankDiversityTest" time="0.045"/>
+  <testcase name="B4 - hardest tier of every format family works with bigger numbers than easiest tier" classname="ir.abacus.kids.domain.exercises.ExerciseBankDiversityTest" time="0.027"/>
+  <testcase name="B2 - every format in every skill has at least four distinct semantic variants" classname="ir.abacus.kids.domain.exercises.ExerciseBankDiversityTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

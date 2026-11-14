@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.14">
+  <properties/>
+  <testcase name="subtraction below zero throws IllegalArgumentException" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.022"/>
+  <testcase name="direct moves never claim complement - 2+3=5 and 9-4=5" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.048"/>
+  <testcase name="carry over trailing fives - 995 + 5 = 1000 and 5 + 5 = 10" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.024"/>
+  <testcase name="zero operand produces no steps and identity holds" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.001"/>
+  <testcase name="five complement boundaries - 4+1=5, 5-1=4, 3+2=5, 5-4=1 use COMPLEMENT_OF_FIVE" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.013"/>
+  <testcase name="multi digit operand - 12 + 34 = 46 column-wise deltas" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.001"/>
+  <testcase name="rod count limits - max 9 rods, zero rods rejected" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.002"/>
+  <testcase name="carry with zero digits in between - 990 + 10 = 1000" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.001"/>
+  <testcase name="carry chain across all rods - 99999 + 1 throws overflow and 9999 + 1 carries cleanly" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.002"/>
+  <testcase name="borrow chain across zeros - 10000 - 1 = 9999" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.001"/>
+  <testcase name="borrow across zero columns - 1000 - 1 = 999 and 100 - 1 = 99" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.001"/>
+  <testcase name="overflow beyond rod capacity throws IllegalArgumentException" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.008"/>
+  <testcase name="invalid bead moves are rejected with reason codes" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.006"/>
+  <testcase name="reset returns zeroed abacus with requested rod count" classname="ir.abacus.kids.domain.abacus.AbacusBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

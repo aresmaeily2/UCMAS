@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.data.AppDatabaseTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:04:03" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.568">
+  <properties/>
+  <testcase name="outboxDeletionKeepsProfileDeleteTombstoneForFutureServer" classname="ir.abacus.kids.data.AppDatabaseTest" time="0.103"/>
+  <testcase name="deleteEntireChildProfileDataRemovesEveryTraceIncludingConsent" classname="ir.abacus.kids.data.AppDatabaseTest" time="0.116"/>
+  <testcase name="profileUpsertAndFetchWorks" classname="ir.abacus.kids.data.AppDatabaseTest" time="0.102"/>
+  <testcase name="attemptInsertIsIdempotentByPrimary" classname="ir.abacus.kids.data.AppDatabaseTest" time="0.07"/>
+  <testcase name="outboxStaysPendingForeverWithoutRealServer_coversOldBug_CR02" classname="ir.abacus.kids.data.AppDatabaseTest" time="0.095"/>
+  <testcase name="masteryUpsertReplacesByCompositeKey" classname="ir.abacus.kids.data.AppDatabaseTest" time="0.026"/>
+  <testcase name="outboxEnqueueIsIdempotentByKeyAndPendingOrderingHolds" classname="ir.abacus.kids.data.AppDatabaseTest" time="0.055"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

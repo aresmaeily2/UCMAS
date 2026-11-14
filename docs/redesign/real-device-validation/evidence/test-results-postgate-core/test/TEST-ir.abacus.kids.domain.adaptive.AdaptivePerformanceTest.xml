@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.062">
+  <properties/>
+  <testcase name="engine holds mastery when median response is slow - speed never demotes" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.017"/>
+  <testcase name="error fix trend positive when later half improves" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.005"/>
+  <testcase name="mastery evaluation fails when slow even if accurate" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.025"/>
+  <testcase name="median and p75 are computed correctly" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.0"/>
+  <testcase name="performance profile reflects accuracy speed attempts and errors" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.001"/>
+  <testcase name="stability stable only when all sessions are reasonably accurate" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.0"/>
+  <testcase name="mastery evaluation passes only with full evidence including fluency" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.001"/>
+  <testcase name="interleaver ignores skills not yet due" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.001"/>
+  <testcase name="long idle on learning skill counts as medium forgetting" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.001"/>
+  <testcase name="forgetting risk escalates with overdue review" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.001"/>
+  <testcase name="engine grants mastery when fluent and accurate" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.0"/>
+  <testcase name="interleaver picks most overdue due skill only at period position" classname="ir.abacus.kids.domain.adaptive.AdaptivePerformanceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

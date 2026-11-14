@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:28" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.017">
+  <properties/>
+  <testcase name="suggested lengths and budgets are within mission bounds" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.0"/>
+  <testcase name="typed correct answer is accepted" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.001"/>
+  <testcase name="chained mode falls back gracefully for skills without chain items" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.0"/>
+  <testcase name="place value error is classified as E_PLACE" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.0"/>
+  <testcase name="chained mode picks chain items for skill with chain content" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.004"/>
+  <testcase name="each practice mode has compatible formats" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.001"/>
+  <testcase name="review interleave question comes from review skill at period position" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.005"/>
+  <testcase name="timed finish evaluated against budget" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.001"/>
+  <testcase name="typed wrong answer gets pedagogical error classification" classname="ir.abacus.kids.domain.practice.PhysicalPracticeEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

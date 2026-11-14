@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.adaptive.AdaptiveScenarioEvidenceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.04">
+  <properties/>
+  <testcase name="five adaptive scenarios produce repeatable outcomes" classname="ir.abacus.kids.domain.adaptive.AdaptiveScenarioEvidenceTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

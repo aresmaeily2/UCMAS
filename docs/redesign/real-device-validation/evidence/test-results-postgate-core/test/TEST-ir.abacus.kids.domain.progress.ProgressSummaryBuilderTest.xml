@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:28" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.011">
+  <properties/>
+  <testcase name="streakStartsFromYesterdayWhenTodayHasNoAttempt" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.003"/>
+  <testcase name="streakCountsConsecutiveDaysEndingTodayOrYesterday" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.0"/>
+  <testcase name="perfectSessionBadgeRequiresThreeCorrectAttemptsInLastTwoDays" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.001"/>
+  <testcase name="emptyAttemptsProducesHonestZeroSummary" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.001"/>
+  <testcase name="masteryBadgesComeFromRealMasteryStates" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.0"/>
+  <testcase name="streakBreaksWhenGapExists" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.001"/>
+  <testcase name="basicCountersAreComputedFromRealAttempts" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.003"/>
+  <testcase name="badgesUnlockAtExactThresholds" classname="ir.abacus.kids.domain.progress.ProgressSummaryBuilderTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

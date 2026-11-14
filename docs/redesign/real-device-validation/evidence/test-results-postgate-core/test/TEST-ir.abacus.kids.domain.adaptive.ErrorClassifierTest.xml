@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.006">
+  <properties/>
+  <testcase name="correct submission returns NONE" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.001"/>
+  <testcase name="subtraction instead of addition returns E_OP" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.0"/>
+  <testcase name="unclassified mistake falls back to E_CARELESS" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.0"/>
+  <testcase name="digit transposition returns E_PLACE" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.001"/>
+  <testcase name="forgotten complement returns E_TRANS when error magnitude matches operand" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.0"/>
+  <testcase name="tenfold shift returns E_PLACE" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.001"/>
+  <testcase name="off-by-one returns E_COUNT" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.0"/>
+  <testcase name="heaven bead mismatch returns E_REP" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.001"/>
+  <testcase name="correct but hint-heavy submission returns E_HELP" classname="ir.abacus.kids.domain.adaptive.ErrorClassifierTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

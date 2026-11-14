@@ -1,0 +1,36 @@
++ mkdir -p /home/z/work/jdk /home/z/android-sdk
+++ ls -d /home/z/work/jdk/jdk-21.0.13+9
++ '[' '!' -x /home/z/work/jdk/jdk-21.0.13+9/bin/java ']'
+++ ls -d /home/z/work/jdk/jdk-21.0.13+9
++ export JAVA_HOME=/home/z/work/jdk/jdk-21.0.13+9
++ JAVA_HOME=/home/z/work/jdk/jdk-21.0.13+9
++ head -1
++ /home/z/work/jdk/jdk-21.0.13+9/bin/java -version
+openjdk version "21.0.13" 2026-10-20 LTS
++ SDK=/home/z/android-sdk
++ '[' '!' -d /home/z/android-sdk/cmdline-tools/latest ']'
++ curl -sSL --retry 3 -o /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
++ unzip -q /tmp/clt.zip -d /tmp/clt-x
++ rm -f /tmp/clt.zip
++ mkdir -p /home/z/android-sdk/cmdline-tools
++ mv /tmp/clt-x/cmdline-tools /home/z/android-sdk/cmdline-tools/latest
++ export ANDROID_HOME=/home/z/android-sdk
++ ANDROID_HOME=/home/z/android-sdk
++ SDM=/home/z/android-sdk/cmdline-tools/latest/bin/sdkmanager
++ yes
++ /home/z/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses
++ /home/z/android-sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-24;default;x86_64'
++ echo SDK_EXIT=0
+SDK_EXIT=0
++ df -h /
++ tail -1
+c-6af7e381-140d72b5-12ca398f2f6e-rootfs  9.9G  6.7G  2.7G  72% /
++ echo no
++ /home/z/android-sdk/cmdline-tools/latest/bin/avdmanager create avd -n api24 -k 'system-images;android-24;default;x86_64' --force
++ CFG=/home/z/.android/avd/api24.avd/config.ini
++ grep -vE '^hw.lcd.width|^hw.lcd.height|^hw.lcd.density|^hw.ramSize|^hw.cpu.ncore|^disk.dataPartition.size|^camera\.|^hw.audioInput|^hw.audioOutput' /home/z/.android/avd/api24.avd/config.ini
++ cat /tmp/cfgbase
++ cat
++ chmod 444 /home/z/.android/avd/api24.avd/config.ini
++ echo ENV_V2_READY
+ENV_V2_READY

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.ui.physical.PhysicalPracticeTypedAnswerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:04:11" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.317">
+  <properties/>
+  <testcase name="zero after digits appends normally (10, 100)" classname="ir.abacus.kids.ui.physical.PhysicalPracticeTypedAnswerTest" time="0.139"/>
+  <testcase name="double zero stays single zero" classname="ir.abacus.kids.ui.physical.PhysicalPracticeTypedAnswerTest" time="0.048"/>
+  <testcase name="lone zero is enterable as a real answer" classname="ir.abacus.kids.ui.physical.PhysicalPracticeTypedAnswerTest" time="0.026"/>
+  <testcase name="six digit cap is preserved" classname="ir.abacus.kids.ui.physical.PhysicalPracticeTypedAnswerTest" time="0.033"/>
+  <testcase name="digit after lone zero replaces it — no leading zeros like 05" classname="ir.abacus.kids.ui.physical.PhysicalPracticeTypedAnswerTest" time="0.043"/>
+  <testcase name="normal accumulation is unchanged" classname="ir.abacus.kids.ui.physical.PhysicalPracticeTypedAnswerTest" time="0.026"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.curriculum.CurriculumValidatorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.11">
+  <properties/>
+  <testcase name="validator rejects tampered answer key" classname="ir.abacus.kids.domain.curriculum.CurriculumValidatorTest" time="0.075"/>
+  <testcase name="bundled curriculum parses and passes full validation" classname="ir.abacus.kids.domain.curriculum.CurriculumValidatorTest" time="0.005"/>
+  <testcase name="phase 5 - every lesson and exercise passes structural review individually" classname="ir.abacus.kids.domain.curriculum.CurriculumValidatorTest" time="0.007"/>
+  <testcase name="every lesson id matches its version and skill prerequisites exist" classname="ir.abacus.kids.domain.curriculum.CurriculumValidatorTest" time="0.002"/>
+  <testcase name="validator rejects unknown skill and duplicate lesson" classname="ir.abacus.kids.domain.curriculum.CurriculumValidatorTest" time="0.005"/>
+  <testcase name="bundled curriculum covers base path L0 to L5 with diagnostics" classname="ir.abacus.kids.domain.curriculum.CurriculumValidatorTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

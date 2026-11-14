@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.exercises.ExerciseBankEvidenceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:28" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.289">
+  <properties/>
+  <testcase name="each of six lessons has 50 to 100 bank exercises" classname="ir.abacus.kids.domain.exercises.ExerciseBankEvidenceTest" time="0.063"/>
+  <testcase name="committed evidence files match generated content exactly" classname="ir.abacus.kids.domain.exercises.ExerciseBankEvidenceTest" time="0.214"/>
+  <testcase name="all 470 bank items pass independent recomputation" classname="ir.abacus.kids.domain.exercises.ExerciseBankEvidenceTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

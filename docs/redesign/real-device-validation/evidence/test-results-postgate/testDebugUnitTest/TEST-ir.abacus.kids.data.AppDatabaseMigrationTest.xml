@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.data.AppDatabaseMigrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:03:51" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="11.715">
+  <properties/>
+  <testcase name="migration2To3AddsThemeColumnPreservingData" classname="ir.abacus.kids.data.AppDatabaseMigrationTest" time="11.488"/>
+  <testcase name="migration3To4CreatesPhysicalPracticeSessionsPreservingData" classname="ir.abacus.kids.data.AppDatabaseMigrationTest" time="0.112"/>
+  <testcase name="migration1To2PreservesDataAndAddsAccessibilityColumns" classname="ir.abacus.kids.data.AppDatabaseMigrationTest" time="0.115"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

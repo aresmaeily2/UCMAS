@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.061">
+  <properties/>
+  <testcase name="errorClassifier detects operation reversal and digit transposition" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.002"/>
+  <testcase name="single fast correct answer never triggers promotion" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.009"/>
+  <testcase name="stable independent evidence across two sessions promotes with review schedule" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.014"/>
+  <testcase name="due review skill takes priority after mastery" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.001"/>
+  <testcase name="weak delayed review schedules remedial practice without erasing prior mastery history" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.0"/>
+  <testcase name="missing prerequisite mastery routes back to prerequisite check" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.001"/>
+  <testcase name="repeated place value errors trigger targeted re-teaching" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.0"/>
+  <testcase name="alternating correct and incorrect answers hold at learning without promotion (contradictory evidence)" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.0"/>
+  <testcase name="heavy hint usage blocks promotion and requests independent practice" classname="ir.abacus.kids.domain.adaptive.AdaptiveEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

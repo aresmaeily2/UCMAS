@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.report.ParentReportBuilderTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:28" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.037">
+  <properties/>
+  <testcase name="report computes accuracy and independence percentages" classname="ir.abacus.kids.domain.report.ParentReportBuilderTest" time="0.003"/>
+  <testcase name="report lists mastered in-progress and due skills" classname="ir.abacus.kids.domain.report.ParentReportBuilderTest" time="0.001"/>
+  <testcase name="active days only counts distinct days in last seven days" classname="ir.abacus.kids.domain.report.ParentReportBuilderTest" time="0.003"/>
+  <testcase name="report honestly declares insufficient data below five attempts" classname="ir.abacus.kids.domain.report.ParentReportBuilderTest" time="0.027"/>
+  <testcase name="report highlights recurring error after three repeats" classname="ir.abacus.kids.domain.report.ParentReportBuilderTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

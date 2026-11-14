@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.data.sync.SyncManagerOutboxTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:04:11" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.297">
+  <properties/>
+  <testcase name="without server the outbox stays pending forever and counters never move" classname="ir.abacus.kids.data.sync.SyncManagerOutboxTest" time="0.039"/>
+  <testcase name="retryable failures move to dead letter only after five real attempts" classname="ir.abacus.kids.data.sync.SyncManagerOutboxTest" time="0.067"/>
+  <testcase name="duplicate requests with same idempotency key keep a single row" classname="ir.abacus.kids.data.sync.SyncManagerOutboxTest" time="0.035"/>
+  <testcase name="mixed outcomes are applied independently per operation" classname="ir.abacus.kids.data.sync.SyncManagerOutboxTest" time="0.049"/>
+  <testcase name="successful transport marks operations SYNCED and re-run is a no-op" classname="ir.abacus.kids.data.sync.SyncManagerOutboxTest" time="0.048"/>
+  <testcase name="permanent failure dead letters immediately without more attempts" classname="ir.abacus.kids.data.sync.SyncManagerOutboxTest" time="0.059"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

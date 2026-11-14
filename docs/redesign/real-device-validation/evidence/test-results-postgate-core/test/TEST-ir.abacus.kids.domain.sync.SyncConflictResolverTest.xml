@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.sync.SyncConflictResolverTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:28" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.008">
+  <properties/>
+  <testcase name="merge with mismatched identity is rejected" classname="ir.abacus.kids.domain.sync.SyncConflictResolverTest" time="0.002"/>
+  <testcase name="merge takes newer remote status but still merges evidence" classname="ir.abacus.kids.domain.sync.SyncConflictResolverTest" time="0.002"/>
+  <testcase name="local status wins when local evidence is newer" classname="ir.abacus.kids.domain.sync.SyncConflictResolverTest" time="0.0"/>
+  <testcase name="merge never decreases evidence counters" classname="ir.abacus.kids.domain.sync.SyncConflictResolverTest" time="0.001"/>
+  <testcase name="merge handles missing timestamps without throwing" classname="ir.abacus.kids.domain.sync.SyncConflictResolverTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

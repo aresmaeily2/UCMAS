@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.abacus.AbacusEngineTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:27" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.037">
+  <properties/>
+  <testcase name="bead moves preserve invariants and update delta correctly" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.0"/>
+  <testcase name="illegal earth bead count and redundant heaven move return InvalidMove" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.0"/>
+  <testcase name="state survives full reset and rebuild cycle repeatedly" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.001"/>
+  <testcase name="explainOperationSteps accurately models 5-complement and 10-complement carries" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.001"/>
+  <testcase name="subtraction borrow uses complement of ten and reaches correct result" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.001"/>
+  <testcase name="roundTrip conversion holds for all 5-rod boundary and sampled numbers" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.008"/>
+  <testcase name="direct addition and subtraction produce DIRECT strategy steps" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.0"/>
+  <testcase name="property round trip holds across multiple seeds - expanded phase 5 coverage" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.015"/>
+  <testcase name="fromNumber rejects negative and overflow values" classname="ir.abacus.kids.domain.abacus.AbacusEngineTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

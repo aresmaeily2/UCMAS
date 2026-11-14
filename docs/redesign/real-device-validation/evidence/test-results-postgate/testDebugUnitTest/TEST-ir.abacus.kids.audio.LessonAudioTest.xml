@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.audio.LessonAudioTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:03:51" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.048">
+  <properties/>
+  <testcase name="releaseShutsEngineDown" classname="ir.abacus.kids.audio.LessonAudioTest" time="0.019"/>
+  <testcase name="blankPromptIsNotSpoken" classname="ir.abacus.kids.audio.LessonAudioTest" time="0.001"/>
+  <testcase name="audioEnabledSpeaksQuestionAndFeedbackWithHeadlineAndDetail" classname="ir.abacus.kids.audio.LessonAudioTest" time="0.023"/>
+  <testcase name="audioDisabledNeverCreatesEngineAndNeverSpeaks" classname="ir.abacus.kids.audio.LessonAudioTest" time="0.001"/>
+  <testcase name="feedbackAfterReleaseDoesNotCrashAndEngineIsNotReused" classname="ir.abacus.kids.audio.LessonAudioTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.data.LearningRepositoryPrivacyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:04:04" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.417">
+  <properties/>
+  <testcase name="consent revocation stops sync enqueueing but keeps local learning records" classname="ir.abacus.kids.data.LearningRepositoryPrivacyTest" time="0.105"/>
+  <testcase name="full deletion keeps exactly one PROFILE_DELETE tombstone for the future server" classname="ir.abacus.kids.data.LearningRepositoryPrivacyTest" time="0.108"/>
+  <testcase name="export bundle contains profile consent masteries attempts with no unexpected sections" classname="ir.abacus.kids.data.LearningRepositoryPrivacyTest" time="0.139"/>
+  <testcase name="pendingCount uses SQL count and counts only PENDING rows" classname="ir.abacus.kids.data.LearningRepositoryPrivacyTest" time="0.065"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

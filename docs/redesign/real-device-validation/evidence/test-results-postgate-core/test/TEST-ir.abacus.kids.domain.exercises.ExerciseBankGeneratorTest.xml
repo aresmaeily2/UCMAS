@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:28" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.113">
+  <properties/>
+  <testcase name="prompts are not one repeated template - variety within each format" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.004"/>
+  <testcase name="detect exercises encode boolean answer as expected 0 or 1 with explanation" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.003"/>
+  <testcase name="visualize exercises carry a display window" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.004"/>
+  <testcase name="generation is deterministic across runs" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.009"/>
+  <testcase name="every generated exercise passes engine validation" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.036"/>
+  <testcase name="chain exercises have consistent steps and final result" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.008"/>
+  <testcase name="L4 carry additions never produce negative or out of range results" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.002"/>
+  <testcase name="listening exercises carry a spoken form" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.007"/>
+  <testcase name="L3 bank only contains complement-of-five or contrast direct additions" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.001"/>
+  <testcase name="L5 subtraction never goes negative" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.001"/>
+  <testcase name="format coverage matches spec exactly" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.003"/>
+  <testcase name="difficulty is bounded 1 to 5 and guided flag exists" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.006"/>
+  <testcase name="every skill has a bank of at least 50 and at most 100 exercises" classname="ir.abacus.kids.domain.exercises.ExerciseBankGeneratorTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

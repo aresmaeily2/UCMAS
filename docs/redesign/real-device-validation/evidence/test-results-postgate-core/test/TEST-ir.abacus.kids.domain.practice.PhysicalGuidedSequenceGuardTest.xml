@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ir.abacus.kids.domain.practice.PhysicalGuidedSequenceGuardTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-14T05:02:28" hostname="c-6af7e381-140d72b5-12ca398f2f6e" time="0.07">
+  <properties/>
+  <testcase name="pinned answers pass engine checking" classname="ir.abacus.kids.domain.practice.PhysicalGuidedSequenceGuardTest" time="0.014"/>
+  <testcase name="committed sequence evidence matches generated content" classname="ir.abacus.kids.domain.practice.PhysicalGuidedSequenceGuardTest" time="0.022"/>
+  <testcase name="guided L0 sequence is deterministic and matches pinned evidence" classname="ir.abacus.kids.domain.practice.PhysicalGuidedSequenceGuardTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
