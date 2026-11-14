@@ -16,7 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -45,6 +44,7 @@ import ir.abacus.kids.ui.design.SectionHeader
 import ir.abacus.kids.ui.design.SoftCard
 import ir.abacus.kids.ui.design.StatusDot
 import ir.abacus.kids.ui.design.UcmasCard
+import ir.abacus.kids.ui.design.UcmasDialog
 import ir.abacus.kids.ui.design.UcmasGhostButton
 import ir.abacus.kids.ui.design.UcmasGradientButton
 import ir.abacus.kids.ui.design.UcmasIcons
@@ -283,42 +283,36 @@ fun ParentDashboardScreen(
     }
 
     if (showDeleteDialog) {
-        AlertDialog(
-            onDismissRequest = {
+        // P0.2 (§8 defect gate): دیالوگ حذف به جزء استاندارد سیستم طراحی مهاجرت کرد
+        // (UcmasDialog) — همان رفتار (کلیدواژهٔ تأیید، دکمهٔ غیرفعال تا تطبیق)، ظاهر یکدست.
+        UcmasDialog(
+            title = stringResource(R.string.dashboard_delete_dialog_title),
+            onConfirm = {
+                scope.launch {
+                    repository.deleteEntireProfile(profile.id)
+                    showDeleteDialog = false
+                    onProfileDeleted()
+                }
+            },
+            onDismiss = {
                 showDeleteDialog = false
                 // بستن دیالوگ (بک/لمس بیرون/ESC) باید متن تأیید نیمه‌تمام را پاک کند
                 deleteConfirmText = ""
             },
-            title = { Text(stringResource(R.string.dashboard_delete_dialog_title)) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.dashboard_delete_dialog_text))
-                    OutlinedTextField(
-                        value = deleteConfirmText,
-                        onValueChange = { deleteConfirmText = it },
-                        label = { Text(stringResource(R.string.dashboard_delete_dialog_label)) },
-                        modifier = Modifier.padding(top = 8.dp),
-                        singleLine = true,
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    enabled = deleteConfirmText.trim() == deleteKeyword,
-                    onClick = {
-                        scope.launch {
-                            repository.deleteEntireProfile(profile.id)
-                            showDeleteDialog = false
-                            onProfileDeleted()
-                        }
-                    },
-                ) { Text(stringResource(R.string.dashboard_delete_confirm), color = MaterialTheme.colorScheme.error) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    showDeleteDialog = false
-                    deleteConfirmText = ""
-                }) { Text(stringResource(R.string.common_cancel)) }
+            confirmText = stringResource(R.string.dashboard_delete_confirm),
+            dismissText = stringResource(R.string.common_cancel),
+            icon = UcmasIcons.Trash,
+            isDestructive = true,
+            confirmEnabled = deleteConfirmText.trim() == deleteKeyword,
+            content = {
+                Text(stringResource(R.string.dashboard_delete_dialog_text))
+                OutlinedTextField(
+                    value = deleteConfirmText,
+                    onValueChange = { deleteConfirmText = it },
+                    label = { Text(stringResource(R.string.dashboard_delete_dialog_label)) },
+                    modifier = Modifier.padding(top = 8.dp),
+                    singleLine = true,
+                )
             },
         )
     }

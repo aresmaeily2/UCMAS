@@ -240,13 +240,15 @@ fun UcmasIconButton(
 @Composable
 fun UcmasDialog(
     title: String,
-    body: String,
+    body: String = "",
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     confirmText: String,
     dismissText: String,
     icon: ImageVector? = null,
     isDestructive: Boolean = false,
+    confirmEnabled: Boolean = true,
+    content: (@Composable () -> Unit)? = null,
 ) {
     val spec = LocalUcmasSpec.current
     AlertDialog(
@@ -273,14 +275,21 @@ fun UcmasDialog(
             }
         },
         text = {
-            Text(
-                text = body,
-                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
-            )
+            Column {
+                if (content != null) {
+                    content()
+                } else if (body.isNotEmpty()) {
+                    Text(
+                        text = body,
+                        style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                    )
+                }
+            }
         },
         confirmButton = {
             TextButton(
                 onClick = onConfirm,
+                enabled = confirmEnabled,
                 colors = ButtonDefaults.textButtonColors(
                     contentColor = if (isDestructive) spec.error else spec.primary,
                 ),

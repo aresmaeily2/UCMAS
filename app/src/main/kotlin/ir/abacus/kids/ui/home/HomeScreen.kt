@@ -37,6 +37,7 @@ import ir.abacus.kids.ui.design.MohrehMascot
 import ir.abacus.kids.ui.design.SoftCard
 import ir.abacus.kids.ui.design.StatChip
 import ir.abacus.kids.ui.design.UcmasCard
+import ir.abacus.kids.ui.design.UcmasEmptyState
 import ir.abacus.kids.ui.design.UcmasGhostButton
 import ir.abacus.kids.ui.design.UcmasGradientButton
 import ir.abacus.kids.ui.design.UcmasIcons
@@ -327,14 +328,12 @@ private fun GrowthPathCard(summary: ProgressSummary?) {
             }
             Spacer(modifier = Modifier.height(12.dp))
             if (summary == null || summary.totalAttempts == 0) {
-                SoftCard(modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        text = stringResource(R.string.home_no_data_yet),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = spec.textSecondary,
-                        modifier = Modifier.padding(12.dp),
-                    )
-                }
+                // P0.2 (§8 defect gate): حالت خالی به جزء استاندارد سیستم طراحی مهاجرت کرد
+                UcmasEmptyState(
+                    message = stringResource(R.string.home_no_data_yet),
+                    hint = stringResource(R.string.state_empty_hint),
+                    icon = UcmasIcons.Abacus,
+                )
             } else {
                 // درصد تسلط واقعی: نسبت مهارت‌های مسلط/درحال‌یادگیری به کل مهارت‌های برنامه.
                 // بدون داده واقعی، هیچ نوار پیشرفت نمایش داده نمی‌شود (صداقت داده).
