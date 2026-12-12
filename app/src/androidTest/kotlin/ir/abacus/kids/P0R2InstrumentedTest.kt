@@ -218,11 +218,8 @@ class P0R2InstrumentedTest {
     }
 
     private fun failWithTreeDump(reason: String): Nothing {
-        val tree = try {
-            rule.onRoot(useUnmergedTree = true).printToString()
-        } catch (e: Exception) {
-            "tree dump failed: ${e.message}"
-        }
+        // دیالوگ = ریشهٔ دوم؛ onRoot() با AssertionError (Error) می‌شکست و پیام واقعی گم می‌شد
+        val tree = SessionTestSupport.dumpAllRoots(rule)
         throw AssertionError("$reason\n--- درخت UI (۴۰۰۰ نویسه اول) ---\n${tree.take(4000)}")
     }
 
@@ -749,8 +746,7 @@ class P0R2InstrumentedTest {
         assertTrue("دکمه بررسی پس از اسکرول بیرون از دید است: $cBounds / $viewport", cBounds.top >= viewport.top && cBounds.bottom <= viewport.bottom)
         screenshot(shotName)
 
-        rule.onNodeWithText("پایان جلسه").performClick()
-        waitText("شروع تمرین", timeoutMs = 40_000)
+        SessionTestSupport.endSession(rule, ::failWithTreeDump)
     }
 
     // ─────────────── c01: فریم‌های انیمیشن حرکت مهره (بند F.3) ───────────────
@@ -776,8 +772,7 @@ class P0R2InstrumentedTest {
         Thread.sleep(250)
         frameBurst("32-beadmove-settled", count = 1, intervalMs = 0) // وضعیت تثبیت‌شده
 
-        rule.onNodeWithText("پایان جلسه").performClick()
-        waitText("شروع تمرین", timeoutMs = 40_000)
+        SessionTestSupport.endSession(rule, ::failWithTreeDump)
     }
 
     @After
@@ -817,8 +812,7 @@ class P0R2InstrumentedTest {
         rule.onNodeWithText("راهنما").performClick()
         waitTextContaining("گام")
         screenshot("34-adventure-path-starts-lesson")
-        rule.onNodeWithText("پایان جلسه").performClick()
-        waitText("شروع تمرین", timeoutMs = 40_000)
+        SessionTestSupport.endSession(rule, ::failWithTreeDump)
     }
 
     // ─────────────── e01: پیشرفت واقعی مسیر + نشان‌ها (بند ۶) ───────────────
@@ -896,8 +890,7 @@ class P0R2InstrumentedTest {
             advanced,
         )
         screenshot("36-lesson-advanced-to-stage1")
-        rule.onNodeWithText("پایان جلسه").performClick()
-        waitText("شروع تمرین", timeoutMs = 40_000)
+        SessionTestSupport.endSession(rule, ::failWithTreeDump)
 
         // نشان‌های واقعی کودک (از داده واقعی Room — نه هدیه)
         rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("نشان‌های تو"))

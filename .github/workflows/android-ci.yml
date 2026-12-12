@@ -11,6 +11,12 @@ on:
 permissions:
   contents: read
 
+# صرفه‌جویی دقیقه/سهمیه (CI-DIAGNOSIS §2/§5): اجرای قدیمی‌ترِ همان شاخه/PR با push جدید لغو می‌شود.
+# روی main لغو نمی‌شود تا هر کامیت main شواهد کامل خود را داشته باشد.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 # SHA های اکشن‌ها pin شده‌اند (فاز ۸ بند ۴) — SHA ها از API خود مخزن هر اکشن استخراج و ثبت شده‌اند:
 # actions/checkout@v4.2.2, actions/setup-java@v4.7.0, gradle/actions/setup-gradle@v3.5.0,
 # actions/upload-artifact@v4.6.1, ReactiveCircus/android-emulator-runner@v2.38.0
@@ -87,6 +93,9 @@ jobs:
             app/build/reports/lint-results-debug.xml
 
       - name: Upload debug APK
+        # سهمیهٔ ذخیره‌سازی artifact: APK روی pull_request آپلود نمی‌شود (همان SHA روی push ساخته
+        # و آپلود می‌شود) و نگهداری ۳ روزه است.
+        if: github.event_name != 'pull_request'
         # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
         # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
         # گزارش نهایی صادقانه ثبت می‌شود و هرگز «شاهد سبز» فرض نمی‌شود (QUALITY_GATES §۲).
@@ -94,7 +103,7 @@ jobs:
         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
           name: app-debug-apk
-          retention-days: 14
+          retention-days: 3
           path: app/build/outputs/apk/debug/app-debug.apk
 
   # فاز ۶ — اجرای واقعی instrumentation روی شبیه‌ساز با KVM در GitHub-hosted runner.
@@ -204,7 +213,8 @@ jobs:
           retention-days: 14
 
       - name: Upload real device screenshots + perf report
-        if: always()
+        # سهمیهٔ ذخیره‌سازی: هرگز روی pull_request (این job روی PR اجرا نمی‌شود) و نگهداری ۳ روزه
+        if: always() && github.event_name != 'pull_request'
         # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
         # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
         # گزارش نهایی صادقانه ثبت می‌شود و هرگز «شاهد سبز» فرض نمی‌شود (QUALITY_GATES §۲).
@@ -215,4 +225,4 @@ jobs:
           path: |
             device-capture/**/*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3
