@@ -42,6 +42,9 @@ import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
 import ir.abacus.kids.audio.LessonAudio
 import ir.abacus.kids.ui.design.CelebrationOverlay
+import ir.abacus.kids.ui.design.HanaAvatar
+import ir.abacus.kids.ui.design.HanaExpression
+import ir.abacus.kids.ui.design.HanaPortrait
 import ir.abacus.kids.ui.design.MascotMood
 import ir.abacus.kids.ui.design.MohrehMascot
 import ir.abacus.kids.ui.design.SoftCard
@@ -264,12 +267,11 @@ fun LessonScreen(
                     verticalAlignment = Alignment.Top,
                 ) {
                     if (!lessonCompact) {
-                        MohrehMascot(
-                            mood = when {
-                                state.feedback?.isCorrect == true -> MascotMood.CELEBRATE
-                                state.feedback != null -> MascotMood.GENTLE
-                                else -> MascotMood.THINKING
-                            },
+                        // WS4 (G22): هانا با حالت چهرهٔ متناسب — معرفی درس (تمرین اول): کنجکاو؛
+                        // پاسخ درست: تشویق؛ پاسخ نادرست: همدل؛ در انتظار پاسخ: فکور.
+                        // اندازه همان ۵۲dp ماسکات پیشین است تا چیدمان/آزمون‌های هم‌دیدی تغییر نکند.
+                        HanaAvatar(
+                            expression = lessonHanaExpression(state),
                             size = 52.dp,
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -419,6 +421,9 @@ fun LessonScreen(
                 lessonTitleFa = state.skillTitleFa,
                 resolve = videoResolver,
                 onClose = { showVideo = false },
+                emptyStateIllustration = {
+                    HanaPortrait(expression = HanaExpression.THINKING, height = 170.dp)
+                },
             )
         }
     }
@@ -633,6 +638,18 @@ private fun LessonDetailsArea(
     }
 }
 
+/** WS4 (G22): نگاشت وضعیت درس به حالت چهرهٔ هانا (Character Bible). */
+internal fun lessonHanaExpression(state: LessonUiState): HanaExpression {
+    val feedback = state.feedback
+    val phase = state.phase
+    return when {
+        feedback?.isCorrect == true -> HanaExpression.ENCOURAGING
+        feedback != null -> HanaExpression.EMPATHETIC
+        phase is LessonPhase.Exercising && phase.index == 0 -> HanaExpression.CURIOUS
+        else -> HanaExpression.THINKING
+    }
+}
+
 /** حالت بارگذاری برندشده: ماسکات فکور + متن */
 @Composable
 private fun LessonLoading(fontScale: Float) {
@@ -683,13 +700,13 @@ private fun FeedbackCard(
                 modifier = Modifier.padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (!reduceMotion) {
-                    MohrehMascot(
-                        mood = if (isCorrect) MascotMood.CELEBRATE else MascotMood.GENTLE,
-                        size = 44.dp,
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                }
+                // WS4 (G22): هانا — درست: تشویق (شست بالا)، نادرست: همدل (دست روی قلب).
+                // تصویر ایستاست (بدون حرکت)، پس با «کاهش حرکت» هم نمایش داده می‌شود.
+                HanaAvatar(
+                    expression = if (isCorrect) HanaExpression.ENCOURAGING else HanaExpression.EMPATHETIC,
+                    size = 44.dp,
+                )
+                Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
                         text = headline,
@@ -783,10 +800,9 @@ private fun SessionSummaryOverlay(
                 modifier = Modifier.padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                MohrehMascot(
-                    mood = if (state.sessionCorrect > 0) MascotMood.CELEBRATE else MascotMood.CHEER,
+                HanaAvatar(
+                    expression = if (state.sessionCorrect > 0) HanaExpression.HAPPY else HanaExpression.ENCOURAGING,
                     size = 92.dp,
-                    gentleFloat = !reduceMotion,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
