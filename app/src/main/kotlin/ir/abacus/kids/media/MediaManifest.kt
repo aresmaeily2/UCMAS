@@ -7,43 +7,108 @@ import java.io.InputStream
 import java.security.MessageDigest
 
 /**
- * مانیفست رسانهٔ درس‌ها (WS4 — G35/G36): قرارداد واحد بین «کارخانهٔ ویدئو» (video-factory/)
- * و اپ. سند کامل: docs/MEDIA-MANIFEST.md
+ * مانیفست رسانهٔ درس‌ها (WS4 — G35/G36): همان قالبی که «کارخانهٔ ویدئو» تولید می‌کند
+ * (video-factory/media-manifest.json — schemaVersion 1). سند کامل: docs/MEDIA-MANIFEST.md
  *
  * اصول:
- *  - هر ویدئو به یک درس (lessonId = id درس در curriculum، مثل lesson_l0_v1) گره خورده است.
- *  - پیش از پخش، SHA-256 فایل با مانیفست مقایسه می‌شود؛ ناهمخوانی = عدم پخش (بدون استثنا).
- *  - زیرنویس فارسی (WebVTT) برای هر ویدئو الزامی است.
+ *  - هر درس (lessonId = id درس در curriculum، مثل lesson_l0_v1) چند نسخهٔ ویدئو دارد
+ *    (variants: mobile = 720p برای گوشی، master = 1080p)؛ اپ نسخهٔ mobile را ترجیح می‌دهد.
+ *  - پیش از پخش، SHA-256 فایل ویدئو (و زیرنویس، اگر checksum داشته باشد) با مانیفست مقایسه
+ *    می‌شود؛ ناهمخوانی = عدم پخش (بدون استثنا).
+ *  - زیرنویس فارسی WebVTT برای هر درس الزامی است.
  *  - مسیرها نسبی‌اند (نسبت به ریشهٔ media/ در حافظهٔ داخلی اپ یا assets) و «..» ممنوع است.
  *  - این کلاس‌ها هیچ وابستگی Android ندارند تا در آزمون JVM خالص سنجیده شوند.
  */
 @Serializable
 data class MediaManifest(
     @SerialName("schemaVersion") val schemaVersion: Int,
-    @SerialName("manifestVersion") val manifestVersion: String = "",
-    @SerialName("videos") val videos: List<LessonVideoEntry> = emptyList(),
+    @SerialName("assetVersion") val assetVersion: String = "",
+    @SerialName("curriculumVersion") val curriculumVersion: String = "",
+    @SerialName("lessons") val lessons: List<LessonMedia> = emptyList(),
 ) {
-    fun entryFor(lessonId: String): LessonVideoEntry? = videos.firstOrNull { it.lessonId == lessonId }
+    /** ورودی قابل پخش برگزیده برای یک درس (نسخهٔ mobile، زیرنویس fa/WebVTT) یا null. */
+    fun entryFor(lessonId: String): LessonVideoEntry? {
+        val lesson = lessons.firstOrNull { it.lessonId == lessonId } ?: return null
+        val variant = lesson.preferredVariant() ?: return null
+        val subtitle = lesson.persianWebVtt() ?: return null
+        return LessonVideoEntry(
+            lessonId = lesson.lessonId,
+            version = lesson.lessonVersion,
+            assetVersion = lesson.assetVersion.ifBlank { assetVersion },
+            file = variant.file,
+            sha256 = variant.sha256,
+            durationMs = variant.durationMs,
+            subtitles = subtitle.file,
+            subtitleSha256 = subtitle.sha256,
+            subtitleLanguage = subtitle.lang,
+            thumbnail = lesson.thumbnail?.file,
+        )
+    }
 }
 
 @Serializable
-data class LessonVideoEntry(
-    /** شناسهٔ درس در curriculum (مثلاً lesson_l0_v1). */
+data class LessonMedia(
     @SerialName("lessonId") val lessonId: String,
-    /** نسخهٔ خود ویدئو (عدد صحیح ≥۱)؛ با هر بازتولید ویدئو افزایش می‌یابد. */
-    @SerialName("version") val version: Int,
-    /** مسیر نسبی فایل ویدئو (mp4/webm) زیر ریشهٔ media/. */
+    @SerialName("lessonVersion") val lessonVersion: Int,
+    @SerialName("assetVersion") val assetVersion: String = "",
+    @SerialName("titleFa") val titleFa: String = "",
+    /** کلید نسخه (mobile/master) → فایل ویدئو. */
+    @SerialName("variants") val variants: Map<String, VideoVariant> = emptyMap(),
+    @SerialName("subtitles") val subtitles: List<SubtitleTrack> = emptyList(),
+    @SerialName("thumbnail") val thumbnail: MediaFileRef? = null,
+) {
+    fun preferredVariant(): VideoVariant? =
+        PREFERRED_VARIANTS.firstNotNullOfOrNull { variants[it] }
+
+    fun persianWebVtt(): SubtitleTrack? = subtitles.firstOrNull { it.isPersianWebVtt() }
+
+    companion object {
+        /** ترتیب انتخاب نسخه برای گوشی: ۷۲۰p سبک‌تر، سپس master. */
+        val PREFERRED_VARIANTS = listOf("mobile", "master")
+    }
+}
+
+@Serializable
+data class VideoVariant(
     @SerialName("file") val file: String,
-    /** SHA-256 فایل ویدئو، ۶۴ نویسهٔ هگز. */
     @SerialName("sha256") val sha256: String,
-    /** مدت ویدئو به میلی‌ثانیه (> ۰). */
     @SerialName("durationMs") val durationMs: Long,
-    /** مسیر نسبی زیرنویس WebVTT فارسی — الزامی. */
-    @SerialName("subtitles") val subtitles: String? = null,
-    /** زبان زیرنویس (BCP-47)؛ پیش‌فرض fa. */
-    @SerialName("subtitleLanguage") val subtitleLanguage: String = "fa",
-    /** مسیر نسبی تصویر بندانگشتی (اختیاری). */
-    @SerialName("thumbnail") val thumbnail: String? = null,
+    @SerialName("sizeBytes") val sizeBytes: Long? = null,
+    @SerialName("codec") val codec: String? = null,
+    @SerialName("resolution") val resolution: String? = null,
+)
+
+@Serializable
+data class SubtitleTrack(
+    @SerialName("file") val file: String,
+    @SerialName("format") val format: String,
+    @SerialName("lang") val lang: String,
+    @SerialName("sha256") val sha256: String? = null,
+) {
+    fun isPersianWebVtt(): Boolean =
+        (format.equals("webvtt", ignoreCase = true) || format.equals("vtt", ignoreCase = true)) &&
+            lang.lowercase().startsWith("fa") &&
+            file.lowercase().endsWith(".vtt")
+}
+
+@Serializable
+data class MediaFileRef(
+    @SerialName("file") val file: String,
+    @SerialName("sha256") val sha256: String? = null,
+)
+
+/** ورودی تخت و برگزیدهٔ پخش یک درس (نتیجهٔ [MediaManifest.entryFor]). */
+data class LessonVideoEntry(
+    val lessonId: String,
+    val version: Int,
+    val assetVersion: String,
+    val file: String,
+    val sha256: String,
+    val durationMs: Long,
+    val subtitles: String,
+    val subtitleSha256: String?,
+    val subtitleLanguage: String,
+    val thumbnail: String?,
 )
 
 class MediaManifestException(message: String, cause: Throwable? = null) : Exception(message, cause)
@@ -80,26 +145,32 @@ object MediaManifestParser {
             errors += "schemaVersion=${manifest.schemaVersion} پشتیبانی نمی‌شود (فقط $SUPPORTED_SCHEMA_VERSION)"
         }
         val seen = mutableSetOf<String>()
-        manifest.videos.forEachIndexed { i, v ->
-            val p = "videos[$i]"
-            if (v.lessonId.isBlank()) errors += "$p.lessonId خالی است"
-            else if (!seen.add(v.lessonId)) errors += "$p.lessonId تکراری است: ${v.lessonId}"
-            if (v.version < 1) errors += "$p.version باید ≥ ۱ باشد"
-            if (!isSafeRelativePath(v.file)) errors += "$p.file مسیر نسبی امن نیست: ${v.file}"
-            else if (v.file.substringAfterLast('.', "").lowercase() !in VIDEO_EXTENSIONS) {
-                errors += "$p.file پسوند ویدئوی پشتیبانی‌شده ندارد (mp4/webm): ${v.file}"
+        manifest.lessons.forEachIndexed { i, l ->
+            val p = "lessons[$i]"
+            if (l.lessonId.isBlank()) errors += "$p.lessonId خالی است"
+            else if (!seen.add(l.lessonId)) errors += "$p.lessonId تکراری است: ${l.lessonId}"
+            if (l.lessonVersion < 1) errors += "$p.lessonVersion باید ≥ ۱ باشد"
+            if (l.preferredVariant() == null) {
+                errors += "$p.variants باید دست‌کم یکی از ${LessonMedia.PREFERRED_VARIANTS} را داشته باشد"
             }
-            if (!SHA256_REGEX.matches(v.sha256)) errors += "$p.sha256 باید ۶۴ نویسهٔ هگز باشد"
-            if (v.durationMs <= 0) errors += "$p.durationMs باید مثبت باشد"
-            val subs = v.subtitles
-            if (subs.isNullOrBlank()) {
-                errors += "$p.subtitles (زیرنویس فارسی VTT) الزامی است"
-            } else {
-                if (!isSafeRelativePath(subs)) errors += "$p.subtitles مسیر نسبی امن نیست: $subs"
-                else if (!subs.lowercase().endsWith(".vtt")) errors += "$p.subtitles باید WebVTT (.vtt) باشد"
+            l.variants.forEach { (key, v) ->
+                val vp = "$p.variants.$key"
+                if (!isSafeRelativePath(v.file)) errors += "$vp.file مسیر نسبی امن نیست: ${v.file}"
+                else if (v.file.substringAfterLast('.', "").lowercase() !in VIDEO_EXTENSIONS) {
+                    errors += "$vp.file پسوند ویدئوی پشتیبانی‌شده ندارد (mp4/webm): ${v.file}"
+                }
+                if (!SHA256_REGEX.matches(v.sha256)) errors += "$vp.sha256 باید ۶۴ نویسهٔ هگز باشد"
+                if (v.durationMs <= 0) errors += "$vp.durationMs باید مثبت باشد"
             }
-            if (v.subtitleLanguage.isBlank()) errors += "$p.subtitleLanguage خالی است"
-            v.thumbnail?.let { t -> if (!isSafeRelativePath(t)) errors += "$p.thumbnail مسیر نسبی امن نیست: $t" }
+            if (l.persianWebVtt() == null) errors += "$p.subtitles زیرنویس فارسی WebVTT (.vtt) ندارد"
+            l.subtitles.forEachIndexed { j, s ->
+                val sp = "$p.subtitles[$j]"
+                if (!isSafeRelativePath(s.file)) errors += "$sp.file مسیر نسبی امن نیست: ${s.file}"
+                s.sha256?.let { if (!SHA256_REGEX.matches(it)) errors += "$sp.sha256 باید ۶۴ نویسهٔ هگز باشد" }
+            }
+            l.thumbnail?.let { t ->
+                if (!isSafeRelativePath(t.file)) errors += "$p.thumbnail.file مسیر نسبی امن نیست: ${t.file}"
+            }
         }
         return errors
     }

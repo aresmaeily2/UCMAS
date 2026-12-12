@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": "0-empty",
-  "videos": []
+  "assetVersion": "0-empty",
+  "curriculumVersion": "1.0.1-mvp",
+  "lessons": []
 }

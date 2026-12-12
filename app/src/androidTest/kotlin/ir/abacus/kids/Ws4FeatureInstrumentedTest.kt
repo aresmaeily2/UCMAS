@@ -119,9 +119,10 @@ class Ws4FeatureInstrumentedTest {
             val badSha = "0".repeat(64)
 
             fun writeManifest(sha: String) = manifestFile.writeText(
-                "{\"schemaVersion\":1,\"manifestVersion\":\"ws4-test\",\"videos\":[{" +
-                    "\"lessonId\":\"lesson_l0_v1\",\"version\":1,\"file\":\"ws4test/clip.mp4\"," +
-                    "\"sha256\":\"$sha\",\"durationMs\":1000,\"subtitles\":\"ws4test/clip.fa.vtt\"}]}",
+                "{\"schemaVersion\":1,\"assetVersion\":\"ws4-test\",\"lessons\":[{" +
+                    "\"lessonId\":\"lesson_l0_v1\",\"lessonVersion\":1," +
+                    "\"variants\":{\"mobile\":{\"file\":\"ws4test/clip.mp4\",\"sha256\":\"$sha\",\"durationMs\":1000}}," +
+                    "\"subtitles\":[{\"file\":\"ws4test/clip.fa.vtt\",\"format\":\"webvtt\",\"lang\":\"fa\"}]}]}",
             )
 
             val repo = LessonMediaRepository(context)

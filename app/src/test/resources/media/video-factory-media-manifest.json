@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "video-factory/build.py",
+  "curriculumVersion": "1.0.1-mvp",
+  "assetVersion": "1.0.0",
+  "lessons": [
+    {
+      "lessonId": "lesson_l0_v1",
+      "skillId": "L0",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "آشنایی با چرتکه",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L0/lesson_l0_v1_a100_1080p.mp4",
+          "sha256": "b077b1ea419d2e833163608f1a270f9e010903971c9bb3470077e3cb22ef2be1",
+          "sizeBytes": 19526996,
+          "durationSec": 120.524,
+          "durationMs": 120524,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1296
+        },
+        "mobile": {
+          "file": "out/L0/lesson_l0_v1_a100_720p.mp4",
+          "sha256": "feb6b58b5ce22af33daae29809044d21496537ab5e5259477f9a5767e163fe3a",
+          "sizeBytes": 5985284,
+          "durationSec": 120.533,
+          "durationMs": 120533,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 397
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L0/lesson_l0_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "d019b7a64ca1bbfb45965d2d75cfbe5fad00ed71b1a847af9088b5094df70509"
+        },
+        {
+          "file": "out/L0/lesson_l0_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "5a01526b70deb1b885ab96c7dbd55d5f2e101139e14fc18589da34b6c8770dbe"
+        }
+      ],
+      "transcript": {
+        "file": "out/L0/lesson_l0_v1_a100.fa.txt",
+        "sha256": "ba35684e9e2689d9556af893d54a2763f55cfc65724265ab9ebe36919ae550b3"
+      },
+      "thumbnail": {
+        "file": "out/L0/lesson_l0_v1_a100_thumb.webp",
+        "sha256": "2faa150db7443ea5cce6b2719110b4ae911608f291dd1d17e0173b58a0bf1113"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    },
+    {
+      "lessonId": "lesson_l1_v1",
+      "skillId": "L1",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "خواندن عدد روی چرتکه",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L1/lesson_l1_v1_a100_1080p.mp4",
+          "sha256": "3541e9c0d5d2d743f3826a9bcbfb9cd549dff377a57c3ac485f2182290950346",
+          "sizeBytes": 15184681,
+          "durationSec": 99.556,
+          "durationMs": 99556,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1220
+        },
+        "mobile": {
+          "file": "out/L1/lesson_l1_v1_a100_720p.mp4",
+          "sha256": "c819faa4e1bdf5d3fb313a982eddcbf88f1f4c07273e024dc276b76357731cd3",
+          "sizeBytes": 4586969,
+          "durationSec": 99.562,
+          "durationMs": 99562,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 368
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L1/lesson_l1_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "63a9b5cc0f6f02a3d5fa575deb2340eddf6ca0aa675a718c26937a16a7673e95"
+        },
+        {
+          "file": "out/L1/lesson_l1_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "7db6d3130cc6cd22cad47cb7cb16491d629e20875854e6dd0e6faab691f17c00"
+        }
+      ],
+      "transcript": {
+        "file": "out/L1/lesson_l1_v1_a100.fa.txt",
+        "sha256": "fdcb4c3299a8097307b4e46d7ae3947c123e98e2af91c056e7b2188f35fe74bc"
+      },
+      "thumbnail": {
+        "file": "out/L1/lesson_l1_v1_a100_thumb.webp",
+        "sha256": "4aad3c64ccd9766ba9ac89b48585e57ba06be70d9fc7640134e21e60d359d810"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    },
+    {
+      "lessonId": "lesson_l2_v1",
+      "skillId": "L2",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "یکان، دهگان، صدگان",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L2/lesson_l2_v1_a100_1080p.mp4",
+          "sha256": "14fee6285dbb80956756f0e7d451f542debf3ab65ade4598d3c8264c6b49baac",
+          "sizeBytes": 15649441,
+          "durationSec": 108.602,
+          "durationMs": 108602,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1152
+        },
+        "mobile": {
+          "file": "out/L2/lesson_l2_v1_a100_720p.mp4",
+          "sha256": "5442ac9760ccef0b8d26551c5923f693bd152d5868c4aef5a6a142e48cff1d05",
+          "sizeBytes": 4759662,
+          "durationSec": 108.608,
+          "durationMs": 108608,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 350
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L2/lesson_l2_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "e6e38f0f0718075fa37975208315bb7131c81159d9ef68ac25718f5f9fed66b1"
+        },
+        {
+          "file": "out/L2/lesson_l2_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "679789e3111933d1c9c95dc297f4323c9613d7b8c77d4ac6b221e41ce6f49c16"
+        }
+      ],
+      "transcript": {
+        "file": "out/L2/lesson_l2_v1_a100.fa.txt",
+        "sha256": "409d6ce51e00cc5cb55fc2e233ba31b9e75a09336be844cdd22ec7204377d733"
+      },
+      "thumbnail": {
+        "file": "out/L2/lesson_l2_v1_a100_thumb.webp",
+        "sha256": "aacd180842b2abb51ef9deec60421902b239d28851564841b3351a0164669754"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    },
+    {
+      "lessonId": "lesson_l3_v1",
+      "skillId": "L3",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "دوستان کوچک ۵",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L3/lesson_l3_v1_a100_1080p.mp4",
+          "sha256": "12c25f449f140436b88e30304246f8acbabaa0f934d5b3a410bcfce407e7a4eb",
+          "sizeBytes": 17293577,
+          "durationSec": 102.964,
+          "durationMs": 102964,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1343
+        },
+        "mobile": {
+          "file": "out/L3/lesson_l3_v1_a100_720p.mp4",
+          "sha256": "ece4525982cb00d8927439dd3089ff36efd73f89320bcb51030e2a4b4c7be50b",
+          "sizeBytes": 5283979,
+          "durationSec": 102.976,
+          "durationMs": 102976,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 410
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L3/lesson_l3_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "d0ae30f98adffa7f1ccf8256aa4b9444793754222da1f3bc415274640ac69bdd"
+        },
+        {
+          "file": "out/L3/lesson_l3_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "2243551c4ce77399d2ef8b81a4308dbdab9e0ecec14cb8f5cdc370af7b9df6a0"
+        }
+      ],
+      "transcript": {
+        "file": "out/L3/lesson_l3_v1_a100.fa.txt",
+        "sha256": "82315ecd7e058f4b857916f2765a48cdbf87442f349dfd65433a7ce1b9748f99"
+      },
+      "thumbnail": {
+        "file": "out/L3/lesson_l3_v1_a100_thumb.webp",
+        "sha256": "eadc8ad5e8846ca090e35078ea28dacca95abbba699d9ca009782d56f76e5b4d"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    },
+    {
+      "lessonId": "lesson_l4_v1",
+      "skillId": "L4",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "دوستان بزرگ ۱۰",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L4/lesson_l4_v1_a100_1080p.mp4",
+          "sha256": "c50d540803711b3ac652f3fc3bbc8af0a426827652f74f2ca696e01dacd08378",
+          "sizeBytes": 14980986,
+          "durationSec": 102.388,
+          "durationMs": 102388,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1170
+        },
+        "mobile": {
+          "file": "out/L4/lesson_l4_v1_a100_720p.mp4",
+          "sha256": "653da1366f5d79631365c7fd3f608c42a62afde14bdb9d3f3108c77b2b1e3245",
+          "sizeBytes": 4450743,
+          "durationSec": 102.4,
+          "durationMs": 102400,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 347
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L4/lesson_l4_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "d9d4082ba8e712ae74abc1f044a1cb719d42230342f6101c808ece78e7161926"
+        },
+        {
+          "file": "out/L4/lesson_l4_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "228e5aa1adce31e4ee309de3da6d160cda5859232d6848159c487e924b90d195"
+        }
+      ],
+      "transcript": {
+        "file": "out/L4/lesson_l4_v1_a100.fa.txt",
+        "sha256": "4ffb5b0d8509c84009ef0ed75a6893a100249ac35df1239c4b71b025fcb6ee3a"
+      },
+      "thumbnail": {
+        "file": "out/L4/lesson_l4_v1_a100_thumb.webp",
+        "sha256": "5690852697dd7e68e28d697c08448c223f9050752b493d6565e83569435572fb"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    },
+    {
+      "lessonId": "lesson_l5_v1",
+      "skillId": "L5",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "تفریق با قرض گرفتن",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L5/lesson_l5_v1_a100_1080p.mp4",
+          "sha256": "381a23027aa33a874001608e137727a6abbaa5a89a614e551d0474f47b3fed9b",
+          "sizeBytes": 18921193,
+          "durationSec": 109.06,
+          "durationMs": 109060,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1387
+        },
+        "mobile": {
+          "file": "out/L5/lesson_l5_v1_a100_720p.mp4",
+          "sha256": "79906b8a6b03f2f4366becb928396b70be1f4ad3e523b6682c4f38a9378c3a4f",
+          "sizeBytes": 5565904,
+          "durationSec": 109.077,
+          "durationMs": 109077,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 408
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L5/lesson_l5_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "0585b02f1b048761d578a448fa001c405e2374d725f18de64d3de592b8e47bce"
+        },
+        {
+          "file": "out/L5/lesson_l5_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "c1bc659a6ef64d04c7e5ae85cb8af9bf13154e15412b1b9d9c6bf2172dbe8f5a"
+        }
+      ],
+      "transcript": {
+        "file": "out/L5/lesson_l5_v1_a100.fa.txt",
+        "sha256": "19b4b2934f5c2afcf12f12e546175c686ba15a174603dd31dde2f8bc26265ec2"
+      },
+      "thumbnail": {
+        "file": "out/L5/lesson_l5_v1_a100_thumb.webp",
+        "sha256": "788e3f6582d26653a4a15e5851b7311a997170e1244e7d8c176a1bdd29598d6b"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    }
+  ]
+}

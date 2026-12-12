@@ -35,7 +35,8 @@ sealed interface VideoResolution {
  *  ۱) مانیفست: اگر `filesDir/media/media-manifest.json` (دانلود/به‌روزرسانی آینده) وجود داشته
  *     باشد همان، وگرنه نسخهٔ همراه بسته در `assets/media/media-manifest.json`.
  *  ۲) هر فایل ابتدا در `filesDir/media/<file>` و سپس در `assets/media/<file>` جست‌وجو می‌شود.
- *  ۳) پیش از هر پخش SHA-256 فایل ویدئو محاسبه و با مانیفست مقایسه می‌شود.
+ *  ۳) پیش از هر پخش SHA-256 فایل ویدئو (نسخهٔ mobile/master) و زیرنویس VTT محاسبه و با مانیفست
+ *     مقایسه می‌شود.
  * هیچ دسترسی شبکه‌ای وجود ندارد (اپ مجوز INTERNET ندارد).
  */
 class LessonMediaRepository(context: Context) {
@@ -53,7 +54,7 @@ class LessonMediaRepository(context: Context) {
             return@withContext VideoResolution.ManifestInvalid(e.message ?: "")
         }
         val entry = manifest.entryFor(lessonId) ?: return@withContext VideoResolution.NoVideo
-        val subtitlePath = entry.subtitles ?: return@withContext VideoResolution.ManifestInvalid("subtitles")
+        val subtitlePath = entry.subtitles
 
         val videoSource = locate(entry.file) ?: return@withContext VideoResolution.FileMissing(entry, entry.file)
         val subtitleSource = locate(subtitlePath) ?: return@withContext VideoResolution.FileMissing(entry, subtitlePath)
@@ -65,6 +66,15 @@ class LessonMediaRepository(context: Context) {
             return@withContext VideoResolution.FileMissing(entry, entry.file)
         }
         if (!checksumOk) return@withContext VideoResolution.ChecksumMismatch(entry)
+        // زیرنویس هم اگر checksum دارد راستی‌آزمایی می‌شود (زیرنویس دست‌کاری‌شده = عدم پخش)
+        entry.subtitleSha256?.let { expected ->
+            val subtitleOk = try {
+                Sha256.matches(subtitleSource.open(), expected)
+            } catch (e: java.io.IOException) {
+                return@withContext VideoResolution.FileMissing(entry, subtitlePath)
+            }
+            if (!subtitleOk) return@withContext VideoResolution.ChecksumMismatch(entry)
+        }
         VideoResolution.Ready(entry = entry, videoUri = videoSource.uri, subtitleUri = subtitleSource.uri)
     }
 
