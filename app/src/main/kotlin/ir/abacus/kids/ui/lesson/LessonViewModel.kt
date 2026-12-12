@@ -146,6 +146,11 @@ class LessonViewModel(
                 val curriculum = curriculumProvider.load()
                 diagnostics = curriculum.diagnosticItems
                 startFromProfilePosition()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                // WS4 (شواهد run #308، اسکرین‌شات 04): init و ورود به درس هر دو beginFreshSession را صدا
+                // می‌زنند؛ لغو کار قبلی خطای «محتوا» نیست و نباید به‌صورت بنر «StandaloneCoroutine was
+                // cancelled» به کودک نشان داده شود — لغو صادقانه منتشر می‌شود و نشست تازه ادامه می‌دهد.
+                throw e
             } catch (e: Exception) {
                 _state.value = _state.value.copy(
                     isLoading = false,
