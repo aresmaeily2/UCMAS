@@ -90,6 +90,11 @@ fun LessonScreen(
     // (ViewModel/پیشرفت) دست‌نخورده بماند؛ Back/بستن به همان تمرین برمی‌گردد.
     var showVideo by remember { mutableStateOf(false) }
 
+    // WS4 (G15): وضعیت گوینده فارسی؛ اگر در دسترس نباشد پیام ملایم + متن جایگزین دیده می‌شود
+    val noAudioStatus = remember { kotlinx.coroutines.flow.MutableStateFlow(ir.abacus.kids.audio.VoiceStatus.DISABLED) }
+    val voiceStatus by (audio?.voiceStatus ?: noAudioStatus).collectAsState()
+    LaunchedEffect(audio) { audio?.prepare() }
+
     // FR-13: پخش خودکار سؤال تازه و بازخورد با گوینده سیستم؛ فقط وقتی audio فعال باشد
     // (گیت واقعی داخل LessonAudio با audioEnabled والد است) و TTS آماده باشد.
     LaunchedEffect(state.promptFa) {
@@ -368,6 +373,7 @@ fun LessonScreen(
                     viewModel = viewModel,
                     detailsHeight = detailsHeightDp,
                     reduceMotion = reduceMotion,
+                    voiceUnavailable = voiceStatus == ir.abacus.kids.audio.VoiceStatus.UNAVAILABLE,
                     onOpenVideo = if (videoResolver != null && state.lessonId.isNotBlank()) {
                         { showVideo = true }
                     } else {
@@ -442,6 +448,7 @@ private fun LessonDetailsArea(
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
     onOpenVideo: (() -> Unit)? = null,
+    voiceUnavailable: Boolean = false,
 ) {
     val spec = LocalUcmasSpec.current
     Column(
@@ -631,6 +638,14 @@ private fun LessonDetailsArea(
                     .padding(top = 8.dp)
                     .semantics { contentDescription = videoCd },
                 fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
+            )
+        }
+
+        // WS4 (G15): گوینده فارسی در دسترس نیست — پیام ملایم + متن جایگزین (سؤال بالای صفحه
+        // همیشه نوشتاری است). پایین ناحیه جزئیات قرار می‌گیرد تا جای دکمه‌های اقدام جابه‌جا نشود.
+        if (voiceUnavailable) {
+            ir.abacus.kids.ui.design.VoiceFallbackNotice(
+                modifier = Modifier.padding(top = 8.dp),
             )
         }
 

@@ -233,4 +233,8 @@
     <string name="hana_cd_thinking">هانا صبر می‌کند تا با چرتکه فکر کنی</string>
     <string name="hana_cd_encouraging">هانا با شست بالا تشویقت می‌کند: آفرین!</string>
     <string name="hana_cd_empathetic">هانا با مهربانی می‌گوید: اشکالی ندارد، دوباره امتحان کنیم</string>
+    <!-- WS4 (G15): جایگزین نوشتاری گوینده -->
+    <string name="voice_fallback_gentle">صدای فارسی روی این دستگاه پیدا نشد؛ نگران نباش، همه‌چیز را برایت می‌نویسیم.</string>
+    <string name="voice_fallback_gentle_disabled">راهنمای صوتی خاموش است؛ همه‌چیز را برایت می‌نویسیم.</string>
+    <string name="voice_fallback_written">صورت نوشتاری: %1$s</string>
 </resources>

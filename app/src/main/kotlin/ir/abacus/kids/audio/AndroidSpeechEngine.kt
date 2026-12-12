@@ -29,6 +29,19 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     override var isReady: Boolean = false
         private set
 
+    /** WS4 (G15): وضعیت «گوینده فارسی در دسترس نیست» برای نمایش جایگزین نوشتاری در UI. */
+    @Volatile
+    override var isUnavailable: Boolean = false
+        private set
+
+    @Volatile
+    private var resolved: Boolean = false
+
+    @Volatile
+    private var availabilityListener: (() -> Unit)? = null
+
+    private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
     private val executor = Executors.newSingleThreadExecutor { r -> Thread(r, "ucmas-tts-init") }
 
     init {
@@ -44,9 +57,9 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
                     TextToSpeech.OnInitListener { status ->
                         syncInitStatus[0] = status
                         if (status == TextToSpeech.SUCCESS) {
-                            isReady = trySetPersianOn(holder[0])
+                            markResolved(trySetPersianOn(holder[0]))
                         } else {
-                            isReady = false
+                            markResolved(false)
                         }
                     },
                 )
@@ -54,14 +67,31 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
                 tts = engine
                 // پوشش حالت init همگام: اگر callback پیش از تخصیص holder آمده بود
                 if (syncInitStatus[0] == TextToSpeech.SUCCESS) {
-                    isReady = trySetPersianOn(holder[0])
+                    markResolved(trySetPersianOn(holder[0]))
                 }
             } catch (t: Throwable) {
                 // گوینده در دسترس نیست؛ کاهش شایسته — بدون صدا، بدون کرش
                 android.util.Log.w("UcmasAudio", "TextToSpeech init failed", t)
-                isReady = false
+                markResolved(false)
             }
         }
+        // WS4 (G15): اگر init گوینده در مهلت برنگردد (سرویس TTS معیوب/کند)، کودک نباید در
+        // سکوتِ نامرئی بماند — وضعیت «در دسترس نیست» اعلام می‌شود؛ اگر بعداً موفق شود، اصلاح می‌شود.
+        mainHandler.postDelayed({
+            if (!resolved) markResolved(false)
+        }, INIT_TIMEOUT_MS)
+    }
+
+    private fun markResolved(ready: Boolean) {
+        isReady = ready
+        isUnavailable = !ready
+        resolved = true
+        availabilityListener?.invoke()
+    }
+
+    override fun setOnAvailabilityResolved(listener: (() -> Unit)?) {
+        availabilityListener = listener
+        if (resolved) listener?.invoke()
     }
 
     private fun trySetPersianOn(engine: TextToSpeech?): Boolean {
@@ -84,6 +114,8 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     }
 
     override fun shutdown() {
+        availabilityListener = null
+        mainHandler.removeCallbacksAndMessages(null)
         isReady = false
         val engine = tts
         tts = null
@@ -101,5 +133,8 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         /** گفتار کمی آهسته‌تر از عادی برای شنیدن بهتر کودک. */
         const val SPEECH_RATE = 0.95f
         const val UTTERANCE_PREFIX = "ucmas-"
+
+        /** مهلت راه‌اندازی گوینده پیش از اعلام «در دسترس نیست». */
+        const val INIT_TIMEOUT_MS = 10_000L
     }
 }
