@@ -152,7 +152,13 @@ fun LessonScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    // CI run #303 (tiny 480×800@240 = 320dp): چیپ ۲۱۰dp + دکمهٔ خروج ۴۸dp عرضی بیش از
+                    // ۲۸۸dp می‌خواست؛ Row دکمه را به ~۵۴dp فشرد، متن «پایان جلسه» حرف‌به‌حرف عمودی
+                    // شکست و سربرگ ~۲۰۰dp بلند شد — ناحیهٔ چرتکه به ~۱۵dp رسید (A-4 unreachable).
+                    // چیپ عنوان جای خالی را می‌گیرد (weight بدون fill) و با ellipsis کوتاه می‌شود؛
+                    // دکمهٔ خروج همیشه اندازهٔ طبیعی و یک‌خطی خود را دارد.
                     Surface(
+                        modifier = Modifier.weight(1f, fill = false),
                         color = spec.primarySoft,
                         shape = RoundedCornerShape(14.dp),
                     ) {
@@ -209,6 +215,8 @@ fun LessonScreen(
                                 text = stringResource(R.string.lesson_end_session),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = spec.textSecondary,
+                                maxLines = 1,
+                                softWrap = false,
                             )
                         }
                     }
