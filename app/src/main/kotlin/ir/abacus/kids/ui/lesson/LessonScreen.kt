@@ -79,9 +79,13 @@ fun LessonScreen(
     fontScale: Float = 1.0f,
     audio: LessonAudio? = null,
     reduceMotion: Boolean = false,
+    videoResolver: (suspend (String) -> ir.abacus.kids.media.VideoResolution)? = null,
 ) {
     val spec = LocalUcmasSpec.current
     val state by viewModel.state.collectAsState()
+    // WS4 (G35): ویدئوی آموزشی درس به‌صورت لایهٔ تمام‌صفحه روی درس باز می‌شود تا نشست درس
+    // (ViewModel/پیشرفت) دست‌نخورده بماند؛ Back/بستن به همان تمرین برمی‌گردد.
+    var showVideo by remember { mutableStateOf(false) }
 
     // FR-13: پخش خودکار سؤال تازه و بازخورد با گوینده سیستم؛ فقط وقتی audio فعال باشد
     // (گیت واقعی داخل LessonAudio با audioEnabled والد است) و TTS آماده باشد.
@@ -362,6 +366,11 @@ fun LessonScreen(
                     viewModel = viewModel,
                     detailsHeight = detailsHeightDp,
                     reduceMotion = reduceMotion,
+                    onOpenVideo = if (videoResolver != null && state.lessonId.isNotBlank()) {
+                        { showVideo = true }
+                    } else {
+                        null
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(0.32f, fill = false),
@@ -402,6 +411,16 @@ fun LessonScreen(
                 isDestructive = true,
             )
         }
+
+        // WS4 (G35): لایهٔ ویدئوی درس — بالاتر از همهٔ محتوای درس
+        if (showVideo && videoResolver != null && state.lessonId.isNotBlank()) {
+            ir.abacus.kids.ui.video.LessonVideoScreen(
+                lessonId = state.lessonId,
+                lessonTitleFa = state.skillTitleFa,
+                resolve = videoResolver,
+                onClose = { showVideo = false },
+            )
+        }
     }
 }
 
@@ -417,6 +436,7 @@ private fun LessonDetailsArea(
     detailsHeight: androidx.compose.ui.unit.Dp,
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
+    onOpenVideo: (() -> Unit)? = null,
 ) {
     val spec = LocalUcmasSpec.current
     Column(
@@ -592,6 +612,21 @@ private fun LessonDetailsArea(
                 }
                 }
             }
+        }
+
+        // WS4 (G35): ورود به ویدئوی آموزشی همین درس — پس از نوار اقدام تا جای دکمه‌های
+        // «بررسی پاسخ/تلاش دوباره» تغییر نکند؛ هدف لمس ≥۴۸dp و CD فارسی
+        if (onOpenVideo != null) {
+            val videoCd = stringResource(R.string.lesson_video_open_cd)
+            UcmasGhostButton(
+                text = stringResource(R.string.lesson_video_open),
+                onClick = onOpenVideo,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+                    .semantics { contentDescription = videoCd },
+                fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
+            )
         }
 
         Spacer(modifier = Modifier.height(8.dp))

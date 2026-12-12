@@ -65,6 +65,8 @@ data class LessonUiState(
     val isLoading: Boolean = true,
     val errorMessageFa: String? = null,
     val infoMessageFa: String? = null,
+    /** شناسهٔ درس جاری در curriculum (مثلاً lesson_l0_v1)؛ در فاز تشخیصی خالی است (WS4: کلید ویدئوی درس). */
+    val lessonId: String = "",
 )
 
 /** پارامترهای عملیاتی یک سؤال (تمرین یا تشخیصی) */
@@ -207,6 +209,7 @@ class LessonViewModel(
                 skillTitleFa = SkillId.entries.firstOrNull { it.code == skillId }?.titleFa ?: skillId,
                 infoMessageFa = "محتوای این مرحله در نسخه اولیه هنوز منتشر نشده است؛ تمرین‌های مرحله فعلی برای تثبیت ادامه دارد.",
                 feedback = null,
+                lessonId = "",
             )
             return
         }
@@ -233,6 +236,7 @@ class LessonViewModel(
             expectedNumber = exercise.expectedNumber,
             promptFa = exercise.promptFa,
             skillTitleFa = skill?.titleFa ?: lesson.skillId,
+            lessonId = lesson.id,
             objectiveFa = lesson.objectiveFa,
             workedExampleTitleFa = if (exerciseIndex == 0) lesson.workedExample.titleFa else null,
             workedExampleStepsFa = if (exerciseIndex == 0) lesson.workedExample.stepsFa else emptyList(),
