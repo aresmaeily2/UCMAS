@@ -85,17 +85,30 @@ private fun UcmasAppRoot(repository: LearningRepository) {
 
     var profile by remember { mutableStateOf<ChildProfileEntity?>(null) }
     var profileLoaded by remember { mutableStateOf(false) }
+    // G33: خطای خواندن پایگاه‌داده دیگر کودک را به آنبوردینگ (و ساخت پروفایل تکراری) نمی‌فرستد؛
+    // حالت خطا با «تلاش دوباره» نمایش داده می‌شود.
+    var profileLoadFailed by remember { mutableStateOf(false) }
+    var profileLoadAttempt by remember { mutableStateOf(0) }
     // B2a (GAP G38): صفحهٔ جاری در ViewModel اکتیویتی + SavedStateHandle — با چرخش/مرگ فرایند گم نمی‌شود.
     val nav: AppNavViewModel = viewModel()
     val screen = nav.screen
 
     // بارگذاری پروفایل فعال (تک‌پروفایلی MVP) — فاز ۶: هر خطای لود DB نباید اپ را در
     // صفحه خالی همیشگی نگه دارد (رفع crash-mode: خطا → آنبوردینگ، نه انجماد UI)
-    LaunchedEffect(Unit) {
-        profile = withContext(Dispatchers.IO) {
-            runCatching { repository.getFirstProfile() }.onFailure { e ->
-                android.util.Log.e("UcmasMain", "getFirstProfile failed", e)
-            }.getOrNull()
+    LaunchedEffect(profileLoadAttempt) {
+        val result = withContext(Dispatchers.IO) {
+            ir.abacus.kids.ui.design.loadCatching { repository.getFirstProfile() }
+        }
+        when (result) {
+            is ir.abacus.kids.ui.design.LoadState.Success -> {
+                profile = result.value
+                profileLoadFailed = false
+            }
+            is ir.abacus.kids.ui.design.LoadState.Failure -> {
+                android.util.Log.e("UcmasMain", "getFirstProfile failed", result.cause)
+                profileLoadFailed = true
+            }
+            ir.abacus.kids.ui.design.LoadState.Loading -> Unit
         }
         profileLoaded = true
     }
@@ -120,6 +133,19 @@ private fun UcmasAppRoot(repository: LearningRepository) {
         AmbientRoot(reduceMotion = profile?.reduceMotion ?: false) {
             when {
                 !profileLoaded -> BrandedSplash()
+
+                profileLoadFailed -> androidx.compose.foundation.layout.Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ir.abacus.kids.ui.design.UcmasErrorState(
+                        message = stringResource(ir.abacus.kids.R.string.state_profile_load_error),
+                        onRetry = {
+                            profileLoaded = false
+                            profileLoadAttempt += 1
+                        },
+                    )
+                }
 
                 profile == null -> OnboardingScreen { nickname, ageBand ->
                     scope.launch {
@@ -214,19 +240,46 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                     // انتخاب ایستگاه، درس همان مهارت را باز می‌کند (skill جاری به‌روزرسانی می‌شود).
                     AppScreen.Journey -> profile?.let { child ->
                         var masteries by remember { mutableStateOf<List<SkillMasteryState>>(emptyList()) }
+                        // G33: بارگذاری/خطا/تلاش دوباره به‌جای نقشهٔ خالیِ بی‌صدا هنگام خطای Room
+                        var journeyLoad by remember { mutableStateOf<ir.abacus.kids.ui.design.LoadState<Unit>>(ir.abacus.kids.ui.design.LoadState.Loading) }
+                        var journeyAttempt by remember { mutableStateOf(0) }
                         // P0-R2 بند ۶: نقشه از وضعیت واقعی و تازه‌ی Room خوانده می‌شود؛
                         // اگر موتور تطبیقی currentSkillId را جلو برده باشد، نقشه همان را نشان می‌دهد
                         // (پروفایل منجمدِ ابتدای اپ دیگر مبنای نقشه نیست).
                         var journeyProfile by remember { mutableStateOf(child) }
-                        LaunchedEffect(child.id) {
-                            journeyProfile = withContext(Dispatchers.IO) {
-                                runCatching { repository.getProfile(child.id) }.getOrNull() ?: child
+                        LaunchedEffect(child.id, journeyAttempt) {
+                            journeyLoad = ir.abacus.kids.ui.design.LoadState.Loading
+                            val result = withContext(Dispatchers.IO) {
+                                ir.abacus.kids.ui.design.loadCatching {
+                                    val p = repository.getProfile(child.id) ?: child
+                                    p to repository.getMasteries(child.id)
+                                }
                             }
-                            masteries = withContext(Dispatchers.IO) {
-                                runCatching { repository.getMasteries(child.id) }.getOrDefault(emptyList())
+                            journeyLoad = when (result) {
+                                is ir.abacus.kids.ui.design.LoadState.Success -> {
+                                    journeyProfile = result.value.first
+                                    masteries = result.value.second
+                                    ir.abacus.kids.ui.design.LoadState.Success(Unit)
+                                }
+                                is ir.abacus.kids.ui.design.LoadState.Failure -> {
+                                    android.util.Log.e("UcmasMain", "journey load failed", result.cause)
+                                    result
+                                }
+                                ir.abacus.kids.ui.design.LoadState.Loading -> ir.abacus.kids.ui.design.LoadState.Loading
                             }
                         }
-                        AdventurePathScreen(
+                        when (journeyLoad) {
+                        ir.abacus.kids.ui.design.LoadState.Loading -> ir.abacus.kids.ui.design.UcmasLoadingState(
+                            message = stringResource(ir.abacus.kids.R.string.state_journey_loading),
+                            modifier = Modifier.fillMaxSize(),
+                            reduceMotion = child.reduceMotion,
+                        )
+                        is ir.abacus.kids.ui.design.LoadState.Failure -> ir.abacus.kids.ui.design.UcmasErrorState(
+                            message = stringResource(ir.abacus.kids.R.string.state_journey_load_error),
+                            onRetry = { journeyAttempt += 1 },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        is ir.abacus.kids.ui.design.LoadState.Success -> AdventurePathScreen(
                             profile = journeyProfile,
                             masteries = masteries,
                             onBack = { nav.navigate(AppScreen.Home) },
@@ -246,6 +299,7 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                             },
                             reduceMotion = child.reduceMotion,
                         )
+                        }
                     }
 
                     AppScreen.Settings -> profile?.let {

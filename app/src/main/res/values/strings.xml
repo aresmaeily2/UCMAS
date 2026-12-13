@@ -204,6 +204,14 @@
     <string name="state_empty_hint">با شروع اولین تمرین، این قسمت زندگی می‌شود!</string>
     <string name="state_error_generic">موقعیت ناخواسته‌ای پیش آمد؛ اشکالی ندارد.</string>
     <string name="state_error_retry">تلاش دوباره</string>
+    <!-- G33: پیام‌های خطای بارگذاری هر صفحه (بدون متن خام استثنا برای کودک) -->
+    <string name="state_profile_load_error">اطلاعات اپ روی این دستگاه باز نشد. یک بار دیگر امتحان کنیم؟</string>
+    <string name="state_journey_load_error">نقشهٔ مسیر یادگیری بارگذاری نشد.</string>
+    <string name="state_journey_loading">در حال آماده‌سازی نقشهٔ مسیر…</string>
+    <string name="state_dashboard_load_error">گزارش پیشرفت بارگذاری نشد.</string>
+    <string name="state_dashboard_loading">در حال آماده‌سازی گزارش…</string>
+    <string name="state_home_summary_error">خلاصهٔ پیشرفت بارگذاری نشد.</string>
+    <string name="lesson_load_error">محتوای درس آماده نشد. یک بار دیگر امتحان کنیم؟</string>
     <string name="common_got_it">متوجه شدم</string>
     <string name="home_open_settings_cd">رفتن به تنظیمات</string>
     <string name="home_open_parent_cd">رفتن به بخش والدین</string>
