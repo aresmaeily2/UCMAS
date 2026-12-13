@@ -95,3 +95,14 @@ The report commit itself triggers one more push run. Its result is given in the 
 
 - Revert `42384e8` to remove the bundled videos. The revert also restores the empty placeholder manifest (`"assetVersion":"0-empty","lessons":[]`), so every lesson goes back to the honest «ویدئوی این درس به‌زودی» state. No code depends on the bundled files.
 - To drop all of WS4, close the draft PR. Nothing is on `main`.
+
+## Media update 2026-12-13 (owner pronunciation pass)
+
+- All six bundled 720p lessons, their VTT files and their thumbnails were re-voiced and refreshed from the video factory, along with the app manifest (sha256 recomputed) and the test copy of the manifest.
+- **Owner corrections now in the narration:**
+  - «چرتکه» and «مهره» use the owner's pick, sample 4.
+  - «ده‌تایی» is read as dah-tāyi.
+  - «عدد» and its forms are read 'adad, with a clear final d. The plural is no longer heard as «عطا».
+- Every narration token is sent to TTS exactly as in the owner-approved 233-word list. The video-factory audit passes, with 0 mismatches.
+- Factory QC: 126/126 checks pass, loudness is −16 ± 0.1 LUFS, and all 12 files decode cleanly. Whisper STT over 95 sentences scored a mean similarity of 0.989.
+- Subtitles use normal orthography: no vowel marks and no extra ZWNJ.

@@ -16,25 +16,25 @@
       "variants": {
         "master": {
           "file": "out/L0/lesson_l0_v1_a100_1080p.mp4",
-          "sha256": "9b0718e7279b5f74108efd8a387bfb88e3a0cbeeb28a2b3965c7ece53d5d4c0c",
-          "sizeBytes": 19429095,
-          "durationSec": 119.996,
-          "durationMs": 119996,
+          "sha256": "d57aa0ffacc25e24b147e9696b7819f5010415660ee56b693c591b9a04cc9dd1",
+          "sizeBytes": 19540644,
+          "durationSec": 120.068,
+          "durationMs": 120068,
           "codec": "h264 (High) + aac",
           "resolution": "1920x1080",
           "fps": "30/1",
-          "bitrateKbps": 1295
+          "bitrateKbps": 1301
         },
         "mobile": {
           "file": "out/L0/lesson_l0_v1_a100_720p.mp4",
-          "sha256": "9814183b8f471dd6814dcc3723d4fd846407a29c54d7ecb84d4cea3701cf7fcd",
-          "sizeBytes": 5920991,
-          "durationSec": 120.0,
-          "durationMs": 120000,
+          "sha256": "bef6789a3beb96313fc1f25bc34b15621b0e80c72f207cef34b0246497b43cd3",
+          "sizeBytes": 5949330,
+          "durationSec": 120.085,
+          "durationMs": 120085,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 394
+          "bitrateKbps": 396
         }
       },
       "subtitles": [
@@ -42,13 +42,13 @@
           "file": "out/L0/lesson_l0_v1_a100.fa.srt",
           "format": "srt",
           "lang": "fa",
-          "sha256": "ab98850f46398d17b8f2e6ef9a2b4d9d557a34bdbf945ea85a9a098246ea3bb3"
+          "sha256": "4b1e4325b6de4dcbca66bd1cca96dae2746b259293d201ec3b8f5edaa7f0d8c1"
         },
         {
           "file": "out/L0/lesson_l0_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "839d5de2a58e23202efb30941e9a14b11affc523ed44948c768c743c23cbf814"
+          "sha256": "76daf5defbb5fbb4fb6c7e7e806b5c9831aed3c0c0ce93b68563400a1664f8eb"
         }
       ],
       "transcript": {
@@ -74,21 +74,21 @@
       "variants": {
         "master": {
           "file": "out/L1/lesson_l1_v1_a100_1080p.mp4",
-          "sha256": "d74a257810059b7abea47e4cd32babd826671ce647c2ae0be109aca0a907fe78",
-          "sizeBytes": 15129181,
-          "durationSec": 99.22,
-          "durationMs": 99220,
+          "sha256": "f305ba64afc17968d7a45ab861f74de0acf395dd30b49aa09244a96cbebe225b",
+          "sizeBytes": 15166016,
+          "durationSec": 99.292,
+          "durationMs": 99292,
           "codec": "h264 (High) + aac",
           "resolution": "1920x1080",
           "fps": "30/1",
-          "bitrateKbps": 1219
+          "bitrateKbps": 1221
         },
         "mobile": {
           "file": "out/L1/lesson_l1_v1_a100_720p.mp4",
-          "sha256": "f4103b7233461376ec20ccd24fcbad6d66ca7cadba1f66a42c13118e896192fa",
-          "sizeBytes": 4569514,
-          "durationSec": 99.221,
-          "durationMs": 99221,
+          "sha256": "baee9e962b98f81d8485015a6f99d57f19b83695d77c1c8e117aad9a4eba66e8",
+          "sizeBytes": 4577421,
+          "durationSec": 99.306,
+          "durationMs": 99306,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
@@ -100,13 +100,13 @@
           "file": "out/L1/lesson_l1_v1_a100.fa.srt",
           "format": "srt",
           "lang": "fa",
-          "sha256": "26bf6edf70b1aca21ea8cb072145f3552ed745e35e2130176ed1e447789ae181"
+          "sha256": "8050c4654582a74f6d9a5b109c6abf9f2f3d4d4c31c78490ceaf1340478bf6d8"
         },
         {
           "file": "out/L1/lesson_l1_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "61c8ce66a76d133e61675cf349f087c9fa9c872a1f0e32e91da13d8fd48c1366"
+          "sha256": "741ae379d73406d95dbe51b3b725132720a0a81b2f9463659ebe85fb1caa2b38"
         }
       ],
       "transcript": {
@@ -132,10 +132,10 @@
       "variants": {
         "master": {
           "file": "out/L2/lesson_l2_v1_a100_1080p.mp4",
-          "sha256": "b92c15edc12b55624a5d24995fd8a50a0b791265f4b8af1098beb49bb4b5cfa4",
-          "sizeBytes": 15654153,
-          "durationSec": 108.458,
-          "durationMs": 108458,
+          "sha256": "213c315f35bb94e46cb649ec2c8ec615d4245685b6e87c1d70e2cc4a93bed20c",
+          "sizeBytes": 15665465,
+          "durationSec": 108.578,
+          "durationMs": 108578,
           "codec": "h264 (High) + aac",
           "resolution": "1920x1080",
           "fps": "30/1",
@@ -143,14 +143,14 @@
         },
         "mobile": {
           "file": "out/L2/lesson_l2_v1_a100_720p.mp4",
-          "sha256": "1f7556c2942d231605eb8091aca20c91216f78f9a6567d1f1d6d327507f5ff9d",
-          "sizeBytes": 4761296,
-          "durationSec": 108.458,
-          "durationMs": 108458,
+          "sha256": "a24a099d9dacb135934438c5a1c58d79f2c2b7831f7857af9dde5d7c9206f482",
+          "sizeBytes": 4762194,
+          "durationSec": 108.586,
+          "durationMs": 108586,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 351
+          "bitrateKbps": 350
         }
       },
       "subtitles": [
@@ -158,13 +158,13 @@
           "file": "out/L2/lesson_l2_v1_a100.fa.srt",
           "format": "srt",
           "lang": "fa",
-          "sha256": "1bf58a8def6a703b34c07ba27023a4f90befedd5ddc2a2e98ceba99d76e7e0f4"
+          "sha256": "841e6829b5d5992e36ee7e845e1261631c9ccc426cd3081c51de988103d9f4c7"
         },
         {
           "file": "out/L2/lesson_l2_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "bb298020e1efe49050fddad12b565f731d09b35d284e31060bffc69d48a06940"
+          "sha256": "ae3bf2583e1ab9249d8b3878e95ee829158754d0451f28d0856a2acf6f227993"
         }
       ],
       "transcript": {
@@ -190,25 +190,25 @@
       "variants": {
         "master": {
           "file": "out/L3/lesson_l3_v1_a100_1080p.mp4",
-          "sha256": "c0510ebc8b05d3dd4313f0527c17187a0328d5ac4bb7a58b0f7ca7dc85b60b76",
-          "sizeBytes": 17356873,
-          "durationSec": 102.628,
-          "durationMs": 102628,
+          "sha256": "3b7600d7ae6b78c73a1e532b3b03e2777a8c2f724c5f96e35cdd4ea8a7fab141",
+          "sizeBytes": 17256388,
+          "durationSec": 102.292,
+          "durationMs": 102292,
           "codec": "h264 (High) + aac",
           "resolution": "1920x1080",
           "fps": "30/1",
-          "bitrateKbps": 1352
+          "bitrateKbps": 1349
         },
         "mobile": {
           "file": "out/L3/lesson_l3_v1_a100_720p.mp4",
-          "sha256": "61eddfffa2b8c02726b032d6f7de1281d5e01c4db0db9f791cbac3dc54472df3",
-          "sizeBytes": 5262162,
-          "durationSec": 102.634,
-          "durationMs": 102634,
+          "sha256": "832997c347b4b08bf679e826297153b8764878e7456f6ca54b966febe25344df",
+          "sizeBytes": 5256631,
+          "durationSec": 102.293,
+          "durationMs": 102293,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 410
+          "bitrateKbps": 411
         }
       },
       "subtitles": [
@@ -216,13 +216,13 @@
           "file": "out/L3/lesson_l3_v1_a100.fa.srt",
           "format": "srt",
           "lang": "fa",
-          "sha256": "f7fb0c1aeef925685830ea8039943d244b4bd5c3347e67a554fd09db0f5d246f"
+          "sha256": "c439d097becf2354b81c0fcc1bd8221742f73b362551e34de4c026fb82c1b1e6"
         },
         {
           "file": "out/L3/lesson_l3_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "0bdd33cef40d18bc122be33934cc61919cce58baab15238f00f7a90df3b6f25e"
+          "sha256": "baad300d97f5b9ef2f82d3e69711901c53970efdb0b457da868b760f1c444ff2"
         }
       ],
       "transcript": {
@@ -231,7 +231,7 @@
       },
       "thumbnail": {
         "file": "out/L3/lesson_l3_v1_a100_thumb.webp",
-        "sha256": "41e8bfdfd0e4649ce05eb401cbfc24716b7c0ed458d3875ba0b0fb30c92a9a7c"
+        "sha256": "58112e1c154a7b0724d02451d79794d474c5433cec9797df0d799d6be52c87fb"
       },
       "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
       "music": null
@@ -248,25 +248,25 @@
       "variants": {
         "master": {
           "file": "out/L4/lesson_l4_v1_a100_1080p.mp4",
-          "sha256": "4397613d7815897e3b98183cc8e7d08e7921a7e0987974f2d96be48bacf1dd09",
-          "sizeBytes": 14961724,
-          "durationSec": 102.316,
-          "durationMs": 102316,
+          "sha256": "bd06fd3b02382b14710c15bec8eff837b59a28dca8fe059ff634023c6684a71d",
+          "sizeBytes": 14888904,
+          "durationSec": 102.244,
+          "durationMs": 102244,
           "codec": "h264 (High) + aac",
           "resolution": "1920x1080",
           "fps": "30/1",
-          "bitrateKbps": 1169
+          "bitrateKbps": 1164
         },
         "mobile": {
           "file": "out/L4/lesson_l4_v1_a100_720p.mp4",
-          "sha256": "385f0980f45b7f983402c95d5032c20e207d7c25343f2700064ff1d2ce3e37c8",
-          "sizeBytes": 4453065,
-          "durationSec": 102.336,
-          "durationMs": 102336,
+          "sha256": "63592122866b4032dac171691d179c552b36a7738b4df9591d577a8b084b3f12",
+          "sizeBytes": 4444919,
+          "durationSec": 102.25,
+          "durationMs": 102250,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 348
+          "bitrateKbps": 347
         }
       },
       "subtitles": [
@@ -274,13 +274,13 @@
           "file": "out/L4/lesson_l4_v1_a100.fa.srt",
           "format": "srt",
           "lang": "fa",
-          "sha256": "050638a57f213e2b34dd81e584c74d07d5db48d96249effd2e9eb4e5e1271983"
+          "sha256": "b7cbffbbf33090feb0955585a825d4ed5dab32affef450b8ead8bc8f044ffcdf"
         },
         {
           "file": "out/L4/lesson_l4_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "807e7c7787fffec14c11c5d6642ad6045910797f8820fa8c0a871c66998826fc"
+          "sha256": "32ebdbc89e3f628d8814bb1324bfb0ef828b3ae87bfcb6c4a939f525daf34b86"
         }
       ],
       "transcript": {
@@ -306,25 +306,25 @@
       "variants": {
         "master": {
           "file": "out/L5/lesson_l5_v1_a100_1080p.mp4",
-          "sha256": "baef1a9c8a594d7489c70d24a1fa948f5a856d3857f6ef68714f5e9a0f9e6fef",
-          "sizeBytes": 18849366,
-          "durationSec": 108.868,
-          "durationMs": 108868,
+          "sha256": "1887eecd82b6670b4d341d7a3d9a2c78c09de4f3a7fdf49a01614587017188a4",
+          "sizeBytes": 18970160,
+          "durationSec": 108.724,
+          "durationMs": 108724,
           "codec": "h264 (High) + aac",
           "resolution": "1920x1080",
           "fps": "30/1",
-          "bitrateKbps": 1385
+          "bitrateKbps": 1395
         },
         "mobile": {
           "file": "out/L5/lesson_l5_v1_a100_720p.mp4",
-          "sha256": "0f1862204dd100d56f2c37aa852c708c1c580bd760acfa32ba31c237451a0a46",
-          "sizeBytes": 5555485,
-          "durationSec": 108.885,
-          "durationMs": 108885,
+          "sha256": "8f253ba639e1b2e2b57a76d538db75af85d5b6bad9fd79edefd78078cc05179b",
+          "sizeBytes": 5577202,
+          "durationSec": 108.736,
+          "durationMs": 108736,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 408
+          "bitrateKbps": 410
         }
       },
       "subtitles": [
@@ -332,13 +332,13 @@
           "file": "out/L5/lesson_l5_v1_a100.fa.srt",
           "format": "srt",
           "lang": "fa",
-          "sha256": "d76335fe4e210a177311c7b5f35f6a57f5b9db41b14731bc1fb24bc7b436b3a3"
+          "sha256": "c5f5af98f1440eb835a9eb1811d718b80d0290f70b6944ea90f2110c8964d68b"
         },
         {
           "file": "out/L5/lesson_l5_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "06b3aab62740568878ef56ba448cbb0ce0b78c6778923130405c46111540acd3"
+          "sha256": "825bcf7240c7f9c5b748c900e2148bb8bcdca15d9fd62975d2bc18809ab76dba"
         }
       ],
       "transcript": {
