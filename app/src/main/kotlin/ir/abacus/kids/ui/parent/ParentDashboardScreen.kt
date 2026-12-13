@@ -76,6 +76,9 @@ fun ParentDashboardScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var report by remember { mutableStateOf<ParentProgressReportUiModel?>(null) }
+    // G33: خطای Room پیش‌تر در LaunchedEffect بدون catch به crash اپ می‌رسید
+    var reportFailed by remember { mutableStateOf(false) }
+    var reportAttempt by remember { mutableStateOf(0) }
     var exportMessage by remember { mutableStateOf<String?>(null) }
     var exportOk by remember { mutableStateOf(false) }
     // B2b (G27): آخرین فایل خروجی موفق — برای دکمهٔ «اشتراک» (برگهٔ اشتراک سیستم)
@@ -84,10 +87,23 @@ fun ParentDashboardScreen(
     var deleteConfirmText by remember { mutableStateOf("") }
     val deleteKeyword = stringResource(R.string.dashboard_delete_keyword)
 
-    LaunchedEffect(profile.id) {
-        val attempts = repository.getAllAttempts(profile.id)
-        val masteries = repository.getMasteries(profile.id)
-        report = ParentReportBuilder.buildReport(profile.nickname, attempts, masteries, System.currentTimeMillis())
+    LaunchedEffect(profile.id, reportAttempt) {
+        reportFailed = false
+        val result = withContext(Dispatchers.IO) {
+            ir.abacus.kids.ui.design.loadCatching {
+                val attempts = repository.getAllAttempts(profile.id)
+                val masteries = repository.getMasteries(profile.id)
+                ParentReportBuilder.buildReport(profile.nickname, attempts, masteries, System.currentTimeMillis())
+            }
+        }
+        when (result) {
+            is ir.abacus.kids.ui.design.LoadState.Success -> report = result.value
+            is ir.abacus.kids.ui.design.LoadState.Failure -> {
+                android.util.Log.e("ParentDashboard", "report load failed", result.cause)
+                reportFailed = true
+            }
+            ir.abacus.kids.ui.design.LoadState.Loading -> Unit
+        }
     }
 
     Column(
@@ -125,6 +141,20 @@ fun ParentDashboardScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+
+        if (report == null) {
+            if (reportFailed) {
+                ir.abacus.kids.ui.design.UcmasErrorState(
+                    message = stringResource(R.string.state_dashboard_load_error),
+                    onRetry = { reportAttempt += 1 },
+                )
+            } else {
+                ir.abacus.kids.ui.design.UcmasLoadingState(
+                    message = stringResource(R.string.state_dashboard_loading),
+                    reduceMotion = profile.reduceMotion,
+                )
+            }
+        }
 
         report?.let { r ->
             if (!r.hasSufficientData) {

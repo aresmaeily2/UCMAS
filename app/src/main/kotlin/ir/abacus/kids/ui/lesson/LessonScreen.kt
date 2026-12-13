@@ -138,6 +138,21 @@ fun LessonScreen(
         Box(modifier = Modifier.fillMaxSize()) {
         when {
             state.isLoading -> LessonLoading(fontScale)
+            state.loadFailed -> Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                ir.abacus.kids.ui.design.UcmasErrorState(
+                    message = stringResource(R.string.lesson_load_error),
+                    onRetry = viewModel::beginFreshSession,
+                )
+                UcmasGhostButton(
+                    text = stringResource(R.string.lesson_end_session),
+                    onClick = onExit,
+                    height = 48.dp,
+                )
+            }
             else -> Column(
                 modifier = Modifier
                     .fillMaxSize()
