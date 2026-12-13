@@ -243,21 +243,8 @@ private fun LessonVideoPlayer(ready: VideoResolution.Ready, lessonTitleFa: Strin
     var scrubFraction by remember { mutableFloatStateOf(-1f) }
 
     DisposableEffect(player) {
-        val subtitle = MediaItem.SubtitleConfiguration.Builder(ready.subtitleUri)
-            .setMimeType(MimeTypes.TEXT_VTT)
-            .setLanguage(ready.entry.subtitleLanguage)
-            .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
-            .build()
-        val item = MediaItem.Builder()
-            .setUri(ready.videoUri)
-            .setMediaId(ready.entry.lessonId)
-            .setSubtitleConfigurations(listOf(subtitle))
-            .build()
-        player.trackSelectionParameters = player.trackSelectionParameters
-            .buildUpon()
-            .setPreferredTextLanguage(ready.entry.subtitleLanguage)
-            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-            .build()
+        val item = lessonMediaItem(ready)
+        player.applyLessonTrackPreferences(ready.entry.subtitleLanguage)
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(playing: Boolean) {
                 isPlaying = playing
@@ -554,4 +541,30 @@ private object VideoIcons {
             close()
         }
     }
+}
+
+/**
+ * MediaItem پخش درس: ویدئوی راستی‌آزمایی‌شده + زیرنویس فارسی WebVTT (پیش‌فرض روشن).
+ * جدا شده تا آزمون دستگاه (Ws4FeatureInstrumentedTest.t06) دقیقاً همین پیکربندی را پخش کند.
+ */
+internal fun lessonMediaItem(ready: VideoResolution.Ready): MediaItem {
+    val subtitle = MediaItem.SubtitleConfiguration.Builder(ready.subtitleUri)
+        .setMimeType(MimeTypes.TEXT_VTT)
+        .setLanguage(ready.entry.subtitleLanguage)
+        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+        .build()
+    return MediaItem.Builder()
+        .setUri(ready.videoUri)
+        .setMediaId(ready.entry.lessonId)
+        .setSubtitleConfigurations(listOf(subtitle))
+        .build()
+}
+
+/** ترجیح زبان زیرنویس و روشن‌بودن مسیر متن (همان تنظیم صفحهٔ ویدئو). */
+internal fun Player.applyLessonTrackPreferences(subtitleLanguage: String) {
+    trackSelectionParameters = trackSelectionParameters
+        .buildUpon()
+        .setPreferredTextLanguage(subtitleLanguage)
+        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+        .build()
 }

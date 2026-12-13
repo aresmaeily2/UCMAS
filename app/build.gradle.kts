@@ -64,6 +64,12 @@ android {
         }
     }
 
+    // WS4: ویدئوهای درس (assets/media/**/*.mp4) فشرده‌نشده بسته‌بندی می‌شوند تا ExoPlayer
+    // (AssetDataSource) بتواند مستقیم و با seek سریع از assets پخش کند.
+    androidResources {
+        noCompress += listOf("mp4")
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"

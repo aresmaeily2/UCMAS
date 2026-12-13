@@ -30,7 +30,24 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import android.graphics.ImageFormat
+import android.media.ImageReader
+import android.os.Build
+import android.os.Handler
+import android.os.HandlerThread
+import androidx.media3.common.C
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.text.CueGroup
+import androidx.media3.exoplayer.ExoPlayer
+import ir.abacus.kids.ui.video.applyLessonTrackPreferences
+import ir.abacus.kids.ui.video.lessonMediaItem
 import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * WS4 — آزمون‌های روی دستگاه برای ویدئوی درس، هانا و جایگزین نوشتاری گوینده.
@@ -39,6 +56,10 @@ import java.io.File
  *  t03 — checksum نادرست ⇒ ChecksumMismatch و صفحهٔ خطا بدون پخش؛ checksum درست ⇒ Ready
  *  t04 — هانا با هر حالت چهره و CD فارسی دقیق رندر می‌شود
  *  t05 — نبود صدای فارسی: متن جایگزین موجود + پیام ملایم + صورت نوشتاری دیده می‌شود
+ *  t06 — ویدئوی واقعی L0 از assets (آفلاین) با همان MediaItem صفحهٔ ویدئو پخش می‌شود:
+ *        STATE_READY + isPlaying + نخستین فریم واقعاً decode و روی Surface رندر می‌شود +
+ *        موقعیت ≥ ۲ ثانیه پیش می‌رود + زیرنویس فارسی WebVTT انتخاب و cue فارسی دریافت می‌شود؛
+ *        هیچ PlaybackException ای مجاز نیست.
  */
 @RunWith(AndroidJUnit4::class)
 class Ws4FeatureInstrumentedTest {
@@ -199,5 +220,119 @@ class Ws4FeatureInstrumentedTest {
         assertTrue("متن جایگزین موجود دیده نمی‌شود", textExists(existingFallback))
         assertTrue("پیام ملایم دیده نمی‌شود", textExists(context.getString(R.string.voice_fallback_gentle)))
         assertTrue("صورت نوشتاری دیده نمی‌شود", textExists(context.getString(R.string.voice_fallback_written, "پنج")))
+    }
+
+    @Test
+    fun t06_bundledL0Video_playsOfflineFromAssets_withPersianSubtitles() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        // مانیفست داخلی آزمون t03 نباید جای مانیفست همراه بسته را بگیرد
+        File(context.filesDir, "media/${LessonMediaRepository.MANIFEST_NAME}").delete()
+        val ready = runBlocking { LessonMediaRepository(context).resolve("lesson_l0_v1") }
+        assertTrue("ویدئوی L0 همراه بسته باید Ready (checksum درست) باشد: $ready", ready is VideoResolution.Ready)
+        ready as VideoResolution.Ready
+        assertEquals("asset", ready.videoUri.scheme)
+        assertTrue("نسخهٔ ۷۲۰p باید پخش شود: ${ready.entry.file}", ready.entry.file.endsWith("_720p.mp4"))
+        assertEquals("fa", ready.entry.subtitleLanguage)
+        val vttText = context.assets.open("media/${ready.entry.subtitles}").bufferedReader().use { it.readText() }
+        assertTrue("فایل زیرنویس WebVTT نیست", vttText.startsWith("WEBVTT"))
+        assertTrue("زیرنویس فارسی نیست", vttText.contains("هانا"))
+
+        // Surface واقعی برای خروجی decoder (بدون Surface، رندرر ویدئو اصلاً decode نمی‌کند)
+        val frameThread = HandlerThread("ws4-frames").apply { start() }
+        val format = if (Build.VERSION.SDK_INT >= 29) ImageFormat.PRIVATE else ImageFormat.YUV_420_888
+        val reader = ImageReader.newInstance(1280, 720, format, 4)
+        val decodedFrames = AtomicInteger(0)
+        reader.setOnImageAvailableListener({ r ->
+            r.acquireLatestImage()?.let { decodedFrames.incrementAndGet(); it.close() }
+        }, Handler(frameThread.looper))
+
+        val playerRef = AtomicReference<ExoPlayer>()
+        val reachedReady = AtomicBoolean(false)
+        val wasPlaying = AtomicBoolean(false)
+        val firstFrameRendered = AtomicBoolean(false)
+        val error = AtomicReference<PlaybackException?>(null)
+        val cueTexts = CopyOnWriteArrayList<String>()
+        val positionMs = AtomicLong(0L)
+        val textSelectedFa = AtomicBoolean(false)
+        val hasAudioTrack = AtomicBoolean(false)
+        val hasVideoTrack = AtomicBoolean(false)
+
+        try {
+            instrumentation.runOnMainSync {
+                val player = ExoPlayer.Builder(context).build()
+                playerRef.set(player)
+                player.addListener(object : Player.Listener {
+                    override fun onPlaybackStateChanged(playbackState: Int) {
+                        if (playbackState == Player.STATE_READY) reachedReady.set(true)
+                    }
+
+                    override fun onIsPlayingChanged(isPlaying: Boolean) {
+                        if (isPlaying) wasPlaying.set(true)
+                    }
+
+                    override fun onRenderedFirstFrame() {
+                        firstFrameRendered.set(true)
+                    }
+
+                    override fun onPlayerError(e: PlaybackException) {
+                        error.set(e)
+                    }
+
+                    override fun onCues(cueGroup: CueGroup) {
+                        cueGroup.cues.mapNotNull { it.text?.toString() }.filter { it.isNotBlank() }.forEach { cueTexts += it }
+                    }
+
+                    override fun onTracksChanged(tracks: androidx.media3.common.Tracks) {
+                        tracks.groups.forEach { g ->
+                            when (g.type) {
+                                C.TRACK_TYPE_TEXT -> if (g.isSelected && (0 until g.length).any {
+                                        g.getTrackFormat(it).language?.startsWith("fa") == true
+                                    }
+                                ) textSelectedFa.set(true)
+                                C.TRACK_TYPE_AUDIO -> if (g.isSupported) hasAudioTrack.set(true)
+                                C.TRACK_TYPE_VIDEO -> if (g.isSupported && g.isSelected) hasVideoTrack.set(true)
+                            }
+                        }
+                    }
+                })
+                player.volume = 0f // بی‌صدا روی شبیه‌ساز؛ مسیر صوتی همچنان فعال و پخش می‌شود
+                player.setVideoSurface(reader.surface)
+                player.applyLessonTrackPreferences(ready.entry.subtitleLanguage)
+                player.setMediaItem(lessonMediaItem(ready))
+                player.prepare()
+                player.play()
+            }
+
+            // تا ۳۰ ثانیه: باید ≥ ۲ ثانیه پخش واقعی + نخستین cue فارسی (۰۰:۰۲٫۶) دیده شود
+            val deadline = System.currentTimeMillis() + 30_000
+            while (System.currentTimeMillis() < deadline && error.get() == null) {
+                instrumentation.runOnMainSync { positionMs.set(playerRef.get().currentPosition) }
+                if (positionMs.get() >= 3_200 && cueTexts.isNotEmpty() && firstFrameRendered.get()) break
+                Thread.sleep(200)
+            }
+            val err = error.get()
+            assertTrue("خطای پخش: ${err?.errorCodeName} ${err?.message} ${err?.cause}", err == null)
+            assertTrue("بازیکن به STATE_READY نرسید", reachedReady.get())
+            assertTrue("بازیکن هرگز isPlaying نشد", wasPlaying.get())
+            assertTrue("مسیر ویدئو انتخاب/پشتیبانی نشد", hasVideoTrack.get())
+            assertTrue("مسیر صوتی AAC در فایل شناسایی نشد", hasAudioTrack.get())
+            assertTrue("هیچ فریم ویدئویی روی Surface رندر نشد", firstFrameRendered.get())
+            assertTrue("decoder هیچ فریمی به Surface تحویل نداد", decodedFrames.get() > 0)
+            assertTrue("پخش کمتر از ۲ ثانیه پیش رفت: ${positionMs.get()}ms", positionMs.get() >= 2_000)
+            assertTrue("مسیر زیرنویس فارسی انتخاب نشد", textSelectedFa.get())
+            assertTrue("هیچ cue زیرنویسی دریافت نشد", cueTexts.isNotEmpty())
+            assertTrue(
+                "cue دریافتی فارسی نیست: $cueTexts",
+                cueTexts.any { t -> t.any { it in '\u0600'..'\u06FF' } },
+            )
+            android.util.Log.i(
+                "UcmasMedia",
+                "WS4-PLAYBACK-REPORT position=${positionMs.get()}ms frames=${decodedFrames.get()} cues=${cueTexts.take(2)}",
+            )
+        } finally {
+            instrumentation.runOnMainSync { playerRef.get()?.release() }
+            reader.close()
+            frameThread.quitSafely()
+        }
     }
 }

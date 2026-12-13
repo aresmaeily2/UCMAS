@@ -15,9 +15,9 @@ Tests:
 | Order | Location | Purpose |
 |---|---|---|
 | 1 | `filesDir/media/media-manifest.json` (app-internal storage) | A future download or update pack. If present, it wins. |
-| 2 | `app/src/main/assets/media/media-manifest.json` (bundled) | Ships with the APK. It is currently `{"schemaVersion":1,"assetVersion":"0-empty","lessons":[]}`, so no lesson has a video in the APK yet, and every lesson shows the honest «ویدئوی این درس به‌زودی» state. |
+| 2 | `app/src/main/assets/media/media-manifest.json` (bundled) | Ships with the APK. Since 2026-12-13 it is a derived copy of `video-factory/media-manifest.json` (assetVersion 1.0.0) for all six lessons L0–L5: only the **mobile 720p** variant, the Persian **WebVTT** track and the thumbnail are bundled, under `assets/media/L0/` … `assets/media/L5/`. Paths are rewritten from `out/Lx/...` to `Lx/...`. The 1080p masters, SRT files and transcripts are **not** bundled, and their entries are dropped from the copy. SHA-256 values are the factory's own and were re-verified against the bundled bytes. `.mp4` is packaged uncompressed (`androidResources.noCompress`) so ExoPlayer streams it straight from assets. |
 
-Every `file` path is **relative to the media root**. Each path is resolved first against `filesDir/media/<path>`, then against `assets/media/<path>`. The factory's paths (`out/L0/...`) can therefore be shipped as-is by copying the factory's `out/` tree under `media/`. Playback is fully offline, and the app has no INTERNET permission.
+Every `file` path is **relative to the media root**. Each path is resolved first against `filesDir/media/<path>`, then against `assets/media/<path>`. The bundled copy uses `L0/...` paths (the factory's `out/` prefix is removed). A future download pack may use either layout, as long as manifest and files ship together. Playback is fully offline, and the app has no INTERNET permission.
 
 Ship the manifest and its files **together**. If a manifest lists a lesson whose file is absent, the app shows the Persian error «فایل ویدئو یا زیرنویس آن روی دستگاه پیدا نشد», not a video.
 
