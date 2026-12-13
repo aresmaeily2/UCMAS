@@ -22,8 +22,24 @@ android {
         }
     }
 
+    // انتشار امضاشده: کلید فقط از متغیرهای محیطی که release.yml از GitHub Secrets می‌سازد خوانده
+    // می‌شود؛ هیچ keystore یا رمزی در مخزن نیست. بدون این متغیرها release بی‌امضا ساخته می‌شود
+    // (فقط برای گیت اعتبارسنجی CI؛ هرگز منتشر نمی‌شود).
+    val releaseKeystore = System.getenv("UCMAS_KEYSTORE_FILE")
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("UCMAS_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("UCMAS_KEY_ALIAS")
+                keyPassword = System.getenv("UCMAS_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
