@@ -1,0 +1,76 @@
+name: Signed Release
+
+# انتشار امضاشده فقط با تگ v* (یا اجرای دستی). کلید امضا هرگز در مخزن نیست و فقط از GitHub Secrets
+# خوانده می‌شود: UCMAS_KEYSTORE_BASE64، UCMAS_KEYSTORE_PASSWORD، UCMAS_KEY_ALIAS، UCMAS_KEY_PASSWORD.
+# اگر هر secret خالی باشد، اجرا صادقانه شکست می‌خورد (هیچ APK بی‌امضا/debug به‌جای نسخه نهایی منتشر نمی‌شود).
+on:
+  push:
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  signed-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: SHA-256 verification of the tree (SHA256SUMS.txt)
+        run: python3 tools/ci/verify_sha256sums.py
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70 # v3.5.0
+        with:
+          gradle-version: wrapper
+
+      - name: Restore signing key from secrets (never written to the repo)
+        env:
+          KS_B64: ${{ secrets.UCMAS_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.UCMAS_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.UCMAS_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.UCMAS_KEY_PASSWORD }}
+        run: |
+          for v in KS_B64 KS_PASS KEY_ALIAS KEY_PASS; do
+            if [ -z "${!v}" ]; then echo "BLOCKED: signing secret $v is not configured"; exit 1; fi
+          done
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/ucmas-release.jks"
+          {
+            echo "UCMAS_KEYSTORE_FILE=$RUNNER_TEMP/ucmas-release.jks"
+            echo "UCMAS_KEYSTORE_PASSWORD=$KS_PASS"
+            echo "UCMAS_KEY_ALIAS=$KEY_ALIAS"
+            echo "UCMAS_KEY_PASSWORD=$KEY_PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: Build signed APK + AAB
+        run: ./gradlew assembleRelease bundleRelease --stacktrace
+
+      - name: Verify signatures and collect checksums
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/
+          cp app/build/outputs/bundle/release/app-release.aab dist/
+          "$BT/apksigner" verify --verbose --print-certs dist/app-release.apk
+          jarsigner -verify dist/app-release.aab
+          python3 tools/ci/check_apk_manifest.py "$BT/aapt2" dist/app-release.apk --expect-release
+          (cd dist && sha256sum app-release.apk app-release.aab > SHA256SUMS-release.txt && cat SHA256SUMS-release.txt)
+          rm -f "$RUNNER_TEMP/ucmas-release.jks"
+
+      - name: Create draft GitHub Release (owner publishes after review)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=docs/release/RELEASE-NOTES-${GITHUB_REF_NAME}.md
+          [ -f "$NOTES" ] || NOTES=CHANGELOG.md
+          gh release create "$GITHUB_REF_NAME" --draft --title "UCMAS $GITHUB_REF_NAME" --notes-file "$NOTES" \
+            dist/app-release.apk dist/app-release.aab dist/SHA256SUMS-release.txt
