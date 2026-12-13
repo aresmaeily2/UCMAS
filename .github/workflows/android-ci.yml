@@ -64,6 +64,7 @@ jobs:
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload test results
+        id: upload_test
         if: always()
         # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
         # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
@@ -79,6 +80,7 @@ jobs:
             **/build/test-results/**/*.xml
 
       - name: Upload lint report
+        id: upload_lint
         if: always()
         # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
         # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
@@ -93,6 +95,7 @@ jobs:
             app/build/reports/lint-results-debug.xml
 
       - name: Upload debug APK
+        id: upload_apk
         # سهمیهٔ ذخیره‌سازی artifact: APK روی pull_request آپلود نمی‌شود (همان SHA روی push ساخته
         # و آپلود می‌شود) و نگهداری ۳ روزه است.
         if: github.event_name != 'pull_request'
@@ -109,6 +112,19 @@ jobs:
   # فاز ۶ — اجرای واقعی instrumentation روی شبیه‌ساز با KVM در GitHub-hosted runner.
   # این job روی push (نه pull_request) اجرا می‌شود تا هر کامیت شاخه شواهد دستگاه داشته باشد؛
   # وضعیت PR با همان کامیت head یکسان است و شواهد push معتبر است.
+      - name: Report artifact upload outcome (explicit, never hidden)
+        # گام‌های آپلود فقط به‌خاطر سهمیهٔ ذخیره‌سازی continue-on-error دارند؛ نتیجهٔ هر آپلود این‌جا
+        # صریحاً در Summary و به‌صورت ::warning ثبت می‌شود. حکم آزمون‌ها از گام‌های قبلی است و
+        # شکست آپلود هرگز «شاهد سبز» به حساب نمی‌آید.
+        if: always()
+        run: |
+          echo "## Artifact uploads (build-and-test)" >> "$GITHUB_STEP_SUMMARY"
+          for pair in "test-results=${{ steps.upload_test.outcome }}" "lint-report=${{ steps.upload_lint.outcome }}" "app-debug-apk=${{ steps.upload_apk.outcome }}"; do
+            echo "- $pair" >> "$GITHUB_STEP_SUMMARY"
+            case "$pair" in *=failure) echo "::warning title=Artifact upload failed::$pair — evidence NOT stored; test verdict unaffected";; esac
+          done
+          echo "- dependency-graph submission: best-effort (dependency-graph-continue-on-failure); the authoritative dependency audit is the OSV gate in Quality Gates" >> "$GITHUB_STEP_SUMMARY"
+
   instrumentation:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -197,6 +213,7 @@ jobs:
             test -f ./device-capture/reports/tts_availability.txt && echo "AUDIO_PROBE_REPORT_OK" || echo "AUDIO_PROBE_REPORT_ABSENT (informational — L-2)"
 
       - name: Upload instrumentation results
+        id: upload_instr
         if: always()
         # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
         # عملکردی (آزمون/اسکرین‌شات/md5/گزارش) را قرمز نمی‌کند؛ شکست آپلود در لاگ و
@@ -213,6 +230,7 @@ jobs:
           retention-days: 14
 
       - name: Upload real device screenshots + perf report
+        id: upload_capture
         # سهمیهٔ ذخیره‌سازی: هرگز روی pull_request (این job روی PR اجرا نمی‌شود) و نگهداری ۳ روزه
         if: always() && github.event_name != 'pull_request'
         # ادامهٔ جاب در شکست آپلود — درس runs #249/#255: سهمیهٔ artifact حساب، گیت‌های
@@ -226,3 +244,12 @@ jobs:
             device-capture/**/*
           if-no-files-found: error
           retention-days: 3
+
+      - name: Report artifact upload outcome (explicit, never hidden)
+        if: always()
+        run: |
+          echo "## Artifact uploads (instrumentation)" >> "$GITHUB_STEP_SUMMARY"
+          for pair in "instrumentation-results=${{ steps.upload_instr.outcome }}" "device-capture=${{ steps.upload_capture.outcome }}"; do
+            echo "- $pair" >> "$GITHUB_STEP_SUMMARY"
+            case "$pair" in *=failure) echo "::warning title=Artifact upload failed::$pair — evidence NOT stored; test verdict unaffected";; esac
+          done
