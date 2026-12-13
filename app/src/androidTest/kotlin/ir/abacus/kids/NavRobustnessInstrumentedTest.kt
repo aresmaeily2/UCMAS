@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import org.junit.FixMethodOrder
 import org.junit.Rule
@@ -91,7 +92,22 @@ class NavRobustnessInstrumentedTest {
         rule.waitForIdle()
     }
 
+    /**
+     * محیط CI (run #321): دیالوگ سیستمی «Pixel Launcher isn't responding» روی اپ می‌نشیند و
+     * لمس‌ها را می‌گیرد (ANR لانچر شبیه‌ساز، نه اپ). اگر دیده شد، «Wait» زده می‌شود تا آزمون
+     * رفتار اپ را بسنجد، نه دیالوگ سیستم. ادعای آزمون تغییری نمی‌کند.
+     */
+    private fun dismissSystemAnrDialog() {
+        repeat(3) {
+            val anr = device.findObject(By.textContains("isn't responding")) ?: return
+            device.findObject(By.text("Wait"))?.click() ?: return
+            println("NAV-TEST: dismissed system ANR dialog: ${anr.text}")
+            device.waitForIdle(1_000)
+        }
+    }
+
     private fun ensureOnboarded() {
+        dismissSystemAnrDialog()
         waitUntil("آنبوردینگ یا خانه", 45_000) { nodeExists("به چرتکه من خوش آمدی!") || nodeExists(HOME) }
         if (nodeExists("به چرتکه من خوش آمدی!")) {
             rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آزیتا")
@@ -106,6 +122,7 @@ class NavRobustnessInstrumentedTest {
     }
 
     private fun openSettings() {
+        dismissSystemAnrDialog()
         rule.onNode(cdMatcher(SETTINGS_CD)).performClick()
         waitUntil("صفحهٔ تنظیمات") { nodeExists(SETTINGS_SECTION) && !nodeExists(HOME) }
     }

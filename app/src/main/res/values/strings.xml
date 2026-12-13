@@ -91,6 +91,9 @@
     <string name="dashboard_export_button">خروجی کامل داده (JSON)</string>
     <string name="dashboard_export_success">خروجی کامل JSON ذخیره شد در:\n%1$s</string>
     <string name="dashboard_export_failed">خروجی ناموفق بود: %1$s</string>
+    <string name="dashboard_export_share_button">اشتراک یا ذخیرهٔ فایل خروجی</string>
+    <string name="dashboard_export_share_title">ذخیره یا ارسال خروجی داده</string>
+    <string name="dashboard_export_share_unavailable">برنامه‌ای برای ذخیره یا ارسال فایل روی این دستگاه پیدا نشد.</string>
     <string name="dashboard_delete_button">حذف کامل پروفایل و داده کودک</string>
     <string name="dashboard_delete_note">طبق FR-12، حذف شامل همه تمرین‌ها، وضعیت تسلط و رضایت‌های این پروفایل است و بازگشت‌پذیر نیست. درخواست حذف در صف محلی نگه داشته می‌شود تا هنگام اتصال سرور (در حال حاضر سرور متصل نیست)، حذف آنجا هم اعمال شود.</string>
     <string name="dashboard_delete_dialog_title">تأیید حذف کامل</string>
