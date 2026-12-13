@@ -155,11 +155,8 @@ class JourneyInstrumentedTest {
 
     /** در شکست، درخت semantics + logcat خطاها ثبت می‌شود تا ریشه مشکل از XML آرتیفکت خوانا باشد. */
     private fun failWithTreeDump(reason: String): Nothing {
-        val tree = try {
-            rule.onRoot(useUnmergedTree = true).printToString()
-        } catch (e: Exception) {
-            "tree dump failed: ${e.message}"
-        }
+        // دیالوگ = ریشهٔ دوم؛ onRoot() با AssertionError (Error) می‌شکست و پیام واقعی گم می‌شد
+        val tree = SessionTestSupport.dumpAllRoots(rule)
         val logcat = recentLogcat()
         val dir = File(
             InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
@@ -275,8 +272,8 @@ class JourneyInstrumentedTest {
         // (run #74: 05==04 — اسکرین‌شات پیش از تغییر حالت). «تلاش دوباره» فقط پس از بازخورد ظاهر می‌شود.
         waitText("تلاش دوباره")
         screenshot("05-lesson-error-feedback")
-        rule.onNodeWithText("پایان جلسه").performClick()
-        waitText("شروع تمرین")
+        // P0.2 §8 (U4): «پایان جلسه» دیالوگ تأیید دارد — تأیید «بله، خروج» سپس خانه
+        SessionTestSupport.endSession(rule, ::failWithTreeDump)
         // شواهد دستاورد واقعی (بند ۱۲ مأموریت بازطراحی): پس از اولین جلسه، خانه باید
         // آمار واقعی (۱ تمرین) و نشان واقعی «اولین قدم» را نشان دهد — داده از Room
         screenshot("16-home-with-first-badge")

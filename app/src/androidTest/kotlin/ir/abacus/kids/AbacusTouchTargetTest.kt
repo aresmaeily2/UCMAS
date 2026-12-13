@@ -278,11 +278,8 @@ class AbacusTouchTargetTest {
     }
 
     private fun failWithTreeDump(reason: String): Nothing {
-        val tree = try {
-            rule.onRoot(useUnmergedTree = true).printToString()
-        } catch (e: Exception) {
-            "tree dump failed: ${e.message}"
-        }
+        // دیالوگ = ریشهٔ دوم؛ onRoot() با AssertionError (Error) می‌شکست و پیام واقعی گم می‌شد
+        val tree = SessionTestSupport.dumpAllRoots(rule)
         throw AssertionError("$reason\n--- درخت UI (۳۰۰۰ نویسه اول) ---\n${tree.take(3000)}")
     }
 
@@ -337,8 +334,8 @@ class AbacusTouchTargetTest {
     }
 
     private fun exitLesson() {
-        rule.onNodeWithText("پایان جلسه").performClick()
-        waitText("شروع تمرین", timeoutMs = 40_000)
+        // P0.2 §8 (U4): «پایان جلسه» دیالوگ تأیید دارد — تأیید «بله، خروج» سپس خانه
+        SessionTestSupport.endSession(rule, ::failWithTreeDump)
     }
 
     private fun applyDisplaySize(size: String, density: String) {
@@ -404,11 +401,7 @@ class AbacusTouchTargetTest {
                 report("RAW size=$label cd=${t.cd} px=[${t.left},${t.top},${t.right},${t.bottom}] win=[${t.winLeft},${t.winTop},${t.winRight},${t.winBottom}] nodeSize=${t.sizeW}x${t.sizeH}")
             }
             if (label.contains("tiny")) {
-                val tree = try {
-                    rule.onRoot(useUnmergedTree = true).printToString()
-                } catch (e: Exception) {
-                    "tree dump failed: ${e.message}"
-                }
+                val tree = SessionTestSupport.dumpAllRoots(rule)
                 reportFile().appendText("TREE size=$label chars=${tree.length}\n$tree\n")
                 report("TREE size=$label chars=${tree.length} (full tree in report file) head=${tree.take(600)}")
             }
