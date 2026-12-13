@@ -2,6 +2,7 @@ package ir.abacus.kids.domain.curriculum
 
 import ir.abacus.kids.domain.abacus.AbacusEngine
 import ir.abacus.kids.domain.abacus.AbacusState
+import ir.abacus.kids.domain.abacus.BeadMoveResult
 import ir.abacus.kids.domain.model.SkillId
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -36,6 +37,19 @@ data class DiagnosticItem(
     @SerialName("operand") val operand: Long,
     @SerialName("operationSymbol") val operationSymbol: String,
     @SerialName("expectedNumber") val expectedNumber: Long,
+    /** وضعیت مورد انتظار مهره‌ها پس از پاسخ درست (CONTENT-AUDIT 2026-12). */
+    @SerialName("expectedBeads") val expectedBeads: List<RodSpec> = emptyList(),
+)
+
+/**
+ * CONTENT-AUDIT 2026-12: وضعیت ساختاریافتهٔ یک ستون چرتکه در محتوای آموزشی.
+ * rod=0 ستون یکان است؛ heaven یعنی مهرهٔ بالایی (۵) فعال؛ earth تعداد مهره‌های پایینی فعال (۰..۴).
+ */
+@Serializable
+data class RodSpec(
+    @SerialName("rod") val rod: Int,
+    @SerialName("heaven") val heaven: Boolean,
+    @SerialName("earth") val earth: Int,
 )
 
 @Serializable
@@ -54,6 +68,12 @@ data class Lesson(
 data class WorkedExample(
     @SerialName("titleFa") val titleFa: String,
     @SerialName("stepsFa") val stepsFa: List<String>,
+    /** عدد آغاز مثال روی چرتکه (۰ برای ساختن/خواندن). */
+    @SerialName("startNumber") val startNumber: Long? = null,
+    /** نتیجهٔ نهایی مثال؛ با موتور چرتکه و با عبارت عنوان تطبیق داده می‌شود. */
+    @SerialName("finalNumber") val finalNumber: Long? = null,
+    /** وضعیت نهایی مهره‌ها که متن آخرین گام باید دقیقاً همان را توصیف کند. */
+    @SerialName("finalBeads") val finalBeads: List<RodSpec> = emptyList(),
 )
 
 @Serializable
@@ -67,6 +87,8 @@ data class Exercise(
     @SerialName("operationSymbol") val operationSymbol: String,
     @SerialName("requiresComplement") val requiresComplement: Boolean = false,
     @SerialName("expectedNumber") val expectedNumber: Long,
+    /** وضعیت مورد انتظار مهره‌ها پس از پاسخ درست؛ با AbacusEngine اجرا و با expectedNumber تطبیق داده می‌شود. */
+    @SerialName("expectedBeads") val expectedBeads: List<RodSpec> = emptyList(),
 )
 
 data class CurriculumValidationResult(
@@ -113,6 +135,16 @@ object CurriculumValidator {
                 expectedNumber = item.expectedNumber,
                 errors = errors,
             )
+            validateBeadsAndText(
+                id = item.itemId,
+                promptFa = item.promptFa,
+                startNumber = item.startNumber,
+                operand = item.operand,
+                operationSymbol = item.operationSymbol,
+                expectedNumber = item.expectedNumber,
+                expectedBeads = item.expectedBeads,
+                errors = errors,
+            )
         }
 
         val seenLessonIds = mutableSetOf<String>()
@@ -129,6 +161,7 @@ object CurriculumValidator {
             if (lesson.objectiveFa.isBlank()) errors.add("هدف درس ${lesson.id} خالی است.")
             if (lesson.estimatedDurationMinutes <= 0) errors.add("مدت تخمینی نامعتبر در درس ${lesson.id}.")
             if (lesson.workedExample.stepsFa.isEmpty()) errors.add("مثال حل‌شده درس ${lesson.id} خالی است.")
+            validateWorkedExample(lesson.id, lesson.workedExample, errors)
             if (lesson.exercises.isEmpty()) errors.add("درس ${lesson.id} فاقد تمرین است.")
 
             for (exercise in lesson.exercises) {
@@ -142,6 +175,16 @@ object CurriculumValidator {
                     operand = exercise.operand,
                     operationSymbol = exercise.operationSymbol,
                     expectedNumber = exercise.expectedNumber,
+                    errors = errors,
+                )
+                validateBeadsAndText(
+                    id = exercise.itemId,
+                    promptFa = exercise.promptFa,
+                    startNumber = exercise.startNumber,
+                    operand = exercise.operand,
+                    operationSymbol = exercise.operationSymbol,
+                    expectedNumber = exercise.expectedNumber,
+                    expectedBeads = exercise.expectedBeads,
                     errors = errors,
                 )
             }
@@ -195,5 +238,159 @@ object CurriculumValidator {
                 errors.add("تولید گام آموزشی برای $exerciseId ناموفق بود: ${it.message}")
             }
         }
+    }
+
+    // ───────────── CONTENT-AUDIT 2026-12: تطبیق متن، مهره و موتور چرتکه ─────────────
+
+    private val PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
+    private val ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩"
+    private val NUMBER_WORDS = mapOf("یک" to 1, "دو" to 2, "سه" to 3, "چهار" to 4)
+
+    /** ارقام فارسی/عربی → لاتین و علامت منفیِ ریاضی (−) → '-' تا عبارت‌ها قابل محاسبه باشند. */
+    fun normalize(text: String): String = buildString {
+        for (c in text) {
+            val p = PERSIAN_DIGITS.indexOf(c)
+            val a = ARABIC_DIGITS.indexOf(c)
+            when {
+                p >= 0 -> append('0' + p)
+                a >= 0 -> append('0' + a)
+                c == '−' || c == '–' -> append('-')
+                c == '\u200F' || c == '\u200E' -> Unit
+                else -> append(c)
+            }
+        }
+    }
+
+    private val EQUATION = Regex("""(\d+)\s*([+\-])\s*(\d+)\s*=\s*(\d+)""")
+    private val EXPRESSION = Regex("""(\d+)\s*([+\-])\s*(\d+)""")
+    private val EARTH_CLAIM = Regex("""(\d|یک|دو|سه|چهار)\s+مهره(?:\u0654|ٔ|\u200Cی|ی)?\s+(?:پایینی|1)""")
+    private val HEAVEN_CLAIM = Regex("""مهره(?:\u0654|ٔ|\u200Cی|ی)?\s+(?:بالایی|5)""")
+
+    /** هر برابری حسابی که در متن نوشته شده («۵+۴=۷») باید درست باشد. */
+    fun arithmeticErrors(id: String, text: String): List<String> {
+        val out = mutableListOf<String>()
+        for (m in EQUATION.findAll(normalize(text))) {
+            val (a, op, b, c) = m.destructured
+            val v = if (op == "+") a.toLong() + b.toLong() else a.toLong() - b.toLong()
+            if (v != c.toLong()) out.add("$id: برابری نادرست در متن «${m.value}» (درست: $v)")
+        }
+        return out
+    }
+
+    /**
+     * ادعای وضعیت مهره در یک بند متن (بندی که «فعال» دارد) باید با وضعیت ستون یکان یکی باشد:
+     * تعداد مهره‌های پایینی و فعال‌بودن مهرهٔ بالایی. بندهای «کم کن/اضافه کن» ادعای وضعیت نیستند.
+     */
+    fun beadClaimErrors(id: String, text: String, ones: RodSpec): List<String> {
+        val out = mutableListOf<String>()
+        val clauses = normalize(text).split('.', '؛', '—', ':', '!')
+        for (clause in clauses) {
+            if (!clause.contains("فعال")) continue
+            for (m in EARTH_CLAIM.findAll(clause)) {
+                val token = m.groupValues[1]
+                val n = token.toIntOrNull() ?: NUMBER_WORDS[token] ?: continue
+                if (n != ones.earth) {
+                    out.add("$id: متن می‌گوید $n مهرهٔ پایینی فعال است اما وضعیت درست ${ones.earth} مهره است («${clause.trim()}»)")
+                }
+            }
+            if (HEAVEN_CLAIM.containsMatchIn(clause) && !ones.heaven) {
+                out.add("$id: متن مهرهٔ بالایی را فعال می‌داند اما در وضعیت درست مهرهٔ بالایی فعال نیست («${clause.trim()}»)")
+            }
+        }
+        return out
+    }
+
+    /** اجرای واقعی حرکت‌ها با AbacusEngine از وضعیت آغاز تا وضعیت ساختاریافتهٔ مورد انتظار. */
+    fun executeBeads(startNumber: Long, beads: List<RodSpec>): AbacusState? {
+        var state = AbacusState.fromNumber(startNumber)
+        val byRod = beads.associateBy { it.rod }
+        for (rod in state.rods.indices) {
+            val spec = byRod[rod] ?: RodSpec(rod, heaven = false, earth = 0)
+            if (spec.earth !in 0..4) return null
+            if (state.rods[rod].heavenActive != spec.heaven) {
+                val r = AbacusEngine.toggleHeavenBead(state, rod, spec.heaven)
+                state = (r as? BeadMoveResult.Success)?.newState ?: return null
+            }
+            if (state.rods[rod].activeEarthCount != spec.earth) {
+                val r = AbacusEngine.setEarthBeads(state, rod, spec.earth)
+                state = (r as? BeadMoveResult.Success)?.newState ?: return null
+            }
+        }
+        if (beads.any { it.rod !in state.rods.indices }) return null
+        return state
+    }
+
+    private fun validateBeadsAndText(
+        id: String,
+        promptFa: String,
+        startNumber: Long,
+        operand: Long,
+        operationSymbol: String,
+        expectedNumber: Long,
+        expectedBeads: List<RodSpec>,
+        errors: MutableList<String>,
+    ) {
+        if (expectedBeads.isEmpty()) {
+            errors.add("$id: expectedBeads (وضعیت ساختاریافتهٔ مهره‌ها) تعریف نشده است.")
+        } else {
+            val isBuild = operationSymbol == "BUILD" || operationSymbol == "READ"
+            val end = executeBeads(if (isBuild) 0L else startNumber, expectedBeads)
+            if (end == null) {
+                errors.add("$id: expectedBeads با موتور چرتکه قابل اجرا نیست.")
+            } else {
+                if (end.toNumber() != expectedNumber) {
+                    errors.add("$id: اجرای expectedBeads روی موتور ${end.toNumber()} می‌دهد، نه $expectedNumber")
+                }
+                if (end != AbacusState.fromNumber(expectedNumber)) {
+                    errors.add("$id: expectedBeads با نمایش استاندارد عدد $expectedNumber یکی نیست")
+                }
+            }
+        }
+        errors += arithmeticErrors(id, promptFa)
+        val norm = normalize(promptFa)
+        if (operationSymbol == "BUILD" || operationSymbol == "READ") {
+            if (!Regex("""(?<!\d)$expectedNumber(?!\d)""").containsMatchIn(norm)) {
+                errors.add("$id: عدد هدف $expectedNumber در متن تمرین نیامده است.")
+            }
+            val ones = expectedBeads.firstOrNull { it.rod == 0 }
+                ?: RodSpec(0, heaven = expectedNumber % 10 >= 5, earth = (expectedNumber % 10 % 5).toInt())
+            if (expectedNumber < 10) errors += beadClaimErrors(id, promptFa, ones)
+        } else {
+            val m = EXPRESSION.find(norm)
+            if (m == null) {
+                errors.add("$id: عبارت «عدد ± عدد» در متن تمرین پیدا نشد.")
+            } else {
+                val (a, op, b) = m.destructured
+                if (a.toLong() != startNumber || b.toLong() != operand || op != operationSymbol) {
+                    errors.add("$id: متن «${m.value}» با داده‌های تمرین ($startNumber $operationSymbol $operand) یکی نیست.")
+                }
+            }
+        }
+    }
+
+    private fun validateWorkedExample(lessonId: String, example: WorkedExample, errors: MutableList<String>) {
+        val id = "$lessonId/workedExample"
+        errors += arithmeticErrors(id, example.titleFa)
+        example.stepsFa.forEachIndexed { i, step -> errors += arithmeticErrors("$id/step${i + 1}", step) }
+        val finalNumber = example.finalNumber
+        if (finalNumber == null || example.finalBeads.isEmpty()) {
+            errors.add("$id: finalNumber و finalBeads مثال حل‌شده تعریف نشده است.")
+            return
+        }
+        val end = executeBeads(0L, example.finalBeads)
+        if (end == null || end.toNumber() != finalNumber || end != AbacusState.fromNumber(finalNumber)) {
+            errors.add("$id: finalBeads روی موتور چرتکه به $finalNumber نمی‌رسد (${end?.toNumber()})")
+        }
+        val titleExpr = EXPRESSION.find(normalize(example.titleFa))
+        if (titleExpr != null) {
+            val (a, op, b) = titleExpr.destructured
+            val v = if (op == "+") a.toLong() + b.toLong() else a.toLong() - b.toLong()
+            if (v != finalNumber) errors.add("$id: عنوان «${titleExpr.value}» = $v اما finalNumber = $finalNumber")
+            if (example.startNumber != null && example.startNumber != a.toLong()) {
+                errors.add("$id: startNumber ${example.startNumber} با عنوان «${titleExpr.value}» یکی نیست")
+            }
+        }
+        val ones = example.finalBeads.firstOrNull { it.rod == 0 } ?: RodSpec(0, heaven = false, earth = 0)
+        errors += beadClaimErrors("$id/lastStep", example.stepsFa.last(), ones)
     }
 }

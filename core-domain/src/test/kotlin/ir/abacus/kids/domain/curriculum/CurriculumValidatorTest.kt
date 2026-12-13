@@ -145,4 +145,88 @@ class CurriculumValidatorTest {
             result.isValid,
         )
     }
+
+    // ───────────── CONTENT-AUDIT 2026-12: تطبیق متن، مهره و موتور ─────────────
+
+    private fun withExercise(c: Curriculum, id: String, f: (Exercise) -> Exercise) = c.copy(
+        lessons = c.lessons.map { l -> l.copy(exercises = l.exercises.map { if (it.itemId == id) f(it) else it }) },
+    )
+
+    private fun withWorked(c: Curriculum, lessonId: String, f: (WorkedExample) -> WorkedExample) = c.copy(
+        lessons = c.lessons.map { l -> if (l.id == lessonId) l.copy(workedExample = f(l.workedExample)) else l },
+    )
+
+    @Test
+    fun `content audit - every exercise and diagnostic executes its bead state on AbacusEngine to the answer`() {
+        val c = loadCurriculum()
+        val all = c.lessons.flatMap { it.exercises }.map { Triple(it.itemId, it.expectedBeads, it.expectedNumber) } +
+            c.diagnosticItems.map { Triple(it.itemId, it.expectedBeads, it.expectedNumber) }
+        assertEquals(33, all.size)
+        for ((id, beads, expected) in all) {
+            assertTrue("$id: expectedBeads خالی است", beads.isNotEmpty() || expected == 0L)
+            val end = CurriculumValidator.executeBeads(0L, beads)
+            assertTrue("$id: اجرای مهره‌ها روی موتور ناموفق بود", end != null)
+            assertEquals("$id: مقدار نهایی موتور", expected, end!!.toNumber())
+        }
+        for (lesson in c.lessons) {
+            val w = lesson.workedExample
+            val end = CurriculumValidator.executeBeads(0L, w.finalBeads)
+            assertEquals("${lesson.id}: نتیجهٔ نهایی مثال حل‌شده روی موتور", w.finalNumber, end?.toNumber())
+        }
+    }
+
+    @Test
+    fun `content audit - L1 regression, 7 built as 5 plus 4 is rejected`() {
+        val broken = withExercise(loadCurriculum(), "ex_l1_1") {
+            it.copy(promptFa = "عدد ۷ را روی چرتکه بساز: مهرهٔ بالایی (۵) و ۴ مهرهٔ پایینی را فعال کن — ۵+۴=۷.")
+        }
+        val errors = CurriculumValidator.validate(broken).errors
+        assertTrue(errors.joinToString(), errors.any { it.startsWith("ex_l1_1") && it.contains("برابری نادرست") })
+        assertTrue(errors.joinToString(), errors.any { it.startsWith("ex_l1_1") && it.contains("4 مهرهٔ پایینی") })
+    }
+
+    @Test
+    fun `content audit - fixed L1 prompt states 5 plus 2 and matches the engine`() {
+        val ex = loadCurriculum().lessons.flatMap { it.exercises }.single { it.itemId == "ex_l1_1" }
+        assertTrue(ex.promptFa.contains("۵ + ۲ = ۷"))
+        assertEquals(listOf(RodSpec(0, heaven = true, earth = 2)), ex.expectedBeads)
+    }
+
+    @Test
+    fun `content audit - L5 regression, final state described with one lower bead is rejected`() {
+        val broken = withWorked(loadCurriculum(), "lesson_l5_v1") { w ->
+            w.copy(stepsFa = w.stepsFa.dropLast(1) + "مهرهٔ بالایی را فعال کن (۵) و یک مهرهٔ پایینی دیگر (۱) — حالا یکان ۵+۲=۷ است.")
+        }
+        val errors = CurriculumValidator.validate(broken).errors
+        assertTrue(errors.joinToString(), errors.any { it.contains("lesson_l5_v1/workedExample/lastStep") && it.contains("1 مهرهٔ پایینی") })
+    }
+
+    @Test
+    fun `content audit - fixed L5 worked example explains borrow to 11 and final 5 plus 2`() {
+        val w = loadCurriculum().lessons.single { it.id == "lesson_l5_v1" }.workedExample
+        val text = w.stepsFa.joinToString(" ")
+        assertTrue(text.contains("۱۰ + ۱ = ۱۱"))
+        assertTrue(text.contains("۱۱ − ۴ = ۷"))
+        assertTrue(w.stepsFa.last().contains("دو مهرهٔ پایینی فعال"))
+        assertEquals(7L, w.finalNumber)
+        assertEquals(listOf(RodSpec(0, heaven = true, earth = 2)), w.finalBeads)
+    }
+
+    @Test
+    fun `content audit - wrong bead state, missing beads and mismatched expression are rejected`() {
+        var c = withExercise(loadCurriculum(), "ex_l0_3") { it.copy(expectedBeads = listOf(RodSpec(0, heaven = true, earth = 2))) }
+        assertTrue(CurriculumValidator.validate(c).errors.any { it.startsWith("ex_l0_3") && it.contains("expectedBeads") })
+        c = withExercise(loadCurriculum(), "ex_l0_3") { it.copy(expectedBeads = emptyList()) }
+        assertTrue(CurriculumValidator.validate(c).errors.any { it.startsWith("ex_l0_3") && it.contains("تعریف نشده") })
+        c = withExercise(loadCurriculum(), "ex_l4_2") { it.copy(promptFa = "۵ + ۷ را حساب کن.") }
+        assertTrue(CurriculumValidator.validate(c).errors.any { it.startsWith("ex_l4_2") && it.contains("یکی نیست") })
+        c = withExercise(loadCurriculum(), "ex_l2_3") { it.copy(promptFa = "عدد ۴۲ را بساز.") }
+        assertTrue(CurriculumValidator.validate(c).errors.any { it.startsWith("ex_l2_3") && it.contains("عدد هدف") })
+    }
+
+    @Test
+    fun `content audit - worked example title must agree with its final number`() {
+        val c = withWorked(loadCurriculum(), "lesson_l4_v1") { it.copy(titleFa = "مثال حل‌شده: جمع ۸ + ۶ با دوست بزرگ ۱۰") }
+        assertTrue(CurriculumValidator.validate(c).errors.any { it.contains("lesson_l4_v1/workedExample") && it.contains("عنوان") })
+    }
 }
