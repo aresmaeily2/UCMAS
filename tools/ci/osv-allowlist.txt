@@ -1,0 +1,1 @@
+# Known, reviewed advisories that may ship. One per line: <id> <reason>. Empty = none allowed.
