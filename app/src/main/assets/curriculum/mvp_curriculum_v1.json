@@ -15,7 +15,8 @@
       "startNumber": 0,
       "operand": 5,
       "operationSymbol": "BUILD",
-      "expectedNumber": 5
+      "expectedNumber": 5,
+      "expectedBeads": [{"rod": 0, "heaven": true, "earth": 0}]
     },
     {
       "itemId": "diag_l1_1",
@@ -24,7 +25,8 @@
       "startNumber": 0,
       "operand": 7,
       "operationSymbol": "BUILD",
-      "expectedNumber": 7
+      "expectedNumber": 7,
+      "expectedBeads": [{"rod": 0, "heaven": true, "earth": 2}]
     },
     {
       "itemId": "diag_l2_1",
@@ -33,7 +35,8 @@
       "startNumber": 0,
       "operand": 24,
       "operationSymbol": "BUILD",
-      "expectedNumber": 24
+      "expectedNumber": 24,
+      "expectedBeads": [{"rod": 0, "heaven": false, "earth": 4}, {"rod": 1, "heaven": false, "earth": 2}]
     }
   ],
   "lessons": [
@@ -50,14 +53,17 @@
           "ابتدا مطمئن می‌شویم همه مهره‌ها از خط میانی دور هستند (عدد ۰).",
           "در ستون یکان (سمت راست)، مهره بالایی را پایین می‌آوریم تا عدد ۵ ساخته شود.",
           "حالا ۱ مهره پایینی را بالا می‌آوریم؛ ۵ و ۱ با هم عدد ۶ را می‌سازند."
-        ]
+        ],
+        "startNumber": 0,
+        "finalNumber": 6,
+        "finalBeads": [{"rod": 0, "heaven": true, "earth": 1}]
       },
       "exercises": [
-        { "itemId": "ex_l0_1", "guided": true, "promptType": "BUILD_DIRECT", "promptFa": "عدد ۳ را در ستون یکان بساز.", "startNumber": 0, "operand": 3, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 3 },
-        { "itemId": "ex_l0_2", "guided": true, "promptType": "BUILD_HEAVEN", "promptFa": "عدد ۵ را با مهره بالایی در ستون یکان بساز.", "startNumber": 0, "operand": 5, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 5 },
-        { "itemId": "ex_l0_3", "guided": false, "promptType": "BUILD_COMBINED", "promptFa": "عدد ۸ را در ستون یکان بساز.", "startNumber": 0, "operand": 8, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 8 },
-        { "itemId": "ex_l0_4", "guided": false, "promptType": "BUILD_COMBINED", "promptFa": "عدد ۶ را در ستون یکان بساز.", "startNumber": 0, "operand": 6, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 6 },
-        { "itemId": "ex_l0_5", "guided": false, "promptType": "BUILD_DIRECT", "promptFa": "عدد ۴ را در ستون یکان بساز.", "startNumber": 0, "operand": 4, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 4 }
+        {"itemId": "ex_l0_1", "guided": true, "promptType": "BUILD_DIRECT", "promptFa": "عدد ۳ را در ستون یکان بساز.", "startNumber": 0, "operand": 3, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 3, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 3}]},
+        {"itemId": "ex_l0_2", "guided": true, "promptType": "BUILD_HEAVEN", "promptFa": "عدد ۵ را با مهره بالایی در ستون یکان بساز.", "startNumber": 0, "operand": 5, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 5, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 0}]},
+        {"itemId": "ex_l0_3", "guided": false, "promptType": "BUILD_COMBINED", "promptFa": "عدد ۸ را در ستون یکان بساز.", "startNumber": 0, "operand": 8, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 8, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 3}]},
+        {"itemId": "ex_l0_4", "guided": false, "promptType": "BUILD_COMBINED", "promptFa": "عدد ۶ را در ستون یکان بساز.", "startNumber": 0, "operand": 6, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 6, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}]},
+        {"itemId": "ex_l0_5", "guided": false, "promptType": "BUILD_DIRECT", "promptFa": "عدد ۴ را در ستون یکان بساز.", "startNumber": 0, "operand": 4, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 4, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 4}]}
       ]
     },
     {
@@ -73,14 +79,17 @@
           "به ستون یکان نگاه کن: مهره بالایی فعال است یعنی ۵.",
           "مهره‌های پایینی فعال را بشمار: ۴ مهره یعنی ۴.",
           "۵ و ۴ را با هم جمع کن: ۵ + ۴ = ۹."
-        ]
+        ],
+        "startNumber": 0,
+        "finalNumber": 9,
+        "finalBeads": [{"rod": 0, "heaven": true, "earth": 4}]
       },
       "exercises": [
-        { "itemId": "ex_l1_1", "guided": true, "promptType": "BUILD_COUNT", "promptFa": "عدد ۷ را روی چرتکه بساز: مهرهٔ بالایی (۵) و ۴ مهرهٔ پایینی را فعال کن — ۵+۴=۷.", "startNumber": 0, "operand": 7, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 7 },
-        { "itemId": "ex_l1_2", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۳ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 3, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 3 },
-        { "itemId": "ex_l1_3", "guided": true, "promptType": "BUILD_COUNT", "promptFa": "عدد ۹ را در ستون یکان بساز.", "startNumber": 0, "operand": 9, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 9 },
-        { "itemId": "ex_l1_4", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۵ را روی چرتکه نشان بده (فقط مهره بالایی).", "startNumber": 0, "operand": 5, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 5 },
-        { "itemId": "ex_l1_5", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۲ را در ستون یکان بساز.", "startNumber": 0, "operand": 2, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 2 }
+        {"itemId": "ex_l1_1", "guided": true, "promptType": "BUILD_COUNT", "promptFa": "عدد ۷ را روی چرتکه بساز: مهرهٔ بالایی (۵) و ۲ مهرهٔ پایینی را فعال کن — ۵ + ۲ = ۷.", "startNumber": 0, "operand": 7, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 7, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 2}]},
+        {"itemId": "ex_l1_2", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۳ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 3, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 3, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 3}]},
+        {"itemId": "ex_l1_3", "guided": true, "promptType": "BUILD_COUNT", "promptFa": "عدد ۹ را در ستون یکان بساز.", "startNumber": 0, "operand": 9, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 9, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 4}]},
+        {"itemId": "ex_l1_4", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۵ را روی چرتکه نشان بده (فقط مهره بالایی).", "startNumber": 0, "operand": 5, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 5, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 0}]},
+        {"itemId": "ex_l1_5", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۲ را در ستون یکان بساز.", "startNumber": 0, "operand": 2, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 2, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 2}]}
       ]
     },
     {
@@ -93,18 +102,21 @@
       "workedExample": {
         "titleFa": "مثال حل‌شده: ساخت عدد ۲۳",
         "stepsFa": [
-          "ستون یکان سمت راست است و ستون دهگان کنار آن.",
+          "ستون یکان سمت راست است و ستون دهگان درست در سمت چپ آن.",
           "در ستون دهگان ۲ مهره پایینی را فعال می‌کنیم (یعنی ۲۰).",
           "در ستون یکان ۳ مهره پایینی را فعال می‌کنیم (یعنی ۳).",
           "۲۰ و ۳ با هم عدد ۲۳ را می‌سازند."
-        ]
+        ],
+        "startNumber": 0,
+        "finalNumber": 23,
+        "finalBeads": [{"rod": 0, "heaven": false, "earth": 3}, {"rod": 1, "heaven": false, "earth": 2}]
       },
       "exercises": [
-        { "itemId": "ex_l2_1", "guided": true, "promptType": "BUILD_TWO_DIGIT", "promptFa": "عدد ۲۴ را بساز (۲ در دهگان، ۴ در یکان).", "startNumber": 0, "operand": 24, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 24 },
-        { "itemId": "ex_l2_2", "guided": false, "promptType": "READ_TWO_DIGIT", "promptFa": "عدد ۵۳ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 53, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 53 },
-        { "itemId": "ex_l2_3", "guided": false, "promptType": "BUILD_TWO_DIGIT", "promptFa": "عدد ۴۱ را بساز.", "startNumber": 0, "operand": 41, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 41 },
-        { "itemId": "ex_l2_4", "guided": false, "promptType": "BUILD_THREE_DIGIT", "promptFa": "عدد ۱۳۲ را بساز.", "startNumber": 0, "operand": 132, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 132 },
-        { "itemId": "ex_l2_5", "guided": false, "promptType": "READ_TWO_DIGIT", "promptFa": "عدد ۹۰ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 90, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 90 }
+        {"itemId": "ex_l2_1", "guided": true, "promptType": "BUILD_TWO_DIGIT", "promptFa": "عدد ۲۴ را بساز (۲ در دهگان، ۴ در یکان).", "startNumber": 0, "operand": 24, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 24, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 4}, {"rod": 1, "heaven": false, "earth": 2}]},
+        {"itemId": "ex_l2_2", "guided": false, "promptType": "READ_TWO_DIGIT", "promptFa": "عدد ۵۳ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 53, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 53, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 3}, {"rod": 1, "heaven": true, "earth": 0}]},
+        {"itemId": "ex_l2_3", "guided": false, "promptType": "BUILD_TWO_DIGIT", "promptFa": "عدد ۴۱ را بساز.", "startNumber": 0, "operand": 41, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 41, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 1}, {"rod": 1, "heaven": false, "earth": 4}]},
+        {"itemId": "ex_l2_4", "guided": false, "promptType": "BUILD_THREE_DIGIT", "promptFa": "عدد ۱۳۲ را بساز.", "startNumber": 0, "operand": 132, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 132, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 2}, {"rod": 1, "heaven": false, "earth": 3}, {"rod": 2, "heaven": false, "earth": 1}]},
+        {"itemId": "ex_l2_5", "guided": false, "promptType": "READ_TWO_DIGIT", "promptFa": "عدد ۹۰ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 90, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 90, "expectedBeads": [{"rod": 1, "heaven": true, "earth": 4}]}
       ]
     },
     {
@@ -120,14 +132,17 @@
           "ابتدا عدد ۳ را روی ستون یکان می‌سازیم (۳ مهره پایینی فعال).",
           "می‌خواهیم ۲ واحد اضافه کنیم، اما فقط ۱ مهره پایینی باقی مانده است.",
           "دوست کوچک ۲ برای رسیدن به ۵، عدد ۳ است: پس مهره ۵ را پایین می‌آوریم و ۳ مهره پایینی را کم می‌کنیم. جواب ۵ می‌شود!"
-        ]
+        ],
+        "startNumber": 3,
+        "finalNumber": 5,
+        "finalBeads": [{"rod": 0, "heaven": true, "earth": 0}]
       },
       "exercises": [
-        { "itemId": "ex_l3_1", "guided": true, "promptType": "ADD_COMP5_PLUS4", "promptFa": "روی چرتکه عدد ۲ را داریم؛ ۴ واحد به آن اضافه کن (۲ + ۴).", "startNumber": 2, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 6 },
-        { "itemId": "ex_l3_2", "guided": true, "promptType": "ADD_COMP5_PLUS3", "promptFa": "روی چرتکه عدد ۳ را داریم؛ ۳ واحد به آن اضافه کن (۳ + ۳).", "startNumber": 3, "operand": 3, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 6 },
-        { "itemId": "ex_l3_3", "guided": false, "promptType": "ADD_COMP5_PLUS2", "promptFa": "حالا بدون راهنما: ۴ + ۲ را روی چرتکه حساب کن.", "startNumber": 4, "operand": 2, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 6 },
-        { "itemId": "ex_l3_4", "guided": false, "promptType": "ADD_COMP5_PLUS4", "promptFa": "حساب کن: ۳ + ۴ چند می‌شود؟", "startNumber": 3, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 7 },
-        { "itemId": "ex_l3_5", "guided": false, "promptType": "ADD_COMP5_TWO_DIGIT", "promptFa": "در دو ستون حساب کن: ۱۲ + ۴ چند می‌شود؟", "startNumber": 12, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 16 }
+        {"itemId": "ex_l3_1", "guided": true, "promptType": "ADD_COMP5_PLUS4", "promptFa": "روی چرتکه عدد ۲ را داریم؛ ۴ واحد به آن اضافه کن (۲ + ۴).", "startNumber": 2, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 6, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}]},
+        {"itemId": "ex_l3_2", "guided": true, "promptType": "ADD_COMP5_PLUS3", "promptFa": "روی چرتکه عدد ۳ را داریم؛ ۳ واحد به آن اضافه کن (۳ + ۳).", "startNumber": 3, "operand": 3, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 6, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}]},
+        {"itemId": "ex_l3_3", "guided": false, "promptType": "ADD_COMP5_PLUS2", "promptFa": "حالا بدون راهنما: ۴ + ۲ را روی چرتکه حساب کن.", "startNumber": 4, "operand": 2, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 6, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}]},
+        {"itemId": "ex_l3_4", "guided": false, "promptType": "ADD_COMP5_PLUS4", "promptFa": "حساب کن: ۳ + ۴ چند می‌شود؟", "startNumber": 3, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 7, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 2}]},
+        {"itemId": "ex_l3_5", "guided": false, "promptType": "ADD_COMP5_TWO_DIGIT", "promptFa": "در دو ستون حساب کن: ۱۲ + ۴ چند می‌شود؟", "startNumber": 12, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 16, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}, {"rod": 1, "heaven": false, "earth": 1}]}
       ]
     },
     {
@@ -144,14 +159,17 @@
           "می‌خواهیم ۵ اضافه کنیم اما در ستون یکان جایی نیست.",
           "از دوست بزرگ ۱۰ استفاده می‌کنیم: ۵ واحد از ستون یکان کم می‌کنیم (یکان می‌شود ۳) و ۱ واحد به ستون دهگان اضافه می‌کنیم.",
           "جواب ۱۳ می‌شود."
-        ]
+        ],
+        "startNumber": 8,
+        "finalNumber": 13,
+        "finalBeads": [{"rod": 0, "heaven": false, "earth": 3}, {"rod": 1, "heaven": false, "earth": 1}]
       },
       "exercises": [
-        { "itemId": "ex_l4_1", "guided": true, "promptType": "ADD_CARRY", "promptFa": "۱۲ + ۹ را روی چرتکه حساب کن.", "startNumber": 12, "operand": 9, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 21 },
-        { "itemId": "ex_l4_2", "guided": true, "promptType": "ADD_CARRY", "promptFa": "۵ + ۶ را حساب کن.", "startNumber": 5, "operand": 6, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 11 },
-        { "itemId": "ex_l4_3", "guided": false, "promptType": "ADD_SIMPLE", "promptFa": "۳۴ + ۱۵ را در دو ستون حساب کن.", "startNumber": 34, "operand": 15, "operationSymbol": "+", "requiresComplement": false, "expectedNumber": 49 },
-        { "itemId": "ex_l4_4", "guided": false, "promptType": "ADD_CARRY", "promptFa": "۸ + ۸ را حساب کن.", "startNumber": 8, "operand": 8, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 16 },
-        { "itemId": "ex_l4_5", "guided": false, "promptType": "ADD_CARRY_TWO_DIGIT", "promptFa": "۲۷ + ۱۴ را حساب کن.", "startNumber": 27, "operand": 14, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 41 }
+        {"itemId": "ex_l4_1", "guided": true, "promptType": "ADD_CARRY", "promptFa": "۱۲ + ۹ را روی چرتکه حساب کن.", "startNumber": 12, "operand": 9, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 21, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 1}, {"rod": 1, "heaven": false, "earth": 2}]},
+        {"itemId": "ex_l4_2", "guided": true, "promptType": "ADD_CARRY", "promptFa": "۵ + ۶ را حساب کن.", "startNumber": 5, "operand": 6, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 11, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 1}, {"rod": 1, "heaven": false, "earth": 1}]},
+        {"itemId": "ex_l4_3", "guided": false, "promptType": "ADD_SIMPLE", "promptFa": "۳۴ + ۱۵ را در دو ستون حساب کن.", "startNumber": 34, "operand": 15, "operationSymbol": "+", "requiresComplement": false, "expectedNumber": 49, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 4}, {"rod": 1, "heaven": false, "earth": 4}]},
+        {"itemId": "ex_l4_4", "guided": false, "promptType": "ADD_CARRY", "promptFa": "۸ + ۸ را حساب کن.", "startNumber": 8, "operand": 8, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 16, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}, {"rod": 1, "heaven": false, "earth": 1}]},
+        {"itemId": "ex_l4_5", "guided": false, "promptType": "ADD_CARRY_TWO_DIGIT", "promptFa": "۲۷ + ۱۴ را حساب کن.", "startNumber": 27, "operand": 14, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 41, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 1}, {"rod": 1, "heaven": false, "earth": 4}]}
       ]
     },
     {
@@ -164,18 +182,22 @@
       "workedExample": {
         "titleFa": "مثال حل‌شده: تفریق ۱۱ − ۴ با قرض‌گیری",
         "stepsFa": [
-          "ابتدا عدد ۱۱ را روی چرتکه می‌سازیم (۱ در دهگان و ۱ در یکان).",
-          "می‌خواهیم ۴ واحد از ستون یکان کم کنیم اما فقط ۱ مهره پایینی فعال است.",
-          "۱ واحد از ستون دهگان قرض می‌گیریم: دهگان صفر می‌شود و ۱۰ واحد به ستون یکان اضافه می‌شود.",
-          "چون ۱۰−۴=۶، ستون یکان ۶ واحد اضافه می‌گیرد (نه ۱۱ مهره!): مهرهٔ بالایی را فعال کن (۵) و یک مهرهٔ پایینی دیگر (۱) — حالا یکان ۵+۲=۷ است و جواب تفریق ۷ می‌ماند."
-        ]
+          "ابتدا عدد ۱۱ را روی چرتکه می‌سازیم: یک مهرهٔ پایینی در ستون دهگان و یک مهرهٔ پایینی در ستون یکان.",
+          "می‌خواهیم ۴ واحد از ستون یکان کم کنیم، اما در یکان فقط ۱ مهرهٔ پایینی فعال است و ۴ تا نداریم.",
+          "پس یک دهگان قرض می‌گیریم: مهرهٔ پایینیِ ستون دهگان را از خط میانی دور می‌کنیم و دهگان ۰ می‌شود. حالا یکانِ ما در اصل ۱۰ + ۱ = ۱۱ است.",
+          "از این ۱۱، عدد ۴ را کم می‌کنیم: ۱۱ − ۴ = ۷. روی چرتکه این کار یعنی به ستون یکان ۶ تا اضافه کنیم (چون ۱۰ − ۴ = ۶): مهرهٔ بالایی (۵) را پایین می‌آوریم و یک مهرهٔ پایینیِ دیگر را بالا می‌بریم.",
+          "حالا در ستون یکان مهرهٔ بالایی و دو مهرهٔ پایینی فعال است: ۵ + ۲ = ۷. ستون دهگان ۰ است، پس جواب ۱۱ − ۴ برابر ۷ است."
+        ],
+        "startNumber": 11,
+        "finalNumber": 7,
+        "finalBeads": [{"rod": 0, "heaven": true, "earth": 2}]
       },
       "exercises": [
-        { "itemId": "ex_l5_1", "guided": true, "promptType": "SUB_BORROW", "promptFa": "۱۱ − ۴ را روی چرتکه حساب کن.", "startNumber": 11, "operand": 4, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 7 },
-        { "itemId": "ex_l5_2", "guided": true, "promptType": "SUB_BORROW", "promptFa": "۱۵ − ۶ را حساب کن.", "startNumber": 15, "operand": 6, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 9 },
-        { "itemId": "ex_l5_3", "guided": false, "promptType": "SUB_SIMPLE", "promptFa": "۲۳ − ۱۱ را در دو ستون حساب کن.", "startNumber": 23, "operand": 11, "operationSymbol": "-", "requiresComplement": false, "expectedNumber": 12 },
-        { "itemId": "ex_l5_4", "guided": false, "promptType": "SUB_BORROW", "promptFa": "۴۰ − ۱۵ را حساب کن.", "startNumber": 40, "operand": 15, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 25 },
-        { "itemId": "ex_l5_5", "guided": false, "promptType": "SUB_BORROW_TWO_DIGIT", "promptFa": "۵۲ − ۳۸ را حساب کن.", "startNumber": 52, "operand": 38, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 14 }
+        {"itemId": "ex_l5_1", "guided": true, "promptType": "SUB_BORROW", "promptFa": "۱۱ − ۴ را روی چرتکه حساب کن.", "startNumber": 11, "operand": 4, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 7, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 2}]},
+        {"itemId": "ex_l5_2", "guided": true, "promptType": "SUB_BORROW", "promptFa": "۱۵ − ۶ را حساب کن.", "startNumber": 15, "operand": 6, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 9, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 4}]},
+        {"itemId": "ex_l5_3", "guided": false, "promptType": "SUB_SIMPLE", "promptFa": "۲۳ − ۱۱ را در دو ستون حساب کن.", "startNumber": 23, "operand": 11, "operationSymbol": "-", "requiresComplement": false, "expectedNumber": 12, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 2}, {"rod": 1, "heaven": false, "earth": 1}]},
+        {"itemId": "ex_l5_4", "guided": false, "promptType": "SUB_BORROW", "promptFa": "۴۰ − ۱۵ را حساب کن.", "startNumber": 40, "operand": 15, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 25, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 0}, {"rod": 1, "heaven": false, "earth": 2}]},
+        {"itemId": "ex_l5_5", "guided": false, "promptType": "SUB_BORROW_TWO_DIGIT", "promptFa": "۵۲ − ۳۸ را حساب کن.", "startNumber": 52, "operand": 38, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 14, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 4}, {"rod": 1, "heaven": false, "earth": 1}]}
       ]
     }
   ]
