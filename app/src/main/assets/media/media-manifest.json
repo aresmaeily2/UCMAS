@@ -16,14 +16,14 @@
       "variants": {
         "mobile": {
           "file": "L0/lesson_l0_v1_a100_720p.mp4",
-          "sha256": "feb6b58b5ce22af33daae29809044d21496537ab5e5259477f9a5767e163fe3a",
-          "sizeBytes": 5985284,
-          "durationSec": 120.533,
-          "durationMs": 120533,
+          "sha256": "9814183b8f471dd6814dcc3723d4fd846407a29c54d7ecb84d4cea3701cf7fcd",
+          "sizeBytes": 5920991,
+          "durationSec": 120.0,
+          "durationMs": 120000,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 397
+          "bitrateKbps": 394
         }
       },
       "subtitles": [
@@ -31,7 +31,7 @@
           "file": "L0/lesson_l0_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "5a01526b70deb1b885ab96c7dbd55d5f2e101139e14fc18589da34b6c8770dbe"
+          "sha256": "839d5de2a58e23202efb30941e9a14b11affc523ed44948c768c743c23cbf814"
         }
       ],
       "thumbnail": {
@@ -53,10 +53,10 @@
       "variants": {
         "mobile": {
           "file": "L1/lesson_l1_v1_a100_720p.mp4",
-          "sha256": "c819faa4e1bdf5d3fb313a982eddcbf88f1f4c07273e024dc276b76357731cd3",
-          "sizeBytes": 4586969,
-          "durationSec": 99.562,
-          "durationMs": 99562,
+          "sha256": "f4103b7233461376ec20ccd24fcbad6d66ca7cadba1f66a42c13118e896192fa",
+          "sizeBytes": 4569514,
+          "durationSec": 99.221,
+          "durationMs": 99221,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
@@ -68,12 +68,12 @@
           "file": "L1/lesson_l1_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "7db6d3130cc6cd22cad47cb7cb16491d629e20875854e6dd0e6faab691f17c00"
+          "sha256": "61c8ce66a76d133e61675cf349f087c9fa9c872a1f0e32e91da13d8fd48c1366"
         }
       ],
       "thumbnail": {
         "file": "L1/lesson_l1_v1_a100_thumb.webp",
-        "sha256": "4aad3c64ccd9766ba9ac89b48585e57ba06be70d9fc7640134e21e60d359d810"
+        "sha256": "4fdc4cc357c2e9709be0a1441b1862976df03f86ecf8fdc50c4fb7f35d538549"
       },
       "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
       "music": null
@@ -90,14 +90,14 @@
       "variants": {
         "mobile": {
           "file": "L2/lesson_l2_v1_a100_720p.mp4",
-          "sha256": "5442ac9760ccef0b8d26551c5923f693bd152d5868c4aef5a6a142e48cff1d05",
-          "sizeBytes": 4759662,
-          "durationSec": 108.608,
-          "durationMs": 108608,
+          "sha256": "1f7556c2942d231605eb8091aca20c91216f78f9a6567d1f1d6d327507f5ff9d",
+          "sizeBytes": 4761296,
+          "durationSec": 108.458,
+          "durationMs": 108458,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 350
+          "bitrateKbps": 351
         }
       },
       "subtitles": [
@@ -105,12 +105,12 @@
           "file": "L2/lesson_l2_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "679789e3111933d1c9c95dc297f4323c9613d7b8c77d4ac6b221e41ce6f49c16"
+          "sha256": "bb298020e1efe49050fddad12b565f731d09b35d284e31060bffc69d48a06940"
         }
       ],
       "thumbnail": {
         "file": "L2/lesson_l2_v1_a100_thumb.webp",
-        "sha256": "aacd180842b2abb51ef9deec60421902b239d28851564841b3351a0164669754"
+        "sha256": "a176bd95dc584877ec7f092189791c11aebddaff29e5594c645bf04b435a24c5"
       },
       "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
       "music": null
@@ -127,10 +127,10 @@
       "variants": {
         "mobile": {
           "file": "L3/lesson_l3_v1_a100_720p.mp4",
-          "sha256": "ece4525982cb00d8927439dd3089ff36efd73f89320bcb51030e2a4b4c7be50b",
-          "sizeBytes": 5283979,
-          "durationSec": 102.976,
-          "durationMs": 102976,
+          "sha256": "61eddfffa2b8c02726b032d6f7de1281d5e01c4db0db9f791cbac3dc54472df3",
+          "sizeBytes": 5262162,
+          "durationSec": 102.634,
+          "durationMs": 102634,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
@@ -142,12 +142,12 @@
           "file": "L3/lesson_l3_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "2243551c4ce77399d2ef8b81a4308dbdab9e0ecec14cb8f5cdc370af7b9df6a0"
+          "sha256": "0bdd33cef40d18bc122be33934cc61919cce58baab15238f00f7a90df3b6f25e"
         }
       ],
       "thumbnail": {
         "file": "L3/lesson_l3_v1_a100_thumb.webp",
-        "sha256": "eadc8ad5e8846ca090e35078ea28dacca95abbba699d9ca009782d56f76e5b4d"
+        "sha256": "41e8bfdfd0e4649ce05eb401cbfc24716b7c0ed458d3875ba0b0fb30c92a9a7c"
       },
       "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
       "music": null
@@ -164,14 +164,14 @@
       "variants": {
         "mobile": {
           "file": "L4/lesson_l4_v1_a100_720p.mp4",
-          "sha256": "653da1366f5d79631365c7fd3f608c42a62afde14bdb9d3f3108c77b2b1e3245",
-          "sizeBytes": 4450743,
-          "durationSec": 102.4,
-          "durationMs": 102400,
+          "sha256": "385f0980f45b7f983402c95d5032c20e207d7c25343f2700064ff1d2ce3e37c8",
+          "sizeBytes": 4453065,
+          "durationSec": 102.336,
+          "durationMs": 102336,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
-          "bitrateKbps": 347
+          "bitrateKbps": 348
         }
       },
       "subtitles": [
@@ -179,7 +179,7 @@
           "file": "L4/lesson_l4_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "228e5aa1adce31e4ee309de3da6d160cda5859232d6848159c487e924b90d195"
+          "sha256": "807e7c7787fffec14c11c5d6642ad6045910797f8820fa8c0a871c66998826fc"
         }
       ],
       "thumbnail": {
@@ -201,10 +201,10 @@
       "variants": {
         "mobile": {
           "file": "L5/lesson_l5_v1_a100_720p.mp4",
-          "sha256": "79906b8a6b03f2f4366becb928396b70be1f4ad3e523b6682c4f38a9378c3a4f",
-          "sizeBytes": 5565904,
-          "durationSec": 109.077,
-          "durationMs": 109077,
+          "sha256": "0f1862204dd100d56f2c37aa852c708c1c580bd760acfa32ba31c237451a0a46",
+          "sizeBytes": 5555485,
+          "durationSec": 108.885,
+          "durationMs": 108885,
           "codec": "h264 (Main) + aac",
           "resolution": "1280x720",
           "fps": "30/1",
@@ -216,12 +216,12 @@
           "file": "L5/lesson_l5_v1_a100.fa.vtt",
           "format": "webvtt",
           "lang": "fa",
-          "sha256": "c1bc659a6ef64d04c7e5ae85cb8af9bf13154e15412b1b9d9c6bf2172dbe8f5a"
+          "sha256": "06b3aab62740568878ef56ba448cbb0ce0b78c6778923130405c46111540acd3"
         }
       ],
       "thumbnail": {
         "file": "L5/lesson_l5_v1_a100_thumb.webp",
-        "sha256": "788e3f6582d26653a4a15e5851b7311a997170e1244e7d8c176a1bdd29598d6b"
+        "sha256": "892082addaf665f5183387ee13c8fd74acff154d0e93eab52a33a11edfebf497"
       },
       "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
       "music": null
