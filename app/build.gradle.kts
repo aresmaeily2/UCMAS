@@ -112,6 +112,21 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:$media3Version")
     implementation("androidx.media3:media3-ui:$media3Version")
 
+    // SEC (baseline/SECURITY-SCAN.md §2a): media3 1.3.1 گوآوا 32.1.3-android را می‌آورد که مشمول
+    // GHSA-xxph-c9ww-hj94 / CVE-2026-102554 است (اصلاح در 33.7.2-android). با constraint نسخهٔ
+    // اصلاح‌شده در کلاس‌پث runtime و تست اجباری می‌شود؛ API گوآوا مستقیم در اپ استفاده نمی‌شود.
+    constraints {
+        implementation("com.google.guava:guava:33.8.0-android") {
+            because("GHSA-xxph-c9ww-hj94: fixed in 33.7.2-android; pulled transitively by media3")
+        }
+        testImplementation("com.google.guava:guava:33.8.0-android") {
+            because("GHSA-xxph-c9ww-hj94 (robolectric also pulls 32.1.3-android)")
+        }
+        androidTestImplementation("com.google.guava:guava:33.8.0-android") {
+            because("GHSA-xxph-c9ww-hj94")
+        }
+    }
+
     // Kotlinx Serialization for Versioned Curriculum & Data Export
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 
