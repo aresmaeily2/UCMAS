@@ -78,6 +78,8 @@ fun ParentDashboardScreen(
     var report by remember { mutableStateOf<ParentProgressReportUiModel?>(null) }
     var exportMessage by remember { mutableStateOf<String?>(null) }
     var exportOk by remember { mutableStateOf(false) }
+    // B2b (G27): آخرین فایل خروجی موفق — برای دکمهٔ «اشتراک» (برگهٔ اشتراک سیستم)
+    var exportedFile by remember { mutableStateOf<File?>(null) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var deleteConfirmText by remember { mutableStateOf("") }
     val deleteKeyword = stringResource(R.string.dashboard_delete_keyword)
@@ -220,14 +222,16 @@ fun ParentDashboardScreen(
                 scope.launch {
                     try {
                         val json = repository.exportChildData(profile.id)
-                        val dir = File(context.filesDir, "exports").apply { mkdirs() }
+                        val dir = ExportShare.exportDir(context).apply { mkdirs() }
                         val file = File(dir, "ucmas_export_${profile.id.take(8)}.json")
                         withContext(Dispatchers.IO) { file.writeText(json) }
                         exportMessage = context.getString(R.string.dashboard_export_success, file.absolutePath)
                         exportOk = true
+                        exportedFile = file
                     } catch (e: Exception) {
                         exportMessage = context.getString(R.string.dashboard_export_failed, e.message ?: "")
                         exportOk = false
+                        exportedFile = null
                     }
                 }
             },
@@ -256,6 +260,26 @@ fun ParentDashboardScreen(
                     )
                 }
             }
+        }
+
+        exportedFile?.takeIf { exportOk }?.let { file ->
+            val shareTitle = stringResource(R.string.dashboard_export_share_title)
+            Spacer(modifier = Modifier.height(8.dp))
+            UcmasGhostButton(
+                text = stringResource(R.string.dashboard_export_share_button),
+                onClick = {
+                    try {
+                        context.startActivity(ExportShare.chooser(context, file, shareTitle))
+                    } catch (e: android.content.ActivityNotFoundException) {
+                        exportMessage = context.getString(R.string.dashboard_export_share_unavailable)
+                        exportOk = false
+                    } catch (e: IllegalArgumentException) {
+                        exportMessage = context.getString(R.string.dashboard_export_failed, e.message ?: "")
+                        exportOk = false
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
 
         Spacer(modifier = Modifier.height(10.dp))
