@@ -1,5 +1,7 @@
 # FINAL-ACCEPTANCE-REPORT — گزارش پذیرش نهایی (مأموریت UCMAS-P0.2 §10)
 
+> **یادداشت به‌روزرسانی ۲۰۲۶-۱۲-۱۳:** این گزارش سند تاریخیِ زمان خودش است. ادعای «main روی `83342ff`» دیگر صادق نیست: `main` پس از ادغام PR #4 (`8630ece`) و PR #5 روی `8f675eb41fe3decfacbff8889cae7e5c82e27f2f` است. وضعیت جاری: [`governance/STATUS/STATUS.md`](../../../governance/STATUS/STATUS.md) و [`baseline/GAP-MATRIX.csv`](../../../baseline/GAP-MATRIX.csv).
+
 **تاریخ:** 2026-11-14 · **شاخه:** `feat/p0-visual-transformation` · **کامیت گزارش‌شده:** `0c52d08` → **کامیت نهایی این مرحله:** (گیت §8 — sha در SHA256SUMS.txt) · **main محافظت‌شده:** `83342ffa` (دست‌نخورده — راستی‌آزمایی مستقل QA)
 
 ## 1. حکم نهایی

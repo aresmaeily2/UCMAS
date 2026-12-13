@@ -2,7 +2,18 @@
 
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
-## [Unreleased] — شاخه `feat/ucmas-abacus-mvp` (PR #2 باز)
+## [Unreleased] — `main` @ `8f675eb` (۲۰۲۶-۱۲-۱۳)
+
+### Merged (با تأیید صریح مالک)
+- PR #4 `fix/ci-exit-dialog-tests` → merge commit `8630ece`: آزمون‌های instrumentation دیالوگ تأیید خروج درس را صریحاً تأیید می‌کنند (`SessionTestSupport`)، `failWithTreeDump` هر Throwable را می‌گیرد، concurrency و نگهداری ۳روزهٔ آرتیفکت در workflow.
+- PR #5 `feat/hana-media-abacus` → merge commit `8f675eb`: پخش آفلاین Media3 با مانیفست رسانهٔ SHA-256، شش ویدئوی درس L0–L5 (720p، زیرنویس WebVTT فارسی، تلفظ تأییدشدهٔ مالک)، ظاهر چرتکهٔ چوبی، ماسکات هانا، پیام نوشتاری هنگام نبود گویندهٔ فارسی؛ ۲۴ آزمون instrumentation.
+
+### Docs / hygiene (شاخهٔ `chore/docs-hygiene`)
+- بازتولید `SHA256SUMS.txt` ریشه روی همهٔ فایل‌های ردیابی‌شده (به‌جز خودش) — پیش‌تر ۲۵ مدخل FAILED و ۸۸ فایل ردیابی‌شده در مانیفست نبود.
+- به‌روزرسانی STATUS / FINAL-ACCEPTANCE / FINAL-CLOSEOUT: main دیگر `83342ff` نیست.
+- `baseline/GAP-MATRIX.csv` (وضعیت‌های VERIFIED / IMPLEMENTED_NOT_VERIFIED / BLOCKED پس از PR #4/#5) و `baseline/SECURITY-SCAN.md` (gitleaks: صفر یافته؛ OSV: یک advisory زمان‌اجرا با بهره‌پذیری پایین + ۱۷ مورد فقط زنجیرهٔ build).
+
+## [Pre-merge history] — شاخه `feat/ucmas-abacus-mvp` (PR #2)
 
 ### اعتبارسنجی نهایی مأموریت اصلاح/اعتبارسنجی (۲۰۲۶-۱۱-۱۲)
 
