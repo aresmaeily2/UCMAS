@@ -1,5 +1,6 @@
 package ir.abacus.kids
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -42,8 +43,7 @@ class NavRobustnessInstrumentedTest {
     private companion object {
         const val HOME = SessionTestSupport.HOME_START // «شروع تمرین»
         const val SETTINGS_SECTION = "دسترس‌پذیری" // R.string.settings_section_accessibility
-        const val SETTINGS_CD = "رفتن به تنظیمات" // R.string.home_open_settings_cd
-        const val PARENT_CD = "رفتن به بخش والدین" // R.string.home_open_parent_cd
+        const val SETTINGS_BUTTON = "تنظیمات" // R.string.settings_title (دکمهٔ Ghost پایین خانه)
         const val PARENT_GATE_TITLE = "بخش والدین" // R.string.parent_gate_title
         const val JOURNEY_OPEN = "مسیر ماجراجویی" // R.string.journey_open_button
         const val JOURNEY_TITLE = "مسیر ماجراجویی تو" // R.string.journey_title
@@ -57,10 +57,6 @@ class NavRobustnessInstrumentedTest {
 
     private fun nodeExists(text: String): Boolean =
         rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-
-    private fun cdMatcher(cd: String) = SemanticsMatcher("cd==$cd") { node ->
-        node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it == cd } == true
-    }
 
     private fun cdPrefixExists(prefix: String): Boolean =
         rule.onAllNodes(SemanticsMatcher("cd:$prefix") { node ->
@@ -121,10 +117,35 @@ class NavRobustnessInstrumentedTest {
         waitText(HOME, timeoutMs = 45_000)
     }
 
+    /**
+     * کلیک تا اثر روی دکمهٔ متنی خانه — همان الگوی اثبات‌شدهٔ P0R2 (clickTextUntil) و Journey:
+     * اسکرول قطعی تا دکمه، لمس واقعی سیستم روی مرکز گرهٔ قابل‌کلیک، سپس fallback کلیک semantics.
+     * (run #325: کلیک semantics منفرد روی دکمه‌های خانه بی‌اثر ماند — همان درس runs #179..#187.)
+     */
+    private fun clickHomeButtonUntil(text: String, label: String, verify: () -> Boolean) {
+        repeat(5) { i ->
+            dismissSystemAnrDialog()
+            rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText(text))
+            rule.waitForIdle()
+            device.waitForIdle(600)
+            val nodes = rule.onAllNodesWithText(text).fetchSemanticsNodes()
+            val idx = nodes.indexOfFirst { it.config.getOrNull(SemanticsActions.OnClick) != null }
+            if (idx >= 0) {
+                val c = nodes[idx].boundsInWindow.center
+                device.executeShellCommand("input tap ${c.x.toInt()} ${c.y.toInt()}")
+                val d1 = System.currentTimeMillis() + 4_000
+                while (System.currentTimeMillis() < d1) { if (verify()) return; Thread.sleep(300) }
+                rule.onAllNodesWithText(text)[idx].performClick()
+                val d2 = System.currentTimeMillis() + 4_000
+                while (System.currentTimeMillis() < d2) { if (verify()) return; Thread.sleep(300) }
+            }
+            println("NAV-TEST: «$text» attempt ${i + 1}/5 had no effect (clickable nodes=${if (idx >= 0) 1 else 0})")
+        }
+        failWithTreeDump("کلیک «$text» پس از ۵ تلاش «$label» را باز نکرد")
+    }
+
     private fun openSettings() {
-        dismissSystemAnrDialog()
-        rule.onNode(cdMatcher(SETTINGS_CD)).performClick()
-        waitUntil("صفحهٔ تنظیمات") { nodeExists(SETTINGS_SECTION) && !nodeExists(HOME) }
+        clickHomeButtonUntil(SETTINGS_BUTTON, "تنظیمات") { nodeExists(SETTINGS_SECTION) && !nodeExists(HOME) }
     }
 
     @Test
@@ -139,13 +160,11 @@ class NavRobustnessInstrumentedTest {
     @Test
     fun n02_systemBackOnJourneyAndParentGate_returnsHome() {
         ensureOnboarded()
-        rule.onNodeWithText(JOURNEY_OPEN).performClick()
-        waitUntil("مسیر ماجراجویی") { nodeExists(JOURNEY_TITLE) }
+        clickHomeButtonUntil(JOURNEY_OPEN, "مسیر ماجراجویی") { nodeExists(JOURNEY_TITLE) }
         systemBack()
         waitHomeOnly(JOURNEY_TITLE)
 
-        rule.onNode(cdMatcher(PARENT_CD)).performClick()
-        waitUntil("دروازهٔ والد") { nodeExists(PARENT_GATE_TITLE) && !nodeExists(HOME) }
+        clickHomeButtonUntil(PARENT_GATE_TITLE, "دروازهٔ والد") { nodeExists(PARENT_GATE_TITLE) && !nodeExists(HOME) }
         systemBack()
         waitHomeOnly(PARENT_GATE_TITLE)
         if (rule.activity.isFinishing) failWithTreeDump("«بازگشت» اکتیویتی را بست")
