@@ -64,6 +64,8 @@ data class LessonUiState(
     val sessionCorrect: Int = 0,
     val isLoading: Boolean = true,
     val errorMessageFa: String? = null,
+    /** G33: بارگذاری محتوای درس شکست خورده و صفحه باید حالت خطا با «تلاش دوباره» نشان دهد. */
+    val loadFailed: Boolean = false,
     val infoMessageFa: String? = null,
     /** شناسهٔ درس جاری در curriculum (مثلاً lesson_l0_v1)؛ در فاز تشخیصی خالی است (WS4: کلید ویدئوی درس). */
     val lessonId: String = "",
@@ -152,9 +154,11 @@ class LessonViewModel(
                 // cancelled» به کودک نشان داده شود — لغو صادقانه منتشر می‌شود و نشست تازه ادامه می‌دهد.
                 throw e
             } catch (e: Exception) {
+                // G33: متن خام استثنا دیگر به کودک نشان داده نمی‌شود؛ فقط در Logcat ثبت می‌شود.
+                android.util.Log.e("LessonViewModel", "lesson content load failed", e)
                 _state.value = _state.value.copy(
                     isLoading = false,
-                    errorMessageFa = "بارگذاری محتوای آموزشی ناموفق بود: ${e.message}",
+                    loadFailed = true,
                 )
             }
         }

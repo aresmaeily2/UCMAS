@@ -71,14 +71,28 @@ fun HomeScreen(
 ) {
     val spec = LocalUcmasSpec.current
     var summary by remember { mutableStateOf<ProgressSummary?>(null) }
+    // G33: خطای خواندن خلاصه دیگر بی‌صدا نیست؛ کارت خطا با «تلاش دوباره» (CTA درس همیشه فعال می‌ماند)
+    var summaryFailed by remember { mutableStateOf(false) }
+    var summaryAttempt by remember { mutableStateOf(0) }
 
-    LaunchedEffect(profile.id, profile.updatedAtEpochMs) {
-        summary = withContext(Dispatchers.IO) {
-            runCatching {
+    LaunchedEffect(profile.id, profile.updatedAtEpochMs, summaryAttempt) {
+        val result = withContext(Dispatchers.IO) {
+            ir.abacus.kids.ui.design.loadCatching {
                 val attempts = repository.getAllAttempts(profile.id)
                 val masteries = repository.getMasteries(profile.id)
                 ProgressSummaryBuilder.build(attempts, masteries, System.currentTimeMillis())
-            }.getOrNull()
+            }
+        }
+        when (result) {
+            is ir.abacus.kids.ui.design.LoadState.Success -> {
+                summary = result.value
+                summaryFailed = false
+            }
+            is ir.abacus.kids.ui.design.LoadState.Failure -> {
+                android.util.Log.e("HomeScreen", "summary load failed", result.cause)
+                summaryFailed = true
+            }
+            ir.abacus.kids.ui.design.LoadState.Loading -> Unit
         }
     }
 
@@ -135,6 +149,14 @@ fun HomeScreen(
         }
 
         Spacer(modifier = Modifier.height(18.dp))
+
+        if (summaryFailed) {
+            ir.abacus.kids.ui.design.UcmasErrorState(
+                message = stringResource(R.string.state_home_summary_error),
+                onRetry = { summaryAttempt += 1 },
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+        }
 
         // ── کارت مأموریت امروز (CTA اصلی) ──
         UcmasCard(modifier = Modifier.fillMaxWidth()) {
