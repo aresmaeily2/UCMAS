@@ -99,3 +99,18 @@
 | R-4 | باقی ماندن فایل خروجی در حافظه خصوصی | خیلی کم | پیشنهاد بهبود ثبت شد |
 
 **نتیجه:** هیچ مسیر نشت داده بیرونی در MVP وجود ندارد (بدون مجوز شبکه). دو یافته اصلاح‌شده/ثبت‌شده و هیچ بلاکر امنیتی برای انتشار آلفای داخلی باقی نیست.
+
+## ۶. بازبینی امنیتی ۲۰۲۶-۱۲-۱۳ (مأموریت نهایی)
+
+| # | یافته | شدت | مسیر | اثر احتمالی | راهکار | نتیجهٔ آزمون پس از اصلاح |
+|---|---|---|---|---|---|---|
+| S1 | Guava 32.1.3 (GHSA-xxph-c9ww-hj94 / CVE-2026-102554) در classpath تستی/transitive | متوسط (فقط کتابخانهٔ تستی/transitive؛ مسیر سوءاستفاده در اپ آفلاین یافت نشد) | `app/build.gradle.kts` | — | قید Gradle به `guava:33.8.0-android` (PR #9، ادغام `e703452`) | OSV روی releaseRuntimeClasspath: ۰ یافته (Quality Gates روی main) |
+| S2 | رمزنگاری پایگاه‌داده وجود ندارد | متوسط | `app/.../data/local/AppDatabase.kt` (Room v4) | دسترسی به دادهٔ پیشرفت کودک روی گوشی روت‌شده یا با دسترسی فیزیکی و دیباگ | SQLCipher یا EncryptedFile — **OWNER_DECISION_REQUIRED** | تغییری اعمال نشد. `allowBackup=false` و قواعد استخراج داده فقط کپی ابری/انتقال را می‌بندند و **به معنی رمزنگاری نیستند** |
+| S3 | PIN والد | — | `ParentLock*` | حدس PIN | PBKDF2-HMAC-SHA256، ۱۲۰٬۰۰۰ تکرار، salt ۱۶ بایتی | تست‌های JVM سبز؛ رفتار PIN پس از Process Death روی دستگاه واقعی: BLOCKED |
+| S4 | Logcat | کم | `MainActivity.kt`، `HomeScreen.kt`، `ParentDashboardScreen.kt`، `LessonViewModel.kt`، `LessonMediaRepository.kt`، `LessonVideoScreen.kt` | فقط برچسب ثابت + شیء استثنا لاگ می‌شود؛ نام، سن یا پاسخ کودک لاگ نمی‌شود | از PR #8 متن خام استثنا دیگر در UI کودک نشان داده نمی‌شود | بازبینی کد: هیچ فراخوانی لاگی دادهٔ پروفایل را چاپ نمی‌کند |
+| S5 | FileProvider | کم | `AndroidManifest.xml` (`${applicationId}.exports`، exported=false، grantUriPermissions)، `res/xml/export_paths.xml` (فقط `files/exports/`)، `ExportShare.kt` (MIME `application/json`) | اشتراک ناخواسته فایل‌های دیگر | فقط یک پوشه باز است | ExportShareInstrumentedTest در CI شبیه‌ساز سبز است؛ بازکردن فایل در اپ دیگر روی گوشی واقعی: BLOCKED |
+| S6 | مجوزها | — | مانیفست ادغام‌شدهٔ release | — | فقط ACCESS_NETWORK_STATE، FOREGROUND_SERVICE، RECEIVE_BOOT_COMPLETED و WAKE_LOCK (از WorkManager/Media3)؛ **INTERNET ندارد** | گیت aapt2 در Quality Gates سبز است |
+| S7 | ارسال داده به بیرون | — | SyncManager/Outbox | — | بدون INTERNET، هیچ دادهٔ کودکی خارج نمی‌شود؛ Sync فقط Local-only است | تست‌های JVM نشان می‌دهند وضعیت pending می‌ماند |
+| S8 | اسرار | — | مخزن + CI | نشت کلید | Gitleaks 8.30.1 روی کل تاریخچه در Quality Gates؛ امضا فقط از GitHub Secrets؛ keystore و `.env` در مخزن ممنوع است | Quality Gates سبز است؛ `release.yml` بدون Secrets با خطای BLOCKED متوقف می‌شود |
+| S9 | Dependency Review | — | — | — | برای مخزن خصوصی به GitHub Advanced Security نیاز دارد | BLOCKED؛ OSV جایگزین آن است |
+| S10 | MASVS-L1 | — | — | — | نگاشت مستقل انجام نشده است | NOT_STARTED / نیازمند بازبین مستقل (مالک) |

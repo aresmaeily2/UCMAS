@@ -2,6 +2,18 @@
 
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
+
+## [Unreleased] — 2026-12-13
+### Fixed
+- Curriculum P0: ex_l1_1 now builds 7 as upper bead + 2 lower beads (5 + 2 = 7); L5 worked example (11 − 4) rewritten step by step; L2 step 1 wording (PR #12).
+- Screen states: loading/error/retry on root, Journey, Parent dashboard, Home, Lesson; no fallback to onboarding on a DB read error (PR #8).
+- Guava forced to 33.8.0-android (GHSA-xxph-c9ww-hj94) (PR #9).
+### Added
+- CurriculumValidator executes structured bead states on AbacusEngine and checks written equations and bead claims (PR #12).
+- Quality Gates workflow (gitleaks, OSV, RTL guard, media manifest, release APK/AAB, aapt2, bundletool) and draft-only release.yml signed from GitHub Secrets (PR #10).
+- Explicit artifact-upload outcome reporting in Android CI (PR #13).
+- Reports: FINAL-ACCEPTANCE-REPORT, CURRICULUM-CONTENT-AUDIT, REAL-DEVICE-VALIDATION, RELEASE-REPORT, SECURITY-REVIEW §6; GAP-MATRIX 56 rows.
+
 ## [Unreleased] — `main` @ `8f675eb` (۲۰۲۶-۱۲-۱۳)
 
 ### Merged (با تأیید صریح مالک)
