@@ -90,8 +90,13 @@ fun HomeScreen(
     ) {
         // ── سربرخوش‌آمد با ماسکات ──
         Row(verticalAlignment = Alignment.CenterVertically) {
-            MohrehMascot(
-                mood = if ((summary?.currentStreakDays ?: 0) >= 3) MascotMood.CELEBRATE else MascotMood.HAPPY,
+            // WS4 (G22): هانا با لبخند خوش‌آمد می‌گوید؛ با استریک ≥۳ روز حالت تشویق
+            ir.abacus.kids.ui.design.HanaAvatar(
+                expression = if ((summary?.currentStreakDays ?: 0) >= 3) {
+                    ir.abacus.kids.ui.design.HanaExpression.ENCOURAGING
+                } else {
+                    ir.abacus.kids.ui.design.HanaExpression.HAPPY
+                },
                 size = 64.dp,
             )
             Spacer(modifier = Modifier.width(12.dp))

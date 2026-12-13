@@ -178,6 +178,8 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                             fontScale = child.fontScale,
                             audio = lessonAudio,
                             reduceMotion = child.reduceMotion,
+                            // WS4 (G35): ویدئوی آفلاین درس با راستی‌آزمایی SHA-256 (مانیفست رسانه)
+                            videoResolver = { lessonId -> container.lessonMediaRepository.resolve(lessonId) },
                         )
                     }
 

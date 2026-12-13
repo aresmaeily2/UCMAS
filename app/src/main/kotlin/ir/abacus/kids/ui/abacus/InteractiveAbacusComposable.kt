@@ -34,6 +34,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -51,6 +59,7 @@ import ir.abacus.kids.R
 import ir.abacus.kids.domain.abacus.AbacusEngine
 import ir.abacus.kids.domain.abacus.AbacusState
 import ir.abacus.kids.domain.abacus.RodState
+import ir.abacus.kids.ui.theme.DecorationStyle
 import ir.abacus.kids.ui.theme.Lalezar
 import ir.abacus.kids.ui.theme.LocalUcmasSpec
 import ir.abacus.kids.ui.theme.UcmasMotion
@@ -111,6 +120,7 @@ fun InteractiveAbacusComposable(
     modifier: Modifier = Modifier,
 ) {
     val spec = LocalUcmasSpec.current
+    val wood = sorobanPalette()
     val s = scale.coerceIn(0.15f, 1.0f)
     val abacusValue = state.toNumber().toPersianDigits()
     val valueCd = stringResource(R.string.abacus_value_cd, abacusValue)
@@ -154,10 +164,12 @@ fun InteractiveAbacusComposable(
                 modifier = Modifier
                     .fillMaxWidth()
                     .shadow((6 * s).dp, RoundedCornerShape(22.dp))
+                    // WS4: قاب چوب گردوی تیره با رگه‌های چوب (فقط نمایشی؛ هندسه و semantics بی‌تغییر)
                     .background(
-                        Brush.verticalGradient(listOf(spec.abacusFrameTop, spec.abacusFrame)),
+                        Brush.verticalGradient(listOf(wood.frameTop, wood.frameMid, wood.frameBottom)),
                         RoundedCornerShape(22.dp),
                     )
+                    .drawBehind { drawWoodGrain(wood, cornerPx = 22.dp.toPx()) }
                     .padding(((if (compact) 6 else 12) * s).dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
@@ -195,6 +207,7 @@ private fun AbacusRodColumn(
     onSelectEarthCount: (Int) -> Unit,
 ) {
     val spec = LocalUcmasSpec.current
+    val wood = sorobanPalette()
     val placeName = AbacusEngine.placeValueNameFa(rodIndex)
     val activeFa = stringResource(R.string.abacus_state_active)
     val inactiveFa = stringResource(R.string.abacus_state_inactive)
@@ -222,7 +235,7 @@ private fun AbacusRodColumn(
         modifier = Modifier
             .width(rodWidth)
             .background(
-                if (isHighlighted) spec.secondary.copy(alpha = 0.22f) else Color.Transparent,
+                if (isHighlighted) wood.rodHighlight else Color.Transparent,
                 RoundedCornerShape(12.dp),
             )
             .padding(vertical = ((if (compact) 3 else 6) * scale).dp),
@@ -230,7 +243,7 @@ private fun AbacusRodColumn(
         if (!compact) {
             Text(
                 text = placeName,
-                color = spec.abacusLabel,
+                color = wood.label,
                 fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(5).sp,
                 fontWeight = FontWeight.Medium,
             )
@@ -252,7 +265,10 @@ private fun AbacusRodColumn(
                 modifier = Modifier
                     .fillMaxHeight()
                     .width((6 * scale).dp)
-                    .background(spec.abacusRod, RoundedCornerShape(3.dp)),
+                    .background(
+                        Brush.horizontalGradient(listOf(wood.rodDark, wood.rodLight, wood.rodDark)),
+                        RoundedCornerShape(3.dp),
+                    ),
             )
             // ناحیه لمس مهره ۵ — کف ۴۸dp؛ برخلاف مهره‌های زمینی «کل اسلات» با انیمیشن
             // سفر می‌کند (تنها مهرهٔ بخش خودش است؛ هم‌پوشانی موضوعیت ندارد) و هدف لمس
@@ -267,8 +283,8 @@ private fun AbacusRodColumn(
                     contentDescription = heavenBeadCd,
                     scale = scale,
                     active = rodState.heavenActive,
-                    activeColor = spec.heavenBeadActive,
-                    idleColor = spec.heavenBead,
+                    activeColor = wood.beadActive,
+                    idleColor = wood.bead,
                     highlightPaddingTop = (5 * scale).dp,
                     highlightPaddingStart = (8 * scale).dp,
                     highlightPaddingEnd = (22 * scale).dp,
@@ -282,7 +298,11 @@ private fun AbacusRodColumn(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(((if (compact) 6 else 10) * scale).dp)
-                .background(spec.abacusBeam, RoundedCornerShape(3.dp)),
+                // WS4: تیغهٔ میانی چوب روشن با لبهٔ سایه‌دار
+                .background(
+                    Brush.verticalGradient(listOf(wood.beamLight, wood.beam, wood.beamShade)),
+                    RoundedCornerShape(3.dp),
+                ),
         )
 
         // بخش ۴ مهره زمینی — اسلات‌های پیوسته با گام ≥۴۸dp؛ مهره بصری داخل اسلات خودش سفر می‌کند
@@ -300,7 +320,10 @@ private fun AbacusRodColumn(
                 modifier = Modifier
                     .fillMaxHeight()
                     .width((6 * scale).dp)
-                    .background(spec.abacusRod, RoundedCornerShape(3.dp)),
+                    .background(
+                        Brush.horizontalGradient(listOf(wood.rodDark, wood.rodLight, wood.rodDark)),
+                        RoundedCornerShape(3.dp),
+                    ),
             )
 
             Column(
@@ -339,8 +362,8 @@ private fun AbacusRodColumn(
                         contentDescription = earthBeadCd,
                         scale = scale,
                         active = isBeadActive,
-                        activeColor = spec.earthBeadActive,
-                        idleColor = spec.earthBead,
+                        activeColor = wood.beadActive,
+                        idleColor = wood.bead,
                         highlightPaddingTop = (5 * scale).dp,
                         highlightPaddingStart = (8 * scale).dp,
                         highlightPaddingEnd = (22 * scale).dp,
@@ -354,12 +377,12 @@ private fun AbacusRodColumn(
 
         // نمایش رقم همین ستون در پایین ستون — در compact مخفی (تطبیق ارتفاع A-4؛ CD قراردادی ندارد)
         if (!compact) Surface(
-            color = if (rodState.digitValue > 0) spec.secondary.copy(alpha = 0.16f) else Color.Transparent,
+            color = if (rodState.digitValue > 0) wood.digitChip else Color.Transparent,
             shape = RoundedCornerShape(8.dp),
         ) {
             Text(
                 text = rodState.digitValue.toPersianDigits(),
-                color = if (rodState.digitValue > 0) spec.textPrimary else spec.abacusLabel,
+                color = if (rodState.digitValue > 0) wood.digitActive else wood.label,
                 fontFamily = Lalezar,
                 fontSize = (18 * fontScale * scale).toInt().coerceAtLeast(6).sp,
                 modifier = Modifier.padding(horizontal = (10 * scale).dp, vertical = 1.dp),
@@ -422,39 +445,183 @@ private fun BeadTouchSlot(
         modifier = slotModifier.semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.TopCenter,
     ) {
-        // مهره بیضی سوروبان با گرادیان نوری — فقط نمایشی؛ ناحیه لمس، کل اسلات است
+        // WS4: مهرهٔ دوکی (bicone) چوبی سوروبان با سایه، لبهٔ استوایی براق و هایلایت —
+        // فقط نمایشی و در همان جعبهٔ ۵۴×۴۴ پیشین؛ ناحیه لمس همچنان «کل اسلات» است
         Box(
             modifier = Modifier
                 .offset(y = beadOffset)
                 .scale(beadScale)
                 .padding(vertical = (2 * scale).dp)
                 .size(width = (54 * scale).dp, height = (44 * scale).dp)
-                .shadow(3.dp, CircleShape, clip = false)
-                .clip(CircleShape)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            baseColor.copy(alpha = 0.96f),
-                            baseColor.darkenForBead(),
-                        ),
-                    ),
-                ),
-        ) {
-            // هایلایت براق بالا (حس مهره‌ی چوبی/صیقلی)
-            Box(
-                modifier = Modifier
-                    .padding(top = highlightPaddingTop, start = highlightPaddingStart, end = highlightPaddingEnd)
-                    .size(width = (24 * scale).dp, height = (10 * scale).dp)
-                    .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.4f)),
-            )
-        }
+                .drawBehind { drawBiconeBead(baseColor, active) },
+        )
     }
 }
 
-private fun Color.darkenForBead(): Color = Color(
-    red = (red * 0.72f).coerceIn(0f, 1f),
-    green = (green * 0.72f).coerceIn(0f, 1f),
-    blue = (blue * 0.72f).coerceIn(0f, 1f),
+private fun Color.darkenForBead(factor: Float = 0.72f): Color = Color(
+    red = (red * factor).coerceIn(0f, 1f),
+    green = (green * factor).coerceIn(0f, 1f),
+    blue = (blue * factor).coerceIn(0f, 1f),
     alpha = alpha,
 )
+
+private fun Color.lightenForBead(amount: Float): Color = Color(
+    red = (red + (1f - red) * amount).coerceIn(0f, 1f),
+    green = (green + (1f - green) * amount).coerceIn(0f, 1f),
+    blue = (blue + (1f - blue) * amount).coerceIn(0f, 1f),
+    alpha = alpha,
+)
+
+/**
+ * WS4 — پالت «سوروبان چوبی واقعی» (مرجع بصری: assets/hana/android/abacus_front.webp و
+ * پالت CHARACTER-BIBLE: قاب گردو #8E5A37، تیغه چوب روشن #D9C09A، میلهٔ برنجی #9B874E).
+ * در تم «کنتراست بالا» رنگ‌های دسترس‌پذیر خود تم حفظ می‌شود (فقط شکل‌ها چوبی‌اند).
+ */
+private data class SorobanPalette(
+    val frameTop: Color,
+    val frameMid: Color,
+    val frameBottom: Color,
+    val grain: Color,
+    val bevel: Color,
+    val rodLight: Color,
+    val rodDark: Color,
+    val beam: Color,
+    val beamLight: Color,
+    val beamShade: Color,
+    val bead: Color,
+    val beadActive: Color,
+    val label: Color,
+    val digitChip: Color,
+    val digitActive: Color,
+    val rodHighlight: Color,
+)
+
+private val WalnutSoroban = SorobanPalette(
+    frameTop = Color(0xFF6B4228),
+    frameMid = Color(0xFF4E2F1B),
+    frameBottom = Color(0xFF3A2213),
+    grain = Color(0xFF26150A),
+    bevel = Color(0xFFB98A62),
+    rodLight = Color(0xFFD6C08A),
+    rodDark = Color(0xFF8A7642),
+    beam = Color(0xFFD9C09A),
+    beamLight = Color(0xFFF0DFC2),
+    beamShade = Color(0xFFAE9168),
+    bead = Color(0xFFBF8A57),
+    beadActive = Color(0xFFE3A04A),
+    label = Color(0xFFF6EBD7),
+    digitChip = Color(0x33FFF3DC),
+    digitActive = Color(0xFFFFF3DC),
+    rodHighlight = Color(0x40FFD27A),
+)
+
+@Composable
+private fun sorobanPalette(): SorobanPalette {
+    val spec = LocalUcmasSpec.current
+    return if (spec.decoration == DecorationStyle.CONTRAST) {
+        SorobanPalette(
+            frameTop = spec.abacusFrameTop,
+            frameMid = spec.abacusFrame,
+            frameBottom = spec.abacusFrame,
+            grain = Color.Transparent,
+            bevel = spec.abacusBeam,
+            rodLight = spec.abacusRod,
+            rodDark = spec.abacusRod,
+            beam = spec.abacusBeam,
+            beamLight = spec.abacusBeam,
+            beamShade = spec.abacusBeam,
+            bead = spec.earthBead,
+            beadActive = spec.earthBeadActive,
+            label = spec.abacusLabel,
+            digitChip = spec.secondary.copy(alpha = 0.16f),
+            digitActive = spec.textPrimary,
+            rodHighlight = spec.secondary.copy(alpha = 0.22f),
+        )
+    } else {
+        WalnutSoroban
+    }
+}
+
+/** رگه‌های چوب گردو (قطعی؛ بدون تصادف تا هر فریم یکسان رسم شود) + لبهٔ پخ روشن. */
+private fun DrawScope.drawWoodGrain(p: SorobanPalette, cornerPx: Float) {
+    val w = size.width
+    val h = size.height
+    if (w <= 0f || h <= 0f) return
+    if (p.grain.alpha > 0f) {
+        val lines = 16
+        val inset = cornerPx * 0.6f
+        for (i in 0 until lines) {
+            val y = h * (i + 0.5f) / lines
+            val amp = h * (0.006f + 0.004f * ((i * 7) % 5))
+            val phase = (i * 37 % 11) / 11f
+            val path = Path().apply {
+                moveTo(inset, y)
+                val segs = 4
+                for (k in 0 until segs) {
+                    val x0 = inset + (w - 2 * inset) * k / segs
+                    val x1 = inset + (w - 2 * inset) * (k + 1) / segs
+                    val dir = if ((k + i) % 2 == 0) 1f else -1f
+                    cubicTo(
+                        x0 + (x1 - x0) * (0.33f + 0.1f * phase), y + dir * amp,
+                        x0 + (x1 - x0) * 0.66f, y - dir * amp,
+                        x1, y,
+                    )
+                }
+            }
+            val alpha = 0.10f + 0.06f * ((i * 3) % 4)
+            drawPath(path, p.grain.copy(alpha = alpha), style = Stroke(width = (1f + (i % 3)) * density * 0.6f))
+        }
+    }
+    val bevelInset = 1.5f * density
+    drawRoundRect(
+        color = p.bevel.copy(alpha = 0.35f),
+        topLeft = Offset(bevelInset, bevelInset),
+        size = Size(w - 2 * bevelInset, h - 2 * bevelInset),
+        cornerRadius = CornerRadius(cornerPx - bevelInset, cornerPx - bevelInset),
+        style = Stroke(width = 1.5f * density),
+    )
+}
+
+/** مهرهٔ دوکی سوروبان: نیمهٔ بالا روشن (نور از بالا)، نیمهٔ پایین تیره، لبهٔ استوایی براق. */
+private fun DrawScope.drawBiconeBead(base: Color, active: Boolean) {
+    val w = size.width
+    val h = size.height
+    if (w <= 0f || h <= 0f) return
+    val cy = h / 2f
+    val path = Path().apply {
+        moveTo(0f, cy)
+        cubicTo(w * 0.05f, cy - h * 0.34f, w * 0.30f, 0f, w * 0.5f, 0f)
+        cubicTo(w * 0.70f, 0f, w * 0.95f, cy - h * 0.34f, w, cy)
+        cubicTo(w * 0.95f, cy + h * 0.34f, w * 0.70f, h, w * 0.5f, h)
+        cubicTo(w * 0.30f, h, w * 0.05f, cy + h * 0.34f, 0f, cy)
+        close()
+    }
+    // سایهٔ نرم زیر مهره
+    translate(top = h * 0.07f) {
+        drawPath(path, Color.Black.copy(alpha = 0.30f))
+    }
+    drawPath(
+        path,
+        Brush.verticalGradient(
+            0f to base.lightenForBead(0.38f),
+            0.47f to base,
+            0.53f to base.darkenForBead(0.82f),
+            1f to base.darkenForBead(0.52f),
+        ),
+    )
+    // لبهٔ استوایی براق (ویژگی شاخص مهرهٔ دوکی)
+    drawLine(
+        color = base.lightenForBead(0.55f).copy(alpha = 0.75f),
+        start = Offset(w * 0.05f, cy - h * 0.025f),
+        end = Offset(w * 0.95f, cy - h * 0.025f),
+        strokeWidth = (h * 0.045f).coerceAtLeast(1f),
+    )
+    // هایلایت براق بالا-راست (نور صحنه)
+    drawOval(
+        color = Color.White.copy(alpha = if (active) 0.42f else 0.30f),
+        topLeft = Offset(w * 0.24f, h * 0.10f),
+        size = Size(w * 0.30f, h * 0.15f),
+    )
+    // خط دور تیره برای خوانایی روی قاب تیره
+    drawPath(path, base.darkenForBead(0.45f).copy(alpha = 0.55f), style = Stroke(width = (h * 0.03f).coerceAtLeast(1f)))
+}

@@ -282,6 +282,12 @@ private fun PhysicalPracticeActiveScreen(
 ) {
     val spec = LocalUcmasSpec.current
     val question = phase.question
+    // WS4 (G15): وضعیت گوینده فارسی برای تمرین شنیداری (بدون صدا → صورت نوشتاری)
+    val noAudioStatus = androidx.compose.runtime.remember {
+        kotlinx.coroutines.flow.MutableStateFlow(ir.abacus.kids.audio.VoiceStatus.DISABLED)
+    }
+    val voiceStatus = (audio?.voiceStatus ?: noAudioStatus).collectAsState().value
+    LaunchedEffect(audio) { audio?.prepare() }
 
     // تمرین تصویرسازی: نمایش کوتاه چرتکه سپس پنهان‌کردن (از حافظه)
     if (question.visualizeDisplayMs > 0) {
@@ -446,6 +452,17 @@ private fun PhysicalPracticeActiveScreen(
                             fontSizeSp = 17,
                         )
                         Spacer(modifier = Modifier.height(6.dp))
+                        // WS4 (G15): «سکوت نامرئی ممنوع» — بدون صدای فارسی (یا با صدای خاموش)
+                        // صورت نوشتاری آنچه باید شنیده می‌شد، همراه پیام ملایم نمایش داده می‌شود
+                        if (voiceStatus == ir.abacus.kids.audio.VoiceStatus.UNAVAILABLE ||
+                            voiceStatus == ir.abacus.kids.audio.VoiceStatus.DISABLED
+                        ) {
+                            ir.abacus.kids.ui.design.VoiceFallbackNotice(
+                                writtenText = question.voiceFa ?: question.promptFa,
+                                voiceDisabled = voiceStatus == ir.abacus.kids.audio.VoiceStatus.DISABLED,
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                        }
                     }
                     question.format == ExerciseFormat.VISUALIZE -> {
                         if (state.showVisualize && state.feedback == null) {

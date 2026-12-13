@@ -42,6 +42,9 @@ import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
 import ir.abacus.kids.audio.LessonAudio
 import ir.abacus.kids.ui.design.CelebrationOverlay
+import ir.abacus.kids.ui.design.HanaAvatar
+import ir.abacus.kids.ui.design.HanaExpression
+import ir.abacus.kids.ui.design.HanaPortrait
 import ir.abacus.kids.ui.design.MascotMood
 import ir.abacus.kids.ui.design.MohrehMascot
 import ir.abacus.kids.ui.design.SoftCard
@@ -79,9 +82,18 @@ fun LessonScreen(
     fontScale: Float = 1.0f,
     audio: LessonAudio? = null,
     reduceMotion: Boolean = false,
+    videoResolver: (suspend (String) -> ir.abacus.kids.media.VideoResolution)? = null,
 ) {
     val spec = LocalUcmasSpec.current
     val state by viewModel.state.collectAsState()
+    // WS4 (G35): ویدئوی آموزشی درس به‌صورت لایهٔ تمام‌صفحه روی درس باز می‌شود تا نشست درس
+    // (ViewModel/پیشرفت) دست‌نخورده بماند؛ Back/بستن به همان تمرین برمی‌گردد.
+    var showVideo by remember { mutableStateOf(false) }
+
+    // WS4 (G15): وضعیت گوینده فارسی؛ اگر در دسترس نباشد پیام ملایم + متن جایگزین دیده می‌شود
+    val noAudioStatus = remember { kotlinx.coroutines.flow.MutableStateFlow(ir.abacus.kids.audio.VoiceStatus.DISABLED) }
+    val voiceStatus by (audio?.voiceStatus ?: noAudioStatus).collectAsState()
+    LaunchedEffect(audio) { audio?.prepare() }
 
     // FR-13: پخش خودکار سؤال تازه و بازخورد با گوینده سیستم؛ فقط وقتی audio فعال باشد
     // (گیت واقعی داخل LessonAudio با audioEnabled والد است) و TTS آماده باشد.
@@ -260,12 +272,11 @@ fun LessonScreen(
                     verticalAlignment = Alignment.Top,
                 ) {
                     if (!lessonCompact) {
-                        MohrehMascot(
-                            mood = when {
-                                state.feedback?.isCorrect == true -> MascotMood.CELEBRATE
-                                state.feedback != null -> MascotMood.GENTLE
-                                else -> MascotMood.THINKING
-                            },
+                        // WS4 (G22): هانا با حالت چهرهٔ متناسب — معرفی درس (تمرین اول): کنجکاو؛
+                        // پاسخ درست: تشویق؛ پاسخ نادرست: همدل؛ در انتظار پاسخ: فکور.
+                        // اندازه همان ۵۲dp ماسکات پیشین است تا چیدمان/آزمون‌های هم‌دیدی تغییر نکند.
+                        HanaAvatar(
+                            expression = lessonHanaExpression(state),
                             size = 52.dp,
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -362,6 +373,12 @@ fun LessonScreen(
                     viewModel = viewModel,
                     detailsHeight = detailsHeightDp,
                     reduceMotion = reduceMotion,
+                    voiceUnavailable = voiceStatus == ir.abacus.kids.audio.VoiceStatus.UNAVAILABLE,
+                    onOpenVideo = if (videoResolver != null && state.lessonId.isNotBlank()) {
+                        { showVideo = true }
+                    } else {
+                        null
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(0.32f, fill = false),
@@ -402,6 +419,19 @@ fun LessonScreen(
                 isDestructive = true,
             )
         }
+
+        // WS4 (G35): لایهٔ ویدئوی درس — بالاتر از همهٔ محتوای درس
+        if (showVideo && videoResolver != null && state.lessonId.isNotBlank()) {
+            ir.abacus.kids.ui.video.LessonVideoScreen(
+                lessonId = state.lessonId,
+                lessonTitleFa = state.skillTitleFa,
+                resolve = videoResolver,
+                onClose = { showVideo = false },
+                emptyStateIllustration = {
+                    HanaPortrait(expression = HanaExpression.THINKING, height = 170.dp)
+                },
+            )
+        }
     }
 }
 
@@ -417,6 +447,8 @@ private fun LessonDetailsArea(
     detailsHeight: androidx.compose.ui.unit.Dp,
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
+    onOpenVideo: (() -> Unit)? = null,
+    voiceUnavailable: Boolean = false,
 ) {
     val spec = LocalUcmasSpec.current
     Column(
@@ -594,7 +626,42 @@ private fun LessonDetailsArea(
             }
         }
 
+        // WS4 (G35): ورود به ویدئوی آموزشی همین درس — پس از نوار اقدام تا جای دکمه‌های
+        // «بررسی پاسخ/تلاش دوباره» تغییر نکند؛ هدف لمس ≥۴۸dp و CD فارسی
+        if (onOpenVideo != null) {
+            val videoCd = stringResource(R.string.lesson_video_open_cd)
+            UcmasGhostButton(
+                text = stringResource(R.string.lesson_video_open),
+                onClick = onOpenVideo,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+                    .semantics { contentDescription = videoCd },
+                fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
+            )
+        }
+
+        // WS4 (G15): گوینده فارسی در دسترس نیست — پیام ملایم + متن جایگزین (سؤال بالای صفحه
+        // همیشه نوشتاری است). پایین ناحیه جزئیات قرار می‌گیرد تا جای دکمه‌های اقدام جابه‌جا نشود.
+        if (voiceUnavailable) {
+            ir.abacus.kids.ui.design.VoiceFallbackNotice(
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+
         Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+/** WS4 (G22): نگاشت وضعیت درس به حالت چهرهٔ هانا (Character Bible). */
+internal fun lessonHanaExpression(state: LessonUiState): HanaExpression {
+    val feedback = state.feedback
+    val phase = state.phase
+    return when {
+        feedback?.isCorrect == true -> HanaExpression.ENCOURAGING
+        feedback != null -> HanaExpression.EMPATHETIC
+        phase is LessonPhase.Exercising && phase.index == 0 -> HanaExpression.CURIOUS
+        else -> HanaExpression.THINKING
     }
 }
 
@@ -648,13 +715,13 @@ private fun FeedbackCard(
                 modifier = Modifier.padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (!reduceMotion) {
-                    MohrehMascot(
-                        mood = if (isCorrect) MascotMood.CELEBRATE else MascotMood.GENTLE,
-                        size = 44.dp,
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                }
+                // WS4 (G22): هانا — درست: تشویق (شست بالا)، نادرست: همدل (دست روی قلب).
+                // تصویر ایستاست (بدون حرکت)، پس با «کاهش حرکت» هم نمایش داده می‌شود.
+                HanaAvatar(
+                    expression = if (isCorrect) HanaExpression.ENCOURAGING else HanaExpression.EMPATHETIC,
+                    size = 44.dp,
+                )
+                Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
                         text = headline,
@@ -748,10 +815,9 @@ private fun SessionSummaryOverlay(
                 modifier = Modifier.padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                MohrehMascot(
-                    mood = if (state.sessionCorrect > 0) MascotMood.CELEBRATE else MascotMood.CHEER,
+                HanaAvatar(
+                    expression = if (state.sessionCorrect > 0) HanaExpression.HAPPY else HanaExpression.ENCOURAGING,
                     size = 92.dp,
-                    gentleFloat = !reduceMotion,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(

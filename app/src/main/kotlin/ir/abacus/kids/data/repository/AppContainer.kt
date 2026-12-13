@@ -33,6 +33,11 @@ class AppContainer(context: Context) {
         CurriculumProvider(context.applicationContext, json)
     }
 
+    /** WS4 (G35/G36): ویدئوی آفلاین درس‌ها از روی مانیفست رسانه (docs/MEDIA-MANIFEST.md). */
+    val lessonMediaRepository: ir.abacus.kids.media.LessonMediaRepository by lazy {
+        ir.abacus.kids.media.LessonMediaRepository(context.applicationContext)
+    }
+
     val parentCredentialStore: ParentCredentialStore by lazy {
         ParentCredentialStore(context.applicationContext)
     }

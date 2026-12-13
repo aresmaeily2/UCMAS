@@ -205,4 +205,36 @@
     <string name="home_open_settings_cd">رفتن به تنظیمات</string>
     <string name="home_open_parent_cd">رفتن به بخش والدین</string>
     <string name="feedback_error_type_label">نوع یادگیری این پاسخ</string>
+    <!-- WS4 (G35/G36): ویدئوی آموزشی درس -->
+    <string name="lesson_video_open">ویدئوی آموزشی درس</string>
+    <string name="lesson_video_open_cd">باز کردن ویدئوی آموزشی همین درس</string>
+    <string name="lesson_video_title">ویدئوی درس: %1$s</string>
+    <string name="lesson_video_close_cd">بستن ویدئو و بازگشت به درس</string>
+    <string name="lesson_video_loading">در حال آماده‌سازی ویدئو…</string>
+    <string name="lesson_video_coming_soon">ویدئوی این درس به‌زودی</string>
+    <string name="lesson_video_coming_soon_hint">ویدئوی این درس هنوز آماده نشده است. فعلاً با تمرین‌ها و راهنمای گام‌به‌گام جلو برو.</string>
+    <string name="lesson_video_back_to_lesson">بازگشت به درس</string>
+    <string name="lesson_video_error_title">این ویدئو فعلاً پخش نمی‌شود</string>
+    <string name="lesson_video_error_corrupt">فایل ویدئو سالم نیست (کد بررسی آن نمی‌خواند)؛ برای امنیت پخش نمی‌شود.</string>
+    <string name="lesson_video_error_missing">فایل ویدئو یا زیرنویس آن روی دستگاه پیدا نشد.</string>
+    <string name="lesson_video_error_manifest">فهرست ویدئوهای درس نامعتبر است.</string>
+    <string name="lesson_video_playback_error">پخش ویدئو با خطا روبه‌رو شد.</string>
+    <string name="lesson_video_surface_cd">ویدئوی آموزشی درس %1$s</string>
+    <string name="lesson_video_play_cd">پخش ویدئو</string>
+    <string name="lesson_video_pause_cd">توقف ویدئو</string>
+    <string name="lesson_video_rewind_cd">ده ثانیه به عقب</string>
+    <string name="lesson_video_forward_cd">ده ثانیه به جلو</string>
+    <string name="lesson_video_subtitles_on_cd">زیرنویس فارسی روشن است؛ برای خاموش کردن لمس کن</string>
+    <string name="lesson_video_subtitles_off_cd">زیرنویس فارسی خاموش است؛ برای روشن کردن لمس کن</string>
+    <string name="lesson_video_position_cd">زمان پخش: %1$s از %2$s</string>
+    <!-- WS4 (G22): هانا، معلم چرتکه -->
+    <string name="hana_cd_happy">هانا، معلم چرتکه، با لبخند به تو خوش‌آمد می‌گوید</string>
+    <string name="hana_cd_curious">هانا کنجکاو است و درس تازه را معرفی می‌کند</string>
+    <string name="hana_cd_thinking">هانا صبر می‌کند تا با چرتکه فکر کنی</string>
+    <string name="hana_cd_encouraging">هانا با شست بالا تشویقت می‌کند: آفرین!</string>
+    <string name="hana_cd_empathetic">هانا با مهربانی می‌گوید: اشکالی ندارد، دوباره امتحان کنیم</string>
+    <!-- WS4 (G15): جایگزین نوشتاری گوینده -->
+    <string name="voice_fallback_gentle">صدای فارسی روی این دستگاه پیدا نشد؛ نگران نباش، همه‌چیز را برایت می‌نویسیم.</string>
+    <string name="voice_fallback_gentle_disabled">راهنمای صوتی خاموش است؛ همه‌چیز را برایت می‌نویسیم.</string>
+    <string name="voice_fallback_written">صورت نوشتاری: %1$s</string>
 </resources>

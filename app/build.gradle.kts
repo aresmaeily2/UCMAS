@@ -64,6 +64,12 @@ android {
         }
     }
 
+    // WS4: ویدئوهای درس (assets/media/**/*.mp4) فشرده‌نشده بسته‌بندی می‌شوند تا ExoPlayer
+    // (AssetDataSource) بتواند مستقیم و با seek سریع از assets پخش کند.
+    androidResources {
+        noCompress += listOf("mp4")
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -98,6 +104,11 @@ dependencies {
 
     // Resilient local outbox processing (server binding postponed; see governance/DECISIONS/DECISIONS.md ADR-12)
     implementation("androidx.work:work-runtime-ktx:2.9.0")
+
+    // WS4 (G35): پخش آفلاین ویدئوی درس (ExoPlayer + PlayerView برای سطح ویدئو و زیرنویس)
+    val media3Version = "1.3.1"
+    implementation("androidx.media3:media3-exoplayer:$media3Version")
+    implementation("androidx.media3:media3-ui:$media3Version")
 
     // Kotlinx Serialization for Versioned Curriculum & Data Export
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
