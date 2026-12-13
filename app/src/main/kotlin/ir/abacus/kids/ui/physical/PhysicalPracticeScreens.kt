@@ -1,5 +1,6 @@
 package ir.abacus.kids.ui.physical
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,6 +52,7 @@ import ir.abacus.kids.ui.design.MascotMood
 import ir.abacus.kids.ui.design.MohrehMascot
 import ir.abacus.kids.ui.design.SoftCard
 import ir.abacus.kids.ui.design.UcmasCard
+import ir.abacus.kids.ui.design.UcmasDialog
 import ir.abacus.kids.ui.design.UcmasGhostButton
 import ir.abacus.kids.ui.design.UcmasGradientButton
 import ir.abacus.kids.ui.design.UcmasIcons
@@ -77,6 +82,35 @@ fun PhysicalPracticeRoute(
     reduceMotion: Boolean = false,
 ) {
     val state by viewModel.state.collectAsState()
+    // B2a (GAP G38/P2-10): دکمهٔ «بازگشت» سیستم در همهٔ مرحله‌های تمرین فیزیکی رفتار معنادار دارد.
+    // آماده‌سازی ← خانه؛ جمع‌بندی ← خانه (مثل «بازگشت به خانه»)؛ جلسهٔ فعال ← دیالوگ تأیید خروج
+    // تا لمس تصادفی کودک جلسه را قطع نکند (نتیجه تا همین‌جا ذخیره می‌شود — همان مسیر دکمهٔ «خروج»).
+    var showBackExitConfirm by rememberSaveable { mutableStateOf(false) }
+    BackHandler {
+        when (state.phase) {
+            PhysicalPhase.Setup -> onExit()
+            is PhysicalPhase.Active -> showBackExitConfirm = true
+            PhysicalPhase.Summary -> {
+                viewModel.resetToSetup()
+                onExit()
+            }
+        }
+    }
+    if (showBackExitConfirm && state.phase is PhysicalPhase.Active) {
+        UcmasDialog(
+            title = stringResource(R.string.physical_exit_button),
+            body = stringResource(R.string.physical_exit_confirm),
+            onConfirm = {
+                showBackExitConfirm = false
+                viewModel.finishSession(reasonFa = "خروج زودهنگام")
+            },
+            onDismiss = { showBackExitConfirm = false },
+            confirmText = stringResource(R.string.physical_exit_yes),
+            dismissText = stringResource(R.string.physical_exit_no),
+            icon = UcmasIcons.Close,
+            isDestructive = true,
+        )
+    }
     when (val phase = state.phase) {
         PhysicalPhase.Setup -> PhysicalPracticeSetupScreen(
             state = state,

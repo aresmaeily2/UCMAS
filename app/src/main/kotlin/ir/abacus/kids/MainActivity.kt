@@ -3,6 +3,7 @@ package ir.abacus.kids
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloat
@@ -38,6 +39,8 @@ import ir.abacus.kids.ui.design.MascotMood
 import ir.abacus.kids.ui.home.HomeScreen
 import ir.abacus.kids.ui.journey.AdventurePathScreen
 import ir.abacus.kids.ui.lesson.LessonScreen
+import ir.abacus.kids.ui.nav.AppNavViewModel
+import ir.abacus.kids.ui.nav.AppScreen
 import ir.abacus.kids.ui.lesson.LessonViewModel
 import ir.abacus.kids.ui.onboarding.OnboardingScreen
 import ir.abacus.kids.ui.parent.ParentDashboardScreen
@@ -74,16 +77,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private sealed interface Screen {
-    data object Home : Screen
-    data object Lesson : Screen
-    data object PhysicalPractice : Screen
-    data object Journey : Screen
-    data object Settings : Screen
-    data object ParentGate : Screen
-    data object ParentDashboard : Screen
-}
-
 @Composable
 private fun UcmasAppRoot(repository: LearningRepository) {
     val context = LocalContext.current
@@ -92,7 +85,9 @@ private fun UcmasAppRoot(repository: LearningRepository) {
 
     var profile by remember { mutableStateOf<ChildProfileEntity?>(null) }
     var profileLoaded by remember { mutableStateOf(false) }
-    var screen by remember { mutableStateOf<Screen>(Screen.Home) }
+    // B2a (GAP G38): صفحهٔ جاری در ViewModel اکتیویتی + SavedStateHandle — با چرخش/مرگ فرایند گم نمی‌شود.
+    val nav: AppNavViewModel = viewModel()
+    val screen = nav.screen
 
     // بارگذاری پروفایل فعال (تک‌پروفایلی MVP) — فاز ۶: هر خطای لود DB نباید اپ را در
     // صفحه خالی همیشگی نگه دارد (رفع crash-mode: خطا → آنبوردینگ، نه انجماد UI)
@@ -135,24 +130,29 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                     }
                 }
 
-                else -> ScreenCrossfade(
+                else -> {
+                // B2a: «بازگشت» سیستم در تنظیمات/مسیر/بخش والدین به خانه برمی‌گردد (پیش‌تر اپ بسته می‌شد).
+                // درس و تمرین فیزیکی BackHandler درونی خود را دارند و این‌جا غیرفعال است.
+                val backTarget = nav.systemBackTarget()
+                BackHandler(enabled = backTarget != null) { backTarget?.let(nav::navigate) }
+                ScreenCrossfade(
                     screen = screen,
                     animate = animateScreenTransitions,
                 ) { currentScreen ->
                     when (currentScreen) {
-                    Screen.Home -> profile?.let {
+                    AppScreen.Home -> profile?.let {
                         HomeScreen(
                             profile = it,
                             repository = repository,
-                            onStartLesson = { screen = Screen.Lesson },
-                            onStartPhysicalPractice = { screen = Screen.PhysicalPractice },
-                            onOpenJourney = { screen = Screen.Journey },
-                            onOpenSettings = { screen = Screen.Settings },
-                            onOpenParentSection = { screen = Screen.ParentGate },
+                            onStartLesson = { nav.navigate(AppScreen.Lesson) },
+                            onStartPhysicalPractice = { nav.navigate(AppScreen.PhysicalPractice) },
+                            onOpenJourney = { nav.navigate(AppScreen.Journey) },
+                            onOpenSettings = { nav.navigate(AppScreen.Settings) },
+                            onOpenParentSection = { nav.navigate(AppScreen.ParentGate) },
                         )
                     }
 
-                    Screen.Lesson -> profile?.let { child ->
+                    AppScreen.Lesson -> profile?.let { child ->
                         val vm: LessonViewModel = viewModel(
                             key = child.id,
                             factory = LessonViewModel.Factory(child, repository, container.curriculumProvider),
@@ -174,7 +174,7 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                         }
                         LessonScreen(
                             viewModel = vm,
-                            onExit = { screen = Screen.Home },
+                            onExit = { nav.navigate(AppScreen.Home) },
                             fontScale = child.fontScale,
                             audio = lessonAudio,
                             reduceMotion = child.reduceMotion,
@@ -185,7 +185,7 @@ private fun UcmasAppRoot(repository: LearningRepository) {
 
                     // P0-R2 بخش B: تمرین با چرتکه فیزیکی — حالت مستقل با سؤال بزرگ،
                     // میز کار چرتکه واقعی و ورودی عددی؛ سابقه در Room ثبت می‌شود.
-                    Screen.PhysicalPractice -> profile?.let { child ->
+                    AppScreen.PhysicalPractice -> profile?.let { child ->
                         val vm: PhysicalPracticeViewModel = viewModel(
                             key = child.id,
                             factory = PhysicalPracticeViewModel.Factory(child, repository),
@@ -204,7 +204,7 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                         }
                         PhysicalPracticeRoute(
                             viewModel = vm,
-                            onExit = { screen = Screen.Home },
+                            onExit = { nav.navigate(AppScreen.Home) },
                             audio = practiceAudio,
                             reduceMotion = child.reduceMotion,
                         )
@@ -212,7 +212,7 @@ private fun UcmasAppRoot(repository: LearningRepository) {
 
                     // P0-R2 بخش A: مسیر ماجراجویی — نقشه ایستگاه‌ها با داده واقعی تسلط؛
                     // انتخاب ایستگاه، درس همان مهارت را باز می‌کند (skill جاری به‌روزرسانی می‌شود).
-                    Screen.Journey -> profile?.let { child ->
+                    AppScreen.Journey -> profile?.let { child ->
                         var masteries by remember { mutableStateOf<List<SkillMasteryState>>(emptyList()) }
                         // P0-R2 بند ۶: نقشه از وضعیت واقعی و تازه‌ی Room خوانده می‌شود؛
                         // اگر موتور تطبیقی currentSkillId را جلو برده باشد، نقشه همان را نشان می‌دهد
@@ -229,7 +229,7 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                         AdventurePathScreen(
                             profile = journeyProfile,
                             masteries = masteries,
-                            onBack = { screen = Screen.Home },
+                            onBack = { nav.navigate(AppScreen.Home) },
                             onStartSkill = { skillId ->
                                 scope.launch {
                                     withContext(Dispatchers.IO) {
@@ -241,39 +241,40 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                                     profile = withContext(Dispatchers.IO) {
                                         repository.getProfile(child.id)
                                     }
-                                    screen = Screen.Lesson
+                                    nav.navigate(AppScreen.Lesson)
                                 }
                             },
                             reduceMotion = child.reduceMotion,
                         )
                     }
 
-                    Screen.Settings -> profile?.let {
+                    AppScreen.Settings -> profile?.let {
                         SettingsScreen(
                             profile = it,
                             repository = repository,
                             onProfileUpdated = { updated -> profile = updated },
-                            onBack = { screen = Screen.Home },
+                            onBack = { nav.navigate(AppScreen.Home) },
                         )
                     }
 
-                    Screen.ParentGate -> ParentGateScreen(
+                    AppScreen.ParentGate -> ParentGateScreen(
                         credentialStore = container.parentCredentialStore,
-                        onUnlocked = { screen = Screen.ParentDashboard },
-                        onCancel = { screen = Screen.Home },
+                        onUnlocked = { nav.onParentUnlocked() },
+                        onCancel = { nav.navigate(AppScreen.Home) },
                     )
 
-                    Screen.ParentDashboard -> profile?.let {
+                    AppScreen.ParentDashboard -> profile?.let {
                         ParentDashboardScreen(
                             profile = it,
                             repository = repository,
-                            onBack = { screen = Screen.Home },
+                            onBack = { nav.navigate(AppScreen.Home) },
                             onProfileDeleted = {
                                 profile = null
-                                screen = Screen.Home
+                                nav.navigate(AppScreen.Home)
                             },
                         )
                     }
+                }
                 }
                 }
             }
@@ -287,9 +288,9 @@ private fun UcmasAppRoot(repository: LearningRepository) {
  */
 @Composable
 private fun ScreenCrossfade(
-    screen: Screen,
+    screen: AppScreen,
     animate: Boolean,
-    content: @Composable (Screen) -> Unit,
+    content: @Composable (AppScreen) -> Unit,
 ) {
     Crossfade(
         targetState = screen,

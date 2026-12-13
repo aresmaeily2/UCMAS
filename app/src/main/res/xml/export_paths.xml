@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- B2b (GAP G27): فقط پوشهٔ خروجی JSON والد از طریق FileProvider قابل‌اشتراک است؛ هیچ مسیر دیگری باز نمی‌شود. -->
+<paths>
+    <files-path name="exports" path="exports/" />
+</paths>
