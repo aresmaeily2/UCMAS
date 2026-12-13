@@ -1,5 +1,7 @@
 # FINAL-CLOSEOUT — بستن مأموریت UCMAS-P1 (Closeout ۲۰۲۶-۱۱-۱۲)
 
+> **یادداشت به‌روزرسانی ۲۰۲۶-۱۲-۱۳:** این گزارش سند تاریخیِ زمان خودش است. ادعای «main روی `83342ff`» دیگر صادق نیست: `main` پس از ادغام PR #4 (`8630ece`) و PR #5 روی `8f675eb41fe3decfacbff8889cae7e5c82e27f2f` است. وضعیت جاری: [`governance/STATUS/STATUS.md`](../../governance/STATUS/STATUS.md) و [`baseline/GAP-MATRIX.csv`](../../baseline/GAP-MATRIX.csv).
+
 > شاخه: `feat/ucmas-abacus-mvp` · SHA مبنای شواهد: `2fef487309b84cf6a2d029b9bd81f3d8517df7a0`
 > PR #2: باز · `main`: `83342ff` (دست‌نخورده) · هیچ Merge/Release/Tag/Deploy انجام نشد · بدون force-push
 > این سند حکم نهایی مأموریت closeout است و فقط وضعیت واقعیِ اثبات‌شده را ثبت می‌کند.
