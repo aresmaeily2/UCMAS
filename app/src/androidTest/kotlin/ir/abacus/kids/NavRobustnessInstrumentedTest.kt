@@ -44,7 +44,10 @@ class NavRobustnessInstrumentedTest {
         const val HOME = SessionTestSupport.HOME_START // «شروع تمرین»
         const val SETTINGS_SECTION = "دسترس‌پذیری" // R.string.settings_section_accessibility
         const val SETTINGS_BUTTON = "تنظیمات" // R.string.settings_title (دکمهٔ Ghost پایین خانه)
-        const val PARENT_GATE_TITLE = "بخش والدین" // R.string.parent_gate_title
+        const val PARENT_GATE_TITLE = "بخش والدین" // R.string.parent_gate_title (دکمهٔ خانه هم همین متن را دارد)
+        // نشانهٔ فقط-دروازه: زیرعنوان تعیین پین یا ورود پین (R.string.parent_gate_setup/enter_subtitle)
+        const val GATE_SETUP_SUB = "برای نخستین بار یک پین ۴ تا ۸ رقمی تعیین کنید."
+        const val GATE_ENTER_SUB = "برای ورود، پین را وارد کنید."
         const val JOURNEY_OPEN = "مسیر ماجراجویی" // R.string.journey_open_button
         const val JOURNEY_TITLE = "مسیر ماجراجویی تو" // R.string.journey_title
         const val PHYSICAL_SETUP = "آماده‌سازی تمرین فیزیکی"
@@ -166,7 +169,10 @@ class NavRobustnessInstrumentedTest {
 
         clickHomeButtonUntil(PARENT_GATE_TITLE, "دروازهٔ والد") { nodeExists(PARENT_GATE_TITLE) && !nodeExists(HOME) }
         systemBack()
-        waitHomeOnly(PARENT_GATE_TITLE)
+        // run #326: «بخش والدین» روی دکمهٔ خانه هم هست؛ نشانهٔ خروج از دروازه، نبودِ زیرعنوان‌های پین است
+        waitUntil("خانه پس از بازگشت از دروازهٔ والد") {
+            nodeExists(HOME) && !nodeExists(GATE_SETUP_SUB) && !nodeExists(GATE_ENTER_SUB)
+        }
         if (rule.activity.isFinishing) failWithTreeDump("«بازگشت» اکتیویتی را بست")
     }
 
