@@ -202,7 +202,7 @@ class HanaHintLadderTest {
     }
 
     @Test
-    fun `correct answer and correct method shows no hint; correct answer with cleared abacus shows method hint`() {
+    fun `correct answer and correct method shows no hint, correct answer with cleared abacus shows method hint`() {
         for (p in problems) {
             assertNull(HanaHintLadder.categorize(p, ErrorType.NONE, true, clearedDuringAttempt = false))
         }
