@@ -3,6 +3,17 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-14 (branch feat/p1-hint-reminder-report)
+### Added
+- G22 Hana hint ladder by error type: 9 categories × 4 levels (short → detailed → worked isomorphic example → similar item); the answer is never shown at levels 1–2.
+- G27 weekly and monthly parent reports from real attempts (minutes, sessions, active days, streak, accuracy, independent rate, change vs previous period, per-skill mastery) with text sharing.
+- FR-14 daily practice reminder, parent-only (behind PIN): WorkManager unique work, one notification per day, POST_NOTIFICATIONS on Android 13+, no child name on the lock screen.
+- FR-10: the parent dashboard states that cloud sync is off and data stays on the phone.
+- RtlGalleryInstrumentedTest: 8 RTL renders (4 widths × 2 font scales) with overflow and touch-target checks.
+### Fixed
+- Accessibility: switch rows (settings, reminder) are a single toggleable control with a ≥48dp target (the bare Switch was 52×32dp).
+- A level-1 hint for "build 5" mentioned "5"; hints now fall back to number-free wording whenever the answer digit would appear.
+
 ## [Unreleased] — 2026-12-13
 ### Fixed
 - Curriculum P0: ex_l1_1 now builds 7 as upper bead + 2 lower beads (5 + 2 = 7); L5 worked example (11 − 4) rewritten step by step; L2 step 1 wording (PR #12).

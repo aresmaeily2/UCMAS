@@ -104,7 +104,11 @@ object HanaHintLadder {
     /** دستهٔ ساختاری سؤال: کدام راهبرد لازم است (انتقال، قرض، دوست کوچک ۵ یا ساختن). */
     fun structuralCategory(problem: HintProblem): HintCategory {
         if (problem.isBuild) {
-            return if (problem.operand >= 10) HintCategory.PLACE_VALUE else HintCategory.UPPER_LOWER
+            return when {
+                problem.operand >= 10 -> HintCategory.PLACE_VALUE
+                problem.operand >= 5 -> HintCategory.UPPER_LOWER
+                else -> HintCategory.COUNTING
+            }
         }
         val sig = problem.strategySignature()
         return when {

@@ -103,6 +103,13 @@ class HanaHintLadderTest {
     }
 
     @Test
+    fun `structural category for building numbers`() {
+        assertEquals(HintCategory.COUNTING, HanaHintLadder.structuralCategory(HintProblem(0, 3, "BUILD")))
+        assertEquals(HintCategory.UPPER_LOWER, HanaHintLadder.structuralCategory(HintProblem(0, 7, "BUILD")))
+        assertEquals(HintCategory.PLACE_VALUE, HanaHintLadder.structuralCategory(HintProblem(0, 42, "BUILD")))
+    }
+
+    @Test
     fun `similar search is deterministic for the same seed`() {
         assertEquals(HanaHintLadder.similarProblem(carry, 5), HanaHintLadder.similarProblem(carry, 5))
     }
