@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- FR-14: اعلان یادآور تمرین (Android 13+ در زمان روشن‌کردن یادآور توسط والد درخواست می‌شود). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:name=".UcmasApplication"
         android:allowBackup="false"

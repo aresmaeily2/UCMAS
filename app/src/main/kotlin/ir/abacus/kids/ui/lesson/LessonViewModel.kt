@@ -14,6 +14,11 @@ import ir.abacus.kids.domain.adaptive.ErrorClassifier
 import ir.abacus.kids.domain.curriculum.DiagnosticItem
 import ir.abacus.kids.domain.curriculum.Exercise
 import ir.abacus.kids.domain.curriculum.Lesson
+import ir.abacus.kids.domain.hint.HanaHint
+import ir.abacus.kids.domain.hint.HanaHintLadder
+import ir.abacus.kids.domain.hint.HintCategory
+import ir.abacus.kids.domain.hint.HintLevel
+import ir.abacus.kids.domain.hint.HintProblem
 import ir.abacus.kids.domain.model.AdaptiveDecision
 import ir.abacus.kids.domain.model.AttemptRecord
 import ir.abacus.kids.domain.model.ErrorType
@@ -47,6 +52,18 @@ data class LessonFeedback(
     val errorType: ErrorType,
 )
 
+/** G22: کارت راهنمای هانا (یک پله از نردبان چهارپله‌ای). */
+data class HanaHintUi(
+    val titleFa: String,
+    val bodyFa: String,
+    val level: Int,
+    val categoryCode: String,
+    /** فقط پلهٔ ۳: گام‌های حل مثال هم‌ریخت. */
+    val workedStepsFa: List<String> = emptyList(),
+    /** فقط پلهٔ ۴: متن تمرین مشابه که کودک می‌تواند شروع کند. */
+    val similarPromptFa: String? = null,
+)
+
 data class LessonUiState(
     val phase: LessonPhase = LessonPhase.Idle,
     val abacusState: AbacusState = AbacusState(),
@@ -59,6 +76,10 @@ data class LessonUiState(
     val feedback: LessonFeedback? = null,
     val guidedSteps: List<String> = emptyList(),
     val hintsUsed: Int = 0,
+    /** G22: راهنمای هانا بر اساس نوع خطا. */
+    val hanaHint: HanaHintUi? = null,
+    /** کودک در حال حل «تمرین مشابه» پلهٔ ۴ است؛ پس از آن به تمرین اصلی برمی‌گردد. */
+    val practicingSimilar: Boolean = false,
     val lastDecision: AdaptiveDecision? = null,
     val sessionAttempts: Int = 0,
     val sessionCorrect: Int = 0,
@@ -122,6 +143,15 @@ class LessonViewModel(
     private var exerciseStartedAtMs = 0L
     private var currentSkillId: String = profile.currentSkillId
     private var startJob: Job? = null
+
+    // ─── G22: وضعیت نردبان راهنمایی برای «همین» سؤال ───
+    private var ladderItemId: String = ""
+    private var helpCountOnItem = 0
+    private var lastWrongCategory: HintCategory? = null
+    private var clearedDuringAttempt = false
+    private var pendingSimilar: HintProblem? = null
+    private var similarCounter = 0
+    private var savedHelpCount = 0
 
     init {
         beginFreshSession()
@@ -192,9 +222,12 @@ class LessonViewModel(
             feedback = null,
             guidedSteps = emptyList(),
             hintsUsed = 0,
+            hanaHint = null,
+            practicingSimilar = false,
             errorMessageFa = null,
             infoMessageFa = null,
         )
+        resetLadderIfNewItem(item.itemId)
         exerciseStartedAtMs = System.currentTimeMillis()
     }
 
@@ -252,9 +285,81 @@ class LessonViewModel(
             feedback = null,
             guidedSteps = emptyList(),
             hintsUsed = 0,
+            hanaHint = null,
+            practicingSimilar = false,
             errorMessageFa = null,
             infoMessageFa = null,
         )
+        resetLadderIfNewItem(exercise.itemId)
+        exerciseStartedAtMs = System.currentTimeMillis()
+    }
+
+    private fun resetLadderIfNewItem(itemId: String) {
+        clearedDuringAttempt = false
+        if (itemId != ladderItemId) {
+            ladderItemId = itemId
+            helpCountOnItem = 0
+            pendingSimilar = null
+        }
+    }
+
+    private fun currentParams(): QuestionParams? = when (val phase = _state.value.phase) {
+        is LessonPhase.Exercising -> phase.exercise.params().copy(skillId = currentLessonSkillId)
+        is LessonPhase.Diagnostic -> phase.item.params()
+        else -> null
+    }
+
+    private fun QuestionParams.problem() = HintProblem(startNumber, operand, operationSymbol)
+
+    private fun buildHint(problem: HintProblem, category: HintCategory, level: HintLevel): HanaHint {
+        val h = HanaHintLadder.hint(problem, category, level, seed = ladderItemId.hashCode() + similarCounter)
+        // تمرین مشابه فقط در درس (نه آزمون تشخیصی) پیشنهاد می‌شود
+        pendingSimilar = if (_state.value.phase is LessonPhase.Exercising) h.similarItem else null
+        return h
+    }
+
+    private fun HanaHint.toUi() = HanaHintUi(
+        titleFa = titleFa,
+        bodyFa = bodyFa,
+        level = level.number,
+        categoryCode = category.name,
+        workedStepsFa = workedStepsFa,
+        similarPromptFa = pendingSimilar?.promptFa(),
+    )
+
+    /** پلهٔ ۴: شروع تمرین مشابه با اعداد متفاوت (همان راهبرد)؛ پس از آن تمرین اصلی دوباره باز می‌شود. */
+    fun startSimilarItem() {
+        val phase = _state.value.phase as? LessonPhase.Exercising ?: return
+        val p = pendingSimilar ?: return
+        similarCounter++
+        val original = phase.exercise
+        val similar = Exercise(
+            itemId = "${ladderItemId}_sim$similarCounter",
+            guided = true,
+            promptType = original.promptType + "_SIMILAR",
+            promptFa = p.promptFa(),
+            startNumber = p.startNumber,
+            operand = p.operand,
+            operationSymbol = p.operationSymbol,
+            requiresComplement = original.requiresComplement,
+            expectedNumber = p.expected,
+        )
+        pendingSimilar = null
+        savedHelpCount = helpCountOnItem
+        helpCountOnItem = 0
+        _state.value = _state.value.copy(
+            phase = LessonPhase.Exercising(similar, phase.index, phase.total, true),
+            abacusState = AbacusState.fromNumber(similar.params().startNumber),
+            expectedNumber = similar.expectedNumber,
+            promptFa = similar.promptFa,
+            feedback = null,
+            guidedSteps = emptyList(),
+            hintsUsed = 0,
+            hanaHint = null,
+            practicingSimilar = true,
+            errorMessageFa = null,
+        )
+        clearedDuringAttempt = false
         exerciseStartedAtMs = System.currentTimeMillis()
     }
 
@@ -269,8 +374,11 @@ class LessonViewModel(
 
     private fun applyBeadMove(result: BeadMoveResult) {
         when (result) {
-            is BeadMoveResult.Success ->
+            is BeadMoveResult.Success -> {
+                val p = currentParams()
+                if (p != null && p.startNumber > 0 && result.newState.toNumber() == 0L) clearedDuringAttempt = true
                 _state.value = _state.value.copy(abacusState = result.newState, errorMessageFa = null)
+            }
             is BeadMoveResult.InvalidMove ->
                 _state.value = _state.value.copy(errorMessageFa = result.userMessageFa)
         }
@@ -280,23 +388,21 @@ class LessonViewModel(
         _state.value = _state.value.copy(errorMessageFa = null)
     }
 
-    /** راهنمای گام‌به‌گام: تولید توضیح قطعی توسط موتور چرتکه (FR-06 / LESS-02). */
+    /**
+     * G22: راهنمای هانا به‌صورت نردبانی — هر درخواست یک پله جلو می‌رود:
+     * کوتاه → دقیق‌تر → مثال حل‌شدهٔ هم‌ریخت → تمرین مشابه. پاسخ همین سؤال در پلهٔ ۱ و ۲ نشان داده نمی‌شود.
+     */
     fun requestHint() {
         val s = _state.value
-        val params: QuestionParams = when (val phase = s.phase) {
-            is LessonPhase.Exercising -> phase.exercise.params().copy(skillId = currentLessonSkillId)
-            is LessonPhase.Diagnostic -> phase.item.params()
-            else -> return
-        }
-        val startState = AbacusState.fromNumber(params.startNumber)
-        val isAddition = params.operationSymbol != "-"
-        val steps = try {
-            AbacusEngine.explainOperationSteps(startState, params.operand, isAddition)
-        } catch (e: IllegalArgumentException) {
-            emptyList()
-        }
+        val params = currentParams() ?: return
+        val problem = params.problem()
+        val category = lastWrongCategory?.takeIf { helpCountOnItem > 0 } ?: HanaHintLadder.structuralCategory(problem)
+        val level = HanaHintLadder.levelFor(helpCountOnItem)
+        val hint = buildHint(problem, category, level)
+        helpCountOnItem++
         _state.value = s.copy(
-            guidedSteps = steps.map { it.explanationFa },
+            hanaHint = hint.toUi(),
+            guidedSteps = hint.workedStepsFa,
             hintsUsed = s.hintsUsed + 1,
         )
     }
@@ -324,6 +430,29 @@ class LessonViewModel(
             requiresComplement = params.requiresComplement,
             hintsUsedCount = s.hintsUsed,
         )
+
+        val category = HanaHintLadder.categorize(
+            problem = params.problem(),
+            errorType = errorType,
+            isCorrect = isCorrect,
+            clearedDuringAttempt = clearedDuringAttempt,
+            previousCategory = lastWrongCategory,
+        )
+        val hintUi: HanaHintUi? = category?.let { c ->
+            if (isCorrect) {
+                // جواب درست با روش نادرست: فقط راهنمای کوتاهِ روش، بدون بالا رفتن پله
+                val h = buildHint(params.problem(), c, HintLevel.SHORT)
+                pendingSimilar = null
+                h.toUi()
+            } else {
+                val h = buildHint(params.problem(), c, HanaHintLadder.levelFor(helpCountOnItem))
+                helpCountOnItem++
+                h.toUi()
+            }
+        }
+        if (!isCorrect && category != null && category != HintCategory.REPEATED) {
+            lastWrongCategory = category
+        }
 
         viewModelScope.launch(Dispatchers.IO) {
             val record = AttemptRecord(
@@ -363,6 +492,8 @@ class LessonViewModel(
             )
             _state.value = _state.value.copy(
                 feedback = feedback,
+                hanaHint = hintUi,
+                guidedSteps = hintUi?.workedStepsFa ?: emptyList(),
                 lastDecision = decision,
                 sessionAttempts = _state.value.sessionAttempts + 1,
                 sessionCorrect = _state.value.sessionCorrect + if (isCorrect) 1 else 0,
@@ -436,8 +567,15 @@ class LessonViewModel(
                 }
                 is LessonPhase.Exercising -> {
                     val lesson = currentLesson ?: return@launch
-                    exerciseIndex++
-                    beginExercise(lesson)
+                    if (_state.value.practicingSimilar) {
+                        // پس از تمرین مشابه، کودک به همان تمرین اصلی برمی‌گردد (نردبان حفظ می‌شود)
+                        helpCountOnItem = savedHelpCount
+                        beginExercise(lesson)
+                    } else {
+                        exerciseIndex++
+                        lastWrongCategory = null
+                        beginExercise(lesson)
+                    }
                 }
                 is LessonPhase.SessionSummary, LessonPhase.Idle -> Unit
             }
@@ -450,7 +588,22 @@ class LessonViewModel(
             when (val phase = _state.value.phase) {
                 is LessonPhase.Exercising -> {
                     exerciseIndex = phase.index
-                    currentLesson?.let { beginExercise(it) }
+                    if (_state.value.practicingSimilar) {
+                        // تلاش دوبارهٔ همان تمرین مشابه
+                        _state.value = _state.value.copy(
+                            abacusState = AbacusState.fromNumber(phase.exercise.params().startNumber),
+                            feedback = null,
+                            errorMessageFa = null,
+                        )
+                        clearedDuringAttempt = false
+                        exerciseStartedAtMs = System.currentTimeMillis()
+                    } else {
+                        // راهنمای هانا هنگام تلاش دوباره روی صفحه می‌ماند تا کودک از آن استفاده کند
+                        val keepHint = _state.value.hanaHint
+                        val keepSteps = _state.value.guidedSteps
+                        currentLesson?.let { beginExercise(it) }
+                        _state.value = _state.value.copy(hanaHint = keepHint, guidedSteps = keepSteps)
+                    }
                 }
                 is LessonPhase.Diagnostic -> beginDiagnostic(phase.index)
                 else -> Unit

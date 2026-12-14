@@ -242,8 +242,23 @@ fun ParentDashboardScreen(
             }
         }
 
+        // G27: گزارش هفتگی و ماهانه از دادهٔ واقعی
+        Spacer(modifier = Modifier.height(20.dp))
+        PeriodReportSection(profile = profile, repository = repository)
+
+        // FR-14: یادآور روزانه (فقط والد)
+        Spacer(modifier = Modifier.height(20.dp))
+        ReminderSettingsSection()
+
         Spacer(modifier = Modifier.height(20.dp))
         SectionHeader(icon = UcmasIcons.Download, title = stringResource(R.string.dashboard_data_management))
+        // FR-10: وضعیت واقعی همگام‌سازی — فقط محلی؛ هیچ داده‌ای از گوشی خارج نمی‌شود
+        Text(
+            stringResource(R.string.sync_local_only_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = spec.textSecondary,
+            modifier = Modifier.padding(bottom = 4.dp),
+        )
         Spacer(modifier = Modifier.height(6.dp))
 
         UcmasGradientButton(
