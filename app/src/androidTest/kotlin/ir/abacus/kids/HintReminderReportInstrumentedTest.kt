@@ -109,4 +109,34 @@ class HintReminderReportInstrumentedTest {
             PracticeReminder.save(context, ReminderSettings(enabled = false))
         }
     }
+
+    @Test
+    fun r03_reminder_timezoneBroadcastReschedules_corruptPrefsClamped_lockScreenTextGeneric() {
+        val wm = WorkManager.getInstance(context)
+        try {
+            // مقدار خراب/قدیمی خارج از بازه در SharedPreferences هرگز خارج از ۰۷:۰۰..۲۰:۳۰ بارگذاری نمی‌شود
+            context.getSharedPreferences("ucmas_reminder", android.content.Context.MODE_PRIVATE).edit()
+                .putBoolean("enabled", true).putInt("hour", 22).putInt("minute", 45).commit()
+            val loaded = PracticeReminder.load(context)
+            assertEquals(20, loaded.hour)
+            assertEquals(30, loaded.minute)
+
+            // broadcast تغییر منطقهٔ زمانی → کار یکتا دوباره زمان‌بندی می‌شود (نه دو کار)
+            wm.cancelUniqueWork(PracticeReminder.WORK_NAME).result.get()
+            ir.abacus.kids.reminder.ReminderTimeChangeReceiver()
+                .onReceive(context, android.content.Intent(android.content.Intent.ACTION_TIMEZONE_CHANGED))
+            val active = wm.getWorkInfosForUniqueWork(PracticeReminder.WORK_NAME).get()
+                .filter { it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.RUNNING }
+            assertEquals(1, active.size)
+
+            // متن اعلان عمومی است و نام کودک ندارد (صفحهٔ قفل)
+            val title = context.getString(ir.abacus.kids.R.string.reminder_notification_title)
+            val text = context.getString(ir.abacus.kids.R.string.reminder_notification_text)
+            assertFalse(title.contains("%") || text.contains("%"))
+        } finally {
+            PracticeReminder.save(context, ReminderSettings(enabled = false))
+            val left = wm.getWorkInfosForUniqueWork(PracticeReminder.WORK_NAME).get()
+            assertTrue(left.none { it.state == WorkInfo.State.ENQUEUED })
+        }
+    }
 }

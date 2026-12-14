@@ -1,37 +1,38 @@
-# گزارش پذیرش نهایی (FINAL-ACCEPTANCE-REPORT) — ۲۰۲۶-۱۲-۱۳
+# گزارش پذیرش نهایی (FINAL-ACCEPTANCE-REPORT) — ۲۰۲۶-۱۲-۱۴
 
-**حکم: تحویل نهایی انجام نشده است (NOT_ACCEPTED).** مراحل ۱ و ۲ (P0) انجام و با CI روی main تأیید شده‌اند. مرحلهٔ ۴ (انتشار) به دو دلیل BLOCKED است: Secrets امضا تعریف نشده‌اند و گوشی واقعی در دسترس نیست. بخش‌های مرحلهٔ ۳ (P1) هنوز شروع نشده‌اند و جزئیات آن‌ها در جدول زیر آمده است.
+**حکم: تحویل نهایی انجام نشده است (NOT_ACCEPTED).** عبارت‌های «تحویل کامل»، «آماده انتشار» و «تأیید نهایی» تا برقراری همهٔ شروط پذیرش به کار نمی‌روند.
 
-مبنای کد: main `fc2e1faf1f1e3bf8429f1375df6a1329515a425a` (پیش از ادغام همین PR مستندات). شواهد: Android CI #360 (run 49137254232) و Quality Gates #15 (run 49137254254) روی همین SHA.
+## مبنا (ثبت‌شده در ۲۰۲۶-۱۲-۱۴، ساعت تهران)
+- `main` = `fd73bab672905212d6b88179bf54b89217885e39` (PRهای #8 تا #13 ادغام‌شده در ۲۰۲۶-۱۲-۱۳).
+- شاخهٔ `feat/p1-hint-reminder-report` ([PR #14](https://github.com/aresmaeily2/UCMAS/pull/14)، باز، ادغام‌نشده): head پیش از ممیزی `f2bf8e02696180ce7d688c338db90b49764992b7`.
+- شواهد CI روی `f2bf8e0`: Android CI #372 (run 49238132659) و #373 (run 49238169780)، Quality Gates #29 (run 49238132620) و #30 (run 49238169783)، همه موفق. Run های commit ممیزی در توضیح PR #14 ثبت می‌شوند.
+- همهٔ شواهد دستگاهی **شبیه‌ساز** (pixel_5، API 30) است؛ هیچ آزمون گوشی واقعی انجام نشده است.
+
+## نقص‌هایی که ممیزی ۲۰۲۶-۱۲-۱۴ در PR #14 پیدا و اصلاح کرد
+| نقص | اثر | اصلاح | آزمون |
+|---|---|---|---|
+| `SHA256SUMS.txt` پس از افزودن فایل‌های PR #14 بازتولید نشده بود؛ گیت فقط در `release.yml` اجرا می‌شد | ساخت Release در گام اول شکست می‌خورد و PRها بدون کنترل هش ادغام می‌شدند | بازتولید کامل؛ `verify_sha256sums.py` اجباری در Quality Gates برای هر push و PR؛ `gen_sha256sums.py` | `test_verify_sha256sums.py`: ۵ سناریو (سالم، فایل ثبت‌نشده، هش نادرست، حذف از git، حذف از دیسک) |
+| بازهٔ یادآور: UI ۰۷:۰۰ تا ۲۰:۳۰، دامنه ساعت ۷ تا ۲۰ | ۲۰:۳۰ در دامنه «خارج از بازه» بود؛ مقدار خراب ذخیره‌شده بارگذاری می‌شد | یک قانون در `ReminderSettings` (init + `clamped` + `shifted`) | مرزهای ۰۷:۰۰/۰۶:۵۹/۲۰:۳۰/۲۰:۳۱ و clamp در `ReminderScheduleTest`؛ r03 روی شبیه‌ساز |
+| تغییر منطقهٔ زمانی/ساعت و ساعت تابستانی | تأخیر WorkManager مطلق است؛ یادآور ساعت اشتباه می‌آمد | `ReminderTimeChangeReceiver` و محاسبهٔ offset در زمان هدف | آزمون DST و تغییر منطقه (JVM)؛ r03 (broadcast) |
+| نردبان هانا، پلهٔ ۳: اگر مثال هم‌ریخت پیدا نمی‌شد، خود سؤال کودک حل می‌شد | لو رفتن جواب | بدون مثال، راهنمای بی‌جواب نمایش داده می‌شود | ماتریس ۹ دسته × ۴ پله روی ۱۲ مسئله |
+| جست‌وجوی مثال هم‌ریخت فقط تا ۹۹ | سؤال‌های سه‌رقمی مثال نمی‌گرفتند | جست‌وجو بر اساس تعداد رقم با سقف محاسبه | آزمون سه‌رقمی |
+
+## وضعیت بخش‌های دستور
+| بخش | وضعیت | شاهد / قدم بعدی |
+|---|---|---|
+| G54 یکپارچگی SHA256SUMS | VERIFIED پس از سبز شدن Quality Gates روی commit ممیزی | `tools/ci/*sha256sums*` |
+| G22 نردبان راهنمای هانا | IMPLEMENTED_NOT_VERIFIED (از VERIFIED پایین آمد) | ۱۶ آزمون JVM + h01 شبیه‌ساز؛ بازبینی SME و پایلوت کودک انجام نشده |
+| G27 گزارش هفتگی/ماهانه | IMPLEMENTED_NOT_VERIFIED | `ParentReportInstrumentedTest` روی Room واقعی؛ Share Sheet روی گوشی واقعی باقی است |
+| FR-14 / G20 یادآور | IMPLEMENTED_NOT_VERIFIED | r01 و r03 شبیه‌ساز؛ reboot، Doze و دیالوگ مجوز Android 13+ فقط روی گوشی واقعی |
+| FR-10 Sync | Local-only (صادقانه در UI) | Backend وجود ندارد |
+| G09/G11 گالری RTL | IMPLEMENTED_NOT_VERIFIED | ۸ رندر (۴ عرض × ۲ مقیاس فونت)؛ Golden/pixel-diff نیازمند ADR ابزار |
+| G13 / Issue #3 | OWNER_DECISION_REQUIRED | دو ابهام بدون تغییر ماند |
+| G23 آموزش تصویری، G55 استودیو چرتکه، High Contrast | NOT_STARTED | برنامهٔ بعدی پس از ادغام PR #14 |
+| G37 Download Manager | OWNER_DECISION_REQUIRED | بدون مجوز INTERNET و بدون CDN |
+| G17/G48 SME، G18 پایلوت | BLOCKED | نیازمند فرد واجد صلاحیت و رضایت والد |
+| G21 MASVS مستقل | NOT_STARTED / BLOCKED | بازبین بیرونی لازم است |
+| G01–G04، G53 گوشی واقعی | BLOCKED | `REAL-DEVICE-VALIDATION.md` |
+| G52 امضا و Release | BLOCKED | چهار Secret امضا تعریف نشده‌اند (`RELEASE-REPORT.md`) |
 
 ## موارد تأییدشدهٔ مالک (APPROVED_BY_OWNER، بدون تغییر)
-تصاویر و هویت بصری هانا، گویش و تلفظ و صدای فارسی، مدل سه‌بعدی هانا و مدل سه‌بعدی چرتکه. هیچ‌کدام بازطراحی یا بازتولید نشد و هیچ ایراد فنی در بارگذاری آن‌ها در CI دیده نشد.
-
-## کارهای انجام‌شده
-| کار | وضعیت قبل | فایل‌ها | SHA / PR | آزمون و Run | وضعیت نهایی |
-|---|---|---|---|---|---|
-| اصلاح L1 (۵ + ۲ = ۷) و مثال L5، ممیزی ۳۳ آیتم، ارتقای CurriculumValidator | خطای محتوایی P0 | `mvp_curriculum_v1.json`، `Curriculum.kt`، `CurriculumValidatorTest.kt`، `docs/reports/CURRICULUM-CONTENT-AUDIT.md` | `dbf35a1` → ادغام `307650a`، [PR #12](https://github.com/aresmaeily2/UCMAS/pull/12) | ۱۳ آزمون اعتبارسنج، شامل رگرسیون L1 و L5؛ Android CI #352 (run 49133099390)، و instrumentation سبز | VERIFIED (تأیید SME: BLOCKED) |
-| Guava 33.8.0-android | آسیب‌پذیر | `app/build.gradle.kts` | ادغام `e703452`، [PR #9](https://github.com/aresmaeily2/UCMAS/pull/9) | OSV: ۰ یافته (Quality Gates) | VERIFIED |
-| گیت‌های کیفیت و مسیر Release | NOT_STARTED | `quality-gates.yml`، `release.yml`، `tools/ci/*`، `MediaAllLessonsInstrumentedTest` | ادغام `5ed84f4`، [PR #10](https://github.com/aresmaeily2/UCMAS/pull/10) | Quality Gates #5 و #15 | VERIFIED (امضا: BLOCKED) |
-| حالت‌های Loading/Error/Retry | ناقص | `LoadState.kt`، `MainActivity.kt`، `HomeScreen.kt`، `ParentDashboardScreen.kt`، `LessonViewModel.kt` | ادغام `f59f04f`، [PR #8](https://github.com/aresmaeily2/UCMAS/pull/8) | Android CI #351 (run 49133096316)، و instrumentation سبز | IMPLEMENTED_NOT_VERIFIED (تزریق خطا روی دستگاه انجام نشده) |
-| شفافیت شکست آپلود در CI | پنهان | `android-ci.yml` | ادغام `fc2e1fa`، [PR #13](https://github.com/aresmaeily2/UCMAS/pull/13) | run 49133161219 (پس از اجرای مجدد flake شبیه‌ساز) | VERIFIED |
-| Gap Matrix (۵۶ ردیف) و گزارش‌ها | ناهمخوان با مخزن | `baseline/GAP-MATRIX.csv` و همین گزارش‌ها | [PR #11](https://github.com/aresmaeily2/UCMAS/pull/11) | — | VERIFIED |
-
-## مواردی که هنوز انجام نشده‌اند
-| بخش دستور | وضعیت | علت یا قدم بعدی |
-|---|---|---|
-| §۴ چرخش، Process Death برای PIN، Offline (آزمون‌های اختصاصی) | IMPLEMENTED_NOT_VERIFIED | این آزمون‌ها هنوز نوشته نشده‌اند؛ آزمون واقعی روی دستگاه BLOCKED است |
-| §۷.۱ Golden/Screenshot RTL در ۴ اندازه | NOT_STARTED | نیازمند ADR ابزار (Roborazzi/Paparazzi) |
-| §۷.۲ Issue #3 | OWNER_DECISION_REQUIRED | دو گزینه در GAP G13 ثبت شده؛ رفتار فعلی تغییر نکرد |
-| §۷.۳ TalkBack واقعی | BLOCKED | نیازمند گوشی واقعی |
-| §۸.۱ نردبان راهنمایی هانا بر اساس نوع خطا | NOT_STARTED | طراحی: طبقه‌بندی خطا از روی حرکت‌های AbacusEngine و ۴ پله |
-| §۸.۲ آزمون‌های مسیر تطبیقی | IMPLEMENTED_NOT_VERIFIED | AdaptiveEngine با ۱۱۲ آزمون domain؛ آزمون‌های جدید مرور و سطح‌بندی نوشته نشده‌اند |
-| §۸.۳ گزارش هفتگی و ماهانهٔ والد | NOT_STARTED | — |
-| §۹ FR-14 یادآور | NOT_STARTED | WorkManager در وابستگی‌ها هست؛ کد یادآور وجود ندارد |
-| §۹ FR-10 Sync | Local-only | Backend وجود ندارد؛ هیچ داده‌ای از دستگاه خارج نمی‌شود |
-| §۱۰ رمزنگاری DB و MASVS | OWNER_DECISION_REQUIRED / NOT_STARTED | `docs/security/SECURITY-REVIEW.md` §۶ |
-| §۱۱ گوشی واقعی | BLOCKED | `docs/reports/REAL-DEVICE-VALIDATION.md` |
-| §۱۲ APK/AAB امضاشده و Release | BLOCKED | `docs/reports/RELEASE-REPORT.md` |
-
-## یکپارچگی
-`SHA256SUMS.txt` در همین PR روی تمام فایل‌های ردیابی‌شده (به‌جز `*SHA256SUMS.txt`) دوباره ساخته شد.
+تصاویر و هویت بصری هانا، گویش و تلفظ و صدای فارسی، مدل سه‌بعدی هانا و مدل سه‌بعدی چرتکه. هیچ‌کدام تغییر نکرد.

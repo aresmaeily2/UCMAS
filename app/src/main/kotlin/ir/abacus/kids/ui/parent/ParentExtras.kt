@@ -268,7 +268,4 @@ fun ReminderSettingsSection() {
 }
 
 /** جابه‌جایی ۳۰ دقیقه‌ای، محدود به بازهٔ مناسب کودک (۰۷:۰۰ تا ۲۰:۳۰). */
-internal fun shift(s: ReminderSettings, deltaMinutes: Int): ReminderSettings {
-    val total = (s.hour * 60 + s.minute + deltaMinutes).coerceIn(7 * 60, 20 * 60 + 30)
-    return s.copy(hour = total / 60, minute = total % 60)
-}
+internal fun shift(s: ReminderSettings, deltaMinutes: Int): ReminderSettings = ReminderSettings.shifted(s, deltaMinutes)

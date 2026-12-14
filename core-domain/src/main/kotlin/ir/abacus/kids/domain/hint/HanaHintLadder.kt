@@ -133,13 +133,18 @@ object HanaHintLadder {
             HintLevel.SHORT -> HanaHint(category, level, title, withoutAnswer(shortText(category, problem), problem))
             HintLevel.DETAILED -> HanaHint(category, level, title, withoutAnswer(detailedText(category, problem), problem))
             HintLevel.WORKED_EXAMPLE -> {
-                val sibling = similarProblem(problem, seed) ?: problem
-                HanaHint(
-                    category, level, title,
-                    "بیا یک مثال شبیه را با هم حل کنیم: ${sibling.promptFa()} بعد خودت سؤال خودت را حل کن.",
-                    workedExample = sibling,
-                    workedStepsFa = workedSteps(sibling),
-                )
+                // هرگز خود سؤال کودک به‌عنوان «مثال» حل نمی‌شود (آن یعنی لو دادن جواب).
+                val sibling = similarProblem(problem, seed)
+                if (sibling == null) {
+                    HanaHint(category, level, title, withoutAnswer(detailedText(category, problem), problem))
+                } else {
+                    HanaHint(
+                        category, level, title,
+                        "بیا یک مثال شبیه را با هم حل کنیم: ${sibling.promptFa()} بعد خودت سؤال خودت را حل کن.",
+                        workedExample = sibling,
+                        workedStepsFa = workedSteps(sibling),
+                    )
+                }
             }
             HintLevel.SIMILAR_ITEM -> {
                 val worked = similarProblem(problem, seed)
@@ -208,14 +213,15 @@ object HanaHintLadder {
             }
         } else {
             val sig = problem.strategySignature()
-            val startDigits = problem.startNumber.toString().length
-            val opDigits = problem.operand.toString().length
-            val startRange = if (startDigits == 1) 0L..9L else 10L..99L
-            val opRange = if (opDigits == 1) 1L..9L else 10L..99L
-            for (s in startRange) for (o in opRange) {
+            val startRange = digitRange(problem.startNumber, allowZero = true)
+            val opRange = digitRange(problem.operand, allowZero = false)
+            var examined = 0
+            outer@ for (s in startRange) for (o in opRange) {
+                if (candidates.size >= MAX_CANDIDATES || examined >= MAX_EXAMINED) break@outer
                 if (s == problem.startNumber && o == problem.operand) continue
                 val p = HintProblem(s, o, problem.operationSymbol)
                 if (p.expected < 0 || p.expected > 99_999) continue
+                examined++
                 if (p.strategySignature() == sig) candidates += p
             }
         }
@@ -224,6 +230,18 @@ object HanaHintLadder {
         val start = Math.floorMod(seed * 7919 + 13, pool.size)
         return pool[start]
     }
+
+    /** همان تعداد رقم (برای ۱ رقمی: ۰ یا ۱ تا ۹). */
+    private fun digitRange(n: Long, allowZero: Boolean): LongRange {
+        val d = n.coerceAtLeast(0).toString().length
+        if (d == 1) return (if (allowZero) 0L else 1L)..9L
+        var lo = 1L
+        repeat(d - 1) { lo *= 10 }
+        return lo..(lo * 10 - 1)
+    }
+
+    private const val MAX_CANDIDATES = 400
+    private const val MAX_EXAMINED = 20_000
 
     private fun shortText(c: HintCategory, p: HintProblem): String = when (c) {
         HintCategory.COUNTING -> "خیلی نزدیکی! مهره‌های پایینیِ هر ستون را یکی‌یکی دوباره بشمار."

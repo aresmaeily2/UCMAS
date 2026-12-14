@@ -39,10 +39,11 @@ object PracticeReminder {
 
     fun load(context: Context): ReminderSettings {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        return ReminderSettings(
+        // قانون بازه فقط در ReminderSettings تعریف شده؛ مقدار خراب یا قدیمی هرگز خارج از بازه بارگذاری نمی‌شود.
+        return ReminderSettings.clamped(
             enabled = p.getBoolean("enabled", false),
-            hour = p.getInt("hour", 17).coerceIn(0, 23),
-            minute = p.getInt("minute", 0).coerceIn(0, 59),
+            hour = p.getInt("hour", 17),
+            minute = p.getInt("minute", 0),
         )
     }
 
@@ -77,7 +78,8 @@ object PracticeReminder {
             return
         }
         val now = System.currentTimeMillis()
-        val delay = ReminderSchedule.delayUntilNextMs(now, zoneOffsetMs(now), settings.hour, settings.minute)
+        // offset در لحظهٔ هدف هم لحاظ می‌شود (ساعت تابستانی).
+        val delay = ReminderSchedule.delayUntilNextMs(now, settings.hour, settings.minute) { zoneOffsetMs(it) }
         val request = OneTimeWorkRequestBuilder<PracticeReminderWorker>()
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
             .addTag(WORK_NAME)
@@ -125,6 +127,20 @@ object PracticeReminder {
         } catch (e: SecurityException) {
             android.util.Log.w("PracticeReminder", "notification permission revoked", e)
             false
+        }
+    }
+}
+
+/**
+ * تغییر منطقهٔ زمانی یا ساعت دستگاه: تأخیر WorkManager مطلق است، پس نوبت بعدی با ساعت محلی جدید
+ * دوباره محاسبه می‌شود. (راه‌اندازی مجدد دستگاه را خود WorkManager بازیابی می‌کند.)
+ * این دو broadcast جزو استثناهای مجاز broadcast ضمنی در Android 8+ هستند.
+ */
+class ReminderTimeChangeReceiver : android.content.BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED ->
+                PracticeReminder.reschedule(context.applicationContext)
         }
     }
 }
