@@ -138,7 +138,8 @@ class RtlGalleryInstrumentedTest {
             }
             // ۳) هدف لمسی دکمه‌ها ≥ ۴۸dp
             rule.onAllNodes(hasClickAction()).fetchSemanticsNodes().forEach { n ->
-                val hDp = n.boundsInRoot.height / density
+                // اندازهٔ چیدمان (نه بخشِ دیده‌شده در پنجره): در عرض ۳۲۰dp محتوا از ارتفاع صفحه بلندتر است و برش می‌خورد
+                val hDp = n.size.height / density
                 if (hDp + 0.5f < 48f) problems += "${c}: touch target ${"%.1f".format(hDp)}dp < 48dp"
             }
             val bmp = rule.onNodeWithTag("gallery_root").captureToImage().asAndroidBitmap()

@@ -126,8 +126,8 @@ object HanaHintLadder {
     fun hint(problem: HintProblem, category: HintCategory, level: HintLevel, seed: Int = 0): HanaHint {
         val title = "راهنمای هانا — گام ${fa(level.number.toLong())} از ۴: ${category.titleFa}"
         return when (level) {
-            HintLevel.SHORT -> HanaHint(category, level, title, shortText(category, problem))
-            HintLevel.DETAILED -> HanaHint(category, level, title, detailedText(category, problem))
+            HintLevel.SHORT -> HanaHint(category, level, title, withoutAnswer(shortText(category, problem), problem))
+            HintLevel.DETAILED -> HanaHint(category, level, title, withoutAnswer(detailedText(category, problem), problem))
             HintLevel.WORKED_EXAMPLE -> {
                 val sibling = similarProblem(problem, seed) ?: problem
                 HanaHint(
@@ -152,6 +152,19 @@ object HanaHintLadder {
             }
         }
     }
+
+    /**
+     * تضمین «پاسخ در پلهٔ ۱ و ۲ لو نمی‌رود»: اگر متن قاعده به‌طور اتفاقی همان عدد جواب را داشته باشد
+     * (مثلاً «مهرهٔ بالایی ۵ می‌ارزد» وقتی جواب ۵ است)، نسخهٔ بی‌عدد همان راهنما جایگزین می‌شود.
+     */
+    fun containsAnswer(text: String, problem: HintProblem): Boolean =
+        Regex("(?<![۰-۹0-9])${fa(problem.expected)}(?![۰-۹0-9])").containsMatchIn(text)
+
+    private fun withoutAnswer(text: String, problem: HintProblem): String =
+        if (!containsAnswer(text, problem)) text else NUMBER_FREE_HINT
+
+    private const val NUMBER_FREE_HINT =
+        "به ستون‌ها از راست نگاه کن: مهرهٔ بالایی ارزش بیشتری از هر مهرهٔ پایینی دارد. اول بگو کدام مهره‌ها لازم‌اند، بعد آن‌ها را آرام به خط وسط ببر."
 
     /** گام‌های حل یک سؤال از موتور چرتکه (برای ساختن: ستون‌به‌ستون). */
     fun workedSteps(problem: HintProblem): List<String> {

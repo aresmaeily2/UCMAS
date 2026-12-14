@@ -53,7 +53,7 @@ class HanaHintLadderTest {
 
     @Test
     fun `levels 1 and 2 never reveal the answer of the child's own item`() {
-        for (p in listOf(carry, borrow, five, build7, HintProblem(52, 38, "-"), HintProblem(27, 14, "+"))) {
+        for (p in listOf(carry, borrow, five, build7, HintProblem(0, 5, "BUILD"), HintProblem(0, 1, "BUILD"), HintProblem(4, 1, "+"), HintProblem(52, 38, "-"), HintProblem(27, 14, "+"))) {
             for (c in HintCategory.entries) {
                 for (level in listOf(HintLevel.SHORT, HintLevel.DETAILED)) {
                     val h = HanaHintLadder.hint(p, c, level)
