@@ -270,6 +270,12 @@
     <string name="period_needs_practice">نیازمند تمرین</string>
     <string name="period_share">اشتراک‌گذاری گزارش</string>
     <!-- FR-14: یادآور -->
+    <string name="cpa_title">سه گام یادگیری: لمس، تصویر، نماد</string>
+    <string name="cpa_start">شروع سه گام</string>
+    <string name="cpa_check">ساختم!</string>
+    <string name="cpa_skip">برویم مرحلهٔ بعد</string>
+    <string name="cpa_done">آفرین! هر سه گام این درس را انجام دادی. حالا تمرین‌ها را حل کن.</string>
+    <string name="cpa_concept_label">مفهوم %1$s از %2$s: %3$s</string>
     <string name="studio_title">استودیوی چرتکه</string>
     <string name="studio_subtitle">حرکت مهره‌ها را گام‌به‌گام ببین، دوباره پخش کن و چرتکه را بچرخان.</string>
     <string name="studio_open_button">استودیوی چرتکه</string>
