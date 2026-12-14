@@ -105,11 +105,9 @@ class AbacusStudioInstrumentedTest {
         rule.waitUntil(timeoutMillis = 20_000) { text("studio_step").contains(AbacusStudioScript.fa(script.lastIndex.toLong()) + " از") }
         assertTrue(text("studio_value").contains(AbacusStudioScript.fa(script.expected)))
         // پس از پایان، دکمه دوباره «پخش» است (توقف خودکار؛ بدون حلقهٔ بی‌پایان)
-        val playLabel = text("studio_play").ifEmpty {
-            rule.onNodeWithTag("studio_play", useUnmergedTree = false).fetchSemanticsNode().config
-                .getOrNull(SemanticsProperties.Text)?.joinToString("") ?: ""
-        }
-        assertEquals("پخش", playLabel)
+        // stateDescription روی همان گرهٔ دکمه (متن دکمه در گرهٔ فرزند است)
+        val state = rule.onNodeWithTag("studio_play").fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+        assertEquals("متوقف", state)
     }
 
     @Test
