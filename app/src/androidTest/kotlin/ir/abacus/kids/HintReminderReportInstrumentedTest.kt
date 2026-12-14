@@ -14,7 +14,6 @@ import ir.abacus.kids.ui.lesson.LessonPhase
 import ir.abacus.kids.ui.lesson.LessonViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,9 +64,8 @@ class HintReminderReportInstrumentedTest {
         val levels = mutableListOf<Int>()
         repeat(4) { i ->
             InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.requestHint() }
-            val h = vm.state.value.hanaHint
-            assertNotNull("راهنمای پلهٔ ${i + 1} ساخته نشد", h)
-            levels += h!!.level
+            val h = requireNotNull(vm.state.value.hanaHint) { "راهنمای پلهٔ ${i + 1} ساخته نشد" }
+            levels += h.level
             assertTrue(h.titleFa.contains("گام"))
             if (h.level <= 2) {
                 assertFalse(
