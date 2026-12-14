@@ -181,8 +181,14 @@ private fun UcmasAppRoot(repository: LearningRepository) {
                             onOpenJourney = { nav.navigate(AppScreen.Journey) },
                             onOpenSettings = { nav.navigate(AppScreen.Settings) },
                             onOpenParentSection = { nav.navigate(AppScreen.ParentGate) },
+                            onOpenStudio = { nav.navigate(AppScreen.Studio) },
                         )
                     }
+
+                    AppScreen.Studio -> ir.abacus.kids.ui.studio.AbacusStudioScreen(
+                        reduceMotion = profile?.reduceMotion ?: false,
+                        onBack = { nav.navigate(AppScreen.Home) },
+                    )
 
                     AppScreen.Lesson -> profile?.let { child ->
                         val vm: LessonViewModel = viewModel(
