@@ -140,7 +140,13 @@ class RtlGalleryInstrumentedTest {
             rule.onAllNodes(hasClickAction()).fetchSemanticsNodes().forEach { n ->
                 // اندازهٔ چیدمان (نه بخشِ دیده‌شده در پنجره): در عرض ۳۲۰dp محتوا از ارتفاع صفحه بلندتر است و برش می‌خورد
                 val hDp = n.size.height / density
-                if (hDp + 0.5f < 48f) problems += "${c}: touch target ${"%.1f".format(hDp)}dp < 48dp"
+                if (hDp + 0.5f < 48f) {
+                    val label = n.config.getOrNull(SemanticsProperties.Text)?.joinToString()
+                        ?: n.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
+                        ?: n.config.getOrNull(SemanticsProperties.TestTag) ?: "id=${n.id}"
+                    val w = n.size.width / density
+                    problems += "${c}: touch target ${"%.1f".format(w)}x${"%.1f".format(hDp)}dp < 48dp [$label] bounds=${n.boundsInRoot}"
+                }
             }
             val bmp = rule.onNodeWithTag("gallery_root").captureToImage().asAndroidBitmap()
             File(dir, "rtl-gallery-w${c.widthDp}-fs${(c.fontScale * 100).toInt()}.png").outputStream().use {
