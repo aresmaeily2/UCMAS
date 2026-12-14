@@ -410,6 +410,63 @@ val HighContrastTheme = UcmasThemeSpec(
     previewC = Color(0xFF0B7A4B),
 )
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Theme F′ — High Contrast Dark (۲۰۲۶-۱۲-۱۴) — نسخهٔ تیرهٔ حالت کنتراست بالا
+// فقط از طریق «حالت کنتراست بالا»ی والد و وقتی سیستم در حالت تیره است؛ در انتخاب‌گر شش‌گانه نیست.
+// متن سفید روی سیاه خالص؛ لهجه‌های روشن با متن سیاه؛ همهٔ جفت‌ها در HighContrastThemeTest سنجیده می‌شوند.
+// ─────────────────────────────────────────────────────────────────────────────
+val HighContrastDarkTheme = UcmasThemeSpec(
+    id = "high_contrast_dark",
+    labelFa = "کنتراست بالا (تیره)",
+    descriptionFa = "متن روشن روی زمینهٔ سیاه برای محیط کم‌نور",
+    isDark = true,
+    decoration = DecorationStyle.CONTRAST,
+    bgTop = Color(0xFF000000),
+    bgBottom = Color(0xFF000000),
+    decorA = Color(0xFFFFFFFF),
+    decorB = Color(0xFFFFFFFF),
+    decorC = Color(0xFFFFFFFF),
+    primary = Color(0xFFFFD60A),
+    onPrimary = Color(0xFF000000),
+    primarySoft = Color(0xFF2A2405),
+    secondary = Color(0xFF4FD1FF),
+    onSecondary = Color(0xFF000000),
+    secondarySoft = Color(0xFF062533),
+    tertiary = Color(0xFFFF8FA3),
+    onTertiary = Color(0xFF000000),
+    surface = Color(0xFF000000),
+    surfaceHigh = Color(0xFF121212),
+    surfaceBorder = Color(0xFFFFFFFF),
+    textPrimary = Color(0xFFFFFFFF),
+    textSecondary = Color(0xFFE6E6E6),
+    textFaint = Color(0xFFC8C8C8),
+    success = Color(0xFF5CE08A),
+    onSuccess = Color(0xFF000000),
+    successSoft = Color(0xFF0F2A1A),
+    error = Color(0xFFFF6B6B),
+    onError = Color(0xFF000000),
+    errorSoft = Color(0xFF2A0F0F),
+    warning = Color(0xFFFFC14D),
+    onWarning = Color(0xFF000000),
+    warningSoft = Color(0xFF2A1F05),
+    abacusFrame = Color(0xFFDDDDDD),
+    abacusFrameTop = Color(0xFFDDDDDD),
+    abacusRod = Color(0xFF9E9E9E),
+    abacusBeam = Color(0xFFFFFFFF),
+    abacusLabel = Color(0xFF000000),
+    heavenBead = Color(0xFFFFB000),
+    heavenBeadActive = Color(0xFFFFD60A),
+    earthBead = Color(0xFF3DDC97),
+    earthBeadActive = Color(0xFF7CFFB2),
+    mascotBody = Color(0xFF4FA3FF),
+    mascotBodyDark = Color(0xFF2B7BD6),
+    mascotBlush = Color(0xFFFFB3B3),
+    mascotSprout = Color(0xFF3DDC97),
+    previewA = Color(0xFFFFD60A),
+    previewB = Color(0xFFFFFFFF),
+    previewC = Color(0xFF4FD1FF),
+)
+
 /** شش تم کامل محصول (بند ۴ مأموریت) به ترتیب ارائه در انتخاب‌گر */
 val UcmasThemes: List<UcmasThemeSpec> = listOf(
     WonderGardenTheme,
@@ -425,6 +482,16 @@ val DefaultUcmasTheme: UcmasThemeSpec = WonderGardenTheme
 /** یافتن تم با شناسه ذخیره‌شده در پروفایل؛ مقدار ناشناخته → تم پیش‌فرض */
 fun themeById(id: String?): UcmasThemeSpec =
     UcmasThemes.firstOrNull { it.id == id } ?: DefaultUcmasTheme
+
+/**
+ * تم نهایی کل اپ (۲۰۲۶-۱۲-۱۴): «حالت کنتراست بالا»ی والد بر تم انتخابی کودک مقدم است؛
+ * در حالت تیرهٔ سیستم نسخهٔ تیره و در غیر این صورت نسخهٔ روشن. بدون این حالت، همان تم کودک.
+ */
+fun resolveThemeSpec(childThemeId: String?, highContrast: Boolean, systemDark: Boolean): UcmasThemeSpec = when {
+    !highContrast -> themeById(childThemeId)
+    systemDark -> HighContrastDarkTheme
+    else -> HighContrastTheme
+}
 
 /** تبدیل توکن‌های تم به طرح رنگ Material3 — همه نقش‌ها صریح از توکن‌های تم */
 fun UcmasThemeSpec.toColorScheme(): ColorScheme = lightColorScheme(
