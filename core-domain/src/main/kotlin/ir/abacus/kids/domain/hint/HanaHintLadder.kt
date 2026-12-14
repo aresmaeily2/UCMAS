@@ -52,9 +52,9 @@ data class HintProblem(val startNumber: Long, val operand: Long, val operationSy
         }
 
     fun promptFa(): String = when {
-        isBuild -> "عدد ${fa(operand)} را روی چرتکه بساز."
-        operationSymbol == "+" -> "${fa(startNumber)} + ${fa(operand)} را روی چرتکه حساب کن."
-        else -> "${fa(startNumber)} − ${fa(operand)} را روی چرتکه حساب کن."
+        isBuild -> "عدد ${HanaHintLadder.fa(operand)} را روی چرتکه بساز."
+        operationSymbol == "+" -> "${HanaHintLadder.fa(startNumber)} + ${HanaHintLadder.fa(operand)} را روی چرتکه حساب کن."
+        else -> "${HanaHintLadder.fa(startNumber)} − ${HanaHintLadder.fa(operand)} را روی چرتکه حساب کن."
     }
 }
 
