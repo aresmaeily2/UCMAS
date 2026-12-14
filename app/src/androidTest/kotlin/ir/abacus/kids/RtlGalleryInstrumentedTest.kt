@@ -82,21 +82,6 @@ class RtlGalleryInstrumentedTest {
                                     style = MaterialTheme.typography.titleLarge,
                                     modifier = Modifier.fillMaxWidth().testTag("prompt"),
                                 )
-                                InteractiveAbacusComposable(
-                                    state = AbacusState.fromNumber(7),
-                                    compact = config.widthDp < 360,
-                                    interactive = false,
-                                    fontScale = config.fontScale,
-                                )
-                                SoftCard(modifier = Modifier.fillMaxWidth()) {
-                                    Column(modifier = Modifier.padding(12.dp)) {
-                                        Text("راهنمای هانا — گام ۲ از ۴: قرض گرفتن از دهگان", style = MaterialTheme.typography.titleSmall)
-                                        Text(
-                                            "یک مهره از ستون دهگان بردار (یعنی ۱۰ تا کم کردی) و چون دوست بزرگِ ۴ عدد ۶ است، ۶ تا به ستون یکان اضافه کن.",
-                                            style = MaterialTheme.typography.bodyMedium,
-                                        )
-                                    }
-                                }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                                     UcmasGhostButton(text = "راهنما", onClick = {}, modifier = Modifier.weight(1f))
                                     UcmasGradientButton(text = "بررسی پاسخ", onClick = {}, modifier = Modifier.weight(1.8f))
@@ -107,6 +92,21 @@ class RtlGalleryInstrumentedTest {
                                     subtitle = "هر روز یک اعلان کوتاه برای تمرین با هانا.",
                                     checked = true,
                                     onCheckedChange = {},
+                                )
+                                SoftCard(modifier = Modifier.fillMaxWidth()) {
+                                    Column(modifier = Modifier.padding(12.dp)) {
+                                        Text("راهنمای هانا — گام ۲ از ۴: قرض گرفتن از دهگان", style = MaterialTheme.typography.titleSmall)
+                                        Text(
+                                            "یک مهره از ستون دهگان بردار (یعنی ۱۰ تا کم کردی) و چون دوست بزرگِ ۴ عدد ۶ است، ۶ تا به ستون یکان اضافه کن.",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                        )
+                                    }
+                                }
+                                InteractiveAbacusComposable(
+                                    state = AbacusState.fromNumber(7),
+                                    compact = config.widthDp < 360,
+                                    interactive = false,
+                                    fontScale = config.fontScale,
                                 )
                             }
                         }
@@ -137,7 +137,12 @@ class RtlGalleryInstrumentedTest {
                 }
             }
             // ۳) هدف لمسی دکمه‌ها ≥ ۴۸dp
-            rule.onAllNodes(hasClickAction()).fetchSemanticsNodes().forEach { n ->
+            // فقط گره‌های کاملاً داخل پنجره: در ۳۲۰dp/فونت بزرگ، انتهای محتوا از ارتفاع صفحه بیرون می‌زند و
+            // گره بریده‌شده اندازهٔ بریده گزارش می‌شود (شواهد run روی edc3af9) — این خطای چیدمان دکمه نیست.
+            val windowBottom = rule.onAllNodesFromRoot().maxOf { it.boundsInRoot.bottom }
+            rule.onAllNodes(hasClickAction()).fetchSemanticsNodes()
+                .filter { it.boundsInRoot.bottom < windowBottom - 1f && it.boundsInRoot.top > 0f }
+                .forEach { n ->
                 // اندازهٔ چیدمان (نه بخشِ دیده‌شده در پنجره): در عرض ۳۲۰dp محتوا از ارتفاع صفحه بلندتر است و برش می‌خورد
                 val hDp = n.size.height / density
                 if (hDp + 0.5f < 48f) {
