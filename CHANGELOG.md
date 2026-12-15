@@ -3,6 +3,12 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-15 (branch feat/g33-g38-g10-ui-tests)
+### Added
+- G33 FaultInjectionInstrumentedTest: Room failures injected behind a DAO proxy for root profile load, Home summary, Journey (real navigation), parent dashboard, period report and lesson; Persian error + retry, never fake onboarding, never a delete call, lesson retry recovers.
+- G38 VideoLifecycleInstrumentedTest (real ExoPlayer, bundled media): play/pause, rotation via state restoration keeps position and does not autoplay, background pauses, leaving releases the player, exactly one live player, Persian subtitles selected and toggled, Persian error without a player. LessonVideoScreen now keeps the playback position across recreation (rememberSaveable) and counts live players (LessonPlayerRegistry). Playback speed untouched (D8).
+- G10 TalkBackSemanticsInstrumentedTest: logical reading order for Persian, mixed Persian/Latin, math and digits; every bead has place, value and state; studio controls named and clickable with play state; CPA stage bar → concept → prompt, no answer spoken before the child responds; High Contrast switch is one Switch with title and state.
+
 ## [Unreleased] — 2026-12-15 (branch feat/g26-g34-cpa-help)
 ### Added
 - G26: PlacementPolicy (low-anxiety placement, used by LessonViewModel with unchanged behaviour), AdaptiveExplainer (why the next item was chosen), AdaptiveLearnerProfilesTest (weak/medium/strong children over six sessions), PlacementPolicyTest.

@@ -77,8 +77,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** internal (نه private) فقط تا آزمون تزریق خطای G33 بتواند ریشهٔ واقعی اپ را با repository خراب اجرا کند. */
 @Composable
-private fun UcmasAppRoot(repository: LearningRepository) {
+internal fun UcmasAppRoot(repository: LearningRepository) {
     val context = LocalContext.current
     val container = (context.applicationContext as UcmasApplication).container
     val scope = rememberCoroutineScope()

@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -233,8 +234,11 @@ private fun LessonVideoPlayer(ready: VideoResolution.Ready, lessonTitleFa: Strin
     val lifecycleOwner = LocalLifecycleOwner.current
 
     val player = remember(ready.entry.lessonId, ready.entry.version) {
-        ExoPlayer.Builder(context).build()
+        ExoPlayer.Builder(context).build().also { LessonPlayerRegistry.onCreated(it) }
     }
+    // G38 (۲۰۲۶-۱۲-۱۵): موقعیت پخش در چرخش صفحه/بازسازی اکتیویتی حفظ می‌شود؛ پس از بازگشت
+    // پخش خودکار شروع نمی‌شود (کودک خودش «پخش» را می‌زند). سرعت پخش تصمیم مالک است (D8) و تغییر نکرده.
+    var savedPositionMs by rememberSaveable(ready.entry.lessonId) { mutableLongStateOf(0L) }
     var isPlaying by remember { mutableStateOf(false) }
     var positionMs by remember { mutableLongStateOf(0L) }
     var durationMs by remember { mutableLongStateOf(ready.entry.durationMs) }
@@ -261,10 +265,12 @@ private fun LessonVideoPlayer(ready: VideoResolution.Ready, lessonTitleFa: Strin
             }
         }
         player.addListener(listener)
-        player.setMediaItem(item)
+        player.setMediaItem(item, savedPositionMs)
         player.prepare()
         onDispose {
+            savedPositionMs = player.currentPosition.coerceAtLeast(0L)
             player.removeListener(listener)
+            LessonPlayerRegistry.onReleased(player)
             player.release()
         }
     }
@@ -281,6 +287,7 @@ private fun LessonVideoPlayer(ready: VideoResolution.Ready, lessonTitleFa: Strin
     LaunchedEffect(player) {
         while (true) {
             positionMs = player.currentPosition.coerceAtLeast(0L)
+            savedPositionMs = positionMs
             delay(400)
         }
     }
@@ -567,4 +574,32 @@ internal fun Player.applyLessonTrackPreferences(subtitleLanguage: String) {
         .setPreferredTextLanguage(subtitleLanguage)
         .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
         .build()
+}
+
+/**
+ * G38 (۲۰۲۶-۱۲-۱۵): شمارندهٔ پخش‌کننده‌های زنده برای جلوگیری از پخش هم‌زمان و آزمون چرخهٔ عمر.
+ * فقط شمارش و ارجاع ضعیف؛ هیچ دادهٔ کودک نگه داشته نمی‌شود.
+ */
+internal object LessonPlayerRegistry {
+    private val live = java.util.concurrent.atomic.AtomicInteger(0)
+    private val maxSeen = java.util.concurrent.atomic.AtomicInteger(0)
+    @Volatile private var currentRef: java.lang.ref.WeakReference<Player>? = null
+
+    fun onCreated(p: Player) {
+        val n = live.incrementAndGet()
+        maxSeen.accumulateAndGet(n) { a, b -> maxOf(a, b) }
+        currentRef = java.lang.ref.WeakReference(p)
+    }
+
+    fun onReleased(p: Player) {
+        live.decrementAndGet()
+        if (currentRef?.get() === p) currentRef = null
+    }
+
+    val liveCount: Int get() = live.get()
+    val maxConcurrent: Int get() = maxSeen.get()
+    val current: Player? get() = currentRef?.get()
+
+    @androidx.annotation.VisibleForTesting
+    fun resetForTest() { maxSeen.set(live.get()) }
 }
