@@ -270,6 +270,9 @@
     <string name="period_needs_practice">نیازمند تمرین</string>
     <string name="period_share">اشتراک‌گذاری گزارش</string>
     <!-- FR-14: یادآور -->
+    <string name="high_contrast_title">دسترس‌پذیری دیداری</string>
+    <string name="high_contrast_switch">حالت کنتراست بالا</string>
+    <string name="high_contrast_switch_desc">همهٔ صفحه‌ها با رنگ‌های پرکنتراست نمایش داده می‌شوند؛ در حالت تیرهٔ گوشی، زمینه سیاه می‌شود.</string>
     <string name="reminder_title">یادآور تمرین</string>
     <string name="reminder_switch">یادآور روزانه</string>
     <string name="reminder_switch_desc">هر روز یک اعلان کوتاه برای تمرین با هانا (بدون نام کودک روی صفحهٔ قفل).</string>

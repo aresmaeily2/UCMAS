@@ -250,6 +250,10 @@ fun ParentDashboardScreen(
         Spacer(modifier = Modifier.height(20.dp))
         ReminderSettingsSection()
 
+        // دسترس‌پذیری: حالت کنتراست بالا (فقط والد)
+        Spacer(modifier = Modifier.height(20.dp))
+        HighContrastSection()
+
         Spacer(modifier = Modifier.height(20.dp))
         SectionHeader(icon = UcmasIcons.Download, title = stringResource(R.string.dashboard_data_management))
         // FR-10: وضعیت واقعی همگام‌سازی — فقط محلی؛ هیچ داده‌ای از گوشی خارج نمی‌شود

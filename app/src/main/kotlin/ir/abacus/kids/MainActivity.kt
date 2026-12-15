@@ -114,7 +114,13 @@ private fun UcmasAppRoot(repository: LearningRepository) {
     }
 
     // تم و مقیاس متن از پروفایل واقعی کودک؛ پیش از لود، تم پیش‌فرض برند
-    val themeSpec = themeById(profile?.themeId)
+    // حالت کنتراست بالای والد (بر تم کودک مقدم؛ روشن/تیره بر اساس حالت سیستم)
+    remember { ir.abacus.kids.ui.theme.HighContrastMode.init(context); true }
+    val themeSpec = ir.abacus.kids.ui.theme.resolveThemeSpec(
+        childThemeId = profile?.themeId,
+        highContrast = ir.abacus.kids.ui.theme.HighContrastMode.enabled.value,
+        systemDark = androidx.compose.foundation.isSystemInDarkTheme(),
+    )
     val fontScale = profile?.fontScale ?: 1.0f
 
     // PHASE 4 (P0-VISUAL-TRANSFORMATION): گذر صفحه‌ها فقط وقتی حرکت دارد که

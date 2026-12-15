@@ -192,6 +192,22 @@ private fun ReportLine(label: String, value: String) {
     }
 }
 
+/** کنتراست بالا (۲۰۲۶-۱۲-۱۴) — فقط در داشبورد والد؛ بر تم انتخابی کودک در همهٔ صفحه‌ها مقدم است. */
+@Composable
+fun HighContrastSection() {
+    val context = LocalContext.current
+    val on = ir.abacus.kids.ui.theme.HighContrastMode.enabled.value
+    SectionHeader(icon = UcmasIcons.Palette, title = stringResource(R.string.high_contrast_title))
+    UcmasSwitchRow(
+        icon = UcmasIcons.Palette,
+        title = stringResource(R.string.high_contrast_switch),
+        subtitle = stringResource(R.string.high_contrast_switch_desc),
+        checked = on,
+        onCheckedChange = { ir.abacus.kids.ui.theme.HighContrastMode.set(context, it) },
+        modifier = Modifier.testTag("high_contrast_switch"),
+    )
+}
+
 /** FR-14 — کارت یادآور روزانه (فقط در داشبورد والد، پشت PIN). */
 @Composable
 fun ReminderSettingsSection() {
