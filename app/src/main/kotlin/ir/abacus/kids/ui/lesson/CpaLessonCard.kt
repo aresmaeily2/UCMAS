@@ -166,6 +166,9 @@ fun CpaLessonCard(
             session.feedbackFa?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = spec.textSecondary, modifier = Modifier.testTag("cpa_feedback"))
             }
+            session.helpFa?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = spec.textPrimary, modifier = Modifier.testTag("cpa_help"))
+            }
             if (session.canSkip) {
                 UcmasGhostButton(text = stringResource(R.string.cpa_skip), onClick = { session.skip(); tick++ }, modifier = Modifier.fillMaxWidth().testTag("cpa_skip"))
             }

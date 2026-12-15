@@ -31,6 +31,18 @@ class CpaSession(val concepts: List<CpaConcept>) {
     val isDone: Boolean get() = stage == CpaStage.DONE
     val canSkip: Boolean get() = wrongAttempts >= MAX_WRONG_BEFORE_SKIP && stage != CpaStage.DONE
 
+    /**
+     * G23 (۲۰۲۶-۱۲-۱۵): پس از ۲ تلاش نادرست یک راهنمای محترمانهٔ «چطور فکر کنم» نشان داده می‌شود.
+     * عمداً هیچ رقمی ندارد تا هرگز جواب را لو ندهد؛ کودک می‌تواند دوباره امتحان کند یا بدون دیدن جواب جلو برود.
+     */
+    val helpFa: String?
+        get() = if (wrongAttempts < MAX_WRONG_BEFORE_SKIP) null else when (stage) {
+            CpaStage.CONCRETE -> "آرام و یکی‌یکی: اول تصمیم بگیر مهرهٔ بالایی لازم است یا نه، بعد مهره‌های پایینی را یکی‌یکی بشمار."
+            CpaStage.PICTORIAL -> "اول گروه‌های بزرگ تصویر را بشمار، بعد تکه‌های کوچک را؛ می‌توانی با انگشت روی تصویر بشماری."
+            CpaStage.ABSTRACT -> "به چرتکه‌ای که خودت ساختی فکر کن؛ همین رابطه را روی مهره‌ها انجام بده و نتیجه را بخوان."
+            CpaStage.DONE -> null
+        }
+
     /** مرحلهٔ عینی: آیا چرتکه همان عدد خواسته‌شده را نشان می‌دهد؟ */
     fun submitConcrete(abacus: AbacusState): Boolean {
         val c = current ?: return false
