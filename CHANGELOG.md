@@ -3,6 +3,11 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-14 (branch feat/abacus-studio, stacked on PR #16)
+### Added
+- G55 Abacus Studio (ADR-17): step-by-step bead moves from AbacusEngine with before/after values, play/pause, replay, reset, tilt/rotate and zoom within bounds, simple 2D view, TalkBack description; opened from Home.
+- AbacusStudioTest (JVM) and AbacusStudioInstrumentedTest (emulator, 4 widths).
+
 ## [Unreleased] — 2026-12-14 (branch feat/high-contrast-mode, stacked on PR #15)
 ### Added
 - High Contrast mode: parent-only switch in the dashboard; overrides the child's theme on every screen; light palette, plus a new dark palette when the phone is in dark mode; persisted on the device.

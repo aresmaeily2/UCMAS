@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -68,6 +69,7 @@ fun HomeScreen(
     onOpenJourney: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenParentSection: () -> Unit,
+    onOpenStudio: () -> Unit = {},
 ) {
     val spec = LocalUcmasSpec.current
     var summary by remember { mutableStateOf<ProgressSummary?>(null) }
@@ -297,6 +299,11 @@ fun HomeScreen(
                 text = stringResource(R.string.journey_open_button),
                 onClick = onOpenJourney,
                 modifier = Modifier.weight(1f),
+            )
+            UcmasGhostButton(
+                text = stringResource(R.string.studio_open_button),
+                onClick = onOpenStudio,
+                modifier = Modifier.weight(1f).testTag("home_open_studio"),
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
