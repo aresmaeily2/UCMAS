@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "curriculumVersion": "1.0.1-mvp",
   "locale": "fa",
   "authorApproval": {
@@ -64,6 +64,10 @@
         {"itemId": "ex_l0_3", "guided": false, "promptType": "BUILD_COMBINED", "promptFa": "عدد ۸ را در ستون یکان بساز.", "startNumber": 0, "operand": 8, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 8, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 3}]},
         {"itemId": "ex_l0_4", "guided": false, "promptType": "BUILD_COMBINED", "promptFa": "عدد ۶ را در ستون یکان بساز.", "startNumber": 0, "operand": 6, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 6, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}]},
         {"itemId": "ex_l0_5", "guided": false, "promptType": "BUILD_DIRECT", "promptFa": "عدد ۴ را در ستون یکان بساز.", "startNumber": 0, "operand": 4, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 4, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 4}]}
+      ],
+      "cpa": [
+        {"conceptId": "l0_c1", "titleFa": "مهرهٔ بالایی و مهره‌های پایینی", "concrete": {"promptFa": "روی چرتکه مهرهٔ بالایی را پایین بیاور و یک مهرهٔ پایینی را بالا ببر.", "number": 6}, "pictorial": {"model": "BEAD_VALUE", "a": 6, "b": 0, "op": "+", "questionFa": "این تصویر چند را نشان می‌دهد؟ بلوک بزرگ ۵ است و هر مربع کوچک یکی.", "options": [1, 6, 5], "answer": 6}, "abstract": {"left": 5, "op": "+", "right": 1, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [4, 6, 7], "answer": 6}},
+        {"conceptId": "l0_c2", "titleFa": "مهره‌های پایینی یکی‌یکی", "concrete": {"promptFa": "سه مهرهٔ پایینی را بالا ببر.", "number": 3}, "pictorial": {"model": "BEAD_VALUE", "a": 3, "b": 0, "op": "+", "questionFa": "این تصویر چند را نشان می‌دهد؟ بلوک بزرگ ۵ است و هر مربع کوچک یکی.", "options": [3, 8, 2], "answer": 3}, "abstract": {"left": 1, "op": "+", "right": 2, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [2, 3, 4], "answer": 3}}
       ]
     },
     {
@@ -90,6 +94,10 @@
         {"itemId": "ex_l1_3", "guided": true, "promptType": "BUILD_COUNT", "promptFa": "عدد ۹ را در ستون یکان بساز.", "startNumber": 0, "operand": 9, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 9, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 4}]},
         {"itemId": "ex_l1_4", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۵ را روی چرتکه نشان بده (فقط مهره بالایی).", "startNumber": 0, "operand": 5, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 5, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 0}]},
         {"itemId": "ex_l1_5", "guided": false, "promptType": "BUILD_COUNT", "promptFa": "عدد ۲ را در ستون یکان بساز.", "startNumber": 0, "operand": 2, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 2, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 2}]}
+      ],
+      "cpa": [
+        {"conceptId": "l1_c1", "titleFa": "شمردن مهره‌ها: ۵ و ۲", "concrete": {"promptFa": "عدد ۷ را روی چرتکه بساز.", "number": 7}, "pictorial": {"model": "BEAD_VALUE", "a": 7, "b": 0, "op": "+", "questionFa": "این تصویر چند را نشان می‌دهد؟ بلوک بزرگ ۵ است و هر مربع کوچک یکی.", "options": [2, 7, 6], "answer": 7}, "abstract": {"left": 5, "op": "+", "right": 2, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [3, 7, 8], "answer": 7}},
+        {"conceptId": "l1_c2", "titleFa": "فقط مهره‌های پایینی", "concrete": {"promptFa": "عدد ۴ را روی چرتکه بساز.", "number": 4}, "pictorial": {"model": "BEAD_VALUE", "a": 4, "b": 0, "op": "+", "questionFa": "این تصویر چند را نشان می‌دهد؟ بلوک بزرگ ۵ است و هر مربع کوچک یکی.", "options": [4, 9, 3], "answer": 4}, "abstract": {"left": 2, "op": "+", "right": 2, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [4, 5, 3], "answer": 4}}
       ]
     },
     {
@@ -117,6 +125,10 @@
         {"itemId": "ex_l2_3", "guided": false, "promptType": "BUILD_TWO_DIGIT", "promptFa": "عدد ۴۱ را بساز.", "startNumber": 0, "operand": 41, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 41, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 1}, {"rod": 1, "heaven": false, "earth": 4}]},
         {"itemId": "ex_l2_4", "guided": false, "promptType": "BUILD_THREE_DIGIT", "promptFa": "عدد ۱۳۲ را بساز.", "startNumber": 0, "operand": 132, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 132, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 2}, {"rod": 1, "heaven": false, "earth": 3}, {"rod": 2, "heaven": false, "earth": 1}]},
         {"itemId": "ex_l2_5", "guided": false, "promptType": "READ_TWO_DIGIT", "promptFa": "عدد ۹۰ را روی چرتکه نشان بده.", "startNumber": 0, "operand": 90, "operationSymbol": "BUILD", "requiresComplement": false, "expectedNumber": 90, "expectedBeads": [{"rod": 1, "heaven": true, "earth": 4}]}
+      ],
+      "cpa": [
+        {"conceptId": "l2_c1", "titleFa": "دهگان و یکان", "concrete": {"promptFa": "عدد ۲۳ را روی چرتکه بساز.", "number": 23}, "pictorial": {"model": "PLACE_VALUE", "a": 23, "b": 0, "op": "+", "questionFa": "میله‌ها دهگان‌اند و نقطه‌ها یکان. این تصویر چه عددی است؟", "options": [32, 23, 5], "answer": 23}, "abstract": {"left": 20, "op": "+", "right": 3, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [23, 5, 32], "answer": 23}},
+        {"conceptId": "l2_c2", "titleFa": "عدد با یکان صفر", "concrete": {"promptFa": "عدد ۴۰ را روی چرتکه بساز.", "number": 40}, "pictorial": {"model": "PLACE_VALUE", "a": 40, "b": 0, "op": "+", "questionFa": "میله‌ها دهگان‌اند و نقطه‌ها یکان. این تصویر چه عددی است؟", "options": [4, 40, 14], "answer": 40}, "abstract": {"left": 30, "op": "+", "right": 10, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [13, 31, 40], "answer": 40}}
       ]
     },
     {
@@ -143,6 +155,10 @@
         {"itemId": "ex_l3_3", "guided": false, "promptType": "ADD_COMP5_PLUS2", "promptFa": "حالا بدون راهنما: ۴ + ۲ را روی چرتکه حساب کن.", "startNumber": 4, "operand": 2, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 6, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}]},
         {"itemId": "ex_l3_4", "guided": false, "promptType": "ADD_COMP5_PLUS4", "promptFa": "حساب کن: ۳ + ۴ چند می‌شود؟", "startNumber": 3, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 7, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 2}]},
         {"itemId": "ex_l3_5", "guided": false, "promptType": "ADD_COMP5_TWO_DIGIT", "promptFa": "در دو ستون حساب کن: ۱۲ + ۴ چند می‌شود؟", "startNumber": 12, "operand": 4, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 16, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}, {"rod": 1, "heaven": false, "earth": 1}]}
+      ],
+      "cpa": [
+        {"conceptId": "l3_c1", "titleFa": "دوست کوچک ۱", "concrete": {"promptFa": "عدد ۵ را روی چرتکه بساز.", "number": 5}, "pictorial": {"model": "FIVE_FRIENDS", "a": 1, "b": 0, "op": "+", "questionFa": "نوار پنج‌تایی دو تکه است. تکهٔ رنگی یکی است؛ تکهٔ دیگر چند است؟", "options": [3, 4, 6], "answer": 4}, "abstract": {"left": 5, "op": "-", "right": 1, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [4, 6, 3], "answer": 4}},
+        {"conceptId": "l3_c2", "titleFa": "دوست کوچک ۳", "concrete": {"promptFa": "عدد ۳ را روی چرتکه بساز.", "number": 3}, "pictorial": {"model": "FIVE_FRIENDS", "a": 3, "b": 0, "op": "+", "questionFa": "نوار پنج‌تایی دو تکه است. تکهٔ رنگی را بشمار؛ تکهٔ دیگر چند است؟", "options": [2, 1, 8], "answer": 2}, "abstract": {"left": 5, "op": "-", "right": 3, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [2, 8, 1], "answer": 2}}
       ]
     },
     {
@@ -170,6 +186,10 @@
         {"itemId": "ex_l4_3", "guided": false, "promptType": "ADD_SIMPLE", "promptFa": "۳۴ + ۱۵ را در دو ستون حساب کن.", "startNumber": 34, "operand": 15, "operationSymbol": "+", "requiresComplement": false, "expectedNumber": 49, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 4}, {"rod": 1, "heaven": false, "earth": 4}]},
         {"itemId": "ex_l4_4", "guided": false, "promptType": "ADD_CARRY", "promptFa": "۸ + ۸ را حساب کن.", "startNumber": 8, "operand": 8, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 16, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 1}, {"rod": 1, "heaven": false, "earth": 1}]},
         {"itemId": "ex_l4_5", "guided": false, "promptType": "ADD_CARRY_TWO_DIGIT", "promptFa": "۲۷ + ۱۴ را حساب کن.", "startNumber": 27, "operand": 14, "operationSymbol": "+", "requiresComplement": true, "expectedNumber": 41, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 1}, {"rod": 1, "heaven": false, "earth": 4}]}
+      ],
+      "cpa": [
+        {"conceptId": "l4_c1", "titleFa": "دوست بزرگ ۸", "concrete": {"promptFa": "عدد ۸ را روی چرتکه بساز.", "number": 8}, "pictorial": {"model": "TEN_FRIENDS", "a": 8, "b": 0, "op": "+", "questionFa": "قاب ده‌تایی را ببین. چند خانهٔ خالی مانده است؟", "options": [2, 3, 18], "answer": 2}, "abstract": {"left": 8, "op": "+", "right": 2, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [10, 11, 6], "answer": 10}},
+        {"conceptId": "l4_c2", "titleFa": "جمع با انتقال: ۸ + ۵", "concrete": {"promptFa": "عدد ۸ را روی چرتکه بساز؛ بعد روی محور اعداد پرش را ببین.", "number": 8}, "pictorial": {"model": "NUMBER_JUMP", "a": 8, "b": 5, "op": "+", "questionFa": "از ۸ پنج خانه جلو پریدیم. به کجا رسیدیم؟", "options": [12, 13, 3], "answer": 13}, "abstract": {"left": 8, "op": "+", "right": 5, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [3, 13, 14], "answer": 13}}
       ]
     },
     {
@@ -198,6 +218,10 @@
         {"itemId": "ex_l5_3", "guided": false, "promptType": "SUB_SIMPLE", "promptFa": "۲۳ − ۱۱ را در دو ستون حساب کن.", "startNumber": 23, "operand": 11, "operationSymbol": "-", "requiresComplement": false, "expectedNumber": 12, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 2}, {"rod": 1, "heaven": false, "earth": 1}]},
         {"itemId": "ex_l5_4", "guided": false, "promptType": "SUB_BORROW", "promptFa": "۴۰ − ۱۵ را حساب کن.", "startNumber": 40, "operand": 15, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 25, "expectedBeads": [{"rod": 0, "heaven": true, "earth": 0}, {"rod": 1, "heaven": false, "earth": 2}]},
         {"itemId": "ex_l5_5", "guided": false, "promptType": "SUB_BORROW_TWO_DIGIT", "promptFa": "۵۲ − ۳۸ را حساب کن.", "startNumber": 52, "operand": 38, "operationSymbol": "-", "requiresComplement": true, "expectedNumber": 14, "expectedBeads": [{"rod": 0, "heaven": false, "earth": 4}, {"rod": 1, "heaven": false, "earth": 1}]}
+      ],
+      "cpa": [
+        {"conceptId": "l5_c1", "titleFa": "تفریق با قرض: ۱۱ − ۴", "concrete": {"promptFa": "عدد ۱۱ را روی چرتکه بساز.", "number": 11}, "pictorial": {"model": "NUMBER_JUMP", "a": 11, "b": 4, "op": "-", "questionFa": "از ۱۱ چهار خانه عقب رفتیم. به کجا رسیدیم؟", "options": [7, 15, 8], "answer": 7}, "abstract": {"left": 11, "op": "-", "right": 4, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [15, 7, 6], "answer": 7}},
+        {"conceptId": "l5_c2", "titleFa": "دوست بزرگ ۴", "concrete": {"promptFa": "عدد ۴ را روی چرتکه بساز.", "number": 4}, "pictorial": {"model": "TEN_FRIENDS", "a": 4, "b": 0, "op": "+", "questionFa": "قاب ده‌تایی را ببین. چند خانهٔ خالی مانده است؟", "options": [6, 4, 5], "answer": 6}, "abstract": {"left": 10, "op": "-", "right": 4, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [6, 14, 5], "answer": 6}}
       ]
     }
   ]

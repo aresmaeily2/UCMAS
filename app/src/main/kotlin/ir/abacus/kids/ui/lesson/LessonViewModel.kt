@@ -90,6 +90,8 @@ data class LessonUiState(
     val infoMessageFa: String? = null,
     /** شناسهٔ درس جاری در curriculum (مثلاً lesson_l0_v1)؛ در فاز تشخیصی خالی است (WS4: کلید ویدئوی درس). */
     val lessonId: String = "",
+    /** G23: مفاهیم سه‌مرحله‌ای درس جاری (عینی ← تصویری ← نمادین). */
+    val cpaConcepts: List<ir.abacus.kids.domain.curriculum.CpaConcept> = emptyList(),
 )
 
 /** پارامترهای عملیاتی یک سؤال (تمرین یا تشخیصی) */
@@ -252,10 +254,12 @@ class LessonViewModel(
                 infoMessageFa = "محتوای این مرحله در نسخه اولیه هنوز منتشر نشده است؛ تمرین‌های مرحله فعلی برای تثبیت ادامه دارد.",
                 feedback = null,
                 lessonId = "",
+                cpaConcepts = emptyList(),
             )
             return
         }
         currentLesson = lesson
+        _state.value = _state.value.copy(cpaConcepts = lesson.cpa)
         exerciseIndex = 0
         beginExercise(lesson)
     }

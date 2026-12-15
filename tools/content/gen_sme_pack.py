@@ -26,6 +26,13 @@ for l in d['lessons']:
     o.append('| شناسه | نوع | راهنمایی‌شده | متن پرسش | پاسخ درست | چیدمان مهره | نظر SME |\n|---|---|---|---|---|---|---|')
     for x in l['exercises']:
         o.append(f"| {x['itemId']} | {x['promptType']} | {'بله' if x.get('guided') else 'خیر'} | {x['promptFa']} | {str(x['expectedNumber']).translate(FA)} | {beads(x.get('expectedBeads', []))} | |")
+    if l.get('cpa'):
+        o.append('\n**سه گام (لمس ← تصویر ← نماد، G23)**\n')
+        o.append('| مفهوم | لمس (روی چرتکه) | تصویر (مدل و پرسش) | پاسخ تصویر | نماد | پاسخ نماد | نظر SME |\n|---|---|---|---|---|---|---|')
+        for c in l['cpa']:
+            p, x = c['pictorial'], c['abstract']
+            sym = '+' if x['op'] == '+' else '−'
+            o.append(f"| {c['titleFa']} | {c['concrete']['promptFa']} | {p['model']}: {p['questionFa']} | {str(p['answer']).translate(FA)} | {str(x['left']).translate(FA)} {sym} {str(x['right']).translate(FA)} = ؟ | {str(x['answer']).translate(FA)} | |")
 o.append('\n## ۳. راهنمایی‌های هانا (پله ۱ و ۲؛ متن قالب‌ها)\nپله ۳ مثال هم‌ریخت با گام‌های موتور چرتکه است و پله ۴ یک تمرین مشابه با عددهای دیگر. در پله ۱ و ۲ اگر متن به‌طور اتفاقی عدد جواب را داشته باشد، این جمله جایگزین می‌شود: «' + re.search(r'NUMBER_FREE_HINT =\s*"([^"]+)"', src).group(1) + '»\n')
 for name, title in [('shortText', 'پله ۱ (کوتاه)'), ('detailedText', 'پله ۲ (دقیق‌تر)')]:
     o.append(f'### {title}\n| دسته | متن | نظر SME |\n|---|---|---|')

@@ -695,6 +695,15 @@ private fun LessonDetailsArea(
             )
         }
 
+        // G23: سه گام لمس ← تصویر ← نماد (بسته تا کودک «شروع سه گام» را بزند؛ انتهای ناحیهٔ جزئیات تا جای دکمه‌ها و بازخورد جابه‌جا نشود)
+        if (state.phase is LessonPhase.Exercising && state.cpaConcepts.isNotEmpty()) {
+            CpaLessonCard(
+                lessonId = state.lessonId,
+                concepts = state.cpaConcepts,
+                reduceMotion = reduceMotion,
+            )
+        }
+
         Spacer(modifier = Modifier.height(8.dp))
     }
 }

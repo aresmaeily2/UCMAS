@@ -29,7 +29,7 @@ class CurriculumValidatorTest {
             "اعتبارسنجی محتوا شکست خورد:\n" + result.errors.joinToString("\n") { "- $it" },
             result.isValid,
         )
-        assertEquals(1, curriculum.schemaVersion)
+        assertEquals(2, curriculum.schemaVersion)
         assertEquals("fa", curriculum.locale)
         assertEquals("1.0.1-mvp", curriculum.curriculumVersion)
     }

@@ -3,6 +3,11 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-14 (branch feat/cpa-pictorial, stacked on PR #17)
+### Added
+- G23 Concrete → Pictorial → Abstract: curriculum schemaVersion 2 with 12 concepts (2 per lesson), five Compose-drawn picture models, validated at app load and in tests; lesson card with a visible 3-stage bar; the answer is never shown before the child responds; skip after two wrong tries.
+- docs/education/CPA-CONTENT-MAP.md; SME pack now includes the CPA content.
+
 ## [Unreleased] — 2026-12-14 (branch feat/abacus-studio, stacked on PR #16)
 ### Added
 - G55 Abacus Studio (ADR-17): step-by-step bead moves from AbacusEngine with before/after values, play/pause, replay, reset, tilt/rotate and zoom within bounds, simple 2D view, TalkBack description; opened from Home.

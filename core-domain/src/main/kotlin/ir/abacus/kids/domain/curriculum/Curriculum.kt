@@ -62,6 +62,8 @@ data class Lesson(
     @SerialName("estimatedDurationMinutes") val estimatedDurationMinutes: Int,
     @SerialName("workedExample") val workedExample: WorkedExample,
     @SerialName("exercises") val exercises: List<Exercise>,
+    /** G23 (schemaVersion 2): مفاهیم سه‌مرحله‌ای عینی ← تصویری ← نمادین. */
+    @SerialName("cpa") val cpa: List<CpaConcept> = emptyList(),
 )
 
 @Serializable
@@ -91,6 +93,108 @@ data class Exercise(
     @SerialName("expectedBeads") val expectedBeads: List<RodSpec> = emptyList(),
 )
 
+/** G23 — یک مفهوم با سه مرحلهٔ Concrete → Pictorial → Abstract. */
+@Serializable
+data class CpaConcept(
+    @SerialName("conceptId") val conceptId: String,
+    @SerialName("titleFa") val titleFa: String,
+    @SerialName("concrete") val concrete: CpaConcrete,
+    @SerialName("pictorial") val pictorial: CpaPictorial,
+    @SerialName("abstract") val abstractStage: CpaAbstract,
+)
+
+/** عینی: کودک عدد را خودش روی چرتکه می‌سازد. */
+@Serializable
+data class CpaConcrete(
+    @SerialName("promptFa") val promptFa: String,
+    @SerialName("number") val number: Long,
+)
+
+/**
+ * تصویری: مدل دیداری بدون مهره (رسم Canvas، بدون دارایی جدید).
+ * مدل‌ها: BEAD_VALUE (بلوک ۵ + واحدها)، PLACE_VALUE (میلهٔ ده‌تایی + نقطهٔ یکی)، FIVE_FRIENDS (نوار ۵ تقسیم‌شده)،
+ * TEN_FRIENDS (قاب ده‌تایی)، NUMBER_JUMP (پرش روی محور اعداد).
+ */
+@Serializable
+data class CpaPictorial(
+    @SerialName("model") val model: String,
+    @SerialName("a") val a: Long,
+    @SerialName("b") val b: Long = 0,
+    @SerialName("op") val op: String = "+",
+    @SerialName("questionFa") val questionFa: String,
+    @SerialName("options") val options: List<Long>,
+    @SerialName("answer") val answer: Long,
+)
+
+/** نمادین: رابطهٔ ریاضی left op right = ؟ */
+@Serializable
+data class CpaAbstract(
+    @SerialName("left") val left: Long,
+    @SerialName("op") val op: String,
+    @SerialName("right") val right: Long,
+    @SerialName("questionFa") val questionFa: String,
+    @SerialName("options") val options: List<Long>,
+    @SerialName("answer") val answer: Long,
+)
+
+object CpaRules {
+    val MODELS = setOf("BEAD_VALUE", "PLACE_VALUE", "FIVE_FRIENDS", "TEN_FRIENDS", "NUMBER_JUMP")
+
+    /** پاسخ درست مدل تصویری از روی خود مدل (منبع حقیقت؛ پاسخ ثبت‌شده باید با آن برابر باشد). */
+    fun pictorialAnswer(p: CpaPictorial): Long? = when (p.model) {
+        "BEAD_VALUE" -> p.a.takeIf { it in 0..9 }
+        "PLACE_VALUE" -> p.a.takeIf { it in 0..99 }
+        "FIVE_FRIENDS" -> p.a.takeIf { it in 1..4 }?.let { 5 - it }
+        "TEN_FRIENDS" -> p.a.takeIf { it in 1..9 }?.let { 10 - it }
+        "NUMBER_JUMP" -> when (p.op) { "+" -> p.a + p.b; "-" -> p.a - p.b; else -> null }?.takeIf { it >= 0 }
+        else -> null
+    }
+
+    fun abstractAnswer(x: CpaAbstract): Long? = when (x.op) {
+        "+" -> x.left + x.right
+        "-" -> (x.left - x.right).takeIf { it >= 0 }
+        else -> null
+    }
+
+    private const val PERSIAN = "۰۱۲۳۴۵۶۷۸۹"
+    fun fa(n: Long): String = n.toString().map { if (it.isDigit()) PERSIAN[it - '0'] else it }.joinToString("")
+
+    /** متن معادله برای نمایش؛ جواب هرگز در آن نیست. */
+    fun equationFa(x: CpaAbstract): String = "${fa(x.left)} ${if (x.op == "+") "+" else "−"} ${fa(x.right)} = ؟"
+
+    fun containsNumber(text: String, n: Long): Boolean =
+        Regex("(?<![۰-۹0-9])${fa(n)}(?![۰-۹0-9])").containsMatchIn(text) ||
+            Regex("(?<![0-9۰-۹])$n(?![0-9۰-۹])").containsMatchIn(text)
+
+    fun validate(lessonId: String, c: CpaConcept, errors: MutableList<String>) {
+        val id = "$lessonId/${c.conceptId}"
+        if (c.titleFa.isBlank()) errors.add("CPA $id: عنوان خالی")
+        if (c.concrete.promptFa.isBlank()) errors.add("CPA $id: متن مرحلهٔ عینی خالی")
+        if (runCatching { AbacusState.fromNumber(c.concrete.number) }.isFailure) errors.add("CPA $id: عدد عینی خارج از چرتکه")
+        val p = c.pictorial
+        if (p.model !in MODELS) errors.add("CPA $id: مدل تصویری ناشناخته ${p.model}")
+        val pa = pictorialAnswer(p)
+        if (pa == null || pa != p.answer) errors.add("CPA $id: پاسخ تصویری ${p.answer} با مدل (${pa}) برابر نیست")
+        checkOptions(id, "تصویری", p.options, p.answer, errors)
+        if (containsNumber(p.questionFa, p.answer)) errors.add("CPA $id: پرسش تصویری جواب را لو می‌دهد")
+        val x = c.abstractStage
+        val xa = abstractAnswer(x)
+        if (xa == null || xa != x.answer) errors.add("CPA $id: پاسخ نمادین ${x.answer} با رابطه (${xa}) برابر نیست")
+        checkOptions(id, "نمادین", x.options, x.answer, errors)
+        if (containsNumber(x.questionFa, x.answer)) errors.add("CPA $id: پرسش نمادین جواب را لو می‌دهد")
+        if (containsNumber(c.concrete.promptFa, p.answer) && p.answer != c.concrete.number) {
+            errors.add("CPA $id: متن مرحلهٔ عینی جواب مرحلهٔ تصویری را پیش از آن نشان می‌دهد")
+        }
+    }
+
+    private fun checkOptions(id: String, stage: String, options: List<Long>, answer: Long, errors: MutableList<String>) {
+        if (options.size !in 2..4) errors.add("CPA $id: گزینه‌های $stage باید ۲ تا ۴ باشد")
+        if (options.toSet().size != options.size) errors.add("CPA $id: گزینهٔ تکراری در $stage")
+        if (answer !in options) errors.add("CPA $id: جواب $stage در گزینه‌ها نیست")
+        if (options.any { it < 0 }) errors.add("CPA $id: گزینهٔ منفی در $stage")
+    }
+}
+
 data class CurriculumValidationResult(
     val errors: List<String>,
     val checkedExercises: Int,
@@ -112,7 +216,7 @@ object CurriculumValidator {
         val errors = mutableListOf<String>()
         val knownSkillCodes = SkillId.entries.map { it.code }.toSet()
 
-        if (curriculum.schemaVersion != 1) {
+        if (curriculum.schemaVersion !in 1..2) {
             errors.add("schemaVersion پشتیبانی‌نشده: ${curriculum.schemaVersion}")
         }
         if (curriculum.locale != "fa") {
@@ -163,6 +267,13 @@ object CurriculumValidator {
             if (lesson.workedExample.stepsFa.isEmpty()) errors.add("مثال حل‌شده درس ${lesson.id} خالی است.")
             validateWorkedExample(lesson.id, lesson.workedExample, errors)
             if (lesson.exercises.isEmpty()) errors.add("درس ${lesson.id} فاقد تمرین است.")
+            // G23: از schemaVersion 2 هر درس دستکم یک مفهوم سه‌مرحله‌ای دارد
+            if (curriculum.schemaVersion >= 2 && lesson.cpa.isEmpty()) errors.add("درس ${lesson.id} مفهوم سه‌مرحله‌ای (cpa) ندارد.")
+            val seenConcepts = mutableSetOf<String>()
+            for (c in lesson.cpa) {
+                if (!seenConcepts.add(c.conceptId)) errors.add("مفهوم تکراری ${c.conceptId} در ${lesson.id}")
+                CpaRules.validate(lesson.id, c, errors)
+            }
 
             for (exercise in lesson.exercises) {
                 if (exercise.itemId in seenExerciseIds) errors.add("تمرین تکراری: ${exercise.itemId}")
