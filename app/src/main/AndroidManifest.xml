@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- FR-14: اعلان یادآور تمرین (Android 13+ در زمان روشن‌کردن یادآور توسط والد درخواست می‌شود). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:name=".UcmasApplication"
         android:allowBackup="false"
@@ -33,6 +36,16 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/export_paths" />
         </provider>
+
+        <!-- FR-14: تغییر منطقهٔ زمانی/ساعت → محاسبهٔ دوبارهٔ نوبت یادآور. exported=false؛ این broadcastها را فقط سیستم می‌فرستد. -->
+        <receiver
+            android:name=".reminder.ReminderTimeChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

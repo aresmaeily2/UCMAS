@@ -1,5 +1,9 @@
 package ir.abacus.kids.ui.lesson
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -521,14 +525,21 @@ private fun LessonDetailsArea(
             )
         }
 
-        if (state.guidedSteps.isNotEmpty()) {
+        // G22: کارت راهنمای هانا (نردبان چهارپله‌ای بر اساس نوع خطا)
+        val hint = state.hanaHint
+        if (hint != null || state.guidedSteps.isNotEmpty()) {
             SoftCard(
                 color = spec.successSoft,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 8.dp),
+                    .padding(top = 8.dp)
+                    .testTag("hana_hint_card"),
             ) {
-                Column(modifier = Modifier.padding(12.dp)) {
+                Column(
+                    modifier = Modifier
+                        .padding(12.dp)
+                        .semantics(mergeDescendants = false) { liveRegion = LiveRegionMode.Polite },
+                ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         androidx.compose.material3.Icon(
                             imageVector = UcmasIcons.Sparkle,
@@ -538,9 +549,18 @@ private fun LessonDetailsArea(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            stringResource(R.string.lesson_steps_title),
+                            hint?.titleFa ?: stringResource(R.string.lesson_steps_title),
                             style = MaterialTheme.typography.titleSmall,
                             color = spec.textPrimary,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                    }
+                    hint?.let {
+                        Text(
+                            text = it.bodyFa,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = spec.textSecondary,
+                            modifier = Modifier.padding(top = 4.dp),
                         )
                     }
                     state.guidedSteps.forEachIndexed { i, step ->
@@ -549,6 +569,17 @@ private fun LessonDetailsArea(
                             style = MaterialTheme.typography.bodyMedium,
                             color = spec.textSecondary,
                             modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                    if (hint?.similarPromptFa != null) {
+                        UcmasGhostButton(
+                            text = stringResource(R.string.lesson_similar_button),
+                            onClick = viewModel::startSimilarItem,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp)
+                                .testTag("hana_similar_button"),
+                            fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
                         )
                     }
                 }

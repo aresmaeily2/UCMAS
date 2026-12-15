@@ -26,6 +26,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Gate 12 self-test (SHA256SUMS gate fails on unlisted / wrong-hash / deleted file)
+        run: python3 tools/ci/test_verify_sha256sums.py
+
+      - name: Gate 12 — SHA-256 of every tracked file (SHA256SUMS.txt), mandatory on every push/PR
+        run: python3 tools/ci/verify_sha256sums.py
+
       - name: RTL guard (issue #3 regression, static)
         run: python3 tools/ci/rtl_guard.py
 

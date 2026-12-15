@@ -32,6 +32,7 @@
     <string name="lesson_steps_title">راهنمای گام‌به‌گام:</string>
     <string name="lesson_step_item">گام %1$s: %2$s</string>
     <string name="lesson_hint_button">راهنما</string>
+    <string name="lesson_similar_button">تمرین مشابه را حل می‌کنم</string>
     <string name="lesson_check_answer">بررسی پاسخ</string>
     <string name="lesson_retry">تلاش دوباره</string>
     <string name="lesson_continue">ادامه</string>
@@ -248,4 +249,42 @@
     <string name="voice_fallback_gentle">صدای فارسی روی این دستگاه پیدا نشد؛ نگران نباش، همه‌چیز را برایت می‌نویسیم.</string>
     <string name="voice_fallback_gentle_disabled">راهنمای صوتی خاموش است؛ همه‌چیز را برایت می‌نویسیم.</string>
     <string name="voice_fallback_written">صورت نوشتاری: %1$s</string>
+    <!-- G27: گزارش هفتگی/ماهانه -->
+    <string name="period_report_title">گزارش دوره‌ای</string>
+    <string name="period_weekly">هفتگی</string>
+    <string name="period_monthly">ماهانه</string>
+    <string name="period_no_data">در این دوره هنوز تمرینی ثبت نشده است.</string>
+    <string name="period_minutes">زمان یادگیری</string>
+    <string name="period_minutes_value">%1$s دقیقه</string>
+    <string name="period_sessions">تعداد جلسه‌ها</string>
+    <string name="period_active_days">روزهای فعال</string>
+    <string name="period_streak">استمرار فعلی</string>
+    <string name="period_days_value">%1$s روز</string>
+    <string name="period_attempts">تعداد تمرین‌ها</string>
+    <string name="period_accuracy">دقت</string>
+    <string name="period_independent">حل بدون راهنما</string>
+    <string name="period_delta">تغییر دقت نسبت به دورهٔ قبل</string>
+    <string name="period_skills">تسلط هر مهارت</string>
+    <string name="period_skill_row">• %1$s: %2$s تمرین، دقت %3$s٪ (%4$s)</string>
+    <string name="period_strengths">نقاط قوت</string>
+    <string name="period_needs_practice">نیازمند تمرین</string>
+    <string name="period_share">اشتراک‌گذاری گزارش</string>
+    <!-- FR-14: یادآور -->
+    <string name="reminder_title">یادآور تمرین</string>
+    <string name="reminder_switch">یادآور روزانه</string>
+    <string name="reminder_switch_desc">هر روز یک اعلان کوتاه برای تمرین با هانا (بدون نام کودک روی صفحهٔ قفل).</string>
+    <string name="reminder_time_label">ساعت یادآور: %1$s</string>
+    <string name="reminder_time_cd">ساعت یادآور %1$s است</string>
+    <string name="reminder_earlier">نیم ساعت زودتر</string>
+    <string name="reminder_later">نیم ساعت دیرتر</string>
+    <string name="reminder_window_note">ساعت یادآور فقط بین ۷ صبح تا ۸:۳۰ شب قابل انتخاب است.</string>
+    <string name="reminder_saved">یادآور برای ساعت %1$s تنظیم شد.</string>
+    <string name="reminder_off">یادآور خاموش شد.</string>
+    <string name="reminder_permission_denied">اجازهٔ اعلان داده نشد؛ یادآور خاموش ماند. می‌توانید از تنظیمات گوشی اجازه را فعال کنید.</string>
+    <string name="reminder_channel_name">یادآور تمرین</string>
+    <string name="reminder_channel_desc">یادآور روزانهٔ تمرین چرتکه که والد تنظیم کرده است.</string>
+    <string name="reminder_notification_title">وقت تمرین با هانا!</string>
+    <string name="reminder_notification_text">چند دقیقه تمرین چرتکه، امروز هم کافی است.</string>
+    <!-- FR-10 -->
+    <string name="sync_local_only_note">همگام‌سازی ابری فعال نیست: همهٔ داده‌ها فقط روی همین گوشی ذخیره می‌شوند و به هیچ سروری فرستاده نمی‌شوند.</string>
 </resources>

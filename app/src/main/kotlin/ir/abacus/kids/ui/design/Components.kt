@@ -1,5 +1,7 @@
 package ir.abacus.kids.ui.design
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -328,9 +330,12 @@ fun UcmasSwitchRow(
 ) {
     val spec = LocalUcmasSpec.current
     UcmasCard(modifier = modifier.padding(vertical = 5.dp)) {
+        // a11y (یافتهٔ RtlGalleryInstrumentedTest روی e32c017): Switch به‌تنهایی هدف لمسی 52x32dp داشت؛
+        // حالا کل ردیف یک کلید واحد (Role.Switch) با هدف لمسی ≥۴۸dp است و TalkBack عنوان و وضعیت را با هم می‌خواند.
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -354,7 +359,7 @@ fun UcmasSwitchRow(
             }
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = null,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
                     checkedTrackColor = spec.primary,
