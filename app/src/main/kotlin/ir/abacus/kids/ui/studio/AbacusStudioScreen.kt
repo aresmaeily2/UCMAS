@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import ir.abacus.kids.R
 import ir.abacus.kids.domain.studio.AbacusStudioPlayer
@@ -207,7 +208,9 @@ fun AbacusStudioScreen(reduceMotion: Boolean, onBack: () -> Unit) {
             UcmasGradientButton(
                 text = stringResource(if (player.playing) R.string.studio_pause else R.string.studio_play),
                 onClick = { act { toggle() } },
-                modifier = Modifier.weight(1.3f).testTag("studio_play"),
+                modifier = Modifier.weight(1.3f).testTag("studio_play").semantics {
+                    stateDescription = if (player.playing) "در حال پخش" else "متوقف"
+                },
                 fontSizeSp = 15,
                 stateDescription = if (player.playing) "در حال پخش" else "متوقف",
             )

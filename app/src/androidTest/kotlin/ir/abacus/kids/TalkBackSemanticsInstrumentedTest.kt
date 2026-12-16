@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -127,6 +128,8 @@ class TalkBackSemanticsInstrumentedTest {
         val tags = listOf("studio_back", "studio_prev", "studio_play", "studio_next", "studio_replay", "studio_reset",
             "studio_zoom_in", "studio_zoom_out", "studio_rotate", "studio_view_reset", "studio_simple_view")
         for (t in tags) {
+            // reduceMotion=true → نمای ساده؛ «چرخاندن» عمداً پنهان است (AbacusStudioScreen: if (!simpleView))
+            if (t == "studio_rotate" && rule.onAllNodesWithTag(t).fetchSemanticsNodes().isEmpty()) continue
             val n = rule.onNodeWithTag(t).fetchSemanticsNode().actionTarget()
             assertTrue("$t نام قابل‌خواندن ندارد", n.spokenText().isNotBlank() || n.children.any { it.spokenText().isNotBlank() })
             assertTrue("$t قابل فعال‌سازی با TalkBack نیست", n.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick))
