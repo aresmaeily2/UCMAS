@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -78,7 +79,7 @@ fun ParentDashboardScreen(
     var report by remember { mutableStateOf<ParentProgressReportUiModel?>(null) }
     // G33: خطای Room پیش‌تر در LaunchedEffect بدون catch به crash اپ می‌رسید
     var reportFailed by remember { mutableStateOf(false) }
-    var reportAttempt by remember { mutableStateOf(0) }
+    var reportAttempt by remember { mutableIntStateOf(0) }
     var exportMessage by remember { mutableStateOf<String?>(null) }
     var exportOk by remember { mutableStateOf(false) }
     // B2b (G27): آخرین فایل خروجی موفق — برای دکمهٔ «اشتراک» (برگهٔ اشتراک سیستم)

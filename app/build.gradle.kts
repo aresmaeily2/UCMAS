@@ -168,3 +168,9 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.2.0")
 }
+
+// G40 (۲۰۲۶-۱۲-۱۵): قفل نسخهٔ همهٔ وابستگی‌ها (مستقیم و گذرا). هر تغییر ناخواستهٔ نسخه
+// در resolve شکست می‌خورد. به‌روزرسانی فقط با ‎--write-locks‎ در CI و بازبینی PR (docs/reports/DEPENDENCY-LOCKING.md).
+dependencyLocking {
+    lockAllConfigurations()
+}

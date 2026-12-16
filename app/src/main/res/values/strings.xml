@@ -154,11 +154,9 @@
     <string name="physical_next_button">سؤال بعدی</string>
     <string name="physical_finish_button">پایان تمرین</string>
     <string name="physical_listen_button">بشنو</string>
-    <string name="physical_listen_again">بشنو دوباره</string>
     <string name="physical_voice_unavailable">گوینده در دسترس نیست؛ صورت نوشتاری سؤال را استفاده کن.</string>
     <string name="physical_true_button">درست است ✓</string>
     <string name="physical_false_button">نادراست ✗</string>
-    <string name="physical_correct_value_prompt">عدد درست را بنویس:</string>
     <string name="physical_show_visualize">چرتکه را نشان بده</string>
     <string name="physical_hide_visualize">پنهان شد! از حافظه بنویس</string>
     <string name="physical_chain_progress">گام %1$s از %2$s</string>
@@ -169,7 +167,6 @@
     <string name="physical_summary_title">جمع‌بندی تمرین فیزیکی</string>
     <string name="physical_summary_stats">%1$s سؤال — %2$s پاسخ درست — دقت %3$s٪</string>
     <string name="physical_summary_time">زمان تمرین: %1$s ثانیه</string>
-    <string name="physical_summary_top_error">خطای پرتکرار: %1$s</string>
     <string name="physical_summary_no_error">در این جلسه خطای تکرارشونده نداشتی؛ آفرین!</string>
     <string name="physical_back_home">بازگشت به خانه</string>
     <string name="physical_exit_confirm">خروج از تمرین؟ نتیجه تا همین‌جا ذخیره می‌شود.</string>
@@ -198,10 +195,7 @@
     <string name="journey_start_here">از همین‌جا شروع کن</string>
 
     <!-- ===== P0-VISUAL-TRANSFORMATION: حالت‌های مشترک و اجزای جدید ===== -->
-    <string name="state_loading_generic">کمی صبر کن؛ داریم آماده می‌کنیم…</string>
-    <string name="state_empty_generic">هنوز چیزی برای نمایش این‌جا نیست</string>
     <string name="state_empty_hint">با شروع اولین تمرین، این قسمت زندگی می‌شود!</string>
-    <string name="state_error_generic">موقعیت ناخواسته‌ای پیش آمد؛ اشکالی ندارد.</string>
     <string name="state_error_retry">تلاش دوباره</string>
     <!-- G33: پیام‌های خطای بارگذاری هر صفحه (بدون متن خام استثنا برای کودک) -->
     <string name="state_profile_load_error">اطلاعات اپ روی این دستگاه باز نشد. یک بار دیگر امتحان کنیم؟</string>
@@ -211,7 +205,6 @@
     <string name="state_dashboard_loading">در حال آماده‌سازی گزارش…</string>
     <string name="state_home_summary_error">خلاصهٔ پیشرفت بارگذاری نشد.</string>
     <string name="lesson_load_error">محتوای درس آماده نشد. یک بار دیگر امتحان کنیم؟</string>
-    <string name="common_got_it">متوجه شدم</string>
     <string name="home_open_settings_cd">رفتن به تنظیمات</string>
     <string name="home_open_parent_cd">رفتن به بخش والدین</string>
     <string name="feedback_error_type_label">نوع یادگیری این پاسخ</string>

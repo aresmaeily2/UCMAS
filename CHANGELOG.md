@@ -3,6 +3,11 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-16 (branch chore/g41-g40-lint-locks)
+### Changed
+- G40: Gradle dependency locking for every configuration of app and core-domain (dependencyLocking { lockAllConfigurations() }). CI writes lockfiles only when none are committed and uploads them with the resolved dependency trees (artifact gradle-locks); once committed, any version drift fails resolution. docs/reports/DEPENDENCY-LOCKING.md.
+- G41: lint fixes (primitive state holders, modifier parameter order, localeConfig targetApi, seven unused strings removed) and tools/ci/lint_gate.py in Android CI: any lint error, any warning not in governance/LINT-ALLOWLIST.json (each entry with severity, reason, owner, removal condition) and any stale entry fail the build.
+
 ## [Unreleased] — 2026-12-16 (branch feat/home-menu-films-mode)
 ### Added
 - Owner directive b4826a3d items 1, 2, 6: redesigned Home menu. «با کدام چرتکه تمرین می‌کنی؟» offers a clear choice between the virtual (on-screen) and the physical abacus, each with its own start button; the choice is saved on the device (AbacusModePrefs) and announced as selected to TalkBack. «همهٔ بخش‌ها» is a six-tile grid (lessons/adventure path, educational films, abacus studio, my progress, settings, parent area), each tile a real button ≥ 96 dp tall.

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "description": "G41 — every Android Lint warning that is allowed to remain, with reason, owner and removal condition. tools/ci/lint_gate.py fails CI on any error, any new warning not listed here, and any stale entry.",
+  "entries": [
+    {
+      "id": "OldTargetApi",
+      "file": "app/build.gradle.kts",
+      "key": "Not targeting the latest versions",
+      "severity": "Warning",
+      "reason": "targetSdk 34 kept until owner decision D1 (targetSdk 36 + toolchain upgrade); Play requires API 35+ for new apps/updates",
+      "owner": "Owner (decision D1) → Hark (lead dev) implements",
+      "removeWhen": "D1 approved and targetSdk raised with full CI + real-device regression"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.core:core-ktx ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.lifecycle:lifecycle-runtime-ktx ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.lifecycle:lifecycle-viewmodel-compose ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.lifecycle:lifecycle-viewmodel-savedstate ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.activity:activity-compose ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.room:room-runtime ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.room:room-ktx ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.room:room-compiler ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.work:work-runtime-ktx ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.media3:media3-exoplayer ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.media3:media3-ui ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.test:core-ktx ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.test.ext:junit ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.test:runner ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    },
+    {
+      "id": "GradleDependency",
+      "file": "app/build.gradle.kts",
+      "key": "A newer version of androidx.test.uiautomator:uiautomator ",
+      "severity": "Warning",
+      "reason": "Newer releases require compileSdk 35/36 and AGP/Kotlin upgrades; bundled with the D1 toolchain upgrade so it is tested once, not piecemeal. Security fixes are tracked by OSV in Quality Gates",
+      "owner": "Hark (lead dev)",
+      "removeWhen": "D1 toolchain upgrade PR (compileSdk/targetSdk 36, AGP 8.7+), or earlier if OSV reports a vulnerability"
+    }
+  ]
+}

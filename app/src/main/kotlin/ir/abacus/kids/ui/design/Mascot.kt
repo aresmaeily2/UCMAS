@@ -38,9 +38,9 @@ enum class MascotMood { HAPPY, CELEBRATE, THINKING, CHEER, GENTLE }
 
 @Composable
 fun MohrehMascot(
+    modifier: Modifier = Modifier,
     mood: MascotMood = MascotMood.HAPPY,
     size: Dp = 96.dp,
-    modifier: Modifier = Modifier,
     bodyColor: Color? = null,
     gentleFloat: Boolean = false,
 ) {

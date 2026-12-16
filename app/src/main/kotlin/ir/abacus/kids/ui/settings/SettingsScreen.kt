@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -70,7 +71,7 @@ fun SettingsScreen(
     val spec = LocalUcmasSpec.current
     var reduceMotion by remember { mutableStateOf(profile.reduceMotion) }
     var audioEnabled by remember { mutableStateOf(profile.audioEnabled) }
-    var fontScale by remember { mutableStateOf(profile.fontScale) }
+    var fontScale by remember { mutableFloatStateOf(profile.fontScale) }
     var selectedThemeId by remember { mutableStateOf(profile.themeId) }
     var savedNote by remember { mutableStateOf<String?>(null) }
     var isSaved by remember { mutableStateOf(false) }

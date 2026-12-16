@@ -49,12 +49,26 @@ jobs:
       - name: Validate wrapper
         run: ./gradlew --version
 
+      # G40: with committed lockfiles every resolution is checked against them (a drifted version
+      # fails the build). With no lockfiles (first run / reviewed update) locks are written for
+      # every configuration this job resolves and uploaded as artifact "gradle-locks" for review.
+      - name: Dependency locks (write only when none are committed)
+        run: |
+          if [ -f app/gradle.lockfile ] && [ -f core-domain/gradle.lockfile ]; then
+            echo "lockfiles committed - enforced on every resolution"
+            echo "LOCK_ARGS=" >> "$GITHUB_ENV"
+          else
+            echo "NO LOCKFILES COMMITTED - writing locks for every resolvable configuration (artifact: gradle-locks)"
+            ./gradlew :app:dependencies :core-domain:dependencies --write-locks --stacktrace > /dev/null
+            echo "LOCK_ARGS=" >> "$GITHUB_ENV"
+          fi
+
       # Core domain is pure Kotlin; runs even without Android SDK resolution
       - name: Domain unit tests (JVM)
-        run: ./gradlew :core-domain:test --stacktrace
+        run: ./gradlew :core-domain:test --stacktrace $LOCK_ARGS
 
       - name: Android unit tests
-        run: ./gradlew testDebugUnitTest --stacktrace
+        run: ./gradlew testDebugUnitTest --stacktrace $LOCK_ARGS
 
       # G11 (ADR-18): golden pixel-diff. With a committed baseline every difference fails the job;
       # with no baseline (first run, or a reviewed baseline change) images are recorded and uploaded
@@ -83,10 +97,36 @@ jobs:
 
       # Android Lint — طبق TSD بخش ۱۰ (CI هر PR باید lint هم داشته باشد)
       - name: Android Lint (lintDebug)
-        run: ./gradlew lintDebug --stacktrace
+        run: ./gradlew lintDebug --stacktrace $LOCK_ARGS
+
+      # G41: zero lint errors; every remaining warning must be listed with reason/owner/removal
+      # condition in governance/LINT-ALLOWLIST.json — new warnings and stale entries fail CI.
+      - name: Lint gate (G41)
+        run: python3 tools/ci/lint_gate.py app/build/reports/lint-results-debug.xml governance/LINT-ALLOWLIST.json
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace $LOCK_ARGS
+
+      - name: Dependency tree (G40 evidence)
+        if: always()
+        run: |
+          mkdir -p build/dependency-report
+          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath $LOCK_ARGS > build/dependency-report/app-releaseRuntimeClasspath.txt
+          ./gradlew :app:dependencies --configuration debugUnitTestRuntimeClasspath $LOCK_ARGS > build/dependency-report/app-debugUnitTestRuntimeClasspath.txt
+          ./gradlew :core-domain:dependencies --configuration runtimeClasspath $LOCK_ARGS > build/dependency-report/core-domain-runtimeClasspath.txt
+          ./gradlew :core-domain:dependencies --configuration testRuntimeClasspath $LOCK_ARGS > build/dependency-report/core-domain-testRuntimeClasspath.txt
+
+      - name: Upload lockfiles and dependency tree
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: gradle-locks
+          retention-days: 14
+          path: |
+            app/gradle.lockfile
+            core-domain/gradle.lockfile
+            build/dependency-report/*.txt
 
       - name: Upload test results
         id: upload_test
