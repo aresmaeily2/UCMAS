@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -91,7 +92,7 @@ fun HomeScreen(
     var summary by remember { mutableStateOf<ProgressSummary?>(null) }
     // G33: خطای خواندن خلاصه دیگر بی‌صدا نیست؛ کارت خطا با «تلاش دوباره» (CTA درس همیشه فعال می‌ماند)
     var summaryFailed by remember { mutableStateOf(false) }
-    var summaryAttempt by remember { mutableStateOf(0) }
+    var summaryAttempt by remember { mutableIntStateOf(0) }
     var abacusMode by remember { mutableStateOf(AbacusModePrefs.get(context)) }
     fun choose(mode: AbacusMode) {
         abacusMode = mode

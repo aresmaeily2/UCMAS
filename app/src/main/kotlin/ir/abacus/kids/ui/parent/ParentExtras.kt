@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -60,7 +61,7 @@ fun PeriodReportSection(profile: ChildProfileEntity, repository: LearningReposit
     var period by rememberSaveable { mutableStateOf(ReportPeriod.WEEKLY) }
     var report by remember { mutableStateOf<PeriodReport?>(null) }
     var failed by remember { mutableStateOf(false) }
-    var attempt by remember { mutableStateOf(0) }
+    var attempt by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(profile.id, period, attempt) {
         failed = false

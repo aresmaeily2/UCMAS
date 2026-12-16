@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -68,10 +70,10 @@ fun AbacusFitArea(
             Int.MAX_VALUE
         }
         // کلید constraints: با هر تغییر اندازهٔ صفحه، همگرایی از نو و تمیز شروع می‌شود
-        var scale by remember(maxWidth, maxHeight) { mutableStateOf(1f) }
-        var steps by remember(maxWidth, maxHeight) { mutableStateOf(0) }
+        var scale by remember(maxWidth, maxHeight) { mutableFloatStateOf(1f) }
+        var steps by remember(maxWidth, maxHeight) { mutableIntStateOf(0) }
         var measuredOnce by remember(maxWidth, maxHeight) { mutableStateOf(false) }
-        var lastMeasuredH by remember(maxWidth, maxHeight) { mutableStateOf(Int.MIN_VALUE) }
+        var lastMeasuredH by remember(maxWidth, maxHeight) { mutableIntStateOf(Int.MIN_VALUE) }
 
         Box(
             modifier = Modifier

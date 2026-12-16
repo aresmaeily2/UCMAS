@@ -62,8 +62,8 @@ fun CpaLessonCard(
     lessonId: String,
     concepts: List<CpaConcept>,
     reduceMotion: Boolean,
-    startExpanded: Boolean = false,
     modifier: Modifier = Modifier,
+    startExpanded: Boolean = false,
 ) {
     if (concepts.isEmpty()) return
     val spec = LocalUcmasSpec.current

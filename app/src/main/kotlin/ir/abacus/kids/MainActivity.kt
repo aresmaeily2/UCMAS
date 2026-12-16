@@ -21,6 +21,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -89,7 +90,7 @@ internal fun UcmasAppRoot(repository: LearningRepository) {
     // G33: خطای خواندن پایگاه‌داده دیگر کودک را به آنبوردینگ (و ساخت پروفایل تکراری) نمی‌فرستد؛
     // حالت خطا با «تلاش دوباره» نمایش داده می‌شود.
     var profileLoadFailed by remember { mutableStateOf(false) }
-    var profileLoadAttempt by remember { mutableStateOf(0) }
+    var profileLoadAttempt by remember { mutableIntStateOf(0) }
     // B2a (GAP G38): صفحهٔ جاری در ViewModel اکتیویتی + SavedStateHandle — با چرخش/مرگ فرایند گم نمی‌شود.
     val nav: AppNavViewModel = viewModel()
     val screen = nav.screen
@@ -275,7 +276,7 @@ internal fun UcmasAppRoot(repository: LearningRepository) {
                         var masteries by remember { mutableStateOf<List<SkillMasteryState>>(emptyList()) }
                         // G33: بارگذاری/خطا/تلاش دوباره به‌جای نقشهٔ خالیِ بی‌صدا هنگام خطای Room
                         var journeyLoad by remember { mutableStateOf<ir.abacus.kids.ui.design.LoadState<Unit>>(ir.abacus.kids.ui.design.LoadState.Loading) }
-                        var journeyAttempt by remember { mutableStateOf(0) }
+                        var journeyAttempt by remember { mutableIntStateOf(0) }
                         // P0-R2 بند ۶: نقشه از وضعیت واقعی و تازه‌ی Room خوانده می‌شود؛
                         // اگر موتور تطبیقی currentSkillId را جلو برده باشد، نقشه همان را نشان می‌دهد
                         // (پروفایل منجمدِ ابتدای اپ دیگر مبنای نقشه نیست).

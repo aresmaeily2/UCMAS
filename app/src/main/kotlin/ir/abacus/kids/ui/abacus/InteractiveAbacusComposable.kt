@@ -108,6 +108,7 @@ fun String.toPersianDigits(): String {
 @Composable
 fun InteractiveAbacusComposable(
     state: AbacusState,
+    modifier: Modifier = Modifier,
     highlightedRodIndex: Int? = null,
     reduceMotion: Boolean = false,
     fontScale: Float = 1.0f,
@@ -117,7 +118,6 @@ fun InteractiveAbacusComposable(
     interactive: Boolean = true,
     onToggleHeavenBead: (rodIndex: Int, activate: Boolean) -> Unit = { _, _ -> },
     onSetEarthBeads: (rodIndex: Int, activeCount: Int) -> Unit = { _, _ -> },
-    modifier: Modifier = Modifier,
 ) {
     val spec = LocalUcmasSpec.current
     val wood = sorobanPalette()
