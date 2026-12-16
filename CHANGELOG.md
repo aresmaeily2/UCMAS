@@ -3,6 +3,11 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-16 (branch feat/films-approved-pronunciation)
+### Changed
+- Owner a8e6615e / de0ce2dc / 11406df2: all eight lesson films (L0–L7) re-rendered from the owner-approved word list (239 words with full اعراب from Dehkhoda/Moein/Amid, 26 numerals) and the reviewed sentence list (120 sentences); operators are spoken «به‌علاوهٔ» / «منهای», symbols only appear in on-screen equations, ezafe kasra written into the narration. Bundled as 480p (854×480 H.264 Main CRF 26 + AAC) encoded from the 1080p masters; media-manifest.json and ASSET-CATALOG.json carry the new SHA-256 and `derivedFrom`. docs/content/NARRATION-PRONUNCIATION.md, the approved xlsx and the STT check are in docs/content/.
+- 219 of 624 bundled Dilara clips re-voiced with the same rules (written ezafe, «۱ یعنی درست» instead of a spoken «=»); keys unchanged.
+
 ## [Unreleased] — 2026-12-16 (branch feat/lessons-l6-l7)
 ### Added
 - Owner directive b4826a3d item 5: lessons L6 «مرور جمع و تفریق» (lesson_l6_v1) and L7 «چرتکه در ذهن من» (lesson_l7_v1) — objective, worked example, five exercises (guided + independent) and two CPA concepts each, so every station of the path now opens a real lesson instead of «not yet published». Answer keys and bead states follow the curriculum validator rules; content status stays PILOT_READY_PENDING_FINAL_SME_SIGN_OFF.

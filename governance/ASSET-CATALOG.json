@@ -11,61 +11,61 @@
       "id": "lesson_l0_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L0/lesson_l0_v1_a100_480p.mp4",
-      "sha256": "c8d05c280670995f2b46407ecc02bb02dd5e0e0c7fec90cda33956278c9ca8f6",
+      "sha256": "92fce7643c7649411647ac0fbb4ae465da8253d1a01fca31e96346f48bb92ffb",
       "version": "1.0.0",
       "lessonId": "lesson_l0_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p transcode (ffmpeg, 854x480 H.264 Main + AAC) of the approved 720p render sha256 bef6789a3beb96313fc1f25bc34b15621b0e80c72f207cef34b0246497b43cd3 per owner directive b4826a3d item 3",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 82298f5449fb3a1970644a76e3137bd7bf4683ba7e19e46d794cf8b58dd79d26; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l0_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L0/lesson_l0_v1_a100.fa.vtt",
-      "sha256": "76daf5defbb5fbb4fb6c7e7e806b5c9831aed3c0c0ce93b68563400a1664f8eb",
+      "sha256": "3ff84530b7562cf206fc1f21fb92adf259b23660083b0ca5a42e397175efaedb",
       "version": "1.0.0",
       "lessonId": "lesson_l0_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l0_v1_thumbnail",
       "kind": "thumbnail",
       "file": "app/src/main/assets/media/L0/lesson_l0_v1_a100_thumb.webp",
-      "sha256": "2faa150db7443ea5cce6b2719110b4ae911608f291dd1d17e0173b58a0bf1113",
+      "sha256": "2ee5f04d789859dc0506eb34df4299c8b6ed83b4a130d17b31cd146b5fd7393b",
       "version": "1.0.0",
       "lessonId": "lesson_l0_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l1_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L1/lesson_l1_v1_a100_480p.mp4",
-      "sha256": "354e6c099cef073b4fe0139ebbcbb999d6fef169f2fd67f9c0689fee67174e1c",
+      "sha256": "9a011dcf59ab50dc0617bf59ec3bcd0b42cdfac24089f42c1f363f4a8c1d3b84",
       "version": "1.0.0",
       "lessonId": "lesson_l1_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p transcode (ffmpeg, 854x480 H.264 Main + AAC) of the approved 720p render sha256 baee9e962b98f81d8485015a6f99d57f19b83695d77c1c8e117aad9a4eba66e8 per owner directive b4826a3d item 3",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 aeee5a65d2f69f632d91f176d8fc5c9594ad48f5e4b02576e268e510039a70e8; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l1_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L1/lesson_l1_v1_a100.fa.vtt",
-      "sha256": "741ae379d73406d95dbe51b3b725132720a0a81b2f9463659ebe85fb1caa2b38",
+      "sha256": "6e7cf4594b61bc9245149a44475c3fddd1119c94baa6e8a3eb11961bc0b179ea",
       "version": "1.0.0",
       "lessonId": "lesson_l1_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l1_v1_thumbnail",
@@ -75,141 +75,141 @@
       "version": "1.0.0",
       "lessonId": "lesson_l1_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l2_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L2/lesson_l2_v1_a100_480p.mp4",
-      "sha256": "b9d27f2381fa690985a3de66b13a54d2d349d26d21d96819c76ac9c9ff582973",
+      "sha256": "d23f1068d8491261c0bc088898cb191fb6160d392494f81c303850aa9f233e6e",
       "version": "1.0.0",
       "lessonId": "lesson_l2_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p transcode (ffmpeg, 854x480 H.264 Main + AAC) of the approved 720p render sha256 a24a099d9dacb135934438c5a1c58d79f2c2b7831f7857af9dde5d7c9206f482 per owner directive b4826a3d item 3",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 93ea0ae00730fb27ec938dbfb627a2607537253ee1b77b9e61dfb239313fc7f5; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l2_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L2/lesson_l2_v1_a100.fa.vtt",
-      "sha256": "ae3bf2583e1ab9249d8b3878e95ee829158754d0451f28d0856a2acf6f227993",
+      "sha256": "4830d389bd7657634282f9b8d6ff0f2b68e8179505d784c8d0d63ba125af588d",
       "version": "1.0.0",
       "lessonId": "lesson_l2_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l2_v1_thumbnail",
       "kind": "thumbnail",
       "file": "app/src/main/assets/media/L2/lesson_l2_v1_a100_thumb.webp",
-      "sha256": "a176bd95dc584877ec7f092189791c11aebddaff29e5594c645bf04b435a24c5",
+      "sha256": "cb373299e48998b5e060f882ff2e65c7ef87ae8240251f1369c14b1d50c7a637",
       "version": "1.0.0",
       "lessonId": "lesson_l2_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l3_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L3/lesson_l3_v1_a100_480p.mp4",
-      "sha256": "e0557201ee02b08bae88786fc5cddc1a8a0a7db50eb17c8ad8fedf920c0769fc",
+      "sha256": "d951f3052d6714ef67291de6135f7a55d8cf3d8d3cec6536cf1167782d30ee1b",
       "version": "1.0.0",
       "lessonId": "lesson_l3_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p transcode (ffmpeg, 854x480 H.264 Main + AAC) of the approved 720p render sha256 832997c347b4b08bf679e826297153b8764878e7456f6ca54b966febe25344df per owner directive b4826a3d item 3",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 76c1ad1d51f3925da00536ab6cfb1e66b1ec1ca88e49836f87717ea6576ed1da; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l3_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L3/lesson_l3_v1_a100.fa.vtt",
-      "sha256": "baad300d97f5b9ef2f82d3e69711901c53970efdb0b457da868b760f1c444ff2",
+      "sha256": "5d8b8ce8d86eaf8d28c24d7b9fc5de1fe928e092fd1079a42923dcabf1a477f6",
       "version": "1.0.0",
       "lessonId": "lesson_l3_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l3_v1_thumbnail",
       "kind": "thumbnail",
       "file": "app/src/main/assets/media/L3/lesson_l3_v1_a100_thumb.webp",
-      "sha256": "58112e1c154a7b0724d02451d79794d474c5433cec9797df0d799d6be52c87fb",
+      "sha256": "41e8bfdfd0e4649ce05eb401cbfc24716b7c0ed458d3875ba0b0fb30c92a9a7c",
       "version": "1.0.0",
       "lessonId": "lesson_l3_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l4_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L4/lesson_l4_v1_a100_480p.mp4",
-      "sha256": "3cde7b854d1d32e13f2d79c3cd6b8ee624818497b325ee41daf799cad63e19bb",
+      "sha256": "daa6f0b77069a87d114e57398b14830b54ecb11af5d67e8095afb4c33f42e582",
       "version": "1.0.0",
       "lessonId": "lesson_l4_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p transcode (ffmpeg, 854x480 H.264 Main + AAC) of the approved 720p render sha256 63592122866b4032dac171691d179c552b36a7738b4df9591d577a8b084b3f12 per owner directive b4826a3d item 3",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 bfdc72d88affbd2c7ba7711dc73a7f82a8d1844c736e59f057aa57547ce65ad0; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l4_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L4/lesson_l4_v1_a100.fa.vtt",
-      "sha256": "32ebdbc89e3f628d8814bb1324bfb0ef828b3ae87bfcb6c4a939f525daf34b86",
+      "sha256": "b638ee8a7008a6526125f7cba08d3ec243224dcc546e0dc74a2ebb404a51de7b",
       "version": "1.0.0",
       "lessonId": "lesson_l4_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l4_v1_thumbnail",
       "kind": "thumbnail",
       "file": "app/src/main/assets/media/L4/lesson_l4_v1_a100_thumb.webp",
-      "sha256": "5690852697dd7e68e28d697c08448c223f9050752b493d6565e83569435572fb",
+      "sha256": "acd88d73c3e5678bcb78fb1afa5e6d87eeb8733ffa7df2dc38b5486d47f00dd4",
       "version": "1.0.0",
       "lessonId": "lesson_l4_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l5_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L5/lesson_l5_v1_a100_480p.mp4",
-      "sha256": "de59c01c09ae7fe2fad984ac9dfb33fd75e8c77db02197bde0b607cb4fc6a82d",
+      "sha256": "3f071d0658f171b2d9958ee620d162b5047996a4eb570f04ca7dab5e12aa9c9a",
       "version": "1.0.0",
       "lessonId": "lesson_l5_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p transcode (ffmpeg, 854x480 H.264 Main + AAC) of the approved 720p render sha256 8f253ba639e1b2e2b57a76d538db75af85d5b6bad9fd79edefd78078cc05179b per owner directive b4826a3d item 3",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 8a2ab619ea18713b55ba608d478ddf875b6c61244e8f15cd2bf462293e97b3f5; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l5_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L5/lesson_l5_v1_a100.fa.vtt",
-      "sha256": "825bcf7240c7f9c5b748c900e2148bb8bcdca15d9fd62975d2bc18809ab76dba",
+      "sha256": "227cef2c30aeaadde763e438fa7f5766ce4506a16c0526e1c91771799ce4fd35",
       "version": "1.0.0",
       "lessonId": "lesson_l5_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l5_v1_thumbnail",
@@ -219,9 +219,9 @@
       "version": "1.0.0",
       "lessonId": "lesson_l5_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%))",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "APPROVED_BY_OWNER 2026-12-13 (voice/pronunciation, G16/G47); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "hana_happy",
@@ -327,73 +327,73 @@
       "id": "lesson_l6_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L6/lesson_l6_v1_a100_480p.mp4",
-      "sha256": "9fea4c38b09d44a4b16a22aa45c7c570667ae95c2885fe94ef2c17153b1228bc",
+      "sha256": "014ee760350248ae63d240455e2a0259f99ec88ee36d4ac69f547f879060eecc",
       "version": "1.0.0",
       "lessonId": "lesson_l6_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py L6 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L4 look, no new character art); 480p transcode of the 1080p master",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 9322be09ead0812e557ba1edbf68a6483be3ac1cb179a9ee99a6345e0521698e; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l6_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L6/lesson_l6_v1_a100.fa.vtt",
-      "sha256": "2a1711b9c50ab29a9f223b36d8c1543a225a7dbeb18f58f8a4bc2566077fc14b",
+      "sha256": "016aca46bf3e0cf551d798cb7fbc106e07c65906ca5dc86f5c0ea9106ee45a1f",
       "version": "1.0.0",
       "lessonId": "lesson_l6_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py L6 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L4 look, no new character art)",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l6_v1_thumbnail",
       "kind": "thumbnail",
       "file": "app/src/main/assets/media/L6/lesson_l6_v1_a100_thumb.webp",
-      "sha256": "dcf57eb0267ee75dac57d3440be30f35ae562755968a21fa48b7f623b467b2e0",
+      "sha256": "45f921341fcb0f1d8786b20e18689213fb0891074bbbc18578bd24899871a8e8",
       "version": "1.0.0",
       "lessonId": "lesson_l6_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py L6 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L4 look, no new character art)",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l7_v1_video",
       "kind": "video",
       "file": "app/src/main/assets/media/L7/lesson_l7_v1_a100_480p.mp4",
-      "sha256": "4619c2ff9d9637ed845d994960fdbe5c18c54ba1596d84ba9dd34391f6676afd",
+      "sha256": "f14714b837a2f8b7bb82be58aa31ad1dc7123d5ffdb1b3c283947f171522736e",
       "version": "1.0.0",
       "lessonId": "lesson_l7_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py L7 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L2 look, no new character art); 480p transcode of the 1080p master",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); 480p (854x480 H.264 Main + AAC) encode of the 1080p master sha256 57497ff56816a37aa79a1727d509458861d52d02c403affc4fbdc62ca46be2f9; owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l7_v1_subtitle_fa",
       "kind": "subtitle",
       "file": "app/src/main/assets/media/L7/lesson_l7_v1_a100.fa.vtt",
-      "sha256": "b99ecebc3d8bd161c4c1a7ccd8c57220d290d6ea56a49ffe32e5f29f34275c4a",
+      "sha256": "7685868457ad9cb3189794c5806d87273d826b6011b9ec7831de83ca5dfc4e56",
       "version": "1.0.0",
       "lessonId": "lesson_l7_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py L7 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L2 look, no new character art)",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     },
     {
       "id": "lesson_l7_v1_thumbnail",
       "kind": "thumbnail",
       "file": "app/src/main/assets/media/L7/lesson_l7_v1_a100_thumb.webp",
-      "sha256": "ae34abe296b90f8deb3c2172b2251491350c834c212c59c5105ad3e428ed515a",
+      "sha256": "ebf570da71043b6de02b1f5b649dfa95eddc527d2a36cd8301ab6ee29182ab2e",
       "version": "1.0.0",
       "lessonId": "lesson_l7_v1",
       "lessonVersion": 1,
-      "origin": "video-factory/build.py L7 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L2 look, no new character art)",
+      "origin": "video-factory/build.py (Hark build pipeline; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)); owner a8e6615e/de0ce2dc 2026-12-16: re-rendered with the owner-approved pronunciation lexicon (full اعراب) and reviewed sentence list; operators spoken «به‌علاوهٔ»/«منهای»",
       "license": "Project-owned original content; independent — not official UCMAS content",
-      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+      "approval": "APPROVED_BY_OWNER 2026-12-16 (word list with full اعراب + sentence list, msg de0ce2dc; films accepted 11406df2); SME math wording pending (G48)"
     }
   ]
 }
