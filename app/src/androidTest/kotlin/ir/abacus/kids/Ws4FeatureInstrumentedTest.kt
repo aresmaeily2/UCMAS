@@ -231,7 +231,7 @@ class Ws4FeatureInstrumentedTest {
         assertTrue("ویدئوی L0 همراه بسته باید Ready (checksum درست) باشد: $ready", ready is VideoResolution.Ready)
         ready as VideoResolution.Ready
         assertEquals("asset", ready.videoUri.scheme)
-        assertTrue("نسخهٔ ۷۲۰p باید پخش شود: ${ready.entry.file}", ready.entry.file.endsWith("_720p.mp4"))
+        assertTrue("نسخهٔ ۴۸۰p همراه بسته باید پخش شود: ${ready.entry.file}", ready.entry.file.endsWith("_480p.mp4"))
         assertEquals("fa", ready.entry.subtitleLanguage)
         val vttText = context.assets.open("media/${ready.entry.subtitles}").bufferedReader().use { it.readText() }
         assertTrue("فایل زیرنویس WebVTT نیست", vttText.startsWith("WEBVTT"))
@@ -240,7 +240,7 @@ class Ws4FeatureInstrumentedTest {
         // Surface واقعی برای خروجی decoder (بدون Surface، رندرر ویدئو اصلاً decode نمی‌کند)
         val frameThread = HandlerThread("ws4-frames").apply { start() }
         val format = if (Build.VERSION.SDK_INT >= 29) ImageFormat.PRIVATE else ImageFormat.YUV_420_888
-        val reader = ImageReader.newInstance(1280, 720, format, 4)
+        val reader = ImageReader.newInstance(854, 480, format, 4)
         val decodedFrames = AtomicInteger(0)
         reader.setOnImageAvailableListener({ r ->
             r.acquireLatestImage()?.let { decodedFrames.incrementAndGet(); it.close() }
