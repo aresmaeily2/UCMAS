@@ -34,7 +34,7 @@ cd516e7e240cf1339a518c5d8c0cefc4722d7b9b34c1e2ac0940b3c3c0c3ac39  app/src/androi
 198a72dbf1de2466a9b554d1e250acfe6fc4938e04bae442a7b47e2b740b8646  app/src/androidTest/kotlin/ir/abacus/kids/RtlGalleryInstrumentedTest.kt
 70ad887e92f44f68ecefbf81288dbba95487dcc2965c1ab9cb9e4d07feea4963  app/src/androidTest/kotlin/ir/abacus/kids/ScreenshotHistory.kt
 4eef34a4fac48ae79e66df1261a6f292b4c76fdbaa3dcf52d16b9eb1e48dc06c  app/src/androidTest/kotlin/ir/abacus/kids/SessionTestSupport.kt
-f27a09b75fc16f95c12e337f26cd990e59645be4fe4a6c01d49e52575bdd21c9  app/src/androidTest/kotlin/ir/abacus/kids/TalkBackSemanticsInstrumentedTest.kt
+3677c3f756a40740ce9b4a51eb38301974cedb4bcaf4b10264caedec79456f3a  app/src/androidTest/kotlin/ir/abacus/kids/TalkBackSemanticsInstrumentedTest.kt
 d05be7920fd0f019d501ef7d5f6fdda92a06013236dcdbe5af7ddec69ee7f85e  app/src/androidTest/kotlin/ir/abacus/kids/Ws4FeatureInstrumentedTest.kt
 396ca9e857eacf8f74629c9624221925df555d08a2443c971fec69e91af3e27c  app/src/androidTest/kotlin/ir/abacus/kids/ui/video/VideoLifecycleInstrumentedTest.kt
 9708f53ba784a0d7969bd82ed378ac0ac2052d3ae970bd0c3cae2cd004504217  app/src/main/AndroidManifest.xml
@@ -99,7 +99,7 @@ ab494b5219e571ecc85f9fb1091cdeee38ad3109b0c4bc9e0cb071e220ae2a1f  app/src/main/k
 9baa4f4a1e5a4b0fc9df9ecf250c673a068dd9d3dc1acd41dbb455f7f44c301b  app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeScreens.kt
 f7dbff5be1950c62312325c705ef56204e34764afdda9f998cca55327f212db7  app/src/main/kotlin/ir/abacus/kids/ui/physical/PhysicalPracticeViewModel.kt
 ab696140023fd47df2d0bca892508ba5ba79244466569e3e47206db53ad1a769  app/src/main/kotlin/ir/abacus/kids/ui/settings/SettingsScreen.kt
-23a295216370ea90479fe04ef077be26a287a3ac0fe91f247011eab578eb5ab0  app/src/main/kotlin/ir/abacus/kids/ui/studio/AbacusStudioScreen.kt
+60126100b37796411b6fd9b640c0d9e87f39d0f15cbf92a1ab6fa667cf773bb8  app/src/main/kotlin/ir/abacus/kids/ui/studio/AbacusStudioScreen.kt
 1dc004bee91d7cf127d1d61d1ccf2b7a3491fa92f8347109ba8da6f61f508ada  app/src/main/kotlin/ir/abacus/kids/ui/theme/HighContrastMode.kt
 b8fea228202f1b8ac9222b240becf90b3eebb72e1259243e608714273bb95d4c  app/src/main/kotlin/ir/abacus/kids/ui/theme/Motion.kt
 c06fcb745bdc0c7d078116c62bec3175c246a0758d39c3bcd16be0e95004dc91  app/src/main/kotlin/ir/abacus/kids/ui/theme/Theme.kt
