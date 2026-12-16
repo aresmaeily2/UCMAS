@@ -71,7 +71,7 @@ class AppNavViewModelTest {
     fun systemBackTargets() {
         val vm = AppNavViewModel(SavedStateHandle())
         assertNull(vm.systemBackTarget())
-        listOf(AppScreen.Journey, AppScreen.Settings, AppScreen.ParentGate, AppScreen.Studio).forEach {
+        listOf(AppScreen.Journey, AppScreen.Settings, AppScreen.ParentGate, AppScreen.Studio, AppScreen.Films, AppScreen.Progress).forEach {
             vm.navigate(it); assertEquals(AppScreen.Home, vm.systemBackTarget())
         }
         vm.onParentUnlocked(); assertEquals(AppScreen.Home, vm.systemBackTarget())

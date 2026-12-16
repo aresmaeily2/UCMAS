@@ -113,8 +113,6 @@
 
     <!-- ===== بازطراحی P0: هویت، خانه داده‌محور، تم‌ها و بازخوردها ===== -->
     <string name="app_tagline">دنیای شاد چرتکه و محاسبه ذهنی</string>
-    <string name="home_today_mission">مأموریت امروز تو</string>
-    <string name="home_start_cta_hint">هر روز چند دقیقه تمرین، معجزه می‌کند!</string>
     <string name="home_stat_attempts">تمرین</string>
     <string name="home_stat_correct">درست</string>
     <string name="home_stat_streak">روز پیاپی</string>
@@ -315,4 +313,30 @@
     <string name="reminder_notification_text">چند دقیقه تمرین چرتکه، امروز هم کافی است.</string>
     <!-- FR-10 -->
     <string name="sync_local_only_note">همگام‌سازی ابری فعال نیست: همهٔ داده‌ها فقط روی همین گوشی ذخیره می‌شوند و به هیچ سروری فرستاده نمی‌شوند.</string>
+    <!-- دستور مالک b4826a3d بند ۱، ۲ و ۶: منوی اصلی، فیلم‌ها، پیشرفت، انتخاب چرتکه -->
+    <string name="home_mode_title">با کدام چرتکه تمرین می‌کنی؟</string>
+    <string name="home_mode_virtual_title">چرتکهٔ مجازی</string>
+    <string name="home_mode_virtual_desc">با چرتکهٔ روی صفحه و همراه هانا درس و تمرین کن.</string>
+    <string name="home_mode_virtual_line">تمرین با چرتکهٔ روی صفحه</string>
+    <string name="home_mode_physical_title">چرتکهٔ فیزیکی</string>
+    <string name="home_mode_selected">انتخاب‌شده</string>
+    <string name="home_menu_title">همهٔ بخش‌ها</string>
+    <string name="home_menu_lessons_sub">درس‌ها و ایستگاه‌ها</string>
+    <string name="home_menu_films_sub">فیلم همهٔ درس‌ها</string>
+    <string name="home_menu_studio_sub">چرتکه را آزادانه حرکت بده</string>
+    <string name="home_menu_progress_sub">مهارت‌ها و نشان‌ها</string>
+    <string name="home_menu_settings_sub">صدا، متن و ظاهر</string>
+    <string name="home_menu_parent_sub">گزارش و تنظیمات والد</string>
+    <string name="films_title">فیلم‌های آموزشی</string>
+    <string name="films_subtitle">فیلم هر درس را هر وقت خواستی ببین؛ بدون اینترنت.</string>
+    <string name="films_back_cd">بازگشت به خانه</string>
+    <string name="films_loading">در حال آماده‌سازی فهرست فیلم‌ها…</string>
+    <string name="films_load_error">فهرست فیلم‌ها خوانده نشد.</string>
+    <string name="films_empty">هنوز فیلمی روی این گوشی نیست.</string>
+    <string name="films_item_title">درس %1$s: %2$s</string>
+    <string name="films_duration">مدت: %1$s دقیقه و %2$s ثانیه</string>
+    <string name="films_play_label">پخش فیلم</string>
+    <string name="progress_title">پیشرفت من</string>
+    <string name="progress_back_cd">بازگشت به خانه</string>
+    <string name="progress_loading">در حال خواندن پیشرفت…</string>
 </resources>

@@ -275,7 +275,12 @@ class JourneyInstrumentedTest {
         // P0.2 §8 (U4): «پایان جلسه» دیالوگ تأیید دارد — تأیید «بله، خروج» سپس خانه
         SessionTestSupport.endSession(rule, ::failWithTreeDump)
         // شواهد دستاورد واقعی (بند ۱۲ مأموریت بازطراحی): پس از اولین جلسه، خانه باید
-        // آمار واقعی (۱ تمرین) و نشان واقعی «اولین قدم» را نشان دهد — داده از Room
+        // آمار واقعی (۱ تمرین) و نشان واقعی «اولین قدم» را نشان دهد — داده از Room.
+        // منوی بازطراحی‌شدهٔ خانه (b4826a3d) آمار و نشان را زیر انتخاب چرتکه و منو می‌گذارد؛
+        // پس تا بخش نشان‌ها اسکرول می‌شود تا شاهد واقعاً همان نشان را نشان دهد (نه فریم 03).
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("نشان‌های تو"))
+        waitText("اولین قدم")
+        rule.waitForIdle()
         screenshot("16-home-with-first-badge")
     }
 

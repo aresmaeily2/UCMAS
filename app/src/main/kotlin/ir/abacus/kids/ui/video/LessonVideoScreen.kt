@@ -463,7 +463,7 @@ internal fun formatTimeFa(ms: Long): String {
 }
 
 /** آیکون‌های کنترل پخش (هم‌خانوادهٔ UcmasIcons؛ شبکهٔ ۲۴). */
-private object VideoIcons {
+internal object VideoIcons {
     private fun icon(name: String, block: ImageVector.Builder.() -> Unit): ImageVector =
         ImageVector.Builder(
             name = name,
