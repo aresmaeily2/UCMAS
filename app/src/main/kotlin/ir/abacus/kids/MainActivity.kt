@@ -183,6 +183,26 @@ internal fun UcmasAppRoot(repository: LearningRepository) {
                             onOpenSettings = { nav.navigate(AppScreen.Settings) },
                             onOpenParentSection = { nav.navigate(AppScreen.ParentGate) },
                             onOpenStudio = { nav.navigate(AppScreen.Studio) },
+                            onOpenFilms = { nav.navigate(AppScreen.Films) },
+                            onOpenProgress = { nav.navigate(AppScreen.Progress) },
+                        )
+                    }
+
+                    // دستور مالک b4826a3d بند ۲: بخش مستقل فیلم‌های آموزشی (آفلاین، راستی‌آزمایی SHA-256)
+                    AppScreen.Films -> ir.abacus.kids.ui.films.FilmsScreen(
+                        loadCatalog = { container.lessonMediaRepository.catalog() },
+                        loadThumbnail = { path -> container.lessonMediaRepository.thumbnailBytes(path) },
+                        resolve = { lessonId -> container.lessonMediaRepository.resolve(lessonId) },
+                        onBack = { nav.navigate(AppScreen.Home) },
+                        reduceMotion = profile?.reduceMotion ?: false,
+                    )
+
+                    // دستور مالک b4826a3d بند ۱: «پیشرفت من» از دادهٔ واقعی Room
+                    AppScreen.Progress -> profile?.let {
+                        ir.abacus.kids.ui.progress.ProgressScreen(
+                            profile = it,
+                            repository = repository,
+                            onBack = { nav.navigate(AppScreen.Home) },
                         )
                     }
 

@@ -17,6 +17,10 @@ enum class AppScreen {
     ParentDashboard,
     /** G55 — استودیوی تعاملی چرتکه (ADR-17). */
     Studio,
+    /** دستور مالک b4826a3d بند ۲ — بخش مستقل «فیلم‌های آموزشی». */
+    Films,
+    /** دستور مالک b4826a3d بند ۱ — «پیشرفت من». */
+    Progress,
 }
 
 /**
@@ -64,7 +68,8 @@ class AppNavViewModel(private val handle: SavedStateHandle) : ViewModel() {
         AppScreen.Home -> null
         // درس و تمرین فیزیکی BackHandler خودشان را دارند (دیالوگ تأیید خروج)
         AppScreen.Lesson, AppScreen.PhysicalPractice -> null
-        AppScreen.Journey, AppScreen.Settings, AppScreen.ParentGate, AppScreen.ParentDashboard, AppScreen.Studio -> AppScreen.Home
+        AppScreen.Journey, AppScreen.Settings, AppScreen.ParentGate, AppScreen.ParentDashboard, AppScreen.Studio,
+        AppScreen.Films, AppScreen.Progress -> AppScreen.Home
     }
 
     companion object {

@@ -1,6 +1,16 @@
 package ir.abacus.kids.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import ir.abacus.kids.ui.design.UcmasDimens
+import ir.abacus.kids.ui.video.VideoIcons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,10 +65,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * صفحه خانه کودک (بازطراحی P0): قلب محصول؛ با داده‌های واقعی کودک زنده می‌شود —
- * مأموریت امروز، آمار جلسات، مسیر رشد مهارت‌ها و نشان‌های کسب‌شده.
- * همه اعداد از Room محاسبه می‌شوند (ProgressSummaryBuilder)؛ هیچ داده ساختگی نیست.
- * همه دکمه‌ها به جریان واقعی وصل‌اند.
+ * صفحه خانه کودک — منوی اصلی بازطراحی‌شده (دستور مالک b4826a3d بند ۱ و ۶):
+ *  ۱) سربرگ خوش‌آمد (هانا، تنظیمات، والدین)،
+ *  ۲) «با کدام چرتکه تمرین می‌کنی؟» — انتخاب روشن چرتکهٔ مجازی/فیزیکی؛ هر کارت دکمهٔ شروع خودش را دارد
+ *     و انتخاب کودک روی گوشی ذخیره و برجسته می‌شود،
+ *  ۳) «همهٔ بخش‌ها» — شبکهٔ شش‌تایی: درس‌ها (مسیر ماجراجویی)، فیلم‌های آموزشی، استودیوی چرتکه، پیشرفت من،
+ *     تنظیمات و بخش والدین؛ هر کاشی یک دکمهٔ واقعی با هدف لمسی ≥ ۴۸dp است،
+ *  ۴) آمار واقعی جلسات (Room). هیچ داده یا دکمهٔ ساختگی وجود ندارد.
  */
 @Composable
 fun HomeScreen(
@@ -70,12 +83,20 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenParentSection: () -> Unit,
     onOpenStudio: () -> Unit = {},
+    onOpenFilms: () -> Unit = {},
+    onOpenProgress: () -> Unit = {},
 ) {
     val spec = LocalUcmasSpec.current
+    val context = LocalContext.current
     var summary by remember { mutableStateOf<ProgressSummary?>(null) }
     // G33: خطای خواندن خلاصه دیگر بی‌صدا نیست؛ کارت خطا با «تلاش دوباره» (CTA درس همیشه فعال می‌ماند)
     var summaryFailed by remember { mutableStateOf(false) }
     var summaryAttempt by remember { mutableStateOf(0) }
+    var abacusMode by remember { mutableStateOf(AbacusModePrefs.get(context)) }
+    fun choose(mode: AbacusMode) {
+        abacusMode = mode
+        AbacusModePrefs.set(context, mode)
+    }
 
     LaunchedEffect(profile.id, profile.updatedAtEpochMs, summaryAttempt) {
         val result = withContext(Dispatchers.IO) {
@@ -116,7 +137,7 @@ fun HomeScreen(
                 size = 64.dp,
             )
             Spacer(modifier = Modifier.width(12.dp))
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.home_greeting, profile.nickname),
                     style = MaterialTheme.typography.headlineMedium,
@@ -133,9 +154,7 @@ fun HomeScreen(
                     color = spec.textSecondary,
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
-            // PHASE 2 (P0-VISUAL-TRANSFORMATION): ناوبری سریع هدر — تنظیمات/والد با هدف
-            // لمس ۴۸dp همیشه در دسترس (علاوه بر دکمه‌های Ghost پایین صفحه)
+            // PHASE 2: ناوبری سریع هدر — تنظیمات/والد با هدف لمس ۴۸dp همیشه در دسترس
             UcmasIconButton(
                 icon = UcmasIcons.Settings,
                 contentDescription = stringResource(R.string.home_open_settings_cd),
@@ -160,76 +179,112 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        // ── کارت مأموریت امروز (CTA اصلی) ──
-        UcmasCard(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(18.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(34.dp)
-                            .background(spec.primarySoft, CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        androidx.compose.material3.Icon(
-                            imageVector = UcmasIcons.Sparkle,
-                            contentDescription = null,
-                            tint = spec.secondary,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.home_today_mission),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = spec.textSecondary,
-                    )
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = stringResource(R.string.home_start_cta_hint),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = spec.textPrimary,
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-                UcmasGradientButton(
-                    text = stringResource(R.string.home_start_lesson),
-                    onClick = onStartLesson,
-                    fontSizeSp = 19,
-                )
-            }
+        // ── انتخاب چرتکه: مجازی یا فیزیکی (بند ۶) ──
+        Text(
+            text = stringResource(R.string.home_mode_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = spec.textPrimary,
+            modifier = Modifier.semantics { heading() },
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.home_mode_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = spec.textSecondary,
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        AbacusModeCard(
+            selected = abacusMode == AbacusMode.VIRTUAL,
+            title = stringResource(R.string.home_mode_virtual_title),
+            description = stringResource(R.string.home_mode_virtual_line),
+            detail = stringResource(R.string.home_mode_virtual_desc),
+            buttonText = stringResource(R.string.home_start_lesson),
+            onSelect = { choose(AbacusMode.VIRTUAL) },
+            onStart = {
+                choose(AbacusMode.VIRTUAL)
+                onStartLesson()
+            },
+            leading = { UcmasIconTile(icon = UcmasIcons.Abacus) },
+            testTag = HOME_MODE_VIRTUAL_TAG,
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        AbacusModeCard(
+            selected = abacusMode == AbacusMode.PHYSICAL,
+            title = stringResource(R.string.home_mode_physical_title),
+            description = stringResource(R.string.physical_entry_title),
+            detail = stringResource(R.string.physical_entry_subtitle),
+            buttonText = stringResource(R.string.physical_start_button),
+            onSelect = { choose(AbacusMode.PHYSICAL) },
+            onStart = {
+                choose(AbacusMode.PHYSICAL)
+                onStartPhysicalPractice()
+            },
+            leading = { MohrehMascot(mood = MascotMood.CHEER, size = 44.dp) },
+            testTag = HOME_MODE_PHYSICAL_TAG,
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // ── منوی همهٔ بخش‌ها (بند ۱) ──
+        Text(
+            text = stringResource(R.string.home_menu_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = spec.textPrimary,
+            modifier = Modifier.semantics { heading() },
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            HomeMenuTile(
+                icon = UcmasIcons.Book,
+                title = stringResource(R.string.journey_open_button),
+                subtitle = stringResource(R.string.home_menu_lessons_sub),
+                onClick = onOpenJourney,
+                modifier = Modifier.weight(1f).testTag(HOME_MENU_LESSONS_TAG),
+            )
+            HomeMenuTile(
+                icon = VideoIcons.Play,
+                title = stringResource(R.string.films_title),
+                subtitle = stringResource(R.string.home_menu_films_sub),
+                onClick = onOpenFilms,
+                modifier = Modifier.weight(1f).testTag(HOME_MENU_FILMS_TAG),
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            HomeMenuTile(
+                icon = UcmasIcons.Abacus,
+                title = stringResource(R.string.studio_open_button),
+                subtitle = stringResource(R.string.home_menu_studio_sub),
+                onClick = onOpenStudio,
+                modifier = Modifier.weight(1f).testTag("home_open_studio"),
+            )
+            HomeMenuTile(
+                icon = UcmasIcons.Chart,
+                title = stringResource(R.string.progress_title),
+                subtitle = stringResource(R.string.home_menu_progress_sub),
+                onClick = onOpenProgress,
+                modifier = Modifier.weight(1f).testTag(HOME_MENU_PROGRESS_TAG),
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            HomeMenuTile(
+                icon = UcmasIcons.Settings,
+                title = stringResource(R.string.settings_title),
+                subtitle = stringResource(R.string.home_menu_settings_sub),
+                onClick = onOpenSettings,
+                modifier = Modifier.weight(1f).testTag(HOME_MENU_SETTINGS_TAG),
+            )
+            HomeMenuTile(
+                icon = UcmasIcons.Shield,
+                title = stringResource(R.string.parent_gate_title),
+                subtitle = stringResource(R.string.home_menu_parent_sub),
+                onClick = onOpenParentSection,
+                modifier = Modifier.weight(1f).testTag(HOME_MENU_PARENT_TAG),
+            )
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
-
-        // ── تمرین با چرتکه واقعی (P0-R2 بخش B): حالت مستقل با میز کار فیزیکی ──
-        UcmasCard(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(18.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    MohrehMascot(mood = MascotMood.CHEER, size = 44.dp)
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = stringResource(R.string.physical_entry_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = spec.textPrimary,
-                        )
-                        Text(
-                            text = stringResource(R.string.physical_entry_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = spec.textSecondary,
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                UcmasGradientButton(
-                    text = stringResource(R.string.physical_start_button),
-                    onClick = onStartPhysicalPractice,
-                    fontSizeSp = 17,
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         // ── آمار واقعی جلسات ──
         if (summary != null && summary!!.totalAttempts > 0) {
@@ -268,16 +323,10 @@ fun HomeScreen(
                     fontScale = profile.fontScale,
                 )
             }
+            Spacer(modifier = Modifier.height(16.dp))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // ── مسیر رشد: مهارت‌های واقعی کودک ──
-        GrowthPathCard(summary)
-
-        Spacer(modifier = Modifier.height(14.dp))
-
-        // ── نشان‌های واقعی ──
+        // ── نشان‌های واقعی (از Room؛ همان‌ها در «پیشرفت من» هم هست) ──
         if (summary != null && summary!!.earnedBadges.isNotEmpty()) {
             Text(
                 text = stringResource(R.string.home_badges_title),
@@ -285,43 +334,10 @@ fun HomeScreen(
                 color = spec.textPrimary,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            FlowChips(
-                badges = summary!!.earnedBadges,
-            )
-            Spacer(modifier = Modifier.height(6.dp))
+            FlowChips(badges = summary!!.earnedBadges)
+            Spacer(modifier = Modifier.height(16.dp))
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
-
-        // ── ناوبری ثانویه ──
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            UcmasGhostButton(
-                text = stringResource(R.string.journey_open_button),
-                onClick = onOpenJourney,
-                modifier = Modifier.weight(1f),
-            )
-            UcmasGhostButton(
-                text = stringResource(R.string.studio_open_button),
-                onClick = onOpenStudio,
-                modifier = Modifier.weight(1f).testTag("home_open_studio"),
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            UcmasGhostButton(
-                text = stringResource(R.string.settings_title),
-                onClick = onOpenSettings,
-                modifier = Modifier.weight(1f),
-            )
-            UcmasGhostButton(
-                text = stringResource(R.string.parent_gate_title),
-                onClick = onOpenParentSection,
-                modifier = Modifier.weight(1f),
-                contentColor = spec.textSecondary,
-            )
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = stringResource(R.string.home_version_footer, "0.1.0-mvp".toPersianDigits()),
             style = MaterialTheme.typography.bodySmall,
@@ -333,9 +349,149 @@ fun HomeScreen(
     }
 }
 
-/** کارت مسیر رشد: وضعیت واقعی هر مهارت با درصد تسلط مستند به داده */
+const val HOME_MODE_VIRTUAL_TAG = "home_mode_virtual"
+const val HOME_MODE_PHYSICAL_TAG = "home_mode_physical"
+const val HOME_MENU_LESSONS_TAG = "home_menu_lessons"
+const val HOME_MENU_FILMS_TAG = "home_menu_films"
+const val HOME_MENU_PROGRESS_TAG = "home_menu_progress"
+const val HOME_MENU_SETTINGS_TAG = "home_menu_settings"
+const val HOME_MENU_PARENT_TAG = "home_menu_parent"
+
+/** آیکون در مربع نرم — هم‌خانوادهٔ سربرگ کارت‌ها */
 @Composable
-private fun GrowthPathCard(summary: ProgressSummary?) {
+private fun UcmasIconTile(icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    val spec = LocalUcmasSpec.current
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .background(spec.primarySoft, RoundedCornerShape(12.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = spec.primary,
+            modifier = Modifier.size(24.dp),
+        )
+    }
+}
+
+/**
+ * کارت انتخاب چرتکه: لمس کارت = انتخاب (حالت «انتخاب‌شده» برای TalkBack اعلام می‌شود)،
+ * دکمهٔ داخل کارت = انتخاب و شروع تمرین با همان چرتکه.
+ */
+@Composable
+private fun AbacusModeCard(
+    selected: Boolean,
+    title: String,
+    description: String,
+    detail: String,
+    buttonText: String,
+    onSelect: () -> Unit,
+    onStart: () -> Unit,
+    leading: @Composable () -> Unit,
+    testTag: String,
+) {
+    val spec = LocalUcmasSpec.current
+    val selectedLabel = stringResource(R.string.home_mode_selected)
+    UcmasCard(
+        modifier = Modifier.fillMaxWidth().testTag(testTag),
+        borderColor = if (selected) spec.primary else null,
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = UcmasDimens.touchTargetMin)
+                    .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
+                    .semantics(mergeDescendants = true) {
+                        if (selected) stateDescription = selectedLabel
+                    },
+            ) {
+                leading()
+                Spacer(modifier = Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = spec.textPrimary,
+                    )
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = spec.textPrimary,
+                    )
+                    Text(
+                        text = detail,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = spec.textSecondary,
+                    )
+                }
+                if (selected) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(28.dp)
+                            .background(spec.primary, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        androidx.compose.material3.Icon(
+                            imageVector = UcmasIcons.Check,
+                            contentDescription = null,
+                            tint = spec.onPrimary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            UcmasGradientButton(
+                text = buttonText,
+                onClick = onStart,
+                fontSizeSp = 18,
+            )
+        }
+    }
+}
+
+/** کاشی منوی اصلی: یک دکمهٔ واقعی (نقش Button) با آیکون، عنوان و توضیح کوتاه؛ حداقل ارتفاع ۹۶dp. */
+@Composable
+private fun HomeMenuTile(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val spec = LocalUcmasSpec.current
+    UcmasCard(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 96.dp)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(12.dp),
+        ) {
+            UcmasIconTile(icon = icon)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = spec.textPrimary,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = spec.textSecondary,
+            )
+        }
+    }
+}
+
+/** کارت مسیر رشد: وضعیت واقعی هر مهارت با درصد تسلط مستند به داده (در صفحهٔ «پیشرفت من») */
+@Composable
+internal fun GrowthPathCard(summary: ProgressSummary?) {
     val spec = LocalUcmasSpec.current
     UcmasCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(18.dp)) {
@@ -412,7 +568,7 @@ private fun MasteryLegend(color: androidx.compose.ui.graphics.Color, label: Stri
 
 /** چیدمان آزاد نشان‌ها (چندتایی در هر ردیف) بدون اسکرول افقی — سازگار RTL */
 @Composable
-private fun FlowChips(badges: List<ir.abacus.kids.domain.progress.BadgeId>) {
+internal fun FlowChips(badges: List<ir.abacus.kids.domain.progress.BadgeId>) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         badges.chunked(2).forEach { rowBadges ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

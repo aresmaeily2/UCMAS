@@ -30,6 +30,21 @@ sealed interface VideoResolution {
     ) : VideoResolution
 }
 
+/** یک فیلم در فهرست بخش «فیلم‌های آموزشی». */
+data class FilmItem(
+    val lessonId: String,
+    val titleFa: String,
+    val durationMs: Long,
+    val thumbnailPath: String?,
+)
+
+/** نتیجهٔ خواندن فهرست فیلم‌ها. */
+sealed interface FilmCatalog {
+    data object Empty : FilmCatalog
+    data object Invalid : FilmCatalog
+    data class Films(val items: List<FilmItem>) : FilmCatalog
+}
+
 /**
  * منبع آفلاین ویدئوی درس‌ها (WS4 — G29/G35):
  *  ۱) مانیفست: اگر `filesDir/media/media-manifest.json` (دانلود/به‌روزرسانی آینده) وجود داشته
@@ -76,6 +91,37 @@ class LessonMediaRepository(context: Context) {
             if (!subtitleOk) return@withContext VideoResolution.ChecksumMismatch(entry)
         }
         VideoResolution.Ready(entry = entry, videoUri = videoSource.uri, subtitleUri = subtitleSource.uri)
+    }
+
+    /**
+     * فهرست فیلم‌های آموزشی برای بخش مستقل «فیلم‌های آموزشی» (دستور مالک b4826a3d بند ۲):
+     * هر درسی که در مانیفست نسخهٔ قابل‌پخش و زیرنویس فارسی دارد، به ترتیب مانیفست.
+     * پخش هر فیلم همچنان از مسیر [resolve] با راستی‌آزمایی SHA-256 انجام می‌شود.
+     */
+    suspend fun catalog(): FilmCatalog = withContext(Dispatchers.IO) {
+        val manifestText = readManifestText() ?: return@withContext FilmCatalog.Empty
+        val manifest = try {
+            MediaManifestParser.parse(manifestText)
+        } catch (e: MediaManifestException) {
+            android.util.Log.w(TAG, "media manifest invalid", e)
+            return@withContext FilmCatalog.Invalid
+        }
+        val items = manifest.lessons.mapNotNull { lesson ->
+            val entry = manifest.entryFor(lesson.lessonId) ?: return@mapNotNull null
+            FilmItem(
+                lessonId = lesson.lessonId,
+                titleFa = lesson.titleFa,
+                durationMs = entry.durationMs,
+                thumbnailPath = entry.thumbnail,
+            )
+        }
+        if (items.isEmpty()) FilmCatalog.Empty else FilmCatalog.Films(items)
+    }
+
+    /** خواندن بایت‌های تصویر بندانگشتی فیلم (از حافظهٔ داخلی یا assets)؛ null یعنی موجود نیست. */
+    suspend fun thumbnailBytes(relativePath: String): ByteArray? = withContext(Dispatchers.IO) {
+        val source = locate(relativePath) ?: return@withContext null
+        runCatching { source.open().use { it.readBytes() } }.getOrNull()
     }
 
     private fun readManifestText(): String? {

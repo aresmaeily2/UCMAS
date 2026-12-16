@@ -3,6 +3,13 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-16 (branch feat/home-menu-films-mode)
+### Added
+- Owner directive b4826a3d items 1, 2, 6: redesigned Home menu. «با کدام چرتکه تمرین می‌کنی؟» offers a clear choice between the virtual (on-screen) and the physical abacus, each with its own start button; the choice is saved on the device (AbacusModePrefs) and announced as selected to TalkBack. «همهٔ بخش‌ها» is a six-tile grid (lessons/adventure path, educational films, abacus studio, my progress, settings, parent area), each tile a real button ≥ 96 dp tall.
+- New «فیلم‌های آموزشی» screen (AppScreen.Films): every bundled lesson film with thumbnail and duration, played offline in the same SHA-256-verified player with Persian subtitles; back returns to the list, then Home.
+- New «پیشرفت من» screen (AppScreen.Progress): stats, growth path and badges from Room.
+- HomeMenuInstrumentedTest (m01 every tile opens its screen and back returns home, m02 films list all six lessons and L0 plays, m03 abacus choice persists across recreate); AppNavViewModelTest covers the new screens.
+
 ## [Unreleased] — 2026-12-16 (branch feat/films-480p-bundled)
 ### Changed
 - Owner directive b4826a3d item 3: the six bundled lesson films are now 480p (854×480, H.264 Main + AAC, durations unchanged) transcodes of the approved 720p renders; bundled video drops from ≈ 30 MB to ≈ 12 MB. media-manifest.json and governance/ASSET-CATALOG.json carry the new SHA-256 plus `derivedFrom` (720p source SHA-256). Playback stays offline from assets with SHA-256 verification; Ws4FeatureInstrumentedTest t06 now asserts the 480p file is the one played. No INTERNET permission.
