@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -53,7 +54,7 @@ fun ProgressScreen(
 ) {
     val spec = LocalUcmasSpec.current
     var state by remember { mutableStateOf<LoadState<ProgressSummary>>(LoadState.Loading) }
-    var attempt by remember { mutableStateOf(0) }
+    var attempt by remember { mutableIntStateOf(0) }
     LaunchedEffect(profile.id, attempt) {
         state = LoadState.Loading
         state = withContext(Dispatchers.IO) {
