@@ -22,12 +22,12 @@ class CpaHelpAndAnswerKeyTest {
     private val all get() = curriculum().lessons.flatMap { l -> l.cpa.map { l to it } }
 
     @Test
-    fun twelveConcepts_twoPerLesson_L0toL5() {
+    fun sixteenConcepts_twoPerLesson_L0toL7() {
         val c = curriculum()
-        assertEquals(listOf("L0", "L1", "L2", "L3", "L4", "L5"), c.lessons.map { it.skillId })
+        assertEquals(listOf("L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7"), c.lessons.map { it.skillId })
         c.lessons.forEach { assertEquals("${it.id}", 2, it.cpa.size) }
-        assertEquals(12, all.size)
-        assertEquals(12, all.map { it.second.conceptId }.toSet().size)
+        assertEquals(16, all.size)
+        assertEquals(16, all.map { it.second.conceptId }.toSet().size)
     }
 
     @Test

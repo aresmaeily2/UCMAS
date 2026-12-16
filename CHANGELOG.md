@@ -3,6 +3,12 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-16 (branch feat/lessons-l6-l7)
+### Added
+- Owner directive b4826a3d item 5: lessons L6 «مرور جمع و تفریق» (lesson_l6_v1) and L7 «چرتکه در ذهن من» (lesson_l7_v1) — objective, worked example, five exercises (guided + independent) and two CPA concepts each, so every station of the path now opens a real lesson instead of «not yet published». Answer keys and bead states follow the curriculum validator rules; content status stays PILOT_READY_PENDING_FINAL_SME_SIGN_OFF.
+- Lesson films for L6 and L7 rendered with the same factory (Dilara voice, owner lexicon, procedural abacus, Persian WebVTT), bundled as 480p with SHA-256 in media-manifest.json and ASSET-CATALOG.json (approval: PENDING_OWNER_REVIEW). Hana reuses the approved L4/L2 looks; no new character art.
+- 33 new bundled Dilara clips for the L6/L7 lesson texts (624 total); SME-REVIEW-PACK regenerated. Media, Ws4 t02 and HomeMenu m02 tests now cover all eight lessons.
+
 ## [Unreleased] — 2026-12-16 (branch chore/g41-g40-lint-locks)
 ### Changed
 - G40: Gradle dependency locking for every configuration of app and core-domain (dependencyLocking { lockAllConfigurations() }). CI writes lockfiles only when none are committed and uploads them with the resolved dependency trees (artifact gradle-locks); once committed, any version drift fails resolution. docs/reports/DEPENDENCY-LOCKING.md.

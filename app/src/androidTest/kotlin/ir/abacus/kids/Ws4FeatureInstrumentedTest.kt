@@ -115,7 +115,7 @@ class Ws4FeatureInstrumentedTest {
         // مانیفست داخلی آزمون t03 نباید باقی مانده باشد
         File(context.filesDir, "media/${LessonMediaRepository.MANIFEST_NAME}").delete()
         val repo = LessonMediaRepository(context)
-        val lessonIds = (0..5).map { "lesson_l${it}_v1" }
+        val lessonIds = (0..7).map { "lesson_l${it}_v1" }
         runBlocking {
             lessonIds.forEach { id ->
                 val r = repo.resolve(id)

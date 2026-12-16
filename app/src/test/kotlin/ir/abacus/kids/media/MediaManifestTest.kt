@@ -138,7 +138,7 @@ class MediaManifestTest {
 
     /**
      * سازگاری با خروجی واقعی کارخانهٔ ویدئو (WS3): نسخهٔ عکس‌برداری‌شده از
-     * video-factory/media-manifest.json باید بی‌خطا تجزیه شود و برای هر ۶ درس curriculum
+     * video-factory/media-manifest.json باید بی‌خطا تجزیه شود و برای هر ۸ درس curriculum
      * نسخهٔ mobile + زیرنویس فارسی VTT برگزیند.
      */
     @Test
@@ -147,7 +147,7 @@ class MediaManifestTest {
         val m = MediaManifestParser.parse(text)
         val curriculum = File("src/main/assets/curriculum/mvp_curriculum_v1.json").readText()
         val lessonIds = Regex("\"id\"\\s*:\\s*\"(lesson_[a-z0-9_]+)\"").findAll(curriculum).map { it.groupValues[1] }.toList()
-        assertEquals(6, lessonIds.size)
+        assertEquals(8, lessonIds.size)
         lessonIds.forEach { id ->
             val e = m.entryFor(id)
             assertNotNull("کارخانهٔ ویدئو برای $id ورودی قابل پخش ندارد", e)

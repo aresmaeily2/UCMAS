@@ -261,6 +261,92 @@
       },
       "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
       "music": null
+    },
+    {
+      "lessonId": "lesson_l6_v1",
+      "skillId": "L6",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "مرور جمع و تفریق",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "mobile": {
+          "file": "L6/lesson_l6_v1_a100_480p.mp4",
+          "sha256": "9fea4c38b09d44a4b16a22aa45c7c570667ae95c2885fe94ef2c17153b1228bc",
+          "sizeBytes": 2279267,
+          "durationSec": 95.872,
+          "durationMs": 95872,
+          "codec": "h264 (Main) + aac",
+          "resolution": "854x480",
+          "fps": "30/1",
+          "bitrateKbps": 190,
+          "derivedFrom": {
+            "file": "lesson_l6_v1_a100_720p.mp4",
+            "sha256": "6bdfacea0efa25fea55e60d8c593813d89ee0d60cc784ac00d3967c5f497f27e",
+            "resolution": "1280x720",
+            "transcode": "ffmpeg libx264 Main, scale 854x480 (from 1080p master), aac; same duration"
+          }
+        }
+      },
+      "subtitles": [
+        {
+          "file": "L6/lesson_l6_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "2a1711b9c50ab29a9f223b36d8c1543a225a7dbeb18f58f8a4bc2566077fc14b"
+        }
+      ],
+      "thumbnail": {
+        "file": "L6/lesson_l6_v1_a100_thumb.webp",
+        "sha256": "dcf57eb0267ee75dac57d3440be30f35ae562755968a21fa48b7f623b467b2e0"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    },
+    {
+      "lessonId": "lesson_l7_v1",
+      "skillId": "L7",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "چرتکه در ذهن من",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "mobile": {
+          "file": "L7/lesson_l7_v1_a100_480p.mp4",
+          "sha256": "4619c2ff9d9637ed845d994960fdbe5c18c54ba1596d84ba9dd34391f6676afd",
+          "sizeBytes": 1842746,
+          "durationSec": 77.418,
+          "durationMs": 77418,
+          "codec": "h264 (Main) + aac",
+          "resolution": "854x480",
+          "fps": "30/1",
+          "bitrateKbps": 190,
+          "derivedFrom": {
+            "file": "lesson_l7_v1_a100_720p.mp4",
+            "sha256": "b72d270fc473b8eacffc3cbd79b06683813e71f3d25ac69181005688a014bcd1",
+            "resolution": "1280x720",
+            "transcode": "ffmpeg libx264 Main, scale 854x480 (from 1080p master), aac; same duration"
+          }
+        }
+      },
+      "subtitles": [
+        {
+          "file": "L7/lesson_l7_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "b99ecebc3d8bd161c4c1a7ccd8c57220d290d6ea56a49ffe32e5f29f34275c4a"
+        }
+      ],
+      "thumbnail": {
+        "file": "L7/lesson_l7_v1_a100_thumb.webp",
+        "sha256": "ae34abe296b90f8deb3c2172b2251491350c834c212c59c5105ad3e428ed515a"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
     }
   ],
   "bundledFrom": "video-factory/media-manifest.json (assetVersion 1.0.0): mobile variant = 480p (854x480) transcode of the approved 720p render (owner directive b4826a3d item 3) + Persian WebVTT + thumbnail per lesson; 1080p masters, SRT and transcripts are not bundled; paths relative to assets/media/"

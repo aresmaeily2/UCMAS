@@ -160,7 +160,7 @@ object ExerciseBankGenerator {
             ExerciseFormat.LISTENING to 10,
             ExerciseFormat.SPEED to 10,
         )),
-        // L6 و L7 درس JSON ندارند (محتوای تألیف‌شده منتشر نشده)؛ بانک «مرور ترکیبی» صرفاً تمرین مکمل است.
+        // L6 و L7 از ۲۰۲۶-۱۲-۱۶ درس JSON دارند (در انتظار بازبینی SME)؛ این بانک‌ها تمرین مکمل همان مهارت‌ها هستند.
         BankSpec("L6", null, mapOf(
             ExerciseFormat.CHAIN_OP to 20,
             ExerciseFormat.ERROR_DETECT to 10,
