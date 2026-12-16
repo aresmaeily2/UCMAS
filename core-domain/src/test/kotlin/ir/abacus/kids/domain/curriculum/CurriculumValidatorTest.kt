@@ -98,7 +98,7 @@ class CurriculumValidatorTest {
         val itemIds = mutableSetOf<String>()
         // نمادهای عملیات معتبر مطابق قرارداد اعتبارسنج (CurriculumValidator.KNOWN_OPERATION_SYMBOLS)
         val knownOperationSymbols = setOf("+", "-", "BUILD", "READ")
-        assertEquals("۶ درس پایه L0..L5", 6, curriculum.lessons.size)
+        assertEquals("۸ درس L0..L7 (L6/L7 از ۲۰۲۶-۱۲-۱۶)", 8, curriculum.lessons.size)
         for (lesson in curriculum.lessons) {
             assertTrue("«${lesson.id}»: هدف درس فارسی خالی است", lesson.objectiveFa.isNotBlank())
             assertTrue("«${lesson.id}»: مثال حل‌شده باید حداقل یک گام داشته باشد", lesson.workedExample.stepsFa.isNotEmpty())

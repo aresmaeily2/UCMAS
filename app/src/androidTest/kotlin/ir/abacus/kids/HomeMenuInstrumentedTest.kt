@@ -32,7 +32,7 @@ import org.junit.runners.MethodSorters
 /**
  * دستور مالک b4826a3d بند ۱، ۲ و ۶ — منوی اصلی بازطراحی‌شده روی اپ واقعی (MainActivity + Room + assets):
  *  m01 — هر شش کاشی «همهٔ بخش‌ها» صفحهٔ درست خودش را باز می‌کند و «بازگشت» سیستم به خانه برمی‌گردد
- *  m02 — بخش «فیلم‌های آموزشی» فیلم هر شش درس را فهرست می‌کند؛ فیلم درس ۱ آفلاین آمادهٔ پخش می‌شود
+ *  m02 — بخش «فیلم‌های آموزشی» فیلم هر هشت درس را فهرست می‌کند؛ فیلم درس ۱ آفلاین آمادهٔ پخش می‌شود
  *        (کنترل پخش دیده می‌شود، نه خطا)، «بازگشت» به فهرست و سپس به خانه
  *  m03 — انتخاب چرتکهٔ فیزیکی/مجازی: انتخاب ذخیره می‌شود، پس از recreate اکتیویتی همان می‌ماند و
  *        به TalkBack «انتخاب‌شده» اعلام می‌شود
@@ -152,11 +152,11 @@ class HomeMenuInstrumentedTest {
     }
 
     @Test
-    fun m02_filmsSection_listsAllSixLessons_andPlaysOffline() {
+    fun m02_filmsSection_listsAllEightLessons_andPlaysOffline() {
         ensureOnboarded()
         clickHomeUntil(s(R.string.films_title), "فیلم‌های آموزشی") { nodeExists(s(R.string.films_subtitle)) && !nodeExists(home) }
-        val lessons = (0..5).map { "lesson_l${it}_v1" }
-        waitUntil("کارت فیلم هر شش درس") { lessons.all { tagExists(filmCardTestTag(it)) } }
+        val lessons = (0..7).map { "lesson_l${it}_v1" }
+        waitUntil("کارت فیلم هر هشت درس") { lessons.all { tagExists(filmCardTestTag(it)) } }
         rule.onNode(hasTestTag(filmCardTestTag("lesson_l0_v1"))).performClick()
         val play = s(R.string.lesson_video_play_cd)
         val pause = s(R.string.lesson_video_pause_cd)
@@ -167,7 +167,7 @@ class HomeMenuInstrumentedTest {
             R.string.lesson_video_error_corrupt,
         ).forEach { if (nodeExists(s(it))) failWithTreeDump("خطای پخش فیلم: ${s(it)}") }
         systemBack()
-        waitUntil("بازگشت به فهرست فیلم‌ها") { tagExists(filmCardTestTag("lesson_l5_v1")) && !cdExists(play) && !cdExists(pause) }
+        waitUntil("بازگشت به فهرست فیلم‌ها") { tagExists(filmCardTestTag("lesson_l7_v1")) && !cdExists(play) && !cdExists(pause) }
         systemBack()
         waitUntil("خانه پس از فیلم‌ها") { nodeExists(home) && !nodeExists(s(R.string.films_subtitle)) }
     }

@@ -223,6 +223,419 @@
         {"conceptId": "l5_c1", "titleFa": "تفریق با قرض: ۱۱ − ۴", "concrete": {"promptFa": "عدد ۱۱ را روی چرتکه بساز.", "number": 11}, "pictorial": {"model": "NUMBER_JUMP", "a": 11, "b": 4, "op": "-", "questionFa": "از ۱۱ چهار خانه عقب رفتیم. به کجا رسیدیم؟", "options": [7, 15, 8], "answer": 7}, "abstract": {"left": 11, "op": "-", "right": 4, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [15, 7, 6], "answer": 7}},
         {"conceptId": "l5_c2", "titleFa": "دوست بزرگ ۴", "concrete": {"promptFa": "عدد ۴ را روی چرتکه بساز.", "number": 4}, "pictorial": {"model": "TEN_FRIENDS", "a": 4, "b": 0, "op": "+", "questionFa": "قاب ده‌تایی را ببین. چند خانهٔ خالی مانده است؟", "options": [6, 4, 5], "answer": 6}, "abstract": {"left": 10, "op": "-", "right": 4, "questionFa": "جای علامت سؤال چه عددی می‌آید؟", "options": [6, 14, 5], "answer": 6}}
       ]
+    },
+    {
+      "id": "lesson_l6_v1",
+      "version": 1,
+      "skillId": "L6",
+      "prerequisites": [
+        "L4",
+        "L5"
+      ],
+      "objectiveFa": "در این درس جمع و تفریق را کنار هم مرور می‌کنیم؛ پیش از هر حرکت به علامت نگاه می‌کنیم و می‌گوییم دوست بزرگ ۱۰ لازم است یا نه.",
+      "estimatedDurationMinutes": 12,
+      "workedExample": {
+        "titleFa": "مثال حل‌شده: ۱۷ + ۸",
+        "stepsFa": [
+          "ابتدا عدد ۱۷ را می‌سازیم: یک مهرهٔ پایینی در ستون دهگان، و در ستون یکان مهرهٔ بالایی با دو مهرهٔ پایینی.",
+          "علامت جمع است و باید ۸ واحد به ستون یکان اضافه کنیم، اما در یکان جای کافی نیست.",
+          "از دوست بزرگ ۱۰ کمک می‌گیریم: دوست ۸ عدد ۲ است. پس ۲ واحد از ستون یکان کم می‌کنیم و ۱ واحد به ستون دهگان اضافه می‌کنیم.",
+          "حالا در ستون دهگان دو مهرهٔ پایینی بالا رفته است؛ در ستون یکان مهرهٔ بالایی فعال است: ۱۷ + ۸ = ۲۵."
+        ],
+        "startNumber": 17,
+        "finalNumber": 25,
+        "finalBeads": [
+          {
+            "rod": 0,
+            "heaven": true,
+            "earth": 0
+          },
+          {
+            "rod": 1,
+            "heaven": false,
+            "earth": 2
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "itemId": "ex_l6_1",
+          "guided": true,
+          "promptType": "MIXED_ADD_CARRY",
+          "promptFa": "اول به علامت نگاه کن: ۹ + ۶ را روی چرتکه حساب کن.",
+          "startNumber": 9,
+          "operand": 6,
+          "operationSymbol": "+",
+          "requiresComplement": true,
+          "expectedNumber": 15,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 0
+            },
+            {
+              "rod": 1,
+              "heaven": false,
+              "earth": 1
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l6_2",
+          "guided": true,
+          "promptType": "MIXED_SUB_BORROW",
+          "promptFa": "حالا علامت تفریق است: ۱۴ − ۷ را حساب کن.",
+          "startNumber": 14,
+          "operand": 7,
+          "operationSymbol": "-",
+          "requiresComplement": true,
+          "expectedNumber": 7,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 2
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l6_3",
+          "guided": false,
+          "promptType": "MIXED_ADD_CARRY_TWO_DIGIT",
+          "promptFa": "۲۵ + ۱۷ را حساب کن.",
+          "startNumber": 25,
+          "operand": 17,
+          "operationSymbol": "+",
+          "requiresComplement": true,
+          "expectedNumber": 42,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": false,
+              "earth": 2
+            },
+            {
+              "rod": 1,
+              "heaven": false,
+              "earth": 4
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l6_4",
+          "guided": false,
+          "promptType": "MIXED_SUB_BORROW_TWO_DIGIT",
+          "promptFa": "۴۳ − ۲۶ را حساب کن.",
+          "startNumber": 43,
+          "operand": 26,
+          "operationSymbol": "-",
+          "requiresComplement": true,
+          "expectedNumber": 17,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 2
+            },
+            {
+              "rod": 1,
+              "heaven": false,
+              "earth": 1
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l6_5",
+          "guided": false,
+          "promptType": "MIXED_ADD_SIMPLE",
+          "promptFa": "۳۱ + ۲۴ را حساب کن؛ این بار دوست لازم است یا نه؟",
+          "startNumber": 31,
+          "operand": 24,
+          "operationSymbol": "+",
+          "requiresComplement": true,
+          "expectedNumber": 55,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 0
+            },
+            {
+              "rod": 1,
+              "heaven": true,
+              "earth": 0
+            }
+          ]
+        }
+      ],
+      "cpa": [
+        {
+          "conceptId": "l6_c1",
+          "titleFa": "جمع یا تفریق؟ ۹ + ۶",
+          "concrete": {
+            "promptFa": "عدد ۹ را روی چرتکه بساز.",
+            "number": 9
+          },
+          "pictorial": {
+            "model": "NUMBER_JUMP",
+            "a": 9,
+            "b": 6,
+            "op": "+",
+            "questionFa": "از ۹ شش خانه جلو پریدیم. به کجا رسیدیم؟",
+            "options": [
+              14,
+              15,
+              3
+            ],
+            "answer": 15
+          },
+          "abstract": {
+            "left": 9,
+            "op": "+",
+            "right": 6,
+            "questionFa": "جای علامت سؤال چه عددی می‌آید؟",
+            "options": [
+              3,
+              15,
+              16
+            ],
+            "answer": 15
+          }
+        },
+        {
+          "conceptId": "l6_c2",
+          "titleFa": "جمع یا تفریق؟ ۱۴ − ۷",
+          "concrete": {
+            "promptFa": "عدد ۱۴ را روی چرتکه بساز.",
+            "number": 14
+          },
+          "pictorial": {
+            "model": "NUMBER_JUMP",
+            "a": 14,
+            "b": 7,
+            "op": "-",
+            "questionFa": "از ۱۴ هفت خانه عقب رفتیم. به کجا رسیدیم؟",
+            "options": [
+              7,
+              21,
+              8
+            ],
+            "answer": 7
+          },
+          "abstract": {
+            "left": 14,
+            "op": "-",
+            "right": 7,
+            "questionFa": "جای علامت سؤال چه عددی می‌آید؟",
+            "options": [
+              21,
+              6,
+              7
+            ],
+            "answer": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson_l7_v1",
+      "version": 1,
+      "skillId": "L7",
+      "prerequisites": [
+        "L4",
+        "L5"
+      ],
+      "objectiveFa": "در این درس تصویر چرتکه را در ذهن می‌سازیم: اول چشم‌ها را می‌بندیم و حرکت مهره‌ها را تصور می‌کنیم، بعد جواب را روی چرتکه می‌سازیم و بررسی می‌کنیم.",
+      "estimatedDurationMinutes": 10,
+      "workedExample": {
+        "titleFa": "مثال حل‌شده: ۶ + ۳ در ذهن",
+        "stepsFa": [
+          "چشم‌هایت را ببند و چرتکهٔ خالی را در ذهنت ببین.",
+          "عدد ۶ را در ذهن می‌سازیم: مهرهٔ بالایی پایین می‌آید و یک مهرهٔ پایینی بالا می‌رود.",
+          "حالا ۳ واحد اضافه می‌کنیم: در ذهنمان سه مهرهٔ پایینی دیگر را هم بالا می‌بریم.",
+          "در ستون یکان مهرهٔ بالایی و چهار مهرهٔ پایینی فعال است: ۶ + ۳ = ۹. چشم‌ها را باز کن و همین را روی چرتکه بساز."
+        ],
+        "startNumber": 6,
+        "finalNumber": 9,
+        "finalBeads": [
+          {
+            "rod": 0,
+            "heaven": true,
+            "earth": 4
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "itemId": "ex_l7_1",
+          "guided": true,
+          "promptType": "MENTAL_ADD",
+          "promptFa": "۲ + ۵ را اول در ذهنت روی چرتکه تصور کن، بعد روی چرتکه بساز.",
+          "startNumber": 2,
+          "operand": 5,
+          "operationSymbol": "+",
+          "requiresComplement": false,
+          "expectedNumber": 7,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 2
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l7_2",
+          "guided": true,
+          "promptType": "MENTAL_SUB",
+          "promptFa": "۸ − ۳ را اول در ذهنت تصور کن، بعد روی چرتکه بساز.",
+          "startNumber": 8,
+          "operand": 3,
+          "operationSymbol": "-",
+          "requiresComplement": false,
+          "expectedNumber": 5,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 0
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l7_3",
+          "guided": false,
+          "promptType": "MENTAL_ADD",
+          "promptFa": "۴ + ۴ را در ذهنت حساب کن و جواب را روی چرتکه نشان بده.",
+          "startNumber": 4,
+          "operand": 4,
+          "operationSymbol": "+",
+          "requiresComplement": true,
+          "expectedNumber": 8,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 3
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l7_4",
+          "guided": false,
+          "promptType": "MENTAL_ADD",
+          "promptFa": "۱۱ + ۵ را در ذهنت حساب کن و جواب را روی چرتکه نشان بده.",
+          "startNumber": 11,
+          "operand": 5,
+          "operationSymbol": "+",
+          "requiresComplement": false,
+          "expectedNumber": 16,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": true,
+              "earth": 1
+            },
+            {
+              "rod": 1,
+              "heaven": false,
+              "earth": 1
+            }
+          ]
+        },
+        {
+          "itemId": "ex_l7_5",
+          "guided": false,
+          "promptType": "MENTAL_SUB",
+          "promptFa": "۱۹ − ۶ را در ذهنت حساب کن و جواب را روی چرتکه نشان بده.",
+          "startNumber": 19,
+          "operand": 6,
+          "operationSymbol": "-",
+          "requiresComplement": false,
+          "expectedNumber": 13,
+          "expectedBeads": [
+            {
+              "rod": 0,
+              "heaven": false,
+              "earth": 3
+            },
+            {
+              "rod": 1,
+              "heaven": false,
+              "earth": 1
+            }
+          ]
+        }
+      ],
+      "cpa": [
+        {
+          "conceptId": "l7_c1",
+          "titleFa": "تصویر ذهنی ۶ + ۳",
+          "concrete": {
+            "promptFa": "عدد ۶ را روی چرتکه بساز و خوب نگاهش کن.",
+            "number": 6
+          },
+          "pictorial": {
+            "model": "NUMBER_JUMP",
+            "a": 6,
+            "b": 3,
+            "op": "+",
+            "questionFa": "از ۶ سه خانه جلو پریدیم. به کجا رسیدیم؟",
+            "options": [
+              9,
+              3,
+              10
+            ],
+            "answer": 9
+          },
+          "abstract": {
+            "left": 6,
+            "op": "+",
+            "right": 3,
+            "questionFa": "جای علامت سؤال چه عددی می‌آید؟",
+            "options": [
+              8,
+              9,
+              3
+            ],
+            "answer": 9
+          }
+        },
+        {
+          "conceptId": "l7_c2",
+          "titleFa": "تصویر ذهنی ۸ − ۳",
+          "concrete": {
+            "promptFa": "عدد ۸ را روی چرتکه بساز و خوب نگاهش کن.",
+            "number": 8
+          },
+          "pictorial": {
+            "model": "NUMBER_JUMP",
+            "a": 8,
+            "b": 3,
+            "op": "-",
+            "questionFa": "از ۸ سه خانه عقب رفتیم. به کجا رسیدیم؟",
+            "options": [
+              11,
+              5,
+              4
+            ],
+            "answer": 5
+          },
+          "abstract": {
+            "left": 8,
+            "op": "-",
+            "right": 3,
+            "questionFa": "جای علامت سؤال چه عددی می‌آید؟",
+            "options": [
+              5,
+              11,
+              6
+            ],
+            "answer": 5
+          }
+        }
+      ]
     }
   ]
 }

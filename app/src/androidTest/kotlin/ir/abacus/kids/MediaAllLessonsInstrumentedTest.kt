@@ -41,7 +41,7 @@ class MediaAllLessonsInstrumentedTest {
     @Test
     fun m01_allSixBundledLessons_resolveReady_andPlayOfflineWithPersianCues() {
         File(context.filesDir, "media/${LessonMediaRepository.MANIFEST_NAME}").delete()
-        val lessons = (0..5).map { "lesson_l${it}_v1" }
+        val lessons = (0..7).map { "lesson_l${it}_v1" }
         val report = StringBuilder()
         for (lessonId in lessons) {
             val ready = runBlocking { LessonMediaRepository(context).resolve(lessonId) }

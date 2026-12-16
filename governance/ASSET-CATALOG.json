@@ -322,6 +322,78 @@
       "origin": "Vazirmatn (github.com/rastikerdar/vazirmatn)",
       "license": "SIL OFL 1.1 (assets/reference/OFL-Vazirmatn.txt)",
       "approval": "third-party, licence file in repo"
+    },
+    {
+      "id": "lesson_l6_v1_video",
+      "kind": "video",
+      "file": "app/src/main/assets/media/L6/lesson_l6_v1_a100_480p.mp4",
+      "sha256": "9fea4c38b09d44a4b16a22aa45c7c570667ae95c2885fe94ef2c17153b1228bc",
+      "version": "1.0.0",
+      "lessonId": "lesson_l6_v1",
+      "lessonVersion": 1,
+      "origin": "video-factory/build.py L6 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L4 look, no new character art); 480p transcode of the 1080p master",
+      "license": "Project-owned original content; independent — not official UCMAS content",
+      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+    },
+    {
+      "id": "lesson_l6_v1_subtitle_fa",
+      "kind": "subtitle",
+      "file": "app/src/main/assets/media/L6/lesson_l6_v1_a100.fa.vtt",
+      "sha256": "2a1711b9c50ab29a9f223b36d8c1543a225a7dbeb18f58f8a4bc2566077fc14b",
+      "version": "1.0.0",
+      "lessonId": "lesson_l6_v1",
+      "lessonVersion": 1,
+      "origin": "video-factory/build.py L6 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L4 look, no new character art)",
+      "license": "Project-owned original content; independent — not official UCMAS content",
+      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+    },
+    {
+      "id": "lesson_l6_v1_thumbnail",
+      "kind": "thumbnail",
+      "file": "app/src/main/assets/media/L6/lesson_l6_v1_a100_thumb.webp",
+      "sha256": "dcf57eb0267ee75dac57d3440be30f35ae562755968a21fa48b7f623b467b2e0",
+      "version": "1.0.0",
+      "lessonId": "lesson_l6_v1",
+      "lessonVersion": 1,
+      "origin": "video-factory/build.py L6 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L4 look, no new character art)",
+      "license": "Project-owned original content; independent — not official UCMAS content",
+      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+    },
+    {
+      "id": "lesson_l7_v1_video",
+      "kind": "video",
+      "file": "app/src/main/assets/media/L7/lesson_l7_v1_a100_480p.mp4",
+      "sha256": "4619c2ff9d9637ed845d994960fdbe5c18c54ba1596d84ba9dd34391f6676afd",
+      "version": "1.0.0",
+      "lessonId": "lesson_l7_v1",
+      "lessonVersion": 1,
+      "origin": "video-factory/build.py L7 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L2 look, no new character art); 480p transcode of the 1080p master",
+      "license": "Project-owned original content; independent — not official UCMAS content",
+      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+    },
+    {
+      "id": "lesson_l7_v1_subtitle_fa",
+      "kind": "subtitle",
+      "file": "app/src/main/assets/media/L7/lesson_l7_v1_a100.fa.vtt",
+      "sha256": "b99ecebc3d8bd161c4c1a7ccd8c57220d290d6ea56a49ffe32e5f29f34275c4a",
+      "version": "1.0.0",
+      "lessonId": "lesson_l7_v1",
+      "lessonVersion": 1,
+      "origin": "video-factory/build.py L7 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L2 look, no new character art)",
+      "license": "Project-owned original content; independent — not official UCMAS content",
+      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
+    },
+    {
+      "id": "lesson_l7_v1_thumbnail",
+      "kind": "thumbnail",
+      "file": "app/src/main/assets/media/L7/lesson_l7_v1_a100_thumb.webp",
+      "sha256": "ae34abe296b90f8deb3c2172b2251491350c834c212c59c5105ad3e428ed515a",
+      "version": "1.0.0",
+      "lessonId": "lesson_l7_v1",
+      "lessonVersion": 1,
+      "origin": "video-factory/build.py L7 (2026-12-16; narration Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%); Hana look reused from approved L2 look, no new character art)",
+      "license": "Project-owned original content; independent — not official UCMAS content",
+      "approval": "PENDING_OWNER_REVIEW (new lesson film 2026-12-16; voice/lexicon approved 2026-12-13); SME math wording pending (G48)"
     }
   ]
 }
