@@ -351,6 +351,122 @@
       },
       "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
       "music": null
+    },
+    {
+      "lessonId": "lesson_l6_v1",
+      "skillId": "L6",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "مرور جمع و تفریق",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L6/lesson_l6_v1_a100_1080p.mp4",
+          "sha256": "be99b6fa2ccfc4719e04f5b58370847eba0c9bc14b863ff12b8a25b1c1816581",
+          "sizeBytes": 14024316,
+          "durationSec": 95.864,
+          "durationMs": 95864,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1170
+        },
+        "mobile": {
+          "file": "out/L6/lesson_l6_v1_a100_720p.mp4",
+          "sha256": "6bdfacea0efa25fea55e60d8c593813d89ee0d60cc784ac00d3967c5f497f27e",
+          "sizeBytes": 4182150,
+          "durationSec": 95.872,
+          "durationMs": 95872,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 348
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L6/lesson_l6_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "569b965aedae39503d48e2a5cfe0cf9abbb338d5de2340e581cba325773f4a7e"
+        },
+        {
+          "file": "out/L6/lesson_l6_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "2a1711b9c50ab29a9f223b36d8c1543a225a7dbeb18f58f8a4bc2566077fc14b"
+        }
+      ],
+      "transcript": {
+        "file": "out/L6/lesson_l6_v1_a100.fa.txt",
+        "sha256": "c75f16f0ed71137d47f89795d34c8bbe6277d868e3293af8ae004eef312c584d"
+      },
+      "thumbnail": {
+        "file": "out/L6/lesson_l6_v1_a100_thumb.webp",
+        "sha256": "dcf57eb0267ee75dac57d3440be30f35ae562755968a21fa48b7f623b467b2e0"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
+    },
+    {
+      "lessonId": "lesson_l7_v1",
+      "skillId": "L7",
+      "lessonVersion": 1,
+      "curriculumVersion": "1.0.1-mvp",
+      "assetVersion": "1.0.0",
+      "titleFa": "چرتکه در ذهن من",
+      "language": "fa-IR",
+      "contentLabel": "independent — not official UCMAS content",
+      "variants": {
+        "master": {
+          "file": "out/L7/lesson_l7_v1_a100_1080p.mp4",
+          "sha256": "4157c71e8f67256c13e560168de1c91b481c61a53cb1d3b9885fdc016893fa7a",
+          "sizeBytes": 10933286,
+          "durationSec": 77.402,
+          "durationMs": 77402,
+          "codec": "h264 (High) + aac",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "bitrateKbps": 1130
+        },
+        "mobile": {
+          "file": "out/L7/lesson_l7_v1_a100_720p.mp4",
+          "sha256": "b72d270fc473b8eacffc3cbd79b06683813e71f3d25ac69181005688a014bcd1",
+          "sizeBytes": 3321284,
+          "durationSec": 77.418,
+          "durationMs": 77418,
+          "codec": "h264 (Main) + aac",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "bitrateKbps": 343
+        }
+      },
+      "subtitles": [
+        {
+          "file": "out/L7/lesson_l7_v1_a100.fa.srt",
+          "format": "srt",
+          "lang": "fa",
+          "sha256": "fecda86d457c051657a5c845d50a36555ce3ecbbb4406a6534d17338a3036bdb"
+        },
+        {
+          "file": "out/L7/lesson_l7_v1_a100.fa.vtt",
+          "format": "webvtt",
+          "lang": "fa",
+          "sha256": "b99ecebc3d8bd161c4c1a7ccd8c57220d290d6ea56a49ffe32e5f29f34275c4a"
+        }
+      ],
+      "transcript": {
+        "file": "out/L7/lesson_l7_v1_a100.fa.txt",
+        "sha256": "f31597986a8c009c36ad4770851798dac9d55e1b18969ed8183f2307404ba935"
+      },
+      "thumbnail": {
+        "file": "out/L7/lesson_l7_v1_a100_thumb.webp",
+        "sha256": "ae34abe296b90f8deb3c2172b2251491350c834c212c59c5105ad3e428ed515a"
+      },
+      "voice": "Microsoft Edge neural TTS fa-IR-DilaraNeural (rate -6%)",
+      "music": null
     }
   ]
 }
