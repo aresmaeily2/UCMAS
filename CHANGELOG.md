@@ -3,6 +3,13 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-15 (main b259837)
+### Changed
+- PRs #14 → #18 merged in the required order with merge commits (ed16edd, ed12382, f4720cc, 07711af, b259837); Android CI and Quality Gates green on every resulting main SHA.
+- Docs synced to main b259837: FINAL-ACCEPTANCE (G23/G55/G57 no longer NOT_STARTED; G22/G27/FR-14 evidence and limits), REAL-DEVICE-VALIDATION (target APK from main b259837; rows 20–23 added), RELEASE-REPORT (no signed APK/AAB exists), SECURITY-REVIEW (OSV is not a substitute for Dependency Review; MASVS map is internal only; G51 review table), MASVS-L1-MAPPING baseline, ADR-17 status split, GAP G24 (asset approval only) / G26 (162 domain tests re-run) / G55 (five parts).
+- No signed artifact, no release, no tag.
+
+
 ## [Unreleased] — 2026-12-14 (branch feat/cpa-pictorial, stacked on PR #17)
 ### Added
 - G23 Concrete → Pictorial → Abstract: curriculum schemaVersion 2 with 12 concepts (2 per lesson), five Compose-drawn picture models, validated at app load and in tests; lesson card with a visible 3-stage bar; the answer is never shown before the child responds; skip after two wrong tries.

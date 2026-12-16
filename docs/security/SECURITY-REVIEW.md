@@ -112,5 +112,17 @@
 | S6 | مجوزها | — | مانیفست ادغام‌شدهٔ release | — | ACCESS_NETWORK_STATE، FOREGROUND_SERVICE، RECEIVE_BOOT_COMPLETED و WAKE_LOCK (از WorkManager/Media3) + POST_NOTIFICATIONS (یادآور FR-14، فقط با روشن‌کردن والد، از ۲۰۲۶-۱۲-۱۴)؛ receiver جدید `ReminderTimeChangeReceiver` با exported=false (فقط broadcast سیستمی TIMEZONE_CHANGED/TIME_SET)؛ **INTERNET ندارد** | گیت aapt2 در Quality Gates سبز است |
 | S7 | ارسال داده به بیرون | — | SyncManager/Outbox | — | بدون INTERNET، هیچ دادهٔ کودکی خارج نمی‌شود؛ Sync فقط Local-only است | تست‌های JVM نشان می‌دهند وضعیت pending می‌ماند |
 | S8 | اسرار | — | مخزن + CI | نشت کلید | Gitleaks 8.30.1 روی کل تاریخچه در Quality Gates؛ امضا فقط از GitHub Secrets؛ keystore و `.env` در مخزن ممنوع است | Quality Gates سبز است؛ `release.yml` بدون Secrets با خطای BLOCKED متوقف می‌شود |
-| S9 | Dependency Review | — | — | — | برای مخزن خصوصی به GitHub Advanced Security نیاز دارد | BLOCKED؛ OSV جایگزین آن است |
-| S10 | MASVS-L1 | — | — | — | نگاشت مستقل انجام نشده است | NOT_STARTED / نیازمند بازبین مستقل (مالک) |
+| S9 | Dependency Review | — | — | — | برای مخزن خصوصی به GitHub Advanced Security نیاز دارد | BLOCKED. OSV و Gitleaks فعال می‌مانند ولی **جایگزین Dependency Review نیستند** (اصلاح ۲۰۲۶-۱۲-۱۵) |
+| S10 | MASVS-L1 | — | — | — | نگاشت داخلی در `docs/security/MASVS-L1-MAPPING.md` (۲۰۲۶-۱۲-۱۴) | **ممیزی داخلی است، نه مستقل.** G21 = BLOCKED تا بازبین بیرونی نسخه و SHA را ثبت، همهٔ کنترل‌ها را بررسی و نتیجه را با نام و تاریخ امضا کند |
+
+## ۷. بازبینی G51 روی main `b259837` (۲۰۲۶-۱۲-۱۵)
+| مورد | وضعیت | شاهد | باقی‌مانده |
+|---|---|---|---|
+| Room رمزنگاری نشده است | OWNER_DECISION_REQUIRED (D2) | `AppDatabase.kt` | بدون تصمیم مالک SQLCipher یا راهکار دیگر وارد نمی‌شود |
+| PIN با PBKDF2 | IMPLEMENTED_NOT_VERIFIED | `ParentCredentialStore.kt`، `ParentCredentialStoreTest` | رفتار پس از Process Death روی گوشی واقعی |
+| `allowBackup=false` | VERIFIED (ساختاری) | مانیفست + گیت `check_apk_manifest.py` | — |
+| بدون مجوز INTERNET | VERIFIED (ساختاری) | گیت aapt2 روی APK release در Quality Gates | — |
+| اعلان صفحهٔ قفل بدون نام کودک | IMPLEMENTED_NOT_VERIFIED | `PracticeReminder.kt`، r01/r03 شبیه‌ساز | گوشی واقعی (ردیف ۱۵) |
+| Share فقط نام مستعار | IMPLEMENTED_NOT_VERIFIED | `ParentReportInstrumentedTest` g27 | اپ مقصد روی گوشی واقعی |
+| FLAG_SECURE روی صفحهٔ PIN | NOT_STARTED | در کد وجود ندارد | پیشنهاد افزودن؛ رفتار Screenshot آزمون بعدی را تغییر می‌دهد |
+| Logcat واقعی | BLOCKED | بازبینی کد: لاگ‌ها فقط برچسب ثابت و exception | اجرای Logcat روی گوشی واقعی (بستهٔ آزمون §۴) |
