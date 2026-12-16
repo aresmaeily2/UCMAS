@@ -2,6 +2,18 @@ package ir.abacus.kids.ui.studio
 
 import android.app.ActivityManager
 import android.content.Context
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import ir.abacus.kids.ui.design.UcmasDimens
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,6 +60,46 @@ import ir.abacus.kids.ui.design.UcmasSwitchRow
 import ir.abacus.kids.ui.abacus.InteractiveAbacusComposable
 import ir.abacus.kids.ui.theme.LocalUcmasSpec
 import kotlinx.coroutines.delay
+
+/** برچسب دکمهٔ نمونه با همان قالب عبارت درس‌ها («۱۲ + ۹»، با فاصله) تا جهت‌نمایی در کل اپ یکسان باشد. */
+fun studioPresetLabel(s: Long, o: Long, add: Boolean): String =
+    "${AbacusStudioScript.fa(s)} ${if (add) "+" else "−"} ${AbacusStudioScript.fa(o)}"
+
+/** خوانش TalkBack با همان قاعدهٔ روایت فیلم‌ها: «به‌علاوهٔ» / «منهای»، بدون نماد. */
+fun studioPresetSpoken(s: Long, o: Long, add: Boolean): String =
+    "${AbacusStudioScript.fa(s)} ${if (add) "به‌علاوهٔ" else "منهای"} ${AbacusStudioScript.fa(o)}"
+
+/** دکمهٔ فشردهٔ نمونه: یک‌خطی (بدون شکستن «۳ +» و «۴» در دو سطر روی عرض ۳۲۰–۳۹۳dp)، هدف لمس ۵۲dp. */
+@Composable
+private fun StudioPresetChip(
+    label: String,
+    spoken: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val spec = LocalUcmasSpec.current
+    val shape = RoundedCornerShape(UcmasDimens.radiusMd)
+    Box(
+        modifier = modifier
+            .height(UcmasDimens.buttonHeightMd)
+            .clip(shape)
+            .background(if (selected) spec.primary else Color.Transparent)
+            .border(BorderStroke(1.6.dp, spec.primary.copy(alpha = if (selected) 1f else 0.55f)), shape)
+            .selectable(selected = selected, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = spoken },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            maxLines = 1,
+            softWrap = false,
+            fontSize = 15.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+            color = if (selected) spec.onPrimary else spec.primary,
+        )
+    }
+}
 
 /** نمونه‌های استودیو: همان راهبردهای درس‌های L3 تا L5 (مستقیم، دوست کوچک ۵، دوست بزرگ ۱۰، قرض). */
 val StudioPresets: List<Triple<Long, Long, Boolean>> = listOf(
@@ -128,12 +180,13 @@ fun AbacusStudioScreen(reduceMotion: Boolean, onBack: () -> Unit) {
         // انتخاب نمونه
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
             StudioPresets.forEachIndexed { i, (s, o, add) ->
-                val label = "${AbacusStudioScript.fa(s)}${if (add) "+" else "−"}${AbacusStudioScript.fa(o)}"
-                if (i == presetIndex) {
-                    UcmasGradientButton(text = label, onClick = {}, modifier = Modifier.weight(1f).testTag("studio_preset_$i"), fontSizeSp = 14)
-                } else {
-                    UcmasGhostButton(text = label, onClick = { presetIndex = i; tick++ }, modifier = Modifier.weight(1f).testTag("studio_preset_$i"), fontSizeSp = 14)
-                }
+                StudioPresetChip(
+                    label = studioPresetLabel(s, o, add),
+                    spoken = studioPresetSpoken(s, o, add),
+                    selected = i == presetIndex,
+                    onClick = { if (i != presetIndex) { presetIndex = i; tick++ } },
+                    modifier = Modifier.weight(1f).testTag("studio_preset_$i"),
+                )
             }
         }
 
