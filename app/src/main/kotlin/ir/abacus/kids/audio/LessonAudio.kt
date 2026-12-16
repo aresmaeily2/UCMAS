@@ -35,7 +35,7 @@ class LessonAudio internal constructor(
     private val enabled: () -> Boolean,
 ) {
     constructor(context: Context, enabled: () -> Boolean) : this(
-        engineProvider = { AndroidSpeechEngine(context) },
+        engineProvider = { BundledClipEngine(context) { AudioPrefs.ttsFallbackEnabled(context) } },
         enabled = enabled,
     )
 
