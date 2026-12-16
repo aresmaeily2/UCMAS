@@ -54,6 +54,16 @@ class TalkBackSemanticsInstrumentedTest {
     private fun spoken(): List<String> =
         rule.onAllNodes(SemanticsMatcher("any") { true }).fetchSemanticsNodes().map { it.spokenText() }.filter { it.isNotBlank() }
 
+    /** گرهٔ قابل فعال‌سازی (همان چیزی که TalkBack فوکوس می‌کند): خود گره یا نخستین فرزند دارای OnClick. */
+    private fun SemanticsNode.actionTarget(): SemanticsNode {
+        if (config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick)) return this
+        for (ch in children) {
+            val t = ch.actionTarget()
+            if (t.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick)) return t
+        }
+        return this
+    }
+
     private fun SemanticsNode.spokenText(): String {
         val c = config
         val parts = mutableListOf<String>()
@@ -117,11 +127,11 @@ class TalkBackSemanticsInstrumentedTest {
         val tags = listOf("studio_back", "studio_prev", "studio_play", "studio_next", "studio_replay", "studio_reset",
             "studio_zoom_in", "studio_zoom_out", "studio_rotate", "studio_view_reset", "studio_simple_view")
         for (t in tags) {
-            val n = rule.onNodeWithTag(t).fetchSemanticsNode()
+            val n = rule.onNodeWithTag(t).fetchSemanticsNode().actionTarget()
             assertTrue("$t نام قابل‌خواندن ندارد", n.spokenText().isNotBlank() || n.children.any { it.spokenText().isNotBlank() })
             assertTrue("$t قابل فعال‌سازی با TalkBack نیست", n.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick))
         }
-        val play = rule.onNodeWithTag("studio_play").fetchSemanticsNode()
+        val play = rule.onNodeWithTag("studio_play").fetchSemanticsNode().actionTarget()
         assertEquals("متوقف", play.config.getOrNull(SemanticsProperties.StateDescription))
         // مقدار چرتکه پیش از مرحله گفته می‌شود؟ — ترتیب: مرحله/مقدار پیش از دکمه‌های کنترل
         val order = spoken()
@@ -166,7 +176,7 @@ class TalkBackSemanticsInstrumentedTest {
     @Test
     fun tb05_highContrastSwitch_isOneSwitchWithTitleAndState() {
         rtl { HighContrastSection() }
-        val n = rule.onNodeWithTag("high_contrast_switch").fetchSemanticsNode()
+        val n = rule.onNodeWithTag("high_contrast_switch").fetchSemanticsNode().actionTarget()
         assertEquals(Role.Switch, n.config.getOrNull(SemanticsProperties.Role))
         assertTrue(n.config.contains(SemanticsProperties.ToggleableState))
         assertTrue("عنوان کلید خوانده نمی‌شود", n.spokenText().contains("کنتراست"))

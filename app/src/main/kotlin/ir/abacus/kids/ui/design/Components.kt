@@ -35,6 +35,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -115,6 +117,7 @@ fun UcmasGradientButton(
     height: Dp = UcmasDimens.buttonHeightLg,
     gradient: Brush? = null,
     fontSizeSp: Int = 17,
+    stateDescription: String? = null,
 ) {
     val spec = LocalUcmasSpec.current
     val interaction = remember { MutableInteractionSource() }
@@ -142,9 +145,11 @@ fun UcmasGradientButton(
                 disabledContentColor = spec.textFaint,
             ),
             border = if (!enabled) BorderStroke(1.dp, spec.surfaceBorder) else null,
+            // a11y: وضعیت (مثلاً «در حال پخش/متوقف») روی همان گرهٔ قابل‌کلیک تا TalkBack نام و وضعیت را با هم بخواند
             modifier = Modifier
                 .fillMaxWidth()
-                .height(height),
+                .height(height)
+                .then(if (stateDescription != null) Modifier.semantics { this.stateDescription = stateDescription } else Modifier),
         ) {
             Box(
                 modifier = Modifier
