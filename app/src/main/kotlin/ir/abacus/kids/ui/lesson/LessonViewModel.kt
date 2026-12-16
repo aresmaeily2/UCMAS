@@ -236,9 +236,9 @@ class LessonViewModel(
     private suspend fun finishDiagnosticsAndPickSkill() {
         val attempts = repository.getAllAttempts(profile.id)
         val diagResults = attempts.filter { it.itemId.startsWith("diag_") }
-        val allCorrect = diagResults.size == diagnostics.size && diagResults.all { it.isCorrect }
-        val startingSkill = if (allCorrect) "L3" else "L0"
-        openLessonForSkill(startingSkill)
+        // G26 (۲۰۲۶-۱۲-۱۵): همان قاعدهٔ قبلی، اکنون در دامنه و آزمون‌پذیر (PlacementPolicyTest)
+        val placement = ir.abacus.kids.domain.adaptive.PlacementPolicy.decide(diagResults.map { it.isCorrect }, diagnostics.size)
+        openLessonForSkill(placement.startSkill)
     }
 
     private suspend fun openLessonForSkill(skillId: String) {

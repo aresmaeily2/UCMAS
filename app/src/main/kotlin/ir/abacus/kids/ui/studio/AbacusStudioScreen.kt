@@ -212,6 +212,7 @@ fun AbacusStudioScreen(reduceMotion: Boolean, onBack: () -> Unit) {
                     stateDescription = if (player.playing) "در حال پخش" else "متوقف"
                 },
                 fontSizeSp = 15,
+                stateDescription = if (player.playing) "در حال پخش" else "متوقف",
             )
             UcmasGhostButton(text = stringResource(R.string.studio_next), onClick = { act { pause(); next() } }, modifier = Modifier.weight(1f).testTag("studio_next"))
         }
