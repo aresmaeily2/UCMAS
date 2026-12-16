@@ -170,7 +170,7 @@ fun HomeScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         if (summaryFailed) {
             ir.abacus.kids.ui.design.UcmasErrorState(
@@ -187,13 +187,7 @@ fun HomeScreen(
             color = spec.textPrimary,
             modifier = Modifier.semantics { heading() },
         )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.home_mode_subtitle),
-            style = MaterialTheme.typography.bodySmall,
-            color = spec.textSecondary,
-        )
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         AbacusModeCard(
             selected = abacusMode == AbacusMode.VIRTUAL,
             title = stringResource(R.string.home_mode_virtual_title),
@@ -420,11 +414,6 @@ private fun AbacusModeCard(
                     )
                     Text(
                         text = description,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = spec.textPrimary,
-                    )
-                    Text(
-                        text = detail,
                         style = MaterialTheme.typography.bodySmall,
                         color = spec.textSecondary,
                     )
@@ -447,10 +436,17 @@ private fun AbacusModeCard(
                 }
             }
             Spacer(modifier = Modifier.height(10.dp))
+            // دکمهٔ شروع بلافاصله زیر عنوان — روی کوچک‌ترین صفحه هم بدون اسکرول دیده می‌شود
             UcmasGradientButton(
                 text = buttonText,
                 onClick = onStart,
                 fontSizeSp = 18,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = spec.textSecondary,
             )
         }
     }

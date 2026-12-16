@@ -113,8 +113,6 @@
 
     <!-- ===== بازطراحی P0: هویت، خانه داده‌محور، تم‌ها و بازخوردها ===== -->
     <string name="app_tagline">دنیای شاد چرتکه و محاسبه ذهنی</string>
-    <string name="home_today_mission">مأموریت امروز تو</string>
-    <string name="home_start_cta_hint">هر روز چند دقیقه تمرین، معجزه می‌کند!</string>
     <string name="home_stat_attempts">تمرین</string>
     <string name="home_stat_correct">درست</string>
     <string name="home_stat_streak">روز پیاپی</string>
@@ -310,7 +308,6 @@
     <string name="sync_local_only_note">همگام‌سازی ابری فعال نیست: همهٔ داده‌ها فقط روی همین گوشی ذخیره می‌شوند و به هیچ سروری فرستاده نمی‌شوند.</string>
     <!-- دستور مالک b4826a3d بند ۱، ۲ و ۶: منوی اصلی، فیلم‌ها، پیشرفت، انتخاب چرتکه -->
     <string name="home_mode_title">با کدام چرتکه تمرین می‌کنی؟</string>
-    <string name="home_mode_subtitle">یکی را انتخاب کن؛ هر وقت خواستی می‌توانی عوضش کنی.</string>
     <string name="home_mode_virtual_title">چرتکهٔ مجازی</string>
     <string name="home_mode_virtual_desc">با چرتکهٔ روی صفحه و همراه هانا درس و تمرین کن.</string>
     <string name="home_mode_virtual_line">تمرین با چرتکهٔ روی صفحه</string>

@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -75,7 +76,7 @@ fun FilmsScreen(
 ) {
     val spec = LocalUcmasSpec.current
     var catalog by remember { mutableStateOf<FilmCatalog?>(null) }
-    var attempt by remember { mutableStateOf(0) }
+    var attempt by remember { mutableIntStateOf(0) }
     var failed by remember { mutableStateOf(false) }
     // فیلم باز با چرخش صفحه حفظ می‌شود
     var openLessonId by rememberSaveable { mutableStateOf<String?>(null) }
