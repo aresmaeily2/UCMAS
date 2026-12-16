@@ -3,6 +3,13 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-16 (branch feat/studio-presets-docs-sync)
+### Fixed
+- Abacus Studio preset buttons no longer wrap «۳ +» and «۴» onto two lines on 320–393 dp screens: compact one-line chips with the same expression format as lessons («۱۲ + ۹») and a TalkBack reading with words («۱۲ به‌علاوهٔ ۹»). StudioPresetLabelTest.
+### Changed
+- G11: first golden baseline (8 Roborazzi images) committed from the CI render with app/src/test/golden/REQUIRED; CI now verifies with zero tolerance.
+- Reports synced to main 630c699 (FINAL-ACCEPTANCE, RELEASE-REPORT, GAP-MATRIX: G10 → IMPLEMENTED_NOT_VERIFIED, G14 → IMPLEMENTED_NOT_VERIFIED with bundled voice).
+
 ## [Unreleased] — 2026-12-16 (branch feat/films-approved-pronunciation)
 ### Changed
 - Owner a8e6615e / de0ce2dc / 11406df2: all eight lesson films (L0–L7) re-rendered from the owner-approved word list (239 words with full اعراب from Dehkhoda/Moein/Amid, 26 numerals) and the reviewed sentence list (120 sentences); operators are spoken «به‌علاوهٔ» / «منهای», symbols only appear in on-screen equations, ezafe kasra written into the narration. Bundled as 480p (854×480 H.264 Main CRF 26 + AAC) encoded from the 1080p masters; media-manifest.json and ASSET-CATALOG.json carry the new SHA-256 and `derivedFrom`. docs/content/NARRATION-PRONUNCIATION.md, the approved xlsx and the STT check are in docs/content/.

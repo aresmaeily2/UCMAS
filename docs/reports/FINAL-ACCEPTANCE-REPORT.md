@@ -1,8 +1,25 @@
-# گزارش پذیرش نهایی (FINAL-ACCEPTANCE-REPORT) — به‌روزرسانی ۲۰۲۶-۱۲-۱۵
+# گزارش پذیرش نهایی (FINAL-ACCEPTANCE-REPORT) — به‌روزرسانی ۲۰۲۶-۱۲-۱۶
 
 **حکم: تحویل نهایی انجام نشده است (NOT_ACCEPTED).** عبارت‌های «تحویل کامل»، «آماده انتشار» و «تأیید نهایی» تا برقراری همهٔ شروط پذیرش به کار نمی‌روند.
 
-## مبنا (۲۰۲۶-۱۲-۱۵، ساعت تهران)
+## مبنا (۲۰۲۶-۱۲-۱۶، ساعت تهران)
+- `main` = `630c69992f6ff78a52d8ec235b7c74e0e8d4e559` پس از ادغام PR #30. Android CI run 49872233737 (build-and-test، instrumentation) و Quality Gates run 49872233302 (static-gates، release-build-and-audit) روی همین SHA موفق‌اند. core-domain: ۱۷۷ آزمون JVM، ۰ شکست.
+- همهٔ شواهد دستگاهی **شبیه‌ساز** است (pixel_5، API 30). هیچ آزمونی روی گوشی واقعی انجام نشده است.
+
+### ادغام‌های ۲۰۲۶-۱۲-۱۶
+| PR | head | commit ادغام | موضوع |
+|---|---|---|---|
+| #19 | `ac7f1f8` | `abff3c7` | همگام‌سازی گزارش‌ها با b259837 |
+| #21 | `67f4ce0` | `d8c7b12` | G33 تزریق خطای پایگاه داده، G38 چرخهٔ عمر ویدئو، G10 ترتیب خوانش Semantics |
+| #22 | `c0cb01c` | `2171a71` | G11 مقایسهٔ پیکسلی Golden با Roborazzi (ADR-18) |
+| #24 | `6259fec` | `b7a60a2` | ۵۹۱ (اکنون ۶۲۴) کلیپ صوتی همراه بسته با صدای دیلارا؛ TTS دستگاه اختیاری |
+| #25 | `10a9a6e` | `1a59384` | فیلم‌های 480p همراه بسته |
+| #26 | `ea74bc4` | `75aa2e5` | منوی اصلی جدید، بخش فیلم‌ها، پیشرفت من، انتخاب چرتکهٔ مجازی/فیزیکی |
+| #29 | `40b0e62` | `10fa615` | G41 دروازهٔ lint و G40 قفل وابستگی‌ها |
+| #28 | `d08ac61` | `7721fc5` | درس‌های L6 و L7 با فیلم، صدا و تمرین |
+| #30 | `e6396f2` | `630c699` | هشت فیلم و ۲۱۹ کلیپ داخل اپ با تلفظ و اعراب تأییدشدهٔ مالک (a8e6615e، de0ce2dc، 11406df2) |
+
+### سابقهٔ ۲۰۲۶-۱۲-۱۵
 - `main` = `b25983744a0a0048eef72d330ef0a3423dc408c4` پس از ادغام ترتیبی PRهای #14 تا #18 (دستور مالک ۲۰۲۶-۱۲-۱۵).
 - همهٔ شواهد دستگاهی **شبیه‌ساز** است (pixel_5، API 30). هیچ آزمونی روی گوشی واقعی انجام نشده است.
 
@@ -29,8 +46,11 @@
 | G55 استودیوی چرتکه | IMPLEMENTED_NOT_VERIFIED (چرخش مش سه‌بعدی واقعی: BLOCKED_BY_OWNER) | `AbacusStudioTest` و `AbacusStudioInstrumentedTest`. جزئیات پنج‌گانه در `GAP-MATRIX.csv` و ADR-17 |
 | G57 کنتراست بالا | IMPLEMENTED_NOT_VERIFIED | `HighContrastThemeTest` (نسبت‌های WCAG) و `HighContrastInstrumentedTest` (۲ پالت × ۴ عرض × ۲ مقیاس فونت). خوانایی در نور زیاد/تاریکی روی گوشی واقعی باقی است |
 | FR-10 Sync | Local-only (صادقانه در UI) | Backend وجود ندارد |
-| G09/G11 گالری RTL | IMPLEMENTED_NOT_VERIFIED | ۸ رندر شبیه‌ساز؛ Golden/pixel-diff در PR بعدی (ADR-18) |
-| G10 ترتیب خواندن TalkBack | NOT_STARTED | آزمون Semantics در PR بعدی؛ TalkBack واقعی در G50 |
+| G09/G11 گالری RTL و Golden | IMPLEMENTED_NOT_VERIFIED | ۸ رندر شبیه‌ساز و ۸ تصویر مرجع Golden (Roborazzi، تحمل صفر) در `app/src/test/golden/` با `REQUIRED`؛ بازبینی چشمی مالک باقی است |
+| G10 ترتیب خواندن TalkBack | IMPLEMENTED_NOT_VERIFIED | `TalkBackSemanticsInstrumentedTest` (PR #21) روی شبیه‌ساز؛ TalkBack واقعی در G50 |
+| فیلم‌ها و صدای داخل اپ | APPROVED_BY_OWNER (فهرست واژه‌ها و جمله‌ها) | هشت فیلم L0–L7 با ۲۳۹ واژهٔ اعراب‌دار و ۱۲۰ جملهٔ تأییدشده؛ ۱۲۰/۱۲۰ ورودی TTS یکسان با فهرست؛ `docs/content/NARRATION-PRONUNCIATION.md`. بازبینی SME ریاضی (G48) باقی است |
+| منوی اصلی، فیلم‌ها، پیشرفت، انتخاب چرتکه | IMPLEMENTED_NOT_VERIFIED | `HomeMenuInstrumentedTest` (شبیه‌ساز) |
+| درس‌های L6 و L7 | IMPLEMENTED_NOT_VERIFIED | محتوا PILOT_READY_PENDING_FINAL_SME_SIGN_OFF |
 | G13 / Issue #3 | OWNER_DECISION_REQUIRED | گالری گزینه‌های A و B (`Issue3OptionsGalleryTest`)؛ رفتار اپ تغییر نکرده است |
 | G37 Download Manager | OWNER_DECISION_REQUIRED | بدون مجوز INTERNET؛ پیاده‌سازی نمی‌شود |
 | G17/G48 SME، G18 پایلوت | BLOCKED | `docs/education/SME-REVIEW-PACK.md` (شامل ۱۲ مفهوم CPA)، `CHILD-PILOT-PROTOCOL.md` |
@@ -39,7 +59,14 @@
 | G01–G04، G50، G53 گوشی واقعی | BLOCKED | `REAL-DEVICE-VALIDATION.md` |
 | G52 امضا و Release | BLOCKED | چهار Secret امضا تعریف نشده‌اند. هیچ APK/AAB امضاشده‌ای ساخته نشده است (`RELEASE-REPORT.md`) |
 
-شمارش وضعیت‌های `baseline/GAP-MATRIX.csv` با `csv` پایتون (نه split روی کاما): ۵۷ ردیف؛ VERIFIED ۱۷، IMPLEMENTED_NOT_VERIFIED ۲۰، BLOCKED ۱۲، APPROVED_BY_OWNER ۵، OWNER_DECISION_REQUIRED ۲، NOT_STARTED ۱.
+شمارش وضعیت‌های `baseline/GAP-MATRIX.csv` با `csv` پایتون (نه split روی کاما): ۵۷ ردیف؛ VERIFIED ۱۷، IMPLEMENTED_NOT_VERIFIED ۲۲، BLOCKED ۱۱، APPROVED_BY_OWNER ۵، OWNER_DECISION_REQUIRED ۲، NOT_STARTED ۰.
+
+## موارد باقی‌مانده که فقط مالک می‌تواند باز کند
+- چهار Secret امضا (G52) و نسخه/tag انتشار.
+- آزمون روی گوشی واقعی (G01–G04، G50، G53).
+- فایل `.glb` مدل سه‌بعدی چرتکه برای چرخش واقعی (D11).
+- فهرست دکمه‌هایی که از نظر مالک کار نمی‌کنند (دستور b4826a3d بند ۸).
+- بازبینی SME، پایلوت کودک، ممیزی مستقل MASVS، Dependency Review (GHAS).
 
 ## موارد تأییدشدهٔ مالک (APPROVED_BY_OWNER، بدون تغییر)
 تصاویر و هویت بصری هانا، گویش و تلفظ و صدای فارسی، مدل سه‌بعدی هانا و مدل سه‌بعدی چرتکه (G24 فقط تأیید دارایی را ثبت می‌کند). هیچ‌کدام بازطراحی یا بازتولید نشد.
