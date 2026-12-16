@@ -161,7 +161,7 @@ class CurriculumValidatorTest {
         val c = loadCurriculum()
         val all = c.lessons.flatMap { it.exercises }.map { Triple(it.itemId, it.expectedBeads, it.expectedNumber) } +
             c.diagnosticItems.map { Triple(it.itemId, it.expectedBeads, it.expectedNumber) }
-        assertEquals(33, all.size)
+        assertEquals(43, all.size)
         for ((id, beads, expected) in all) {
             assertTrue("$id: expectedBeads خالی است", beads.isNotEmpty() || expected == 0L)
             val end = CurriculumValidator.executeBeads(0L, beads)

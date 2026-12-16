@@ -80,7 +80,7 @@ class CpaLessonInstrumentedTest {
     }
 
     @Test
-    fun cpa01_allSixLessons_concretePictorialAbstract_noAnswerBeforeChildResponds() {
+    fun cpa01_allLessons_concretePictorialAbstract_noAnswerBeforeChildResponds() {
         val lessons = app.container.curriculumProvider.load().lessons
         assertTrue(lessons.size >= 6)
         var lessonIndex by androidx.compose.runtime.mutableStateOf(0)

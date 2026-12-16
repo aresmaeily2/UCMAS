@@ -285,17 +285,17 @@
           "itemId": "ex_l6_2",
           "guided": true,
           "promptType": "MIXED_SUB_BORROW",
-          "promptFa": "حالا علامت تفریق است: ۱۴ − ۷ را حساب کن.",
-          "startNumber": 14,
+          "promptFa": "حالا علامت تفریق است: ۱۳ − ۷ را حساب کن.",
+          "startNumber": 13,
           "operand": 7,
           "operationSymbol": "-",
           "requiresComplement": true,
-          "expectedNumber": 7,
+          "expectedNumber": 6,
           "expectedBeads": [
             {
               "rod": 0,
               "heaven": true,
-              "earth": 2
+              "earth": 1
             }
           ]
         },
@@ -405,35 +405,35 @@
         },
         {
           "conceptId": "l6_c2",
-          "titleFa": "جمع یا تفریق؟ ۱۴ − ۷",
+          "titleFa": "جمع یا تفریق؟ ۱۳ − ۷",
           "concrete": {
-            "promptFa": "عدد ۱۴ را روی چرتکه بساز.",
-            "number": 14
+            "promptFa": "عدد ۱۳ را روی چرتکه بساز.",
+            "number": 13
           },
           "pictorial": {
             "model": "NUMBER_JUMP",
-            "a": 14,
+            "a": 13,
             "b": 7,
             "op": "-",
-            "questionFa": "از ۱۴ هفت خانه عقب رفتیم. به کجا رسیدیم؟",
+            "questionFa": "از ۱۳ هفت خانه عقب رفتیم. به کجا رسیدیم؟",
             "options": [
-              7,
-              21,
-              8
+              6,
+              20,
+              5
             ],
-            "answer": 7
+            "answer": 6
           },
           "abstract": {
-            "left": 14,
+            "left": 13,
             "op": "-",
             "right": 7,
             "questionFa": "جای علامت سؤال چه عددی می‌آید؟",
             "options": [
-              21,
+              20,
               6,
-              7
+              5
             ],
-            "answer": 7
+            "answer": 6
           }
         }
       ]
