@@ -56,6 +56,31 @@ jobs:
       - name: Android unit tests
         run: ./gradlew testDebugUnitTest --stacktrace
 
+      # G11 (ADR-18): golden pixel-diff. With a committed baseline every difference fails the job;
+      # with no baseline (first run, or a reviewed baseline change) images are recorded and uploaded
+      # as artifact "golden" for review. tools/ci/golden_guard.py (Quality Gates) stops a baseline
+      # from silently disappearing once app/src/test/golden/REQUIRED exists.
+      - name: Golden screenshots (verify, or record when no baseline is committed)
+        run: |
+          if ls app/src/test/golden/*.png >/dev/null 2>&1; then
+            ./gradlew :app:verifyRoborazziDebug --tests "ir.abacus.kids.ui.golden.*" --stacktrace
+          else
+            echo "NO GOLDEN BASELINE COMMITTED - recording for review (artifact: golden)"
+            ./gradlew :app:recordRoborazziDebug --tests "ir.abacus.kids.ui.golden.*" --stacktrace
+          fi
+
+      - name: Upload golden images and diffs
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: golden
+          path: |
+            app/src/test/golden/*.png
+            app/build/outputs/roborazzi/**
+          if-no-files-found: warn
+          retention-days: 14
+
       # Android Lint — طبق TSD بخش ۱۰ (CI هر PR باید lint هم داشته باشد)
       - name: Android Lint (lintDebug)
         run: ./gradlew lintDebug --stacktrace

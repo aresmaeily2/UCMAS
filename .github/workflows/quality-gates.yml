@@ -38,6 +38,9 @@ jobs:
       - name: Media manifest validation (6 lessons, sha256, VTT, WebP)
         run: python3 tools/ci/validate_media_manifest.py
 
+      - name: Golden baseline guard (G11, ADR-18)
+        run: python3 tools/ci/golden_guard.py
+
       - name: Asset QA catalog (G34) — negative tests, then the real tree
         run: |
           python3 tools/ci/test_asset_qa.py

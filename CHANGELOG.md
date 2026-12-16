@@ -3,6 +3,10 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-15 (branch feat/g11-golden-roborazzi)
+### Added
+- G11 ADR-18: Roborazzi 1.11.0 golden pixel-diff on the JVM (Robolectric native graphics), Paparazzi rejected with reasons. GoldenScreensTest covers RTL text, abacus, lesson panel with Hana hint, CPA card and the five picture models, studio, High Contrast light and dark. CI verifies with zero tolerance once a reviewed baseline is committed; records for review when none is; tools/ci/golden_guard.py stops silent baseline removal.
+
 ## [Unreleased] — 2026-12-15 (branch feat/g33-g38-g10-ui-tests)
 ### Added
 - G33 FaultInjectionInstrumentedTest: Room failures injected behind a DAO proxy for root profile load, Home summary, Journey (real navigation), parent dashboard, period report and lesson; Persian error + retry, never fake onboarding, never a delete call, lesson retry recovers.
