@@ -3,6 +3,10 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+## [Unreleased] — 2026-12-16 (branch feat/films-480p-bundled)
+### Changed
+- Owner directive b4826a3d item 3: the six bundled lesson films are now 480p (854×480, H.264 Main + AAC, durations unchanged) transcodes of the approved 720p renders; bundled video drops from ≈ 30 MB to ≈ 12 MB. media-manifest.json and governance/ASSET-CATALOG.json carry the new SHA-256 plus `derivedFrom` (720p source SHA-256). Playback stays offline from assets with SHA-256 verification; Ws4FeatureInstrumentedTest t06 now asserts the 480p file is the one played. No INTERNET permission.
+
 ## [Unreleased] — 2026-12-15 (branch feat/g11-golden-roborazzi)
 ### Added
 - G11 ADR-18: Roborazzi 1.11.0 golden pixel-diff on the JVM (Robolectric native graphics), Paparazzi rejected with reasons. GoldenScreensTest covers RTL text, abacus, lesson panel with Hana hint, CPA card and the five picture models, studio, High Contrast light and dark. CI verifies with zero tolerance once a reviewed baseline is committed; records for review when none is; tools/ci/golden_guard.py stops silent baseline removal.

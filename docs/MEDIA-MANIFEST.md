@@ -15,7 +15,7 @@ Tests:
 | Order | Location | Purpose |
 |---|---|---|
 | 1 | `filesDir/media/media-manifest.json` (app-internal storage) | A future download or update pack. If present, it wins. |
-| 2 | `app/src/main/assets/media/media-manifest.json` (bundled) | Ships with the APK. Since 2026-12-13 it is a derived copy of `video-factory/media-manifest.json` (assetVersion 1.0.0) for all six lessons L0–L5: only the **mobile 720p** variant, the Persian **WebVTT** track and the thumbnail are bundled, under `assets/media/L0/` … `assets/media/L5/`. Paths are rewritten from `out/Lx/...` to `Lx/...`. The 1080p masters, SRT files and transcripts are **not** bundled, and their entries are dropped from the copy. SHA-256 values are the factory's own and were re-verified against the bundled bytes. `.mp4` is packaged uncompressed (`androidResources.noCompress`) so ExoPlayer streams it straight from assets. |
+| 2 | `app/src/main/assets/media/media-manifest.json` (bundled) | Ships with the APK. Since 2026-12-13 it is a derived copy of `video-factory/media-manifest.json` (assetVersion 1.0.0) for all six lessons L0–L5: only the **mobile** variant, the Persian **WebVTT** track and the thumbnail are bundled, under `assets/media/L0/` … `assets/media/L5/`. Paths are rewritten from `out/Lx/...` to `Lx/...`. The 1080p masters, SRT files and transcripts are **not** bundled, and their entries are dropped from the copy. SHA-256 values are the factory's own and were re-verified against the bundled bytes. Since 2026-12-16 (owner directive b4826a3d item 3) the bundled `mobile` file is a **480p (854×480, H.264 Main + AAC, same duration)** transcode of the approved 720p render; each entry keeps `derivedFrom` (file, sha256, resolution) of that 720p source, and the SHA-256 in the bundled manifest is the 480p file's own. Total bundled video ≈ 12 MB instead of ≈ 30 MB. `.mp4` is packaged uncompressed (`androidResources.noCompress`) so ExoPlayer streams it straight from assets. |
 
 Every `file` path is **relative to the media root**. Each path is resolved first against `filesDir/media/<path>`, then against `assets/media/<path>`. The bundled copy uses `L0/...` paths (the factory's `out/` prefix is removed). A future download pack may use either layout, as long as manifest and files ship together. Playback is fully offline, and the app has no INTERNET permission.
 
@@ -53,7 +53,7 @@ Ship the manifest and its files **together**. If a manifest lists a lesson whose
 | `schemaVersion` | yes | Must be `1`. |
 | `lessons[].lessonId` | yes | The lesson `id` in `assets/curriculum/mvp_curriculum_v1.json` (`lesson_l0_v1` … `lesson_l5_v1`). Must be unique. |
 | `lessons[].lessonVersion` | yes | ≥ 1. |
-| `lessons[].variants` | yes | Must contain `mobile` and/or `master`. The app prefers **`mobile`** (720p) and falls back to `master`. |
+| `lessons[].variants` | yes | Must contain `mobile` and/or `master`. The app prefers **`mobile`** (bundled: 480p; factory: 720p) and falls back to `master`. |
 | `variants.*.file` | yes | A relative path ending `.mp4` or `.webm`. No leading `/`, no `..`, no `\`, no `scheme://`, no empty segments. |
 | `variants.*.sha256` | yes | 64 hex characters, compared case-insensitively. |
 | `variants.*.durationMs` | yes | > 0. |

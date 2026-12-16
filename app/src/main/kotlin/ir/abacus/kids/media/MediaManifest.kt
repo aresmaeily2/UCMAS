@@ -12,7 +12,7 @@ import java.security.MessageDigest
  *
  * اصول:
  *  - هر درس (lessonId = id درس در curriculum، مثل lesson_l0_v1) چند نسخهٔ ویدئو دارد
- *    (variants: mobile = 720p برای گوشی، master = 1080p)؛ اپ نسخهٔ mobile را ترجیح می‌دهد.
+ *    (variants: mobile = نسخهٔ گوشی — در بستهٔ اپ ۴۸۰p، در کارخانه ۷۲۰p؛ master = 1080p)؛ اپ نسخهٔ mobile را ترجیح می‌دهد.
  *  - پیش از پخش، SHA-256 فایل ویدئو (و زیرنویس، اگر checksum داشته باشد) با مانیفست مقایسه
  *    می‌شود؛ ناهمخوانی = عدم پخش (بدون استثنا).
  *  - زیرنویس فارسی WebVTT برای هر درس الزامی است.
@@ -63,7 +63,7 @@ data class LessonMedia(
     fun persianWebVtt(): SubtitleTrack? = subtitles.firstOrNull { it.isPersianWebVtt() }
 
     companion object {
-        /** ترتیب انتخاب نسخه برای گوشی: ۷۲۰p سبک‌تر، سپس master. */
+        /** ترتیب انتخاب نسخه برای گوشی: mobile (سبک‌تر؛ در بسته ۴۸۰p)، سپس master. */
         val PREFERRED_VARIANTS = listOf("mobile", "master")
     }
 }
