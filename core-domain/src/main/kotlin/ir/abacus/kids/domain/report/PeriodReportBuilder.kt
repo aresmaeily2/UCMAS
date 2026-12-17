@@ -116,7 +116,7 @@ object PeriodReportBuilder {
     /** متن قابل اشتراک (فقط نام مستعار کودک؛ بدون شناسه، سن یا هیچ دادهٔ دیگری). */
     fun shareTextFa(nickname: String, r: PeriodReport): String = buildString {
         appendLine("${r.period.titleFa} — چرتکه با هانا")
-        appendLine("کودک: $nickname")
+        appendLine("هانا: $nickname")
         if (!r.hasData) {
             appendLine("در این دوره تمرینی ثبت نشده است.")
             return@buildString

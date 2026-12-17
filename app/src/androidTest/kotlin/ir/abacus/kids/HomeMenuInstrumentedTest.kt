@@ -94,7 +94,7 @@ class HomeMenuInstrumentedTest {
         dismissSystemAnrDialog()
         waitUntil("آنبوردینگ یا خانه", 45_000) { nodeExists("به چرتکه من خوش آمدی!") || nodeExists(home) }
         if (nodeExists("به چرتکه من خوش آمدی!")) {
-            rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آزیتا")
+            rule.onNodeWithText("نام مستعار هانا (اختیاری)").performTextInput("آزیتا")
             device.executeShellCommand("input keyevent 111")
             device.waitForIdle(1_000)
             rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("۷ تا ۹ سال"))

@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
@@ -218,7 +219,12 @@ private fun AbacusRodColumn(
     // ── هندسه لایه لمس (P1-1): کف ۴۸dp مستقل از scale — فقط برای «تعاملی» (A-2)؛
     // در interactive=false هدف لمسی وجود ندارد و هندسهٔ قدیمی ۷۰×scale حفظ می‌شود
     // (کف تکلیف هدف لمسی است، نه نمایش — نمایش VISUALIZE مثل P0 جمع می‌شود).
-    val earthSlotPitch = (if (interactive) maxOf(48f, 70f * scale) else 70f * scale).dp
+    // مالک 5d15f8ba (۱۴۰۵-۰۹-۲۶): هندسهٔ مهره‌های زمینی از روی چرتکهٔ فیلم‌های تأییدشده
+    // (video-factory/factory/graphics.py: earth_zone = 4×bead_h + travel، travel = 46/70 bead_h).
+    // هر مهره دقیقاً هم‌ارتفاع اسلات لمس خودش است (کف ۴۸dp) و اسلات همراه مهره حرکت می‌کند؛
+    // پس چهار مهرهٔ پایین در حالت استراحت کاملاً به هم چسبیده‌اند و هیچ دو هدف لمسی هم‌پوشان نیستند.
+    val earthBeadHeight = (if (interactive) maxOf(48f, 48f * scale) else 48f * scale).dp
+    val earthTravel = earthBeadHeight * (if (compact) 0.33f else 46f / 70f)
     val heavenSlotHeight = (if (interactive) maxOf(48f, 48f * scale) else 48f * scale).dp
     val heavenTravel = ((if (compact) 10f else 28f) * scale).dp // سفر فعال‌سازی مهره ۵ (compact کوتاه‌تر — تطبیق A-4)
     val slotWidth = (if (interactive) maxOf(48f, 56f * scale) else 56f * scale).dp
@@ -312,7 +318,7 @@ private fun AbacusRodColumn(
                 // اندازه‌گیری bounded هرگز فشرده نمی‌شود؛ requiredHeight ارتفاع ثابت ۴×گام را
                 // مستقل از محدودیت والد تضمین می‌کند و سرریزِ باقیمانده همان تطبیق مستند
                 // compact (ناحیه اسکرول‌پذیر) است.
-                .requiredHeight(earthSlotPitch * 4)
+                .requiredHeight(earthBeadHeight * 4 + earthTravel)
                 .width(slotWidth),
             contentAlignment = Alignment.TopCenter,
         ) {
@@ -326,17 +332,12 @@ private fun AbacusRodColumn(
                     ),
             )
 
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.Top,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 for (beadPos in 1..4) {
                     val isBeadActive = beadPos <= rodState.activeEarthCount
-                    // سفر پارک مهره غیرفعال «داخل اسلات ثابت خودش» — فرمول گام (۷۰×scale)
-                    // تضمین می‌کند مهره (۴۸×scale با پدینگ) + سفر ۲۲×scale دقیقاً در اسلات جا شود
+                    // فعال: چسبیده به تیغهٔ میانی؛ غیرفعال: چسبیده به هم در پایین میله (مثل فیلم)
                     val gapOffset by animateDpAsState(
-                        targetValue = if (isBeadActive) 0.dp else (22f * scale).dp,
+                        targetValue = earthBeadHeight * (beadPos - 1) + if (isBeadActive) 0.dp else earthTravel,
                         animationSpec = animSpec,
                         label = "earthOffset$beadPos",
                     )
@@ -346,10 +347,11 @@ private fun AbacusRodColumn(
                         beadPos.toPersianDigits(),
                         if (isBeadActive) activeFa else inactiveFa,
                     )
+                    Box(modifier = Modifier.offset(y = gapOffset)) {
                     BeadTouchSlot(
                         width = slotWidth,
-                        height = earthSlotPitch,
-                        beadOffset = gapOffset,
+                        height = earthBeadHeight,
+                        beadOffset = 0.dp,
                         interactive = interactive,
                         onClick = {
                             val nextCount = if (isBeadActive && rodState.activeEarthCount == beadPos) {
@@ -368,7 +370,9 @@ private fun AbacusRodColumn(
                         highlightPaddingStart = (8 * scale).dp,
                         highlightPaddingEnd = (22 * scale).dp,
                         reduceMotion = reduceMotion,
+                        beadVisualSize = DpSize(rodWidth - 2.dp, earthBeadHeight),
                     )
+                    }
                 }
             }
         }
@@ -415,6 +419,7 @@ private fun BeadTouchSlot(
     highlightPaddingStart: Dp,
     highlightPaddingEnd: Dp,
     reduceMotion: Boolean = false,
+    beadVisualSize: DpSize? = null,
 ) {
     val baseColor = if (active) activeColor else idleColor
     // PHASE 3 (P0-VISUAL-TRANSFORMATION): بازخورد بصری فوری لمس مهره — فشرده‌شدن لطیف
@@ -448,12 +453,20 @@ private fun BeadTouchSlot(
         // WS4: مهرهٔ دوکی (bicone) چوبی سوروبان با سایه، لبهٔ استوایی براق و هایلایت —
         // فقط نمایشی و در همان جعبهٔ ۵۴×۴۴ پیشین؛ ناحیه لمس همچنان «کل اسلات» است
         Box(
-            modifier = Modifier
-                .offset(y = beadOffset)
-                .scale(beadScale)
-                .padding(vertical = (2 * scale).dp)
-                .size(width = (54 * scale).dp, height = (44 * scale).dp)
-                .drawBehind { drawBiconeBead(baseColor, active) },
+            modifier = if (beadVisualSize != null) {
+                Modifier
+                    .offset(y = beadOffset)
+                    .scale(beadScale)
+                    .requiredSize(beadVisualSize)
+                    .drawBehind { drawBiconeBead(baseColor, active) }
+            } else {
+                Modifier
+                    .offset(y = beadOffset)
+                    .scale(beadScale)
+                    .padding(vertical = (2 * scale).dp)
+                    .size(width = (54 * scale).dp, height = (44 * scale).dp)
+                    .drawBehind { drawBiconeBead(baseColor, active) }
+            },
         )
     }
 }
@@ -497,18 +510,21 @@ private data class SorobanPalette(
 )
 
 private val WalnutSoroban = SorobanPalette(
-    frameTop = Color(0xFF6B4228),
-    frameMid = Color(0xFF4E2F1B),
-    frameBottom = Color(0xFF3A2213),
-    grain = Color(0xFF26150A),
-    bevel = Color(0xFFB98A62),
-    rodLight = Color(0xFFD6C08A),
-    rodDark = Color(0xFF8A7642),
-    beam = Color(0xFFD9C09A),
-    beamLight = Color(0xFFF0DFC2),
-    beamShade = Color(0xFFAE9168),
-    bead = Color(0xFFBF8A57),
-    beadActive = Color(0xFFE3A04A),
+    // رنگ‌ها از چرتکهٔ فیلم‌های تأییدشده (video-factory/factory/graphics.py):
+    // قاب (140,92,58)/(112,70,42)/(70,42,24)، تیغه (240,224,196)/(226,204,168)/(200,174,134)،
+    // میله ۲۰۵→۱۳۵ با نسبت ۰٫۸۶/۰٫۶۸، مهره base (205,140,84).
+    frameTop = Color(0xFF8C5C3A),
+    frameMid = Color(0xFF70462A),
+    frameBottom = Color(0xFF462A18),
+    grain = Color(0xFF462A18),
+    bevel = Color(0xFFA2754F),
+    rodLight = Color(0xFFCDB08B),
+    rodDark = Color(0xFF87745C),
+    beam = Color(0xFFE2CCA8),
+    beamLight = Color(0xFFF0E0C4),
+    beamShade = Color(0xFFC8AE86),
+    bead = Color(0xFFCD8C54),
+    beadActive = Color(0xFFDDA066),
     label = Color(0xFFF6EBD7),
     digitChip = Color(0x33FFF3DC),
     digitActive = Color(0xFFFFF3DC),

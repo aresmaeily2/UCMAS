@@ -33,7 +33,7 @@ class LearningRepository(
         val profile = ChildProfileEntity(
             id = UUID.randomUUID().toString(),
             guardianId = GUARDIAN_LOCAL_ID,
-            nickname = nickname.ifBlank { "کودک" },
+            nickname = nickname.ifBlank { "هانا" },
             ageBand = ageBand,
             createdAtEpochMs = nowEpochMs,
             updatedAtEpochMs = nowEpochMs,

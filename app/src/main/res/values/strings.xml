@@ -15,13 +15,13 @@
 
     <!-- ===== آنبوردینگ (FR-01) ===== -->
     <string name="onboarding_title">به چرتکه من خوش آمدی!</string>
-    <string name="onboarding_subtitle">برای شروع، پروفایل کودک را بسازید. همه داده‌ها فقط روی همین دستگاه ذخیره می‌شود.</string>
-    <string name="onboarding_nickname_label">نام مستعار کودک (اختیاری)</string>
+    <string name="onboarding_subtitle">برای شروع، پروفایل هانا را بسازید. همه داده‌ها فقط روی همین دستگاه ذخیره می‌شود.</string>
+    <string name="onboarding_nickname_label">نام مستعار هانا (اختیاری)</string>
     <string name="onboarding_nickname_support">نام واقعی یا نام خانوادگی لازم نیست</string>
     <string name="onboarding_ageband_label">گروه سنی تقریبی:</string>
     <string name="onboarding_band_details">جلسه %1$s دقیقه‌ای — اندازه متن ×%2$s</string>
     <string name="onboarding_create_button">ساخت پروفایل و شروع</string>
-    <string name="onboarding_consent_note">با ساخت پروفایل، رضایت والد برای پردازش محلی داده کودک ثبت می‌شود و هر زمان قابل حذف کامل است.</string>
+    <string name="onboarding_consent_note">با ساخت پروفایل، رضایت والد برای پردازش محلی داده هانا ثبت می‌شود و هر زمان قابل حذف کامل است.</string>
 
     <!-- ===== درس (FR-02 تا FR-08) ===== -->
     <string name="lesson_loading">در حال آماده‌سازی درس…</string>
@@ -45,7 +45,7 @@
 
     <!-- ===== تنظیمات (AND-02) ===== -->
     <string name="settings_title">تنظیمات</string>
-    <string name="settings_subtitle">این تنظیمات روی تجربه کودک بلافاصله اعمال و ذخیره می‌شود.</string>
+    <string name="settings_subtitle">این تنظیمات روی تجربه هانا بلافاصله اعمال و ذخیره می‌شود.</string>
     <string name="settings_reduce_motion">کاهش حرکت</string>
     <string name="settings_reduce_motion_desc">انیمیشن مهره‌ها بدون حرکت نرم نمایش داده می‌شود (مناسب حساسیت به حرکت).</string>
     <string name="settings_audio">راهنمای صوتی</string>
@@ -59,7 +59,7 @@
     <string name="settings_save_failed">ذخیره ناموفق بود: %1$s</string>
     <string name="settings_save_button">ذخیره تنظیمات</string>
     <string name="settings_privacy_title">حریم خصوصی</string>
-    <string name="privacy_note">داده‌های کودک (تمرین‌ها، پیشرفت و تنظیمات) فقط در پایگاه داده محلی همین دستگاه ذخیره می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود و از بخش والدین قابل خروجی‌گیری یا حذف کامل است.</string>
+    <string name="privacy_note">داده‌های هانا (تمرین‌ها، پیشرفت و تنظیمات) فقط در پایگاه داده محلی همین دستگاه ذخیره می‌شود. هیچ داده‌ای به سرور ارسال نمی‌شود و از بخش والدین قابل خروجی‌گیری یا حذف کامل است.</string>
 
     <!-- ===== دروازه والد (PARENT-01 / SEC-02) ===== -->
     <string name="parent_gate_title">بخش والدین</string>
@@ -79,7 +79,7 @@
     <string name="parent_gate_enter_button">ورود</string>
 
     <!-- ===== داشبورد والد (FR-11 / FR-12) ===== -->
-    <string name="dashboard_title">گزارش پیشرفت کودک</string>
+    <string name="dashboard_title">گزارش پیشرفت هانا</string>
     <string name="dashboard_subtitle">نمایش داده واقعی ثبت‌شده روی این دستگاه؛ هیچ داده نمونه نمایش داده نمی‌شود.</string>
     <string name="dashboard_insufficient">داده کافی نیست</string>
     <string name="dashboard_percent_value">٪%1$s</string>
@@ -95,7 +95,7 @@
     <string name="dashboard_export_share_button">اشتراک یا ذخیرهٔ فایل خروجی</string>
     <string name="dashboard_export_share_title">ذخیره یا ارسال خروجی داده</string>
     <string name="dashboard_export_share_unavailable">برنامه‌ای برای ذخیره یا ارسال فایل روی این دستگاه پیدا نشد.</string>
-    <string name="dashboard_delete_button">حذف کامل پروفایل و داده کودک</string>
+    <string name="dashboard_delete_button">حذف کامل پروفایل و داده هانا</string>
     <string name="dashboard_delete_note">طبق FR-12، حذف شامل همه تمرین‌ها، وضعیت تسلط و رضایت‌های این پروفایل است و بازگشت‌پذیر نیست. درخواست حذف در صف محلی نگه داشته می‌شود تا هنگام اتصال سرور (در حال حاضر سرور متصل نیست)، حذف آنجا هم اعمال شود.</string>
     <string name="dashboard_delete_dialog_title">تأیید حذف کامل</string>
     <string name="dashboard_delete_dialog_text">برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.</string>
@@ -130,12 +130,12 @@
     <string name="settings_section_accessibility">دسترس‌پذیری</string>
     <string name="settings_section_learning">یادگیری و صدا</string>
     <string name="settings_section_display">نمایش و ظاهر</string>
-    <string name="settings_profile_card_title">پروفایل کودک</string>
+    <string name="settings_profile_card_title">پروفایل هانا</string>
     <string name="settings_theme_applied_now">تم انتخابی همین حالا روی همه صفحه‌ها اعمال می‌شود.</string>
     <string name="dashboard_kpi_active_days">روز فعال (۷ روز اخیر)</string>
     <string name="dashboard_kpi_accuracy">دقت کل</string>
     <string name="dashboard_kpi_independent">حل مستقل</string>
-    <string name="parent_gate_security_note">این بخش مخصوص بزرگسال‌هاست تا داده کودک محفوظ بماند.</string>
+    <string name="parent_gate_security_note">این بخش مخصوص بزرگسال‌هاست تا داده هانا محفوظ بماند.</string>
 
     <!-- ===== P0-R2 بخش B: تمرین با چرتکه فیزیکی (Physical Abacus Practice) ===== -->
     <string name="physical_entry_title">تمرین با چرتکه واقعی</string>
@@ -291,7 +291,7 @@
     <string name="high_contrast_switch_desc">همهٔ صفحه‌ها با رنگ‌های پرکنتراست نمایش داده می‌شوند؛ در حالت تیرهٔ گوشی، زمینه سیاه می‌شود.</string>
     <string name="reminder_title">یادآور تمرین</string>
     <string name="reminder_switch">یادآور روزانه</string>
-    <string name="reminder_switch_desc">هر روز یک اعلان کوتاه برای تمرین با هانا (بدون نام کودک روی صفحهٔ قفل).</string>
+    <string name="reminder_switch_desc">هر روز یک اعلان کوتاه برای تمرین با هانا (بدون نام هانا روی صفحهٔ قفل).</string>
     <string name="reminder_time_label">ساعت یادآور: %1$s</string>
     <string name="reminder_time_cd">ساعت یادآور %1$s است</string>
     <string name="reminder_earlier">نیم ساعت زودتر</string>
