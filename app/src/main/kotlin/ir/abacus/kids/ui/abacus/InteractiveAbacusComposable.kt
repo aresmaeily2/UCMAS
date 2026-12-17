@@ -418,8 +418,9 @@ private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
     val cx = w / 2f
     val c = w * 0.17f // نیم‌پهنای کلاهک تخت
     val r = w * 0.05f // گردی گوشهٔ کلاهک
-    val sx = w * 0.96f
-    val sy = h * 0.43f
+    // مالک 1072abe9: کمر مهره گردتر و ملایم‌تر (نه لبهٔ تیز)
+    val sx = w * 0.90f
+    val sy = h * 0.22f
     // پروفیل سوروبان مرجع هانا: کلاهک تخت، شیب صاف، لبهٔ استوایی کوتاه و گرد
     val path = Path().apply {
         moveTo(cx - c, 0f)
@@ -442,8 +443,9 @@ private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
         path,
         Brush.verticalGradient(
             0f to base.lightenForBead(0.22f),
-            0.48f to base.lightenForBead(0.10f),
-            0.52f to base.darkenForBead(0.66f),
+            0.38f to base.lightenForBead(0.10f),
+            0.50f to base.darkenForBead(0.88f),
+            0.62f to base.darkenForBead(0.66f),
             0.85f to base.darkenForBead(0.52f),
             1f to base.darkenForBead(0.70f),
         ),
@@ -463,7 +465,7 @@ private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
         size = Size(w * 0.22f, h * 0.10f),
     )
     drawLine(
-        color = Color.White.copy(alpha = 0.22f),
+        color = Color.White.copy(alpha = 0.10f),
         start = Offset(w * 0.06f, cy - h * 0.02f),
         end = Offset(w * 0.94f, cy - h * 0.02f),
         strokeWidth = (h * 0.035f).coerceAtLeast(1f),
