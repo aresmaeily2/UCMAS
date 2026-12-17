@@ -7,6 +7,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -354,8 +356,18 @@ fun LessonScreen(
                 // صفحه‌های خیلی کوچک فعال نمی‌شد و هدف‌های لمسی مهره‌ها با ارتفاع صفر
                 // فرومی‌پاشیدند (b01: مقدار روی «۰» قفل شد). قرارداد semantics و
                 // رفتار مهره‌ها دقیقاً حفظ شده است.
+                // دستور 5d15f8ba: انتخاب چرتکهٔ روی صفحه / چرتکهٔ خودم در هر تمرین
+                AbacusChoiceRow(
+                    physical = state.physicalMode,
+                    onChoose = viewModel::setPhysicalMode,
+                )
                 val abacusContent: @Composable (Float) -> Unit = { abacusScale ->
-                    InteractiveAbacusComposable(
+                    if (state.physicalMode) PhysicalAnswerPad(
+                        typed = state.typedAnswer,
+                        scale = abacusScale,
+                        onDigit = viewModel::onPhysicalDigit,
+                        onBackspace = viewModel::onPhysicalBackspace,
+                    ) else InteractiveAbacusComposable(
                         state = state.abacusState,
                         reduceMotion = reduceMotion,
                         fontScale = fontScale,
@@ -915,6 +927,121 @@ private fun SessionSummaryOverlay(
                         modifier = Modifier.weight(1f),
                         fontSizeSp = (15 * fontScale).toInt().coerceAtLeast(15),
                     )
+                }
+            }
+        }
+    }
+}
+
+
+/** دو گزینهٔ هم‌اندازه: «چرتکهٔ روی صفحه» و «چرتکهٔ خودم» (هر گزینه ≥۴۸dp). */
+@Composable
+private fun AbacusChoiceRow(physical: Boolean, onChoose: (Boolean) -> Unit) {
+    val spec = ir.abacus.kids.ui.theme.LocalUcmasSpec.current
+    val title = stringResource(R.string.abacus_choice_title)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+            .semantics { contentDescription = title },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for ((isPhysical, label) in listOf(
+            false to stringResource(R.string.abacus_choice_virtual),
+            true to stringResource(R.string.abacus_choice_physical),
+        )) {
+            val selected = physical == isPhysical
+            Surface(
+                color = if (selected) spec.primary else spec.surface,
+                shape = RoundedCornerShape(14.dp),
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, spec.primary.copy(alpha = if (selected) 1f else 0.45f)),
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .selectable(
+                        selected = selected,
+                        role = androidx.compose.ui.semantics.Role.RadioButton,
+                        onClick = { onChoose(isPhysical) },
+                    ),
+            ) {
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(
+                        text = label,
+                        color = if (selected) Color.White else spec.primary,
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** صفحه‌کلید عددی برای وارد کردن جواب ساخته‌شده روی چرتکهٔ واقعی کودک. */
+@Composable
+private fun PhysicalAnswerPad(
+    typed: String,
+    scale: Float,
+    onDigit: (Int) -> Unit,
+    onBackspace: () -> Unit,
+) {
+    val spec = ir.abacus.kids.ui.theme.LocalUcmasSpec.current
+    val shown = if (typed.isEmpty()) "–" else typed.toLong().toPersianDigits()
+    val valueCd = stringResource(R.string.physical_pad_value_cd, shown)
+    val key = (64f * scale.coerceIn(0.75f, 1f)).dp
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth().padding(8.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.physical_pad_hint),
+            color = spec.textPrimary,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Surface(
+            color = spec.surface,
+            shape = RoundedCornerShape(16.dp),
+            border = androidx.compose.foundation.BorderStroke(1.5.dp, spec.primary.copy(alpha = 0.4f)),
+            modifier = Modifier
+                .padding(vertical = 8.dp)
+                .semantics { contentDescription = valueCd },
+        ) {
+            Text(
+                text = shown,
+                fontFamily = Lalezar,
+                color = spec.primary,
+                fontSize = 34.sp,
+                modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp),
+            )
+        }
+        val rows = listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9), listOf(-1, 0, -2))
+        for (row in rows) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+                for (k in row) {
+                    if (k == -1) {
+                        Spacer(modifier = Modifier.size(key))
+                        continue
+                    }
+                    val cd = if (k == -2) stringResource(R.string.physical_pad_backspace_cd)
+                    else stringResource(R.string.physical_pad_digit_cd, k.toPersianDigits())
+                    Surface(
+                        color = if (k == -2) spec.surface else spec.primary.copy(alpha = 0.12f),
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .size(key)
+                            .semantics(mergeDescendants = true) { contentDescription = cd }
+                            .clickable { if (k == -2) onBackspace() else onDigit(k) },
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                text = if (k == -2) "⌫" else k.toPersianDigits(),
+                                fontFamily = Lalezar,
+                                color = spec.primary,
+                                fontSize = 26.sp,
+                            )
+                        }
+                    }
                 }
             }
         }

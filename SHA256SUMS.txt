@@ -726,8 +726,9 @@ bafcb64c74e09931c7b9144b3415234bb0a241e8cd1d50fa9925a3bb3c500862  app/src/main/k
 bee3d0940abb0bb5f1a60960e89029fdc067cb5e90e1fc7737bba295c2e4f094  app/src/main/kotlin/ir/abacus/kids/ui/home/HomeScreen.kt
 350af72a3f4055baf3fa0927d1ccf1495b661ea779b420feabe2ac4cebfd06f9  app/src/main/kotlin/ir/abacus/kids/ui/journey/AdventurePathScreen.kt
 c47a2c7af3f5f4a4b5d87ba9d3537bfb52b8f755a75d7a66edf146e8ec85a9e4  app/src/main/kotlin/ir/abacus/kids/ui/lesson/CpaLessonCard.kt
-520587a6c8064530de90fa9c639befc7f8692eb6e77c0a4a7dde5f09e786fd99  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
-861d2be0ff9be5709ca7b7b760fd42e3d6200662a73e965c3c5ab08a9718615e  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonViewModel.kt
+f2cf1776ac1b3a72ca0c059e1a1f41f448d8610373b7b73c5ae114305282f198  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
+8e44f42240ef118f7b14ba975e48438b0af8d9dfaf7df0a4fda5d6a77283e7bc  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonViewModel.kt
+6ac08a28d218e4215c8e4a1240dda827deab2cbdcef9b0d2bb463f7d4dc14eb7  app/src/main/kotlin/ir/abacus/kids/ui/lesson/PhysicalAnswer.kt
 6740b4c464a5a27f83bdd37a678ca8aa6260362a67572af92d9a7b44561d1896  app/src/main/kotlin/ir/abacus/kids/ui/nav/AppNavViewModel.kt
 768dd364f9967c47c624697c981b7a3167e36398582fb63fa5866d8fa865bb9d  app/src/main/kotlin/ir/abacus/kids/ui/onboarding/OnboardingScreen.kt
 f6edf13dcdfcc8fc9cfe8bfa0e7140d7fab612065c8d657ad6db40f04fb7c798  app/src/main/kotlin/ir/abacus/kids/ui/parent/ExportShare.kt
@@ -759,7 +760,7 @@ b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56  app/src/main/r
 3f239d8364c14ee32c46b6839fa197c28958358b82a9673d2c6acc8506d78bc5  app/src/main/res/font/vazirmatn_semibold.ttf
 678da6560d837e905ba0c82a15a11918714729de283138721e85ccc1eb1ee9ff  app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
 1ce80b6ded4f805f5ae1b18b3907b478b58f40503edc4d4e7cc767a9fcd2155f  app/src/main/res/values/colors.xml
-10dccf7a88c14157fd85ac0f7be2a0f9a1a02b9684a44328f2d49f234e25da0c  app/src/main/res/values/strings.xml
+19cec321dd7cb296d4197706c0c5c4f8765fa2f99107d52a2d35e27759b7ddf7  app/src/main/res/values/strings.xml
 71ac924f4c286b050bf4bf635e8af4fc9e4d678eb6322a7ebf1f336e9d036f7c  app/src/main/res/values/themes.xml
 482a2772bd527f436b7ee323a62f93a72ec5fb25cae7153010d96dd99fd0781c  app/src/main/res/xml/backup_rules.xml
 e0b5a8f7645f75e36553a88329590c778fd77904f235ef2110c1b898e0b492c1  app/src/main/res/xml/data_extraction_rules.xml
@@ -789,6 +790,7 @@ dcb10894d3123909dc4c7b05a39cc1019ff03d05a775d66482333045d7fecb63  app/src/test/k
 101bb68ecc91afebd6c403f3997e17f2b5b4b8a349b7041465365d69d6c06a07  app/src/test/kotlin/ir/abacus/kids/ui/design/LoadStateTest.kt
 ba79dbcc489feffaa743c437e2565ab973a31fcc0f9446b3e81fa5dc31bbb799  app/src/test/kotlin/ir/abacus/kids/ui/golden/GoldenScreensTest.kt
 c3de0c85a5e027ab1855f073667b1ae51fd6af7a5f22bb5088e3498f8007cd63  app/src/test/kotlin/ir/abacus/kids/ui/lesson/LessonHanaExpressionTest.kt
+a9ebb9abc4fc0dd08a05b64b1c32db515f9efb6fae577a08e7e05f612ef569a5  app/src/test/kotlin/ir/abacus/kids/ui/lesson/PhysicalAnswerTest.kt
 04eb417d769ba443824b6a8d033e720383b1ecb2c53451eb78133dab0ad6970b  app/src/test/kotlin/ir/abacus/kids/ui/nav/AppNavViewModelTest.kt
 60da7998799d67111b86737d121ca4b9794056193b950392c6ba6a3a6dd538a9  app/src/test/kotlin/ir/abacus/kids/ui/parent/ExportShareTest.kt
 bfb2cb58906f7be1aad8cbc942881b91f0b19ba3a357f6172c51d133238ade87  app/src/test/kotlin/ir/abacus/kids/ui/parent/ReminderShiftTest.kt

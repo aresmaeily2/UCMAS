@@ -106,6 +106,13 @@
     <!-- ===== چرتکه تعاملی (FR-03) ===== -->
     <string name="abacus_value_cd">مقدار فعلی چرتکه %1$s است</string>
     <string name="abacus_value_label">عدد چرتکه: %1$s</string>
+    <string name="abacus_choice_title">با کدام چرتکه حل می‌کنی؟</string>
+    <string name="abacus_choice_virtual">چرتکهٔ روی صفحه</string>
+    <string name="abacus_choice_physical">چرتکهٔ خودم</string>
+    <string name="physical_pad_hint">روی چرتکهٔ خودت حساب کن و عدد آخر را اینجا بنویس.</string>
+    <string name="physical_pad_backspace_cd">پاک کردن آخرین رقم</string>
+    <string name="physical_pad_digit_cd">رقم %1$s</string>
+    <string name="physical_pad_value_cd">عدد نوشته‌شده %1$s</string>
     <string name="abacus_heaven_bead_cd">ستون %1$s، مهره ۵، وضعیت: %2$s</string>
     <string name="abacus_earth_bead_cd">ستون %1$s، مهره زمینی شماره %2$s، %3$s</string>
     <string name="abacus_state_active">فعال</string>
