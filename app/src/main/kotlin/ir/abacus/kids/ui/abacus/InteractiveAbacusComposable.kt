@@ -222,9 +222,9 @@ private fun AbacusRodColumn(
     // لمس: کل ناحیهٔ هر بخش میله هدف لمس است و نزدیک‌ترین مهره انتخاب می‌شود (هر مهره semantics و
     // action کلیک خودش را برای TalkBack دارد).
     val beadW = (46f * scale).dp
-    val beadH = beadW / 1.5f
-    val earthTravel = beadH * (if (compact) 0.6f else 1.2f)
-    val heavenTravel = beadH * (if (compact) 0.4f else 0.8f)
+    val beadH = beadW / 3f // مالک f5aaaf08: ضخامت نصف
+    val earthTravel = beadH * (if (compact) 1.0f else 1.8f)
+    val heavenTravel = beadH * (if (compact) 0.7f else 1.2f)
     val rodWidth = (54f * scale).dp
     val slotWidth = rodWidth
     val heavenTopOffset by animateDpAsState(
