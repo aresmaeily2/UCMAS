@@ -92,6 +92,10 @@ data class LessonUiState(
     val lessonId: String = "",
     /** G23: مفاهیم سه‌مرحله‌ای درس جاری (عینی ← تصویری ← نمادین). */
     val cpaConcepts: List<ir.abacus.kids.domain.curriculum.CpaConcept> = emptyList(),
+    /** دستور 5d15f8ba: کودک در هر تمرین بین چرتکهٔ روی صفحه و چرتکهٔ خودش انتخاب می‌کند. */
+    val physicalMode: Boolean = false,
+    /** عدد واردشده با صفحه‌کلید در حالت «چرتکهٔ خودم» (رقم‌های لاتین داخلی). */
+    val typedAnswer: String = "",
 )
 
 /** پارامترهای عملیاتی یک سؤال (تمرین یا تشخیصی) */
@@ -217,6 +221,7 @@ class LessonViewModel(
             isLoading = false,
             phase = LessonPhase.Diagnostic(item, index, diagnostics.size),
             abacusState = AbacusEngine.reset(),
+            typedAnswer = "",
             expectedNumber = item.expectedNumber,
             promptFa = item.promptFa,
             skillTitleFa = "آزمون تشخیصی کوتاه",
@@ -279,6 +284,7 @@ class LessonViewModel(
             isLoading = false,
             phase = LessonPhase.Exercising(exercise, exerciseIndex, lesson.exercises.size, exercise.guided),
             abacusState = AbacusState.fromNumber(exercise.params().startNumber),
+            typedAnswer = "",
             expectedNumber = exercise.expectedNumber,
             promptFa = exercise.promptFa,
             skillTitleFa = skill?.titleFa ?: lesson.skillId,
@@ -354,6 +360,7 @@ class LessonViewModel(
         _state.value = _state.value.copy(
             phase = LessonPhase.Exercising(similar, phase.index, phase.total, true),
             abacusState = AbacusState.fromNumber(similar.params().startNumber),
+            typedAnswer = "",
             expectedNumber = similar.expectedNumber,
             promptFa = similar.promptFa,
             feedback = null,
@@ -388,6 +395,30 @@ class LessonViewModel(
         }
     }
 
+    /** انتخاب نوع چرتکه برای همین تمرین؛ ورودی تایپ‌شده با هر تغییر پاک می‌شود. */
+    fun setPhysicalMode(on: Boolean) {
+        if (_state.value.physicalMode == on) return
+        val start = currentParams()?.startNumber ?: 0L
+        _state.value = _state.value.copy(
+            physicalMode = on,
+            typedAnswer = "",
+            abacusState = AbacusState.fromNumber(start),
+            errorMessageFa = null,
+        )
+    }
+
+    fun onPhysicalDigit(digit: Int) = updateTyped(PhysicalAnswer.append(_state.value.typedAnswer, digit))
+
+    fun onPhysicalBackspace() = updateTyped(PhysicalAnswer.backspace(_state.value.typedAnswer))
+
+    private fun updateTyped(typed: String) {
+        _state.value = _state.value.copy(
+            typedAnswer = typed,
+            abacusState = if (typed.isEmpty()) _state.value.abacusState else PhysicalAnswer.toState(typed),
+            errorMessageFa = null,
+        )
+    }
+
     fun clearMessages() {
         _state.value = _state.value.copy(errorMessageFa = null)
     }
@@ -413,6 +444,10 @@ class LessonViewModel(
 
     /** بررسی پاسخ کودک: طبقه‌بندی خطا + ثبت تلاش + تصمیم تطبیقی (FR-05 / FR-07). */
     fun submitAnswer() {
+        if (_state.value.physicalMode && _state.value.typedAnswer.isEmpty()) {
+            _state.value = _state.value.copy(errorMessageFa = "هانا: اول عددی را که روی چرتکهٔ خودت ساختی بنویس.")
+            return
+        }
         val s = _state.value
         val params: QuestionParams = when (val phase = s.phase) {
             is LessonPhase.Exercising -> phase.exercise.params().copy(skillId = currentLessonSkillId)
@@ -596,6 +631,7 @@ class LessonViewModel(
                         // تلاش دوبارهٔ همان تمرین مشابه
                         _state.value = _state.value.copy(
                             abacusState = AbacusState.fromNumber(phase.exercise.params().startNumber),
+                            typedAnswer = "",
                             feedback = null,
                             errorMessageFa = null,
                         )
