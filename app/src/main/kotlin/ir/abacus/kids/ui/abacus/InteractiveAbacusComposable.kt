@@ -1,13 +1,10 @@
 package ir.abacus.kids.ui.abacus
 
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +39,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -50,10 +46,13 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.abacus.kids.R
@@ -163,7 +162,6 @@ fun InteractiveAbacusComposable(
             // قاب چرتکه: در چیدمان RTL، ستون ۰ (یکان) در سمت راست و ستون‌های بالاتر در سمت چپ قرار می‌گیرند
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
                     .shadow((6 * s).dp, RoundedCornerShape(22.dp))
                     // WS4: قاب چوب گردوی تیره با رگه‌های چوب (فقط نمایشی؛ هندسه و semantics بی‌تغییر)
                     .background(
@@ -172,7 +170,7 @@ fun InteractiveAbacusComposable(
                     )
                     .drawBehind { drawWoodGrain(wood, cornerPx = 22.dp.toPx()) }
                     .padding(((if (compact) 6 else 12) * s).dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                horizontalArrangement = Arrangement.spacedBy((4 * s).dp),
             ) {
                 for (rodIndex in 0 until state.rodCount) {
                     val rod = state.rods[rodIndex]
@@ -219,19 +217,18 @@ private fun AbacusRodColumn(
     // ── هندسه لایه لمس (P1-1): کف ۴۸dp مستقل از scale — فقط برای «تعاملی» (A-2)؛
     // در interactive=false هدف لمسی وجود ندارد و هندسهٔ قدیمی ۷۰×scale حفظ می‌شود
     // (کف تکلیف هدف لمسی است، نه نمایش — نمایش VISUALIZE مثل P0 جمع می‌شود).
-    // مالک 5d15f8ba (۱۴۰۵-۰۹-۲۶): هندسهٔ مهره‌های زمینی از روی چرتکهٔ فیلم‌های تأییدشده
-    // (video-factory/factory/graphics.py: earth_zone = 4×bead_h + travel، travel = 46/70 bead_h).
-    // هر مهره دقیقاً هم‌ارتفاع اسلات لمس خودش است (کف ۴۸dp) و اسلات همراه مهره حرکت می‌کند؛
-    // پس چهار مهرهٔ پایین در حالت استراحت کاملاً به هم چسبیده‌اند و هیچ دو هدف لمسی هم‌پوشان نیستند.
-    val earthBeadHeight = (if (interactive) maxOf(48f, 48f * scale) else 48f * scale).dp
-    val earthTravel = earthBeadHeight * (if (compact) 0.33f else 46f / 70f)
-    val heavenSlotHeight = (if (interactive) maxOf(48f, 48f * scale) else 48f * scale).dp
-    val heavenTravel = ((if (compact) 10f else 28f) * scale).dp // سفر فعال‌سازی مهره ۵ (compact کوتاه‌تر — تطبیق A-4)
-    val slotWidth = (if (interactive) maxOf(48f, 56f * scale) else 56f * scale).dp
-    val rodWidth = maxOf(64f * scale, 56f).dp
-
+    // مالک ea01ea5b (۲۰۲۶-۱۲-۱۷): مهرهٔ دوکی باریک دقیقاً مثل مرجع هانا (assets/hana/abacus-front.png):
+    // نسبت پهنا به ارتفاع ≈ ۱٫۴۵، مخروط‌های صاف با لبهٔ استوایی تیز؛ چهار مهرهٔ پایین در استراحت چسبیده.
+    // لمس: کل ناحیهٔ هر بخش میله هدف لمس است و نزدیک‌ترین مهره انتخاب می‌شود (هر مهره semantics و
+    // action کلیک خودش را برای TalkBack دارد).
+    val beadW = (46f * scale).dp
+    val beadH = beadW / 1.45f
+    val earthTravel = beadH * (if (compact) 0.6f else 1.2f)
+    val heavenTravel = beadH * (if (compact) 0.4f else 0.8f)
+    val rodWidth = (54f * scale).dp
+    val slotWidth = rodWidth
     val heavenTopOffset by animateDpAsState(
-        targetValue = if (rodState.heavenActive) heavenTravel else (2f * scale).dp,
+        targetValue = if (rodState.heavenActive) heavenTravel else 0.dp,
         animationSpec = animSpec,
         label = "heavenOffset",
     )
@@ -256,124 +253,95 @@ private fun AbacusRodColumn(
             Spacer(modifier = Modifier.height(((if (compact) 4 else 6) * scale).dp))
         }
 
-        // بخش مهره بهشتی (ارزش ۵) — اسلات لمس کف‌دار + سفر انیمیشن
+        // بخش مهره بهشتی (ارزش ۵)
         Box(
             modifier = Modifier
-                // P1-BLOCK-01 (ریشه‌یابی RAW #231/#241): ارتفاع بخش بهشتی در «هر» پاس اندازه‌گیری
-                // برقرار است — requiredHeight محدودیت والد را نادیده می‌گیرد؛ Modifier.height در پاس
-                // bounded با محدودیت والد coerce می‌شد (الگوی RAW: جمع بخش‌ها ≈ ۱۵۷px ارتفاع weight).
-                .requiredHeight(heavenSlotHeight + heavenTravel + (2f * scale).dp)
-                .width(slotWidth),
+                .requiredHeight(beadH + heavenTravel)
+                .width(slotWidth)
+                .then(
+                    if (interactive) Modifier.pointerInput(rodState.heavenActive) {
+                        detectTapGestures { onToggleHeaven(!rodState.heavenActive) }
+                    } else Modifier,
+                ),
             contentAlignment = Alignment.TopCenter,
         ) {
-            // میله عمودی
-            Box(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .width((6 * scale).dp)
-                    .background(
-                        Brush.horizontalGradient(listOf(wood.rodDark, wood.rodLight, wood.rodDark)),
-                        RoundedCornerShape(3.dp),
-                    ),
+            SorobanRod(scale, wood)
+            BeadVisual(
+                width = beadW,
+                height = beadH,
+                offsetY = heavenTopOffset,
+                active = rodState.heavenActive,
+                wood = wood,
+                contentDescription = heavenBeadCd,
+                interactive = interactive,
+                onClick = { onToggleHeaven(!rodState.heavenActive) },
             )
-            // ناحیه لمس مهره ۵ — کف ۴۸dp؛ برخلاف مهره‌های زمینی «کل اسلات» با انیمیشن
-            // سفر می‌کند (تنها مهرهٔ بخش خودش است؛ هم‌پوشانی موضوعیت ندارد) و هدف لمس
-            // همیشه دقیقاً روی مهرهٔ مرئی می‌ماند
-            Box(modifier = Modifier.offset(y = heavenTopOffset)) {
-                BeadTouchSlot(
-                    width = slotWidth,
-                    height = heavenSlotHeight,
-                    beadOffset = 0.dp,
-                    interactive = interactive,
-                    onClick = { onToggleHeaven(!rodState.heavenActive) },
-                    contentDescription = heavenBeadCd,
-                    scale = scale,
-                    active = rodState.heavenActive,
-                    activeColor = wood.beadActive,
-                    idleColor = wood.bead,
-                    highlightPaddingTop = (5 * scale).dp,
-                    highlightPaddingStart = (8 * scale).dp,
-                    highlightPaddingEnd = (22 * scale).dp,
-                    reduceMotion = reduceMotion,
-                )
-            }
         }
 
-        // خط میانی (Beam) چرتکه
+        // تیغهٔ میانی
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(((if (compact) 6 else 10) * scale).dp)
-                // WS4: تیغهٔ میانی چوب روشن با لبهٔ سایه‌دار
+                .height(((if (compact) 5 else 8) * scale).dp)
                 .background(
                     Brush.verticalGradient(listOf(wood.beamLight, wood.beam, wood.beamShade)),
-                    RoundedCornerShape(3.dp),
+                    RoundedCornerShape(2.dp),
                 ),
         )
 
-        // بخش ۴ مهره زمینی — اسلات‌های پیوسته با گام ≥۴۸dp؛ مهره بصری داخل اسلات خودش سفر می‌کند
+        // بخش ۴ مهرهٔ زمینی: فعال‌ها چسبیده به تیغه، غیرفعال‌ها چسبیده به هم در پایین
+        val density = LocalDensity.current
         Box(
             modifier = Modifier
-                // P1-BLOCK-01 (ریشه‌یابی RAW #231/#241 — الگوی ۲۲px/۵۰px/صفر): این بخش در پاس
-                // اندازه‌گیری bounded هرگز فشرده نمی‌شود؛ requiredHeight ارتفاع ثابت ۴×گام را
-                // مستقل از محدودیت والد تضمین می‌کند و سرریزِ باقیمانده همان تطبیق مستند
-                // compact (ناحیه اسکرول‌پذیر) است.
-                .requiredHeight(earthBeadHeight * 4 + earthTravel)
-                .width(slotWidth),
+                .requiredHeight(beadH * 4 + earthTravel)
+                .width(slotWidth)
+                .then(
+                    if (interactive) Modifier.pointerInput(rodState.activeEarthCount) {
+                        detectTapGestures { pos ->
+                            val hPx = with(density) { beadH.toPx() }
+                            val tPx = with(density) { earthTravel.toPx() }
+                            val k = rodState.activeEarthCount
+                            // نزدیک‌ترین مهرهٔ مرئی به محل لمس
+                            var best = 1
+                            var bestD = Float.MAX_VALUE
+                            for (i in 1..4) {
+                                val top = hPx * (i - 1) + if (i <= k) 0f else tPx
+                                val d = kotlin.math.abs(pos.y - (top + hPx / 2f))
+                                if (d < bestD) {
+                                    bestD = d
+                                    best = i
+                                }
+                            }
+                            onSelectEarthCount(earthNextCount(best, k))
+                        }
+                    } else Modifier,
+                ),
             contentAlignment = Alignment.TopCenter,
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .width((6 * scale).dp)
-                    .background(
-                        Brush.horizontalGradient(listOf(wood.rodDark, wood.rodLight, wood.rodDark)),
-                        RoundedCornerShape(3.dp),
-                    ),
-            )
-
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                for (beadPos in 1..4) {
-                    val isBeadActive = beadPos <= rodState.activeEarthCount
-                    // فعال: چسبیده به تیغهٔ میانی؛ غیرفعال: چسبیده به هم در پایین میله (مثل فیلم)
-                    val gapOffset by animateDpAsState(
-                        targetValue = earthBeadHeight * (beadPos - 1) + if (isBeadActive) 0.dp else earthTravel,
-                        animationSpec = animSpec,
-                        label = "earthOffset$beadPos",
-                    )
-                    val earthBeadCd = stringResource(
-                        R.string.abacus_earth_bead_cd,
-                        placeName,
-                        beadPos.toPersianDigits(),
-                        if (isBeadActive) activeFa else inactiveFa,
-                    )
-                    Box(modifier = Modifier.offset(y = gapOffset)) {
-                    BeadTouchSlot(
-                        width = slotWidth,
-                        height = earthBeadHeight,
-                        beadOffset = 0.dp,
-                        interactive = interactive,
-                        onClick = {
-                            val nextCount = if (isBeadActive && rodState.activeEarthCount == beadPos) {
-                                beadPos - 1
-                            } else {
-                                beadPos
-                            }
-                            onSelectEarthCount(nextCount)
-                        },
-                        contentDescription = earthBeadCd,
-                        scale = scale,
-                        active = isBeadActive,
-                        activeColor = wood.beadActive,
-                        idleColor = wood.bead,
-                        highlightPaddingTop = (5 * scale).dp,
-                        highlightPaddingStart = (8 * scale).dp,
-                        highlightPaddingEnd = (22 * scale).dp,
-                        reduceMotion = reduceMotion,
-                        beadVisualSize = DpSize(rodWidth - 2.dp, earthBeadHeight),
-                    )
-                    }
-                }
+            SorobanRod(scale, wood)
+            for (beadPos in 1..4) {
+                val isBeadActive = beadPos <= rodState.activeEarthCount
+                val y by animateDpAsState(
+                    targetValue = beadH * (beadPos - 1) + if (isBeadActive) 0.dp else earthTravel,
+                    animationSpec = animSpec,
+                    label = "earthOffset$beadPos",
+                )
+                val earthBeadCd = stringResource(
+                    R.string.abacus_earth_bead_cd,
+                    placeName,
+                    beadPos.toPersianDigits(),
+                    if (isBeadActive) activeFa else inactiveFa,
+                )
+                BeadVisual(
+                    width = beadW,
+                    height = beadH,
+                    offsetY = y,
+                    active = isBeadActive,
+                    wood = wood,
+                    contentDescription = earthBeadCd,
+                    interactive = interactive,
+                    onClick = { onSelectEarthCount(earthNextCount(beadPos, rodState.activeEarthCount)) },
+                )
             }
         }
 
@@ -395,80 +363,102 @@ private fun AbacusRodColumn(
     }
 }
 
-/**
- * اسلات تعاملی مهره (P1-1): جعبه لمس «ثابت» با اندازه مستقل از scale (کف ۴۸dp) که
- * «کل ناحیه» آن clickable است و CD semantics را حمل می‌کند؛ مهره بصری
- * (بیضی سوروبان) داخل آن با [beadOffset] سفر می‌کند و صرفاً نمایشی است —
- * پس ناحیه لمس هیچ‌گاه جابه‌جا/هم‌پوشان نمی‌شود. استثنا: مهره بهشتی که کل اسلاتش
- * با انیمیشن سفر می‌کند (یک مهره در بخش خودش است؛ هم‌پوشانی موضوعیت ندارد).
- * وقتی [interactive=false] است action کلیک ثبت نمی‌شود (نمایش غیرتعاملی).
- */
+private fun earthNextCount(beadPos: Int, active: Int): Int =
+    if (active == beadPos) beadPos - 1 else beadPos
+
 @Composable
-private fun BeadTouchSlot(
+private fun SorobanRod(scale: Float, wood: SorobanPalette) {
+    Box(
+        modifier = Modifier
+            .fillMaxHeight()
+            .width((4 * scale).dp)
+            .background(
+                Brush.horizontalGradient(listOf(wood.rodDark, wood.rodLight, wood.rodDark)),
+                RoundedCornerShape(2.dp),
+            ),
+    )
+}
+
+/** مهرهٔ مرئی + semantics (CD و action کلیک برای TalkBack)؛ لمس انگشتی را بخش میله می‌گیرد. */
+@Composable
+private fun BeadVisual(
     width: Dp,
     height: Dp,
-    beadOffset: Dp,
+    offsetY: Dp,
+    active: Boolean,
+    wood: SorobanPalette,
+    contentDescription: String,
     interactive: Boolean,
     onClick: () -> Unit,
-    contentDescription: String,
-    scale: Float,
-    active: Boolean,
-    activeColor: Color,
-    idleColor: Color,
-    highlightPaddingTop: Dp,
-    highlightPaddingStart: Dp,
-    highlightPaddingEnd: Dp,
-    reduceMotion: Boolean = false,
-    beadVisualSize: DpSize? = null,
 ) {
-    val baseColor = if (active) activeColor else idleColor
-    // PHASE 3 (P0-VISUAL-TRANSFORMATION): بازخورد بصری فوری لمس مهره — فشرده‌شدن لطیف
-    // «فقط مهرهٔ بصری»؛ هندسه اسلات لمس (requiredSize) و semantics بیتغییر می‌مانند
-    // (قرارداد آزمون‌های RAW/TOUCH-REPORT حفظ می‌شود)؛ با کاهش حرکت snap است.
-    val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val beadScale by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = if (pressed) 0.92f else 1f,
-        animationSpec = if (reduceMotion) snap() else UcmasMotion.quick(),
-        label = "beadPress",
-    )
-    // P1-BLOCK-01 (ریشه‌یابی RAW #231/#241): اسلات تعاملی در «هر» پاس اندازه‌گیری دقیقاً
-    // عرض×ارتفاع خودش است — requiredSize محدودیت والد را نادیده می‌گیرد؛ Modifier.size در
-    // پاس bounded با محدودیت والد coerce می‌شد (زمینی ۱=۲۲px، ۲=۵۰px، ۳..۴=صفر).
-    // در interactive=false کف ۴۸dp تکلیف نیست (نمایش VISUALIZE — هندسهٔ قدیمی P0).
-    val slotModifier = if (interactive) {
-        Modifier.requiredSize(width = width, height = height)
-            .clickable(
-                interactionSource = interaction,
-                indication = null, // بازخورد لمس = فشرده‌شدن مهره؛ ripple عمومی حذف (شخصیت بصری)
-                onClickLabel = contentDescription,
-            ) { onClick() }
-    } else {
-        Modifier.size(width = width, height = height)
-    }
+    val base = if (active) wood.beadActive else wood.bead
     Box(
-        modifier = slotModifier.semantics { this.contentDescription = contentDescription },
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        // WS4: مهرهٔ دوکی (bicone) چوبی سوروبان با سایه، لبهٔ استوایی براق و هایلایت —
-        // فقط نمایشی و در همان جعبهٔ ۵۴×۴۴ پیشین؛ ناحیه لمس همچنان «کل اسلات» است
-        Box(
-            modifier = if (beadVisualSize != null) {
-                Modifier
-                    .offset(y = beadOffset)
-                    .scale(beadScale)
-                    .requiredSize(beadVisualSize)
-                    .drawBehind { drawBiconeBead(baseColor, active) }
-            } else {
-                Modifier
-                    .offset(y = beadOffset)
-                    .scale(beadScale)
-                    .padding(vertical = (2 * scale).dp)
-                    .size(width = (54 * scale).dp, height = (44 * scale).dp)
-                    .drawBehind { drawBiconeBead(baseColor, active) }
-            },
-        )
+        modifier = Modifier
+            .offset(y = offsetY)
+            .requiredSize(width, height)
+            .semantics {
+                this.contentDescription = contentDescription
+                if (interactive) {
+                    onClick(label = contentDescription) {
+                        onClick()
+                        true
+                    }
+                }
+            }
+            .drawBehind { drawSorobanBead(base, active) },
+    )
+}
+
+/** مهرهٔ دوکی سوروبان: دو مخروط صاف، کلاهک تخت کوچک دور میله، لبهٔ استوایی تیز، براق. */
+private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
+    val w = size.width
+    val h = size.height
+    if (w <= 0f || h <= 0f) return
+    val cy = h / 2f
+    val cap = w * 0.17f
+    val r = h * 0.06f
+    val path = Path().apply {
+        moveTo(w / 2f - cap, 0f)
+        lineTo(w / 2f + cap, 0f)
+        lineTo(w - r, cy - r * 0.6f)
+        quadraticBezierTo(w, cy, w - r, cy + r * 0.6f)
+        lineTo(w / 2f + cap, h)
+        lineTo(w / 2f - cap, h)
+        lineTo(r, cy + r * 0.6f)
+        quadraticBezierTo(0f, cy, r, cy - r * 0.6f)
+        close()
     }
+    translate(top = h * 0.06f) { drawPath(path, Color.Black.copy(alpha = 0.35f)) }
+    drawPath(
+        path,
+        Brush.verticalGradient(
+            0f to base.lightenForBead(0.22f),
+            0.48f to base.lightenForBead(0.10f),
+            0.52f to base.darkenForBead(0.70f),
+            1f to base.darkenForBead(0.42f),
+        ),
+    )
+    drawPath(
+        path,
+        Brush.horizontalGradient(
+            0f to Color.Black.copy(alpha = 0.30f),
+            0.35f to Color.Transparent,
+            0.7f to Color.Transparent,
+            1f to Color.Black.copy(alpha = 0.35f),
+        ),
+    )
+    drawOval(
+        color = Color.White.copy(alpha = if (active) 0.55f else 0.42f),
+        topLeft = Offset(w * 0.26f, h * 0.12f),
+        size = Size(w * 0.26f, h * 0.13f),
+    )
+    drawLine(
+        color = Color.White.copy(alpha = 0.35f),
+        start = Offset(w * 0.10f, cy - h * 0.03f),
+        end = Offset(w * 0.90f, cy - h * 0.03f),
+        strokeWidth = (h * 0.035f).coerceAtLeast(1f),
+    )
+    drawPath(path, base.darkenForBead(0.30f).copy(alpha = 0.7f), style = Stroke(width = (h * 0.025f).coerceAtLeast(1f)))
 }
 
 private fun Color.darkenForBead(factor: Float = 0.72f): Color = Color(
@@ -510,21 +500,19 @@ private data class SorobanPalette(
 )
 
 private val WalnutSoroban = SorobanPalette(
-    // رنگ‌ها از چرتکهٔ فیلم‌های تأییدشده (video-factory/factory/graphics.py):
-    // قاب (140,92,58)/(112,70,42)/(70,42,24)، تیغه (240,224,196)/(226,204,168)/(200,174,134)،
-    // میله ۲۰۵→۱۳۵ با نسبت ۰٫۸۶/۰٫۶۸، مهره base (205,140,84).
-    frameTop = Color(0xFF8C5C3A),
-    frameMid = Color(0xFF70462A),
-    frameBottom = Color(0xFF462A18),
-    grain = Color(0xFF462A18),
-    bevel = Color(0xFFA2754F),
-    rodLight = Color(0xFFCDB08B),
-    rodDark = Color(0xFF87745C),
-    beam = Color(0xFFE2CCA8),
-    beamLight = Color(0xFFF0E0C4),
-    beamShade = Color(0xFFC8AE86),
-    bead = Color(0xFFCD8C54),
-    beadActive = Color(0xFFDDA066),
+    // مالک ea01ea5b: مهره‌ها و چوب چرتکه «قهوه‌ای سوخته براق».
+    frameTop = Color(0xFF5A311A),
+    frameMid = Color(0xFF44230F),
+    frameBottom = Color(0xFF2C1608),
+    grain = Color(0xFF1C0C03),
+    bevel = Color(0xFFB07A4C),
+    rodLight = Color(0xFFE0C98F),
+    rodDark = Color(0xFF8C7440),
+    beam = Color(0xFF6E3D1D),
+    beamLight = Color(0xFFA86E40),
+    beamShade = Color(0xFF3E200C),
+    bead = Color(0xFF7A3F1C),
+    beadActive = Color(0xFFA0582A),
     label = Color(0xFFF6EBD7),
     digitChip = Color(0x33FFF3DC),
     digitActive = Color(0xFFFFF3DC),
@@ -598,46 +586,3 @@ private fun DrawScope.drawWoodGrain(p: SorobanPalette, cornerPx: Float) {
     )
 }
 
-/** مهرهٔ دوکی سوروبان: نیمهٔ بالا روشن (نور از بالا)، نیمهٔ پایین تیره، لبهٔ استوایی براق. */
-private fun DrawScope.drawBiconeBead(base: Color, active: Boolean) {
-    val w = size.width
-    val h = size.height
-    if (w <= 0f || h <= 0f) return
-    val cy = h / 2f
-    val path = Path().apply {
-        moveTo(0f, cy)
-        cubicTo(w * 0.05f, cy - h * 0.34f, w * 0.30f, 0f, w * 0.5f, 0f)
-        cubicTo(w * 0.70f, 0f, w * 0.95f, cy - h * 0.34f, w, cy)
-        cubicTo(w * 0.95f, cy + h * 0.34f, w * 0.70f, h, w * 0.5f, h)
-        cubicTo(w * 0.30f, h, w * 0.05f, cy + h * 0.34f, 0f, cy)
-        close()
-    }
-    // سایهٔ نرم زیر مهره
-    translate(top = h * 0.07f) {
-        drawPath(path, Color.Black.copy(alpha = 0.30f))
-    }
-    drawPath(
-        path,
-        Brush.verticalGradient(
-            0f to base.lightenForBead(0.38f),
-            0.47f to base,
-            0.53f to base.darkenForBead(0.82f),
-            1f to base.darkenForBead(0.52f),
-        ),
-    )
-    // لبهٔ استوایی براق (ویژگی شاخص مهرهٔ دوکی)
-    drawLine(
-        color = base.lightenForBead(0.55f).copy(alpha = 0.75f),
-        start = Offset(w * 0.05f, cy - h * 0.025f),
-        end = Offset(w * 0.95f, cy - h * 0.025f),
-        strokeWidth = (h * 0.045f).coerceAtLeast(1f),
-    )
-    // هایلایت براق بالا-راست (نور صحنه)
-    drawOval(
-        color = Color.White.copy(alpha = if (active) 0.42f else 0.30f),
-        topLeft = Offset(w * 0.24f, h * 0.10f),
-        size = Size(w * 0.30f, h * 0.15f),
-    )
-    // خط دور تیره برای خوانایی روی قاب تیره
-    drawPath(path, base.darkenForBead(0.45f).copy(alpha = 0.55f), style = Stroke(width = (h * 0.03f).coerceAtLeast(1f)))
-}
