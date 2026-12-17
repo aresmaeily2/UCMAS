@@ -726,7 +726,7 @@ bafcb64c74e09931c7b9144b3415234bb0a241e8cd1d50fa9925a3bb3c500862  app/src/main/k
 bee3d0940abb0bb5f1a60960e89029fdc067cb5e90e1fc7737bba295c2e4f094  app/src/main/kotlin/ir/abacus/kids/ui/home/HomeScreen.kt
 350af72a3f4055baf3fa0927d1ccf1495b661ea779b420feabe2ac4cebfd06f9  app/src/main/kotlin/ir/abacus/kids/ui/journey/AdventurePathScreen.kt
 c47a2c7af3f5f4a4b5d87ba9d3537bfb52b8f755a75d7a66edf146e8ec85a9e4  app/src/main/kotlin/ir/abacus/kids/ui/lesson/CpaLessonCard.kt
-5db8861692fbb00175e8c3f9ff3e1d37b436a4f65fd77cb627fc06f2cf83fbb5  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
+f2cf1776ac1b3a72ca0c059e1a1f41f448d8610373b7b73c5ae114305282f198  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonScreen.kt
 8e44f42240ef118f7b14ba975e48438b0af8d9dfaf7df0a4fda5d6a77283e7bc  app/src/main/kotlin/ir/abacus/kids/ui/lesson/LessonViewModel.kt
 6ac08a28d218e4215c8e4a1240dda827deab2cbdcef9b0d2bb463f7d4dc14eb7  app/src/main/kotlin/ir/abacus/kids/ui/lesson/PhysicalAnswer.kt
 6740b4c464a5a27f83bdd37a678ca8aa6260362a67572af92d9a7b44561d1896  app/src/main/kotlin/ir/abacus/kids/ui/nav/AppNavViewModel.kt

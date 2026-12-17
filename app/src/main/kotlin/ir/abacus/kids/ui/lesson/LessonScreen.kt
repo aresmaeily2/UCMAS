@@ -938,10 +938,12 @@ private fun SessionSummaryOverlay(
 @Composable
 private fun AbacusChoiceRow(physical: Boolean, onChoose: (Boolean) -> Unit) {
     val spec = ir.abacus.kids.ui.theme.LocalUcmasSpec.current
+    val title = stringResource(R.string.abacus_choice_title)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 4.dp),
+            .padding(top = 4.dp)
+            .semantics { contentDescription = title },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         for ((isPhysical, label) in listOf(
