@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -258,8 +259,11 @@ private fun AbacusRodColumn(
             Text(
                 text = placeName,
                 color = wood.outsideLabel,
-                fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(5).sp,
+                fontSize = (12 * fontScale * scale).toInt().coerceAtLeast(5).sp,
                 fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.wrapContentWidth(unbounded = true),
             )
         }
 
@@ -296,7 +300,6 @@ private fun AbacusRodColumn(
                 .height(((if (compact) 5 else 8) * scale).dp)
                 .background(
                     Brush.verticalGradient(listOf(wood.beamLight, wood.beam, wood.beamShade)),
-                    RoundedCornerShape(2.dp),
                 ),
         )
 
@@ -360,7 +363,7 @@ private fun AbacusRodColumn(
 
         // نمایش رقم همین ستون در پایین ستون — در compact مخفی (تطبیق ارتفاع A-4؛ CD قراردادی ندارد)
         if (part == 2) Surface(
-            color = if (rodState.digitValue > 0) wood.digitChip else Color.Transparent,
+            color = if (rodState.digitValue > 0) wood.frameMid else Color.Transparent,
             shape = RoundedCornerShape(8.dp),
         ) {
             Text(
