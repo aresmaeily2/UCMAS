@@ -415,17 +415,17 @@ private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
     val h = size.height
     if (w <= 0f || h <= 0f) return
     val cy = h / 2f
-    val cap = w * 0.17f
-    val r = h * 0.06f
+    val cap = w * 0.09f
+    val cx = w / 2f
+    // پروفیل دوکی: از کلاهک کوچک با قوس محدب تا لبهٔ استوایی (مثل مرجع هانا)
     val path = Path().apply {
-        moveTo(w / 2f - cap, 0f)
-        lineTo(w / 2f + cap, 0f)
-        lineTo(w - r, cy - r * 0.6f)
-        quadraticBezierTo(w, cy, w - r, cy + r * 0.6f)
-        lineTo(w / 2f + cap, h)
-        lineTo(w / 2f - cap, h)
-        lineTo(r, cy + r * 0.6f)
-        quadraticBezierTo(0f, cy, r, cy - r * 0.6f)
+        moveTo(cx - cap, 0f)
+        lineTo(cx + cap, 0f)
+        quadraticBezierTo(w * 0.90f, h * 0.10f, w, cy)
+        quadraticBezierTo(w * 0.90f, h * 0.90f, cx + cap, h)
+        lineTo(cx - cap, h)
+        quadraticBezierTo(w * 0.10f, h * 0.90f, 0f, cy)
+        quadraticBezierTo(w * 0.10f, h * 0.10f, cx - cap, 0f)
         close()
     }
     translate(top = h * 0.06f) { drawPath(path, Color.Black.copy(alpha = 0.35f)) }
@@ -434,8 +434,9 @@ private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
         Brush.verticalGradient(
             0f to base.lightenForBead(0.22f),
             0.48f to base.lightenForBead(0.10f),
-            0.52f to base.darkenForBead(0.70f),
-            1f to base.darkenForBead(0.42f),
+            0.52f to base.darkenForBead(0.66f),
+            0.85f to base.darkenForBead(0.52f),
+            1f to base.darkenForBead(0.70f),
         ),
     )
     drawPath(
@@ -449,13 +450,13 @@ private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
     )
     drawOval(
         color = Color.White.copy(alpha = if (active) 0.55f else 0.42f),
-        topLeft = Offset(w * 0.26f, h * 0.12f),
-        size = Size(w * 0.26f, h * 0.13f),
+        topLeft = Offset(w * 0.28f, h * 0.14f),
+        size = Size(w * 0.22f, h * 0.10f),
     )
     drawLine(
-        color = Color.White.copy(alpha = 0.35f),
-        start = Offset(w * 0.10f, cy - h * 0.03f),
-        end = Offset(w * 0.90f, cy - h * 0.03f),
+        color = Color.White.copy(alpha = 0.22f),
+        start = Offset(w * 0.06f, cy - h * 0.02f),
+        end = Offset(w * 0.94f, cy - h * 0.02f),
         strokeWidth = (h * 0.035f).coerceAtLeast(1f),
     )
     drawPath(path, base.darkenForBead(0.30f).copy(alpha = 0.7f), style = Stroke(width = (h * 0.025f).coerceAtLeast(1f)))
