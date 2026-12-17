@@ -56,7 +56,7 @@ class AbacusStudioTest {
     @Test
     fun `out of range operations are rejected, never shown`() {
         assertTrue(runCatching { AbacusStudioScript.build(3, 5, false) }.isFailure)
-        assertTrue(runCatching { AbacusStudioScript.build(99_999, 1, true) }.isFailure)
+        assertTrue(runCatching { AbacusStudioScript.build(999_999_999, 1, true) }.isFailure)
         assertTrue(runCatching { AbacusStudioScript.build(3, 0, true) }.isFailure)
     }
 

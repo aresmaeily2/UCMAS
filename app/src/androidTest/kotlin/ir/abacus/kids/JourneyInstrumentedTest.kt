@@ -218,7 +218,7 @@ class JourneyInstrumentedTest {
             ?: failWithTreeDump("نه آنبوردینگ و نه خانه پس از ۲۵ ثانیه نمایش داده نشد")
         if (which == "به چرتکه من خوش آمدی!") {
             screenshot("01-onboarding")
-            typeAndCloseKeyboard("نام مستعار کودک (اختیاری)", "آرش")
+            typeAndCloseKeyboard("نام مستعار هانا (اختیاری)", "آرش")
             // فاز ۷ (شواهد run #95 — failure-context): اگر ESCAPE پیش از بازشدن کامل IME
             // برسد گم می‌شود، IME باز می‌ماند و viewport تا ~1523 کوتاه می‌شود؛ دکمه ساخت
             // (y≈1712) بیرون از دید کلیک می‌شد و رویداد گم می‌گشت. اسکرول کامپوزیتی قطعی
@@ -372,7 +372,7 @@ class JourneyInstrumentedTest {
         }
         typeAndCloseKeyboard("پاسخ", solveAdultChallenge())
         rule.onNodeWithText(if (isSetup) "تعیین و ورود" else "ورود").performClick()
-        waitText("گزارش پیشرفت کودک")
+        waitText("گزارش پیشرفت هانا")
     }
 
     private fun backToHomeFromDashboard() {
@@ -430,9 +430,9 @@ class JourneyInstrumentedTest {
     @Test
     fun t06_parentDashboard_fullDeleteReturnsToOnboarding() {
         openParentDashboard("1234")
-        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("حذف کامل پروفایل و داده کودک"))
+        rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("حذف کامل پروفایل و داده هانا"))
         device.waitForIdle(1_000)
-        rule.onNodeWithText("حذف کامل پروفایل و داده کودک").performClick()
+        rule.onNodeWithText("حذف کامل پروفایل و داده هانا").performClick()
         waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
         screenshot("14-delete-confirm-dialog")
         rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
@@ -443,7 +443,7 @@ class JourneyInstrumentedTest {
         // متن تأیید را هنگام بستن دیالوگ پاک می‌کند) و بستن IME (این بار IME قطعاً باز است
         // پس ESCAPE فقط IME را می‌بندد، نه دیالوگ را).
         if (!waitUntilNode("حذف کامل", timeoutMs = 3_000)) {
-            rule.onNodeWithText("حذف کامل پروفایل و داده کودک").performClick()
+            rule.onNodeWithText("حذف کامل پروفایل و داده هانا").performClick()
             waitText("برای تأیید، عبارت «حذف» را بنویسید. این عمل بازگشت‌پذیر نیست.")
             rule.onNodeWithText("تایپ کنید: حذف").performTextInput("حذف")
             closeKeyboard()

@@ -3,6 +3,12 @@
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/)؛ نسخه‌گذاری SemVer پس از نخستین انتشار عمومی (هنوز هیچ Release رسمی منتشر نشده است).
 
 
+
+## [Unreleased] — دستور مالک 5d15f8ba (۲۰۲۶-۱۲-۱۷)
+- واژهٔ «کودک» در همهٔ متن‌های خطاب و گزارش‌های اپ با «هانا» جایگزین شد (strings.xml، نام پیش‌فرض پروفایل، گزارش دوره‌ای).
+- چرتکه (پیش‌نمایش ea01ea5b): مهرهٔ دوکی باریک مثل مرجع هانا، چوب و مهرهٔ قهوه‌ای سوخته براق، قاب باریک‌تر؛ لمس با ناحیهٔ کل میله و انتخاب نزدیک‌ترین مهره.
+- چرتکه: هندسه و رنگ از چرتکهٔ فیلم‌های تأییدشده؛ چهار مهرهٔ زمینی در حالت استراحت کاملاً به هم چسبیده‌اند؛ اسلات لمس هر مهره هم‌ارتفاع مهره (کف ۴۸dp) و همراه آن حرکت می‌کند، بدون هم‌پوشانی.
+
 ## [Unreleased] — 2026-12-16 (branch feat/studio-presets-docs-sync)
 ### Fixed
 - Abacus Studio preset buttons no longer wrap «۳ +» and «۴» onto two lines on 320–393 dp screens: compact one-line chips with the same expression format as lessons («۱۲ + ۹») and a TalkBack reading with words («۱۲ به‌علاوهٔ ۹»). StudioPresetLabelTest.

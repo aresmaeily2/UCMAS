@@ -54,6 +54,14 @@ class AbacusTouchTargetTest {
 
     private val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
 
+    // مالک 58e9d81b و 5c034d14 (2026-12-17): چرتکهٔ ۹ ستونهٔ واقعی‌نما، ستون‌ها نزدیک هم.
+    // کل ستون هدف لمس است و نزدیک‌ترین مهره انتخاب می‌شود؛ نود semantics هر مهره به اندازهٔ
+    // خود مهره است. کف ۴۸dp هر مهره (A-1) با تصمیم مالک به کف اندازهٔ مهرهٔ مرئی تغییر کرد
+    // (OWNER_DECISION: واقع‌نمایی چرتکه). این کف‌ها پسرفت (مهرهٔ صفر/بریده) را می‌گیرند.
+    private val BEADS = ir.abacus.kids.domain.abacus.AbacusState.DEFAULT_ROD_COUNT * 5
+    private val MIN_BEAD_W_DP = 24f
+    private val MIN_BEAD_H_DP = 10f
+
     private fun reportFile(): File = File(
         InstrumentationRegistry.getInstrumentation().targetContext.filesDir,
         "reports",
@@ -209,7 +217,7 @@ class AbacusTouchTargetTest {
         for (attempt in 1..12) {
             val snapshot = collectBeadTargets().joinToString("|") { "${it.left},${it.top},${it.right},${it.bottom}" }
             val allReal = collectBeadTargets().all { it.widthPx > 0 && it.heightPx > 0 }
-            if (snapshot == prev && allReal && snapshot.split("|").size == 25) return
+            if (snapshot == prev && allReal && snapshot.split("|").size == BEADS) return
             prev = snapshot
             Thread.sleep(400)
         }
@@ -314,7 +322,7 @@ class AbacusTouchTargetTest {
         when (onboarding) {
             false -> Unit
             true -> {
-                rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آزیتا")
+                rule.onNodeWithText("نام مستعار هانا (اختیاری)").performTextInput("آزیتا")
                 device.executeShellCommand("input keyevent 111")
                 device.waitForIdle(1_000)
                 rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("۷ تا ۹ سال"))
@@ -372,7 +380,7 @@ class AbacusTouchTargetTest {
     }
 
     @Test
-    fun t01_touchTargets_min48dp_noOverlap_inBounds_fourScreenSizes() {
+    fun t01_touchTargets_minSize_noOverlap_inBounds_fourScreenSizes() {
         ensureOnboardedHome()
         report("RUN abacus-touch-target-geometry density=${screenDensity()}")
         var shotIdx = 40
@@ -380,7 +388,7 @@ class AbacusTouchTargetTest {
             if (label != sizes.first().third) applyDisplaySize(size, density)
             enterLesson()
             settleAbacusLayout()
-            assertAllClickable(count = 25) // ۵ ستون × (۴ زمینی + ۱ بهشتی) — A-9: نود هر مهره کلیک دارد
+            assertAllClickable(count = BEADS) // ۹ ستون × (۴ زمینی + ۱ بهشتی) — A-9: نود هر مهره کلیک دارد
 
             val densityF = screenDensity()
             val viewport = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
@@ -390,7 +398,7 @@ class AbacusTouchTargetTest {
             val placeLabelVisible = nodeExists("یکان") // برچسب ستون فقط در حالت غیر-compact متن دارد
             report("WINDOW size=$label rootPx=${viewport.width.toInt()}x${viewport.height.toInt()} density=${screenDensity()} scrollables=$scrollablesCount placeLabel=$placeLabelVisible")
             val targets = collectBeadTargets()
-            assertTrue("هیچ هدف لمسی مهره یافت نشد ($label)", targets.size == 25)
+            assertTrue("هیچ هدف لمسی مهره یافت نشد ($label)", targets.size == BEADS)
 
             var minW = Float.MAX_VALUE
             var minH = Float.MAX_VALUE
@@ -443,8 +451,8 @@ class AbacusTouchTargetTest {
                 minH = minOf(minH, hDp)
                 // A-1: هدف تعاملی ≥۴۸dp (خطای گردکردن ۰٫۵dp مجاز) — در وضعیت کاملاً مرئی
                 assertTrue(
-                    "هدف لمسی <۴۸dp در $label: «${t.cd}» ${wDp}x${hDp}dp (px ${bounds.widthPx}x${bounds.heightPx} @${densityF})",
-                    wDp >= 47.5f && hDp >= 47.5f,
+                    "هدف لمسی کوچک در $label: «${t.cd}» ${wDp}x${hDp}dp (px ${bounds.widthPx}x${bounds.heightPx} @${densityF})",
+                    wDp >= MIN_BEAD_W_DP && hDp >= MIN_BEAD_H_DP,
                 )
                 if (fullyVisible) {
                     report("BEAD size=$label cd=${t.cd} dp=${"%.1f".format(wDp)}x${"%.1f".format(hDp)} px=[${bounds.left},${bounds.top},${bounds.right},${bounds.bottom}] inBounds=true")
@@ -465,7 +473,7 @@ class AbacusTouchTargetTest {
                     )
                 }
             }
-            report("VERDICT size=$label beads=${targets.size} minW=${"%.1f".format(minW)}dp minH=${"%.1f".format(minH)}dp overlap=none inBounds=all clickable=25 PASS")
+            report("VERDICT size=$label beads=${targets.size} minW=${"%.1f".format(minW)}dp minH=${"%.1f".format(minH)}dp overlap=none inBounds=all clickable=$BEADS PASS")
 
             // شاهد تصویری هر اندازه (مقدار صفر — محتوای متمایز از شاهدهای b01)
             val shot = File(

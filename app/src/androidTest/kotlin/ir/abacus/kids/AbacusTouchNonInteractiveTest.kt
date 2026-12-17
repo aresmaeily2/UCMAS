@@ -49,7 +49,7 @@ class AbacusTouchNonInteractiveTest {
         }
         rule.waitForIdle()
         val beads = rule.onAllNodes(beadMatcher(), useUnmergedTree = true).fetchSemanticsNodes()
-        assertEquals("تعداد مهره‌ها در نمایش غیرتعاملی", 25, beads.size)
+        assertEquals("تعداد مهره‌ها در نمایش غیرتعاملی", ir.abacus.kids.domain.abacus.AbacusState.DEFAULT_ROD_COUNT * 5, beads.size)
         val withClick = beads.filter { it.config.getOrNull(SemanticsActions.OnClick) != null }
         assertEquals(
             "نمایش غیرتعاملی نباید هیچ هدف لمسی (کلیک‌پذیر) داشته باشد — هدف‌های مرده: ${withClick.size}",
@@ -89,7 +89,7 @@ class AbacusTouchNonInteractiveTest {
         }
         rule.waitForIdle()
         val beads = rule.onAllNodes(beadMatcher(), useUnmergedTree = true).fetchSemanticsNodes()
-        assertEquals("تعداد مهره‌ها در نمایش تعاملی", 25, beads.size)
+        assertEquals("تعداد مهره‌ها در نمایش تعاملی", ir.abacus.kids.domain.abacus.AbacusState.DEFAULT_ROD_COUNT * 5, beads.size)
         val dead = beads.filter { it.config.getOrNull(SemanticsActions.OnClick) == null }
         assertTrue(
             "مهره‌های بدون action کلیک در حالت تعاملی: ${dead.size}",

@@ -1,5 +1,8 @@
 package ir.abacus.kids
 
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -405,16 +408,25 @@ class P0R2InstrumentedTest {
      * نهایی دیده می‌شود (تشخیص از بین‌رفتن شواهد بهتر است).
      */
     private fun clickByRealTouch(cdPart: String): Boolean {
+        // مالک 5c034d14/58e9d81b: مهره‌های باریک (≈۱۵dp) — مرز گرد‌شدهٔ UiAutomator برای «input tap»
+        // دقت کافی ندارد؛ لمس واقعی از مسیر pointer کامپوز در مرکز دقیق نود تزریق می‌شود
+        // (همان مسیر لمس کل ستون ← نزدیک‌ترین مهره؛ نه action معنایی).
         return try {
-            val obj = device.findObject(UiSelector().descriptionContains(cdPart))
-            if (!obj.waitForExists(4_000)) return false
-            val bounds = obj.bounds
-            val cx = bounds.centerX()
-            val cy = bounds.centerY()
-            device.executeShellCommand("input tap $cx $cy")
+            val matcher = SemanticsMatcher("مهره $cdPart") { node ->
+                node.config.getOrNull(SemanticsProperties.ContentDescription)?.any { it.contains(cdPart) } == true
+            }
+            val deadline = System.currentTimeMillis() + 4_000
+            while (rule.onAllNodes(matcher).fetchSemanticsNodes().isEmpty()) {
+                if (System.currentTimeMillis() > deadline) return false
+                Thread.sleep(200)
+            }
+            try { rule.onAllNodes(matcher)[0].performScrollTo() } catch (e: Throwable) { /* بدون والد اسکرول */ }
+            rule.waitForIdle()
+            rule.onAllNodes(matcher)[0].performTouchInput { click(center) }
+            rule.waitForIdle()
             device.waitForIdle(600)
             true
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             false
         }
     }
@@ -483,7 +495,7 @@ class P0R2InstrumentedTest {
         val which = waitAnyOf("به چرتکه من خوش آمدی!", "شروع تمرین")
             ?: failWithTreeDump("نه آنبوردینگ و نه خانه نمایش داده نشد")
         if (which == "به چرتکه من خوش آمدی!") {
-            rule.onNodeWithText("نام مستعار کودک (اختیاری)").performTextInput("آزیتا")
+            rule.onNodeWithText("نام مستعار هانا (اختیاری)").performTextInput("آزیتا")
             device.executeShellCommand("input keyevent 111")
             device.waitForIdle(1_000)
             rule.onAllNodes(hasScrollAction())[0].performScrollToNode(hasText("۷ تا ۹ سال"))
