@@ -375,7 +375,7 @@ private fun AbacusRodColumn(
 
         // نمایش رقم همین ستون در پایین ستون — در compact مخفی (تطبیق ارتفاع A-4؛ CD قراردادی ندارد)
         if (part == 2) Surface(
-            color = if (rodState.digitValue > 0) wood.frameMid else Color.Transparent,
+            color = if (rodState.digitValue > 0) (if (wood.grain == Color.Transparent) wood.digitChip else wood.frameMid) else Color.Transparent,
             shape = RoundedCornerShape(8.dp),
         ) {
             Text(
