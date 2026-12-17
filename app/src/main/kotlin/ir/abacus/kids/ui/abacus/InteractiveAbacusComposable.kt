@@ -222,7 +222,7 @@ private fun AbacusRodColumn(
     // لمس: کل ناحیهٔ هر بخش میله هدف لمس است و نزدیک‌ترین مهره انتخاب می‌شود (هر مهره semantics و
     // action کلیک خودش را برای TalkBack دارد).
     val beadW = (46f * scale).dp
-    val beadH = beadW / 1.45f
+    val beadH = beadW / 1.5f
     val earthTravel = beadH * (if (compact) 0.6f else 1.2f)
     val heavenTravel = beadH * (if (compact) 0.4f else 0.8f)
     val rodWidth = (54f * scale).dp
@@ -415,17 +415,26 @@ private fun DrawScope.drawSorobanBead(base: Color, active: Boolean) {
     val h = size.height
     if (w <= 0f || h <= 0f) return
     val cy = h / 2f
-    val cap = w * 0.09f
     val cx = w / 2f
-    // پروفیل دوکی: از کلاهک کوچک با قوس محدب تا لبهٔ استوایی (مثل مرجع هانا)
+    val c = w * 0.17f // نیم‌پهنای کلاهک تخت
+    val r = w * 0.05f // گردی گوشهٔ کلاهک
+    val sx = w * 0.96f
+    val sy = h * 0.43f
+    // پروفیل سوروبان مرجع هانا: کلاهک تخت، شیب صاف، لبهٔ استوایی کوتاه و گرد
     val path = Path().apply {
-        moveTo(cx - cap, 0f)
-        lineTo(cx + cap, 0f)
-        quadraticBezierTo(w * 0.90f, h * 0.10f, w, cy)
-        quadraticBezierTo(w * 0.90f, h * 0.90f, cx + cap, h)
-        lineTo(cx - cap, h)
-        quadraticBezierTo(w * 0.10f, h * 0.90f, 0f, cy)
-        quadraticBezierTo(w * 0.10f, h * 0.10f, cx - cap, 0f)
+        moveTo(cx - c, 0f)
+        lineTo(cx + c, 0f)
+        quadraticBezierTo(cx + c + r * 1.2f, 0f, cx + c + r * 1.6f, h * 0.06f)
+        lineTo(sx, sy)
+        quadraticBezierTo(w, cy, sx, h - sy)
+        lineTo(cx + c + r * 1.6f, h * 0.94f)
+        quadraticBezierTo(cx + c + r * 1.2f, h, cx + c, h)
+        lineTo(cx - c, h)
+        quadraticBezierTo(cx - c - r * 1.2f, h, cx - c - r * 1.6f, h * 0.94f)
+        lineTo(w - sx, h - sy)
+        quadraticBezierTo(0f, cy, w - sx, sy)
+        lineTo(cx - c - r * 1.6f, h * 0.06f)
+        quadraticBezierTo(cx - c - r * 1.2f, 0f, cx - c, 0f)
         close()
     }
     translate(top = h * 0.06f) { drawPath(path, Color.Black.copy(alpha = 0.35f)) }
