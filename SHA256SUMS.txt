@@ -710,7 +710,7 @@ ac4e186c616b19823b0680b8f8382df6c348df6aa0c97aefdbc8489cb05d9eb5  app/src/main/k
 e083201087e9ae031b1966a78495e42cfdd6bb25568df46b5d0949f5b3cc7772  app/src/main/kotlin/ir/abacus/kids/media/MediaManifest.kt
 039ad7a3b087c1a66517962049d3f4a122a36b9d0ee37f3deb2df891817328ac  app/src/main/kotlin/ir/abacus/kids/reminder/PracticeReminder.kt
 98b327a7bb249a768fe8327e44f6a59ba677be413a6a02cf0e23a52635bd7c8b  app/src/main/kotlin/ir/abacus/kids/ui/abacus/AbacusFitArea.kt
-5232f32b46bea24d57436c44f70550fb2f72b963192703dfe35b7c17400de7e7  app/src/main/kotlin/ir/abacus/kids/ui/abacus/InteractiveAbacusComposable.kt
+0b01fa5882db846ac2597fec18058571fbe7a3526fa5f75c337021056d403cb2  app/src/main/kotlin/ir/abacus/kids/ui/abacus/InteractiveAbacusComposable.kt
 973baf1fdb987efe102571a736bad01c90f561e8d2d98660a6e34671e1974194  app/src/main/kotlin/ir/abacus/kids/ui/design/AmbientBackground.kt
 3403377a90caa4ba8d184728f20562a218436b7be9dd6926505a54f7eb1472b5  app/src/main/kotlin/ir/abacus/kids/ui/design/Celebration.kt
 44bebcc6173072902fc9c1de6d8cbd387001640f704c72a6992776b515386dfd  app/src/main/kotlin/ir/abacus/kids/ui/design/Components.kt

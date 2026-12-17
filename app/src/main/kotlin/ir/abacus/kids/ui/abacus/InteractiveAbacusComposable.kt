@@ -159,36 +159,47 @@ fun InteractiveAbacusComposable(
                 }
             }
 
-            // قاب چرتکه: در چیدمان RTL، ستون ۰ (یکان) در سمت راست و ستون‌های بالاتر در سمت چپ قرار می‌گیرند
-            Row(
-                modifier = Modifier
-                    .shadow((6 * s).dp, RoundedCornerShape(22.dp))
-                    // WS4: قاب چوب گردوی تیره با رگه‌های چوب (فقط نمایشی؛ هندسه و semantics بی‌تغییر)
-                    .background(
-                        Brush.verticalGradient(listOf(wood.frameTop, wood.frameMid, wood.frameBottom)),
-                        RoundedCornerShape(22.dp),
-                    )
-                    .drawBehind { drawWoodGrain(wood, cornerPx = 22.dp.toPx()) }
-                    .padding(((if (compact) 6 else 12) * s).dp),
-                horizontalArrangement = Arrangement.spacedBy((4 * s).dp),
-            ) {
-                for (rodIndex in 0 until state.rodCount) {
-                    val rod = state.rods[rodIndex]
-                    val isHighlighted = highlightedRodIndex == rodIndex
-                    AbacusRodColumn(
-                        rodIndex = rodIndex,
-                        rodState = rod,
-                        isHighlighted = isHighlighted,
-                        reduceMotion = reduceMotion,
-                        fontScale = fontScale,
-                        scale = s,
-                        compact = compact,
-                        interactive = interactive,
-                        onToggleHeaven = { activate -> onToggleHeavenBead(rodIndex, activate) },
-                        onSelectEarthCount = { count -> onSetEarthBeads(rodIndex, count) },
-                    )
+            // مالک 5c034d14: مثل چرتکهٔ واقعی (abacus-wood-v2): برچسب‌ها بالای قاب، قاب چوبی مستطیل
+            // براق دور مهره‌ها، رقم‌ها زیر قاب؛ ستون‌ها نزدیک به هم. RTL: یکان سمت راست.
+            val rodRow: @Composable (part: Int) -> Unit = { part ->
+                Row(horizontalArrangement = Arrangement.Center) {
+                    for (rodIndex in 0 until state.rodCount) {
+                        AbacusRodColumn(
+                            rodIndex = rodIndex,
+                            rodState = state.rods[rodIndex],
+                            isHighlighted = highlightedRodIndex == rodIndex,
+                            reduceMotion = reduceMotion,
+                            fontScale = fontScale,
+                            scale = s,
+                            compact = compact,
+                            interactive = interactive,
+                            part = part,
+                            onToggleHeaven = { activate -> onToggleHeavenBead(rodIndex, activate) },
+                            onSelectEarthCount = { count -> onSetEarthBeads(rodIndex, count) },
+                        )
+                    }
                 }
             }
+            if (!compact) rodRow(0)
+            val frameW = ((if (compact) 7 else 11) * s).dp
+            Box(
+                modifier = Modifier
+                    .padding(vertical = (4 * s).dp)
+                    .shadow((5 * s).dp, RoundedCornerShape((5 * s).dp))
+                    .background(
+                        Brush.verticalGradient(listOf(wood.frameTop, wood.frameMid, wood.frameBottom)),
+                        RoundedCornerShape((5 * s).dp),
+                    )
+                    .drawBehind { drawSorobanFrame(wood, frameW.toPx()) }
+                    .padding(frameW),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .background(wood.inner)
+                        .padding(horizontal = (3 * s).dp),
+                ) { rodRow(1) }
+            }
+            if (!compact) rodRow(2)
         }
     }
 }
@@ -202,6 +213,7 @@ private fun AbacusRodColumn(
     scale: Float,
     compact: Boolean,
     interactive: Boolean,
+    part: Int,
     onToggleHeaven: (Boolean) -> Unit,
     onSelectEarthCount: (Int) -> Unit,
 ) {
@@ -221,11 +233,11 @@ private fun AbacusRodColumn(
     // نسبت پهنا به ارتفاع ≈ ۱٫۴۵، مخروط‌های صاف با لبهٔ استوایی تیز؛ چهار مهرهٔ پایین در استراحت چسبیده.
     // لمس: کل ناحیهٔ هر بخش میله هدف لمس است و نزدیک‌ترین مهره انتخاب می‌شود (هر مهره semantics و
     // action کلیک خودش را برای TalkBack دارد).
-    val beadW = (46f * scale).dp
-    val beadH = beadW / 3f // مالک f5aaaf08: ضخامت نصف
-    val earthTravel = beadH * (if (compact) 1.0f else 1.8f)
-    val heavenTravel = beadH * (if (compact) 0.7f else 1.2f)
-    val rodWidth = (54f * scale).dp
+    val beadW = (44f * scale).dp
+    val beadH = beadW / 2.2f // مالک 5c034d14: کمی نازک‌تر از عکس مرجع abacus-wood-v2
+    val earthTravel = beadH * (if (compact) 0.9f else 1.5f)
+    val heavenTravel = beadH * (if (compact) 0.5f else 0.8f)
+    val rodWidth = (48f * scale).dp
     val slotWidth = rodWidth
     val heavenTopOffset by animateDpAsState(
         targetValue = if (rodState.heavenActive) heavenTravel else 0.dp,
@@ -238,21 +250,20 @@ private fun AbacusRodColumn(
         modifier = Modifier
             .width(rodWidth)
             .background(
-                if (isHighlighted) wood.rodHighlight else Color.Transparent,
-                RoundedCornerShape(12.dp),
-            )
-            .padding(vertical = ((if (compact) 3 else 6) * scale).dp),
+                if (isHighlighted && part == 1) wood.rodHighlight else Color.Transparent,
+                RoundedCornerShape(4.dp),
+            ),
     ) {
-        if (!compact) {
+        if (part == 0) {
             Text(
                 text = placeName,
-                color = wood.label,
+                color = wood.outsideLabel,
                 fontSize = (13 * fontScale * scale).toInt().coerceAtLeast(5).sp,
                 fontWeight = FontWeight.Medium,
             )
-            Spacer(modifier = Modifier.height(((if (compact) 4 else 6) * scale).dp))
         }
 
+        if (part == 1) {
         // بخش مهره بهشتی (ارزش ۵)
         Box(
             modifier = Modifier
@@ -345,22 +356,42 @@ private fun AbacusRodColumn(
             }
         }
 
-        Spacer(modifier = Modifier.height(((if (compact) 3 else 6) * scale).dp))
+        }
 
         // نمایش رقم همین ستون در پایین ستون — در compact مخفی (تطبیق ارتفاع A-4؛ CD قراردادی ندارد)
-        if (!compact) Surface(
+        if (part == 2) Surface(
             color = if (rodState.digitValue > 0) wood.digitChip else Color.Transparent,
             shape = RoundedCornerShape(8.dp),
         ) {
             Text(
                 text = rodState.digitValue.toPersianDigits(),
-                color = if (rodState.digitValue > 0) wood.digitActive else wood.label,
+                color = if (rodState.digitValue > 0) wood.digitActive else wood.outsideLabel,
                 fontFamily = Lalezar,
                 fontSize = (18 * fontScale * scale).toInt().coerceAtLeast(6).sp,
                 modifier = Modifier.padding(horizontal = (10 * scale).dp, vertical = 1.dp),
             )
         }
     }
+}
+
+/** قاب چوبی مستطیل براق چرتکهٔ واقعی: نور لبهٔ بالا، سایهٔ پایین، شیار داخلی. */
+private fun DrawScope.drawSorobanFrame(p: SorobanPalette, framePx: Float) {
+    val w = size.width
+    val h = size.height
+    // رگهٔ چوب روی قاب
+    var y = framePx * 0.3f
+    var i = 0
+    while (y < h) {
+        drawLine(p.grain.copy(alpha = 0.18f), Offset(0f, y), Offset(w, y + (i % 3 - 1) * 1.5f), strokeWidth = 1f)
+        y += framePx * 0.45f
+        i++
+    }
+    // براقی: نوار نور بالای قاب و لبهٔ داخلی
+    drawRect(Color.White.copy(alpha = 0.22f), topLeft = Offset(framePx * 0.4f, framePx * 0.18f), size = Size(w - framePx * 0.8f, framePx * 0.22f))
+    drawRect(Color.White.copy(alpha = 0.10f), topLeft = Offset(framePx * 0.4f, h - framePx * 0.75f), size = Size(w - framePx * 0.8f, framePx * 0.16f))
+    // شیار (bevel) دور پنجرهٔ داخلی
+    drawRect(Color.Black.copy(alpha = 0.55f), topLeft = Offset(framePx - 2f, framePx - 2f), size = Size(w - 2 * framePx + 4f, h - 2 * framePx + 4f), style = Stroke(width = 2.5f))
+    drawRect(p.bevel.copy(alpha = 0.45f), topLeft = Offset(framePx - 4f, framePx - 4f), size = Size(w - 2 * framePx + 8f, h - 2 * framePx + 8f), style = Stroke(width = 1.2f))
 }
 
 private fun earthNextCount(beadPos: Int, active: Int): Int =
@@ -493,6 +524,8 @@ private fun Color.lightenForBead(amount: Float): Color = Color(
  * در تم «کنتراست بالا» رنگ‌های دسترس‌پذیر خود تم حفظ می‌شود (فقط شکل‌ها چوبی‌اند).
  */
 private data class SorobanPalette(
+    val inner: Color,
+    val outsideLabel: Color,
     val frameTop: Color,
     val frameMid: Color,
     val frameBottom: Color,
@@ -513,6 +546,8 @@ private data class SorobanPalette(
 
 private val WalnutSoroban = SorobanPalette(
     // مالک ea01ea5b: مهره‌ها و چوب چرتکه «قهوه‌ای سوخته براق».
+    inner = Color(0xFF241005),
+    outsideLabel = Color(0xFF4A2814),
     frameTop = Color(0xFF5A311A),
     frameMid = Color(0xFF44230F),
     frameBottom = Color(0xFF2C1608),
@@ -536,6 +571,8 @@ private fun sorobanPalette(): SorobanPalette {
     val spec = LocalUcmasSpec.current
     return if (spec.decoration == DecorationStyle.CONTRAST) {
         SorobanPalette(
+            inner = spec.surface,
+            outsideLabel = spec.textPrimary,
             frameTop = spec.abacusFrameTop,
             frameMid = spec.abacusFrame,
             frameBottom = spec.abacusFrame,
