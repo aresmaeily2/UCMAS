@@ -127,7 +127,10 @@ fun InteractiveAbacusComposable(
     // مالک 58e9d81b: ۹ ستون؛ مقیاس طوری کوچک می‌شود که کل چرتکه در عرض صفحه جا شود
     androidx.compose.foundation.layout.BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
     val naturalW = state.rodCount * 48f + 2 * (11f + 3f) + 2 * (if (compact) 6f else 12f) + 4f
-    val fitW = if (maxWidth.value.isFinite() && maxWidth.value > 0f) maxWidth.value / naturalW else 1f
+    // AbacusFitArea قیدِ عرض نامحدود می‌دهد ⇒ عرض صفحه (منهای حاشیهٔ امن) سقف است
+    val screenW = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.toFloat() - 24f
+    val availW = if (maxWidth.value.isFinite() && maxWidth.value > 0f) minOf(maxWidth.value, screenW) else screenW
+    val fitW = if (availW > 0f) availW / naturalW else 1f
     val s = minOf(scale, fitW).coerceIn(0.15f, 1.0f)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Column(

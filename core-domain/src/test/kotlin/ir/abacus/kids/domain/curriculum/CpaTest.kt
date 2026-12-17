@@ -46,7 +46,7 @@ class CpaTest {
         assertFalse("پرسش نمادین نباید جواب را بگوید", errs(concept(xq = "جواب 7 است")).isEmpty())
         assertFalse(errs(concept().copy(pictorial = concept().pictorial.copy(model = "PIE"))).isEmpty())
         assertFalse(errs(concept().copy(pictorial = concept().pictorial.copy(options = listOf(7, 7)))).isEmpty())
-        assertFalse(errs(concept().copy(concrete = CpaConcrete("x", 999_999))).isEmpty())
+        assertFalse(errs(concept().copy(concrete = CpaConcrete("x", 1_000_000_000))).isEmpty())
     }
 
     @Test

@@ -17,9 +17,9 @@ a41034ad8555b4b8d04093a55b82627a78d6df06b1115fd7d5403b200655081a  CHANGELOG.md
 ed327e0413b701e140f2791222557ab6692e349f385e7bf364e2311801dac7cd  app/schemas/ir.abacus.kids.data.local.AppDatabase/3.json
 5efb0adcd5f2a8f2cc1879853478141ce9afbb39d454bacdcb6a4a71b9227da8  app/schemas/ir.abacus.kids.data.local.AppDatabase/4.json
 e1f1277989b267aa2a99395593a20fe2aec4bfc8bea6189797aa98e6a0387903  app/src/androidTest/kotlin/ir/abacus/kids/AbacusStudioInstrumentedTest.kt
-480c35e137d6db84e2cca33d8f81adccf0d23c1ff21b987739d321abd296bf2e  app/src/androidTest/kotlin/ir/abacus/kids/AbacusTouchNonInteractiveTest.kt
+72048af57d188bdcea006b179e83b83f4159a49a0b16bd45fbe480567f263a6a  app/src/androidTest/kotlin/ir/abacus/kids/AbacusTouchNonInteractiveTest.kt
 f0cb52eab8d9b77e1a6677c46382ef32940a0bee1b90f515293c86ff901d966a  app/src/androidTest/kotlin/ir/abacus/kids/AbacusTouchPathPerfTest.kt
-6e6f38ac83b6e1e98f254cfc2368b64b00e171828dc2d0392a8626ca964d5e66  app/src/androidTest/kotlin/ir/abacus/kids/AbacusTouchTargetTest.kt
+4c2b9ce49503cf0581ee56223fc4f36450a71b9f93a398e57654068977d27440  app/src/androidTest/kotlin/ir/abacus/kids/AbacusTouchTargetTest.kt
 09228f30e87e9be9ea42fb5947493cab06a89e36976e0286dfc6885ce590fc0d  app/src/androidTest/kotlin/ir/abacus/kids/AudioAvailabilityInstrumentedTest.kt
 611da9574ff066b7db231ae8f38ab03b05647f7e732e0e0b9bf4996605d4e128  app/src/androidTest/kotlin/ir/abacus/kids/CpaLessonInstrumentedTest.kt
 3a83dfdd6ee0a7e35047513dcaff390bb35c79d4f5d76621267753fa329e9db1  app/src/androidTest/kotlin/ir/abacus/kids/ExportShareInstrumentedTest.kt
@@ -710,7 +710,7 @@ ac4e186c616b19823b0680b8f8382df6c348df6aa0c97aefdbc8489cb05d9eb5  app/src/main/k
 e083201087e9ae031b1966a78495e42cfdd6bb25568df46b5d0949f5b3cc7772  app/src/main/kotlin/ir/abacus/kids/media/MediaManifest.kt
 039ad7a3b087c1a66517962049d3f4a122a36b9d0ee37f3deb2df891817328ac  app/src/main/kotlin/ir/abacus/kids/reminder/PracticeReminder.kt
 98b327a7bb249a768fe8327e44f6a59ba677be413a6a02cf0e23a52635bd7c8b  app/src/main/kotlin/ir/abacus/kids/ui/abacus/AbacusFitArea.kt
-16dae83c7e72f90a32e4aa26098c3b20c0de9b2613a0037496eb81780da68601  app/src/main/kotlin/ir/abacus/kids/ui/abacus/InteractiveAbacusComposable.kt
+967d14f13fd472e5e70809557fb231bba03580eef02aa749c18f818f952eb085  app/src/main/kotlin/ir/abacus/kids/ui/abacus/InteractiveAbacusComposable.kt
 973baf1fdb987efe102571a736bad01c90f561e8d2d98660a6e34671e1974194  app/src/main/kotlin/ir/abacus/kids/ui/design/AmbientBackground.kt
 3403377a90caa4ba8d184728f20562a218436b7be9dd6926505a54f7eb1472b5  app/src/main/kotlin/ir/abacus/kids/ui/design/Celebration.kt
 44bebcc6173072902fc9c1de6d8cbd387001640f704c72a6992776b515386dfd  app/src/main/kotlin/ir/abacus/kids/ui/design/Components.kt
@@ -894,7 +894,7 @@ d736d8409be768509a5725c9c95b82225f8ecfa458d2e2eea70772d8f742e71b  core-domain/sr
 0a13cb208dfa1168ea2630244a059fc79f9a6de01f35016a0a770b019f3dcf84  core-domain/src/test/kotlin/ir/abacus/kids/domain/adaptive/PlacementPolicyTest.kt
 de0e6266eab5827d894469580f4923c6ec234d26514b987ad8f901eb10952d25  core-domain/src/test/kotlin/ir/abacus/kids/domain/audio/SpeechClipKeyTest.kt
 6ee764f770c74af79e2fc8d3b572fff603eff46ba402caa33bea85cc6d3827aa  core-domain/src/test/kotlin/ir/abacus/kids/domain/curriculum/CpaHelpAndAnswerKeyTest.kt
-e14ec26477a5eef12fbdc3cda25cb64889ce79bf83f528be30bb8091beead679  core-domain/src/test/kotlin/ir/abacus/kids/domain/curriculum/CpaTest.kt
+74eb2e940e6207367a372fe28299aa68f0d2d0cda6c1e525d5c4c5c4852d22e5  core-domain/src/test/kotlin/ir/abacus/kids/domain/curriculum/CpaTest.kt
 dffbc431b23dce0970d5ce2b4fc5c47da7a7750377bef16d11b27688da3e6c89  core-domain/src/test/kotlin/ir/abacus/kids/domain/curriculum/CurriculumValidatorTest.kt
 1cde768d47b176aebfd753cb8e19cb5600ac16e9d87fbb2f3bf715211faeafca  core-domain/src/test/kotlin/ir/abacus/kids/domain/exercises/ExerciseBankDiversityTest.kt
 18948daf49cd40bb17c7be7a86bb3757c9c2832a5cdc841fd25c6168f0aafcad  core-domain/src/test/kotlin/ir/abacus/kids/domain/exercises/ExerciseBankEvidenceTest.kt
@@ -906,7 +906,7 @@ a670551cf06c1c124d942f74f59cdf3f1f2807f53a525125a18fa095cb1ce0dd  core-domain/sr
 01a80545506595d137572dc3a630849c94624aeffe3296f922e950f57b895ba3  core-domain/src/test/kotlin/ir/abacus/kids/domain/reminder/ReminderScheduleTest.kt
 6eda2e2229591940f027c350e370ece05262b720b4558d46174990af97ce1768  core-domain/src/test/kotlin/ir/abacus/kids/domain/report/ParentReportBuilderTest.kt
 84117f1108845b62103c2472c5bef6ec85f90e35bc6aba36035265cb5c1f0e68  core-domain/src/test/kotlin/ir/abacus/kids/domain/report/PeriodReportBuilderTest.kt
-af913c163b11d890615135a89068a71c52c152ad8799e02014319fdeed665e81  core-domain/src/test/kotlin/ir/abacus/kids/domain/studio/AbacusStudioTest.kt
+b47bbbeeffd9ed4a3d144ff823a6f77eac230a0b7c33099d5a3605f6ed2fa0d1  core-domain/src/test/kotlin/ir/abacus/kids/domain/studio/AbacusStudioTest.kt
 b3fae377ffa6ce4415b31bcb7d2fa1415d2bb2da5cf485002312897814b7206c  core-domain/src/test/kotlin/ir/abacus/kids/domain/sync/SyncConflictResolverTest.kt
 e47cfb897ea27c2088fab742f51731b505422dfc2a9ee3c1efbae9eb287b28d7  docs/MEDIA-MANIFEST.md
 63ad66045e157067d3347cbc27a2e8cf83634d30f32f96e1d5c78f7c54cd18e4  docs/architecture/REPOSITORY-STRUCTURE.md
