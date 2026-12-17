@@ -710,7 +710,7 @@ ac4e186c616b19823b0680b8f8382df6c348df6aa0c97aefdbc8489cb05d9eb5  app/src/main/k
 e083201087e9ae031b1966a78495e42cfdd6bb25568df46b5d0949f5b3cc7772  app/src/main/kotlin/ir/abacus/kids/media/MediaManifest.kt
 039ad7a3b087c1a66517962049d3f4a122a36b9d0ee37f3deb2df891817328ac  app/src/main/kotlin/ir/abacus/kids/reminder/PracticeReminder.kt
 98b327a7bb249a768fe8327e44f6a59ba677be413a6a02cf0e23a52635bd7c8b  app/src/main/kotlin/ir/abacus/kids/ui/abacus/AbacusFitArea.kt
-e37695d7abe3be2c2e2ae8562a6074e48e9a6ae7af1ba42271414036c480d4d4  app/src/main/kotlin/ir/abacus/kids/ui/abacus/InteractiveAbacusComposable.kt
+16dae83c7e72f90a32e4aa26098c3b20c0de9b2613a0037496eb81780da68601  app/src/main/kotlin/ir/abacus/kids/ui/abacus/InteractiveAbacusComposable.kt
 973baf1fdb987efe102571a736bad01c90f561e8d2d98660a6e34671e1974194  app/src/main/kotlin/ir/abacus/kids/ui/design/AmbientBackground.kt
 3403377a90caa4ba8d184728f20562a218436b7be9dd6926505a54f7eb1472b5  app/src/main/kotlin/ir/abacus/kids/ui/design/Celebration.kt
 44bebcc6173072902fc9c1de6d8cbd387001640f704c72a6992776b515386dfd  app/src/main/kotlin/ir/abacus/kids/ui/design/Components.kt
@@ -866,7 +866,7 @@ a4398bbd3446e64b16cf1e1b1b5dd31fad5b19e666fa6a8ec985e004f427513a  assets/screens
 5497ec923395a4d5db45c7b17ea46180540b461c11ba99957ce5e802aebeda9b  build.gradle.kts
 79af464532a1b3a480f04a90c7c43aa3b1c7f77da4f89fdadcab253442abd492  core-domain/build.gradle.kts
 33918898135cdb06a6503e08537929345049453bbd5ce824031f162c92f1c4e4  core-domain/gradle.lockfile
-a08405130294ee12361f5f9323bc74e78958cafd6a0abc584858fe9bf0267539  core-domain/src/main/kotlin/ir/abacus/kids/domain/abacus/AbacusEngine.kt
+5ed42c65d573d22c5275732533264385c606241b1d5b931eaa1d6dc7a96ba4de  core-domain/src/main/kotlin/ir/abacus/kids/domain/abacus/AbacusEngine.kt
 451e75f49de90eddf39a30f17b00c26c93728e0b90d5a835dbd3cb1c16a68a29  core-domain/src/main/kotlin/ir/abacus/kids/domain/adaptive/AdaptiveEngine.kt
 94d11e202c0df7b987ac7b9815241a23233c971dd860fb8e0b25389eef61f4e1  core-domain/src/main/kotlin/ir/abacus/kids/domain/adaptive/AdaptiveExplainer.kt
 cdae7458f7b3594b4baf7547ec4f5837b1924332b293bb1afe95449b0b0bf513  core-domain/src/main/kotlin/ir/abacus/kids/domain/adaptive/AdaptivePerformance.kt

@@ -69,7 +69,7 @@ data class AbacusState(
     }
 
     companion object {
-        const val DEFAULT_ROD_COUNT = 5
+        const val DEFAULT_ROD_COUNT = 9
         const val MAX_ROD_COUNT = 9
 
         fun fromNumber(number: Long, rodCount: Int = DEFAULT_ROD_COUNT): AbacusState {
@@ -297,6 +297,10 @@ object AbacusEngine {
         2 -> "صدگان"
         3 -> "هزارگان"
         4 -> "ده‌هزارگان"
+        5 -> "صدهزارگان"
+        6 -> "میلیون"
+        7 -> "ده‌میلیون"
+        8 -> "صدمیلیون"
         else -> "ستون ${rodIndex + 1}"
     }
 }

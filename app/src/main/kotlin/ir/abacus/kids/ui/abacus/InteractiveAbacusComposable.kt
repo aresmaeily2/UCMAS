@@ -122,12 +122,16 @@ fun InteractiveAbacusComposable(
 ) {
     val spec = LocalUcmasSpec.current
     val wood = sorobanPalette()
-    val s = scale.coerceIn(0.15f, 1.0f)
     val abacusValue = state.toNumber().toPersianDigits()
     val valueCd = stringResource(R.string.abacus_value_cd, abacusValue)
+    // مالک 58e9d81b: ۹ ستون؛ مقیاس طوری کوچک می‌شود که کل چرتکه در عرض صفحه جا شود
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+    val naturalW = state.rodCount * 48f + 2 * (11f + 3f) + 2 * (if (compact) 6f else 12f) + 4f
+    val fitW = if (maxWidth.value.isFinite() && maxWidth.value > 0f) maxWidth.value / naturalW else 1f
+    val s = minOf(scale, fitW).coerceIn(0.15f, 1.0f)
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Column(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(((if (compact) 6 else 12) * s).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -181,7 +185,7 @@ fun InteractiveAbacusComposable(
                     }
                 }
             }
-            if (!compact) rodRow(0)
+            // برچسب متنی ستون‌ها مثل چرتکهٔ واقعی حذف شد؛ نام ستون در CD مهره‌ها می‌ماند و نقطهٔ واحد روی تیغه است
             val frameW = ((if (compact) 7 else 11) * s).dp
             Box(
                 modifier = Modifier
@@ -202,6 +206,7 @@ fun InteractiveAbacusComposable(
             }
             if (!compact) rodRow(2)
         }
+    }
     }
 }
 @Composable
@@ -300,7 +305,11 @@ private fun AbacusRodColumn(
                 .height(((if (compact) 5 else 8) * scale).dp)
                 .background(
                     Brush.verticalGradient(listOf(wood.beamLight, wood.beam, wood.beamShade)),
-                ),
+                )
+                // نقطهٔ واحد چرتکهٔ واقعی: روی ستون یکان و هر سه ستون یک‌بار
+                .drawBehind {
+                    if (rodIndex % 3 == 0) drawCircle(wood.rodLight, radius = size.height * 0.28f)
+                },
         )
 
         // بخش ۴ مهرهٔ زمینی: فعال‌ها چسبیده به تیغه، غیرفعال‌ها چسبیده به هم در پایین
